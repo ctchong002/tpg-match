@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Industrial Finder">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/listings.css?v=footer-20261201b">
+<link rel="stylesheet" href="../assets/listings.css?v=orig-20261201">
 <style>
   .listing-sources{border-top:1px solid var(--l);margin-top:4px;padding-top:10px}
   .listing-sources-label{display:block;color:var(--m);font-size:12px;font-weight:650;margin-bottom:5px}
@@ -22,7 +22,8 @@
   .listing-source-tags .tag{margin:0;max-width:100%;overflow-wrap:anywhere}
   .listing-latest{display:block;margin-top:6px}
   .listing-other-agents ul{display:grid;gap:7px;list-style:none;margin:7px 0 4px;padding:0}
-  .listing-other-agents li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+  .listing-other-agents li{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 0;border-bottom:1px solid rgba(226,181,126,.16)}
+  .listing-other-agents li:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -211,7 +212,10 @@ function card(x,i,s){
   extra=extra.replace(/psf/g," psf").replace(/  +/g," ");
   h+='<div class="price-row"><span class="amt">'+esc(amt)+'</span>'+(extra?'<span class="psf">'+esc(extra)+'</span>':'')+'</div>';
   if(pp.length)h+='<div class="small pp">💬 '+esc(pp.join("；"))+'</div>';
-  h+='<div class="agent"><div class="ag">'+agLink(f,x,label)+' <span class="small">First posted '+dstr(f[1])+'</span></div></div>';
+  var fAg=D.agents[f[0]]||["",""];
+  h+='<div class="agent"><div class="ag-row main"><div class="ag-top"><div class="ag">'+agLink(f,x,label)+' <span class="small">First posted '+dstr(f[1])+'</span></div></div>';
+  h+=(window.TPGAgentOrig?TPGAgentOrig.button(x.portalId,fAg[1],fAg[0]):"");
+  h+='</div></div>';
   var groups=gtags(x.gm);
   if(groups.length){
     h+='<div class="listing-sources"><span class="listing-sources-label">Source groups</span><div class="listing-source-tags">'+
@@ -223,10 +227,12 @@ function card(x,i,s){
   if(oth.length){
     h+='<details class="oth listing-other-agents"><summary>Other agents ('+oth.length+')</summary><ul>'+
       oth.map(function(a){
-        var sources=gtags(a[2]).join(" / ");
-        return '<li>'+agLink(a,x,label)+(sources?'<span class="small">'+esc(sources)+'</span>':'')+'</li>';
+        var g=D.agents[a[0]]||["",""], sources=gtags(a[2]).join(" / ");
+        return '<li class="ag-row"><div class="ag-top">'+agLink(a,x,label)+(sources?'<span class="small">'+esc(sources)+'</span>':'')+'</div>'+
+          (window.TPGAgentOrig?TPGAgentOrig.button(x.portalId,g[1],g[0]):"")+'</li>';
       }).join("")+'</ul></details>';
   }
+  h+=(window.TPGAgentOrig?TPGAgentOrig.hideBtn():"");
   h+='<details><summary>Original Post ▾</summary><button type="button" class="copy-orig">Copy Post</button><pre>'+esc(x.txt)+'</pre></details></article>';
   return h}
 function render(more){var s=state(),h="";var end=Math.min(res.length,shown+PAGE);
@@ -290,15 +296,17 @@ function copyText(t){
     return navigator.clipboard.writeText(t).catch(function(){if(!fallback())return Promise.reject(new Error("copy"))});
   return fallback()?Promise.resolve():Promise.reject(new Error("copy"))}
 $("list").addEventListener("click",function(e){
-  var b=e.target.closest(".copy-orig");if(!b)return;e.preventDefault();e.stopPropagation();
+  var b=e.target.closest(".copy-orig");if(!b||b.classList.contains("copy-agent-orig"))return;e.preventDefault();e.stopPropagation();
   var pre=b.parentNode.querySelector("pre"),t=pre?pre.textContent:"";
   copyText(t).then(function(){b.textContent="Copied ✓";b.classList.add("ok");clearTimeout(b._ct);
     b._ct=setTimeout(function(){b.textContent="Copy Post";b.classList.remove("ok")},2000)});
 });
 $("more").addEventListener("click",function(){render(true)});
+if(window.TPGAgentOrig)TPGAgentOrig.bind($("list"));
 load();run();
 })();
 </script>
+<script src="../agent-orig.js"></script>
 <script src="../embed.js" data-cat="industry"></script>
 </body>
 </html>

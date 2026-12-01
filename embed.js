@@ -11,11 +11,21 @@
     var listing = new URLSearchParams(location.search).get("listing");
     var index = listing === null ? -1 : d.listingIds.indexOf(listing);
     if (cat === "industry") {
-      window.FDATA = listing === null ? d.FDATA :
-        Object.assign({}, d.FDATA, { L: index < 0 ? [] : [d.FDATA.L[index]] });
+      if (listing === null) {
+        window.FDATA = d.FDATA;
+        (d.FDATA.L || []).forEach(function (x, i) { x.portalId = d.listingIds[i]; });
+      } else {
+        window.FDATA = Object.assign({}, d.FDATA, { L: index < 0 ? [] : [d.FDATA.L[index]] });
+        if (index >= 0) window.FDATA.L[0].portalId = listing;
+      }
     } else {
-      window.RES = listing === null ? d.RES :
-        Object.assign({}, d.RES, { L: index < 0 ? [] : [d.RES.L[index]] });
+      if (listing === null) {
+        window.RES = d.RES;
+        (d.RES.L || []).forEach(function (x, i) { x.portalId = d.listingIds[i]; });
+      } else {
+        window.RES = Object.assign({}, d.RES, { L: index < 0 ? [] : [d.RES.L[index]] });
+        if (index >= 0) window.RES.L[0].portalId = listing;
+      }
       window.RAW = listing === null ? d.RAW : (index < 0 ? [] : [d.RAW[index]]);
       window.LMC = d.LMC;
     }

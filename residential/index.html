@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Residential Finder">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/listings.css?v=footer-20261201b">
+<link rel="stylesheet" href="../assets/listings.css?v=orig-20261201">
 <style>
 /* page-local: .chips{display:flex} would otherwise override the hidden attribute */
 .chips[hidden]{display:none!important}
@@ -283,10 +283,13 @@ function card(r,idx){
   h+="<div class='price-row'><span class='amt'>"+(pr[0]||"Price n/a")+"</span>"+(pr[1]?"<span class='per'>"+pr[1]+"</span>":"")+"</div>";
   if(r[26])h+="<div class='small'>Tenanted · Rent RM"+r[26].toLocaleString()+"/mo <small>(indicative rent on a sale listing)</small></div>";
   if(r[17]>=0||(r[27]&&r[27].length))h+="<div class='small'>📍 "+esc(tagNames(r).join(" · "))+"</div>";
-  h+="<div class='agent'><div class='ag'>"+wa(ag,r)+"</div></div>";
+  h+="<div class='agent'><div class='ag-row main'><div class='ag-top'><div class='ag'>"+wa(ag,r)+"</div></div>";
+  h+=(window.TPGAgentOrig?TPGAgentOrig.button(r.portalId,ag&&ag[1],ag&&ag[0]):"");
+  h+="</div></div>";
   h+="<div class='small'>"+dstr(r[20])+" · "+esc(D.groups[r[21]]||"")+" · Posted "+r[23]+" times · Latest "+dstr(r[24])+" · "+r[0]+"</div>";
-  if(r[22].length){h+="<details class='oth'><summary>Also posted by ("+r[22].length+")</summary>";
-    r[22].forEach(function(a){var g=D.agents[a[0]];h+="<div>"+wa(g,r)+" <span class='small'>"+dstr(a[1])+" · "+esc(D.groups[a[2]]||"")+"</span></div>"});h+="</details>"}
+  if(r[22].length){h+="<details class='oth listing-other-agents'><summary>Also posted by ("+r[22].length+")</summary>";
+    r[22].forEach(function(a){var g=D.agents[a[0]];h+="<div class='ag-row'><div class='ag-top'>"+wa(g,r)+" <span class='small'>"+dstr(a[1])+" · "+esc(D.groups[a[2]]||"")+"</span></div>"+(window.TPGAgentOrig?TPGAgentOrig.button(r.portalId,g&&g[1],g&&g[0]):"")+"</div>"});h+="</details>"}
+  h+=(window.TPGAgentOrig?TPGAgentOrig.hideBtn():"");
   h+="<details class='orig'><summary>Original Post</summary><pre id='raw"+idx+"'></pre><button type='button' class='copy-orig' id='cp"+idx+"' data-i='"+idx+"'>Copy Post</button></details></article>";
   return h;
 }
@@ -305,7 +308,7 @@ function copyText(t,done){var fin=false,f=function(ok){if(!fin){fin=true;done(ok
   if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){try{navigator.clipboard.writeText(t).then(function(){f(true)},function(){f(fallbackCopy(t))});setTimeout(function(){f(fallbackCopy(t))},1200)}catch(x){f(fallbackCopy(t))}}else f(fallbackCopy(t))}
 
 $("list").addEventListener("click",function(e){
-  var c=e.target.closest(".copy-orig");
+  var c=e.target.closest(".copy-orig");if(c&&c.classList.contains("copy-agent-orig"))return;
   if(c){var j=+c.dataset.i,t=(window.RAW&&window.RAW[IDX[res[j][0]]])||($("raw"+j)&&$("raw"+j).textContent)||"";
     copyText(t,function(ok){c.textContent=ok?"Copied ✓":"Copy failed. Press and hold to select.";c.classList.toggle("ok",ok);if(!ok){try{var rg=document.createRange();rg.selectNodeContents($("raw"+j));var sl=getSelection();sl.removeAllRanges();sl.addRange(rg)}catch(x){}}clearTimeout(c._t);c._t=setTimeout(function(){c.textContent="Copy Post";c.classList.remove("ok")},2000)})}
 });
@@ -318,6 +321,7 @@ $("list").addEventListener("toggle",function(e){
   loadRaw(function(){pre.textContent=window.RAW[IDX[res[i][0]]]||"";pre.dataset.loaded="1"});
 },true);
 $("more").addEventListener("click",function(){render(true)});
+if(window.TPGAgentOrig)TPGAgentOrig.bind($("list"));
 
 function showChips(){var fam=famNow();$("chips-ld").hidden=fam!=="ld";$("chips-hr").hidden=fam!=="hr"}
 function save(){
@@ -376,6 +380,7 @@ $("reset").addEventListener("click",function(){
 load();showChips();run();
 })();
 </script>
+<script src="../agent-orig.js"></script>
 <script src="../embed.js" data-cat="residential"></script>
 </body>
 </html>

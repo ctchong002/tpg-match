@@ -67,5 +67,20 @@
     return (TPG.data[cat] = p);
   };
 
+  TPG.agentTexts = {};
+  TPG.getAgentTexts = function (id) {
+    id = String(id || "");
+    if (!id) return Promise.resolve([]);
+    if (TPG.agentTexts[id]) return TPG.agentTexts[id];
+    var p = sb.rpc("listing_agent_texts_get", { p_id: Number(id) }).then(function (r) {
+      if (r.error) throw r.error;
+      var d = r.data;
+      return Array.isArray(d) ? d : [];
+    });
+    TPG.agentTexts[id] = p;
+    p.catch(function () { delete TPG.agentTexts[id]; });
+    return p;
+  };
+
   TPG.signOut = function () { return TPG.clearCache().then(function () { return sb.auth.signOut(); }).then(function () { location.reload(); }); };
 })();
