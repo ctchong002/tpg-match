@@ -127,3 +127,9 @@ footer{color:var(--m)}
   .tiles{grid-template-columns:1fr 1fr!important}
   .search-row .filt-toggle{display:none}
 }
+
+/* footer brand: two centred lines (The Pillars Group / Integrity.Brave.Outstanding) */
+footer{text-align:center}
+footer .f-brand{display:block;margin-top:14px;text-align:center;line-height:1.5}
+footer .f-brand b{display:block;font-size:14px;font-weight:700;color:var(--b);letter-spacing:.04em}
+footer .f-brand span{display:block;font-size:11.5px;color:var(--m);letter-spacing:.08em}

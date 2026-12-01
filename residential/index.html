@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Residential Finder">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/listings.css">
+<link rel="stylesheet" href="../assets/listings.css?v=footer-20261201">
 <style>
 /* page-local: .chips{display:flex} would otherwise override the hidden attribute */
 .chips[hidden]{display:none!important}
@@ -111,7 +111,7 @@ $("n-all").textContent=fmtN(L.length)+" · "+srN(function(){return true});
 $("n-ld").textContent=fmtN(L.filter(function(x){return LD[x[2]]}).length)+" · "+srN(function(x){return LD[x[2]]});
 $("n-hr").textContent=fmtN(L.filter(function(x){return HR[x[2]]}).length)+" · "+srN(function(x){return HR[x[2]]});
 $("cover").textContent=D.meta.since.split("-").reverse().join("/")+" – "+(D.meta.last||"").split("-").reverse().join("/")+" · "+fmtN(D.meta.n)+" listings · Updated "+(D.meta.updated||"").slice(0,10);
-$("foot").innerHTML="Listings are from WhatsApp groups, for reference only. Please verify with the agent.<br>The Roof Realty / The Pillars Group · CT Chong · Updated "+D.meta.updated;
+$("foot").innerHTML="Listings are from WhatsApp groups, for reference only. Please verify with the agent. Updated "+D.meta.updated+'<span class="f-brand"><b>The Pillars Group</b><span>Integrity.Brave.Outstanding</span></span>';
 
 function money(s){if(!s)return 0;s=String(s).toLowerCase().replace(/[,rm\s]/g,"");var m=s.match(/^([\d.]+)(k|m|mil|万)?$/);if(!m)return 0;var v=parseFloat(m[1]);return m[2]==="k"?v*1e3:(m[2]==="m"||m[2]==="mil")?v*1e6:m[2]==="万"?v*1e4:v}
 function on(id){return [].filter.call($(id).children,function(c){return c.classList.contains("on")&&c.dataset.v!==undefined&&c.dataset.v!==""}).map(function(c){return c.dataset.v})}
