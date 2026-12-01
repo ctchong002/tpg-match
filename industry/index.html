@@ -15,6 +15,15 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/listings.css?v=footer-20261201b">
+<style>
+  .listing-sources{border-top:1px solid var(--l);margin-top:4px;padding-top:10px}
+  .listing-sources-label{display:block;color:var(--m);font-size:12px;font-weight:650;margin-bottom:5px}
+  .listing-source-tags{display:flex;flex-wrap:wrap;gap:5px 6px}
+  .listing-source-tags .tag{margin:0;max-width:100%;overflow-wrap:anywhere}
+  .listing-latest{display:block;margin-top:6px}
+  .listing-other-agents ul{display:grid;gap:7px;list-style:none;margin:7px 0 4px;padding:0}
+  .listing-other-agents li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+</style>
 </head>
 <body>
 <header>
@@ -65,7 +74,6 @@ var TYPES=[["D","Detached"],["S","Semi-D"],["C","Cluster"],["T","Terrace"],["W",
 var TN={D:"Detached factory",S:"Semi-D factory",C:"Cluster factory",T:"Terrace factory",W:"Warehouse",F:"Factory",L:"Land",P:"Shoplot",B:"Business Takeover",E:"Office",K:"Commercial Building",H:"Hostel",O:"Open Shed",X:"Data Centre"};
 var IND={L:"Light industry",M:"Medium industry",H:"Heavy industry"},TEN={F:"Freehold",L:"Leasehold"};
 var G=D.meta.groups, GN=D.meta.groupNames;
-var SENAI_X=/i-?synergy|seelong|idaman|m-?park|airport city|ebp ?2|eco business park 2/i;
 var MON=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function dstr(s){return parseInt(s.slice(4,6),10)+"/"+parseInt(s.slice(2,4),10)+"/20"+s.slice(0,2)}
 function fmtN(n){return Math.round(n).toLocaleString("en-US")}
@@ -76,7 +84,6 @@ function gtags(mask){var o=[];for(var i=0;i<G.length;i++)if(mask&(1<<i))o.push(G
 // precompute
 var districts={}, L=D.L;
 L.forEach(function(x){var ar=D.areas[x.a]||["?",""];x.area=ar[0];x.dist=ar[1]||ar[0];x.par=ar[2]||"";
-  x.senai=x.dist==="Senai"||SENAI_X.test(x.loc+" "+x.area);
   x.gm=x.ag.reduce(function(m,a){return m|a[2]},0);
   // keyword search: area / district / project / title / specs only, never the full original text (CT 11/23: a 'Nusa Cemerlang'
   // in a connectivity paragraph must not make a SiLC unit show up for 'cemerlang')
@@ -86,7 +93,7 @@ var dlist=Object.keys(districts).sort(function(a,b){return districts[b]-district
 $("cover").textContent=dstr(D.meta.from.replace(/-/g,"").slice(2))+" – "+dstr(D.meta.to.replace(/-/g,"").slice(2))+" · "+fmtN(D.meta.count)+" listings · Updated "+D.meta.built.slice(0,10);
 function chips(el,items,key){$(el).innerHTML=items.map(function(it){return '<button type="button" class="chip" data-v="'+esc(it[0])+'">'+esc(it[1])+'</button>'}).join("");
   $(el).addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;b.classList.toggle("on");run()})}
-chips("areas",dlist.map(function(d){return [d,(d==="Senai"?"Senai+ incl. Seelong/EBP2/M-Park/Idaman/I-Synergy":d)+" "+districts[d]]}));
+chips("areas",dlist.map(function(d){return [d,d+" "+districts[d]]}));
 // CT 23/11: one site, three categories. Every type code belongs to exactly one category.
 var CAT={D:"I",S:"I",C:"I",T:"I",W:"I",F:"I",O:"I",X:"I",P:"C",B:"B",E:"C",H:"C",K:"C",L:"L"};
 var CN={I:0,C:0,L:0,B:0};L.forEach(function(x){x.cat=CAT[x.t]||"I";CN[x.cat]++});
@@ -112,7 +119,7 @@ function price(x,sr){if(sr==="r")return x.rent||0;if(sr==="s")return x.sale||0;r
 function match(x,s){
   if(x.cat!=="B"&&s.sr==="r"&&!(x.sr==="r"||x.sr==="b"||(!x.sr&&x.rent)))return false;
   if(x.cat!=="B"&&s.sr==="s"&&!(x.sr==="s"||x.sr==="b"||(!x.sr&&x.sale)))return false;
-  if(s.ar.length&&!s.ar.some(function(a){return a==="Senai"?x.senai:x.dist===a}))return false;
+  if(s.ar.length&&s.ar.indexOf(x.dist)<0)return false;
   if(s.cat&&x.cat!==s.cat)return false;
   if(s.ty.length&&s.ty.indexOf(x.t)<0)return false;
   if(s.gr.length&&!s.gr.some(function(g){return x.gm&(1<<G.indexOf(g))}))return false;
@@ -201,10 +208,21 @@ function card(x,i,s){
   h+='<div class="price-row"><span class="amt">'+esc(amt)+'</span>'+(extra?'<span class="psf">'+esc(extra)+'</span>':'')+'</div>';
   if(pp.length)h+='<div class="small pp">💬 '+esc(pp.join("；"))+'</div>';
   h+='<div class="agent"><div class="ag">'+agLink(f,x,label)+' <span class="small">First posted '+dstr(f[1])+'</span></div></div>';
-  h+='<div class="small">📍 '+gtags(x.gm).map(function(g){return '<span class="tag" title="'+esc(GN[g])+'">'+esc(g)+'</span>'}).join("")+' · Latest '+dstr(x.last)+'</div>';
+  var groups=gtags(x.gm);
+  if(groups.length){
+    h+='<div class="listing-sources"><span class="listing-sources-label">Source groups</span><div class="listing-source-tags">'+
+      groups.map(function(g){return '<span class="tag" title="'+esc(GN[g]||g)+'">'+esc(g)+'</span>'}).join("")+'</div>';
+  }
+  h+='<span class="small listing-latest">Latest '+esc(dstr(x.last))+'</span>';
+  if(groups.length)h+='</div>';
 
-  if(oth.length){h+='<div class="oth">Also listed by: '+oth.slice(0,6).map(function(a){return agLink(a,x,label)+' <span class="small">('+gtags(a[2]).join("/")+')</span>'}).join(", ")+
-    (oth.length>6?'<details><summary>'+(oth.length-6)+' more agents</summary>'+oth.slice(6).map(function(a){return agLink(a,x,label)+' <span class="small">('+gtags(a[2]).join("/")+')</span>'}).join(", ")+'</details>':'')+'</div>'}
+  if(oth.length){
+    h+='<details class="oth listing-other-agents"><summary>Other agents ('+oth.length+')</summary><ul>'+
+      oth.map(function(a){
+        var sources=gtags(a[2]).join(" / ");
+        return '<li>'+agLink(a,x,label)+(sources?'<span class="small">'+esc(sources)+'</span>':'')+'</li>';
+      }).join("")+'</ul></details>';
+  }
   h+='<details><summary>Original Post ▾</summary><button type="button" class="copy-orig">Copy Post</button><pre>'+esc(x.txt)+'</pre></details></article>';
   return h}
 function render(more){var s=state(),h="";var end=Math.min(res.length,shown+PAGE);
