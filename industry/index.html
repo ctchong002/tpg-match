@@ -148,7 +148,11 @@ function srt(s){var k=s.sort;res.sort(function(a,b){
   return b.last>a.last?1:b.last<a.last?-1:0})}
 function agLink(a,x,label){var g=D.agents[a[0]],nm=g[0]||("0"+g[1].slice(2))||"?",ph=g[1];
   if(!ph)return '<b>'+esc(nm)+'</b>';
-  var msg="Hi "+(g[0]||"")+", is this listing still available? "+label;
+  var access=window.parent.TPG&&window.parent.TPG.access;
+  var sender=String(access&&access.full_name||"").trim();
+  var intro=sender?"I'm "+sender+" from The Pillars Group – The Roof Realty.":"I'm with The Pillars Group – The Roof Realty.";
+  var msg=(g[0]?"Hi "+g[0]+",":"Hi there,")+" is this listing still available?\n"+label+
+    "\n\n"+intro+" Nice to meet you! I'd love to co-broke with you on this listing.";
   return '<a href="https://wa.me/'+ph+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+esc(nm)+' 0'+ph.slice(2).replace(/^(1\d)(\d{3,4})(\d{4})$/,"$1-$2 $3")+'</a>'}
 
 function ico(k){
