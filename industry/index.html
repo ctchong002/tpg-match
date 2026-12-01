@@ -224,6 +224,7 @@ function card(x,i,s){
   h+='<span class="small listing-latest">Latest '+esc(dstr(x.last))+'</span>';
   if(groups.length)h+='</div>';
 
+  h+=(window.TPGAgentOrig?TPGAgentOrig.hideBtn():"");
   if(oth.length){
     h+='<details class="oth listing-other-agents"><summary>Other agents ('+oth.length+')</summary><ul>'+
       oth.map(function(a){
@@ -232,7 +233,6 @@ function card(x,i,s){
           (window.TPGAgentOrig?TPGAgentOrig.button(x.portalId,g[1],g[0]):"")+'</li>';
       }).join("")+'</ul></details>';
   }
-  h+=(window.TPGAgentOrig?TPGAgentOrig.hideBtn():"");
   h+='<details><summary>Original Post ▾</summary><button type="button" class="copy-orig">Copy Post</button><pre>'+esc(x.txt)+'</pre></details></article>';
   return h}
 function render(more){var s=state(),h="";var end=Math.min(res.length,shown+PAGE);

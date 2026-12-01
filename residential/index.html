@@ -287,9 +287,9 @@ function card(r,idx){
   h+=(window.TPGAgentOrig?TPGAgentOrig.button(r.portalId,ag&&ag[1],ag&&ag[0]):"");
   h+="</div></div>";
   h+="<div class='small'>"+dstr(r[20])+" · "+esc(D.groups[r[21]]||"")+" · Posted "+r[23]+" times · Latest "+dstr(r[24])+" · "+r[0]+"</div>";
+  h+=(window.TPGAgentOrig?TPGAgentOrig.hideBtn():"");
   if(r[22].length){h+="<details class='oth listing-other-agents'><summary>Also posted by ("+r[22].length+")</summary>";
     r[22].forEach(function(a){var g=D.agents[a[0]];h+="<div class='ag-row'><div class='ag-top'>"+wa(g,r)+" <span class='small'>"+dstr(a[1])+" · "+esc(D.groups[a[2]]||"")+"</span></div>"+(window.TPGAgentOrig?TPGAgentOrig.button(r.portalId,g&&g[1],g&&g[0]):"")+"</div>"});h+="</details>"}
-  h+=(window.TPGAgentOrig?TPGAgentOrig.hideBtn():"");
   h+="<details class='orig'><summary>Original Post</summary><pre id='raw"+idx+"'></pre><button type='button' class='copy-orig' id='cp"+idx+"' data-i='"+idx+"'>Copy Post</button></details></article>";
   return h;
 }
