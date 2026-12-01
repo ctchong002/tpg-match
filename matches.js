@@ -158,27 +158,59 @@
     return s.join(" · ");
   }
   function wa(p) { var d = String(p || "").replace(/\D/g, ""); return d ? (d.indexOf("60") === 0 ? d : d.charAt(0) === "0" ? "6" + d : "60" + d) : ""; }
+  function dayTxt(d) {
+    if (!d) return "";
+    var t = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + "T00:00:00+08:00" : d);
+    return isNaN(t) ? String(d) : t.toLocaleDateString("en-GB", { timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", year: "numeric" });
+  }
+  function cardHtml(m, open) {
+    var l = m.listing || {}, ph = wa(l.agent_phone), pr = m.req_kind === "WTR" ? (l.price_rent ? "Rent " + money(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + money(l.price_sale) : "");
+    var deal = l.deal === "rent" ? "Rent" : l.deal === "sale" ? "Sale" : l.deal === "both" ? "Rent & Sale" : "";
+    return "<div class='item mcard'><div class='card-top'><div class='badges'>" +
+      (deal ? "<span class='tag'>" + deal + "</span>" : "") +
+      (l.deleted ? " <span class='tag off'>Removed</span>" : "") + "</div></div>" +
+      "<div class='t'>" + esc(l.area || "") + "</div>" +
+      "<div class='sp'>" + esc(l.type || "") + "</div>" +
+      "<div class='p'>" + esc(pr) + "</div><div class='sp'>" + esc(specs(l)) + "</div>" +
+      "<div class='sp'>👤 " + esc(l.agent_name || "-") + (ph ? " · " + esc(l.agent_phone) + " <a class='wa' target='_blank' rel='noopener' href='https://wa.me/" + ph + "'>WhatsApp</a>" : "") + "</div>" +
+      (l.last_post_date ? "<div class='sp'>Last posted " + esc(dayTxt(l.last_post_date)) + "</div>" : "") +
+      "<div class='sp muted'>🎯 " + esc(m.req_title || m.req_kind) + " · " + esc(dayTxt(m.created_at)) + " · " + esc(l.src_id) + "</div>" +
+      (l.text ? "<details" + (open ? " open" : "") + "><summary>Original Post</summary><pre>" + esc(l.text) + "</pre></details>" : "") + "</div>";
+  }
   function loadMatchList() {
     return sb.rpc("my_matches", { p_limit: 100 }).then(function (r) {
       if (r.error) { $("match-list").innerHTML = "<p class='msg'>" + esc(errText(r.error)) + "</p>"; return; }
       matchCount = {}; (r.data || []).forEach(function (m) { matchCount[m.requirement_id] = (matchCount[m.requirement_id] || 0) + 1; });
       if (!r.data.length) { $("match-list").innerHTML = "<p class='empty-note'>No matches yet. After each update, genuinely new listings that fully meet your requirements will appear here and be emailed to you.</p>"; return; }
-      $("match-list").innerHTML = r.data.map(function (m) {
-        var l = m.listing, ph = wa(l.agent_phone), pr = m.req_kind === "WTR" ? (l.price_rent ? "Rent " + money(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + money(l.price_sale) : "");
-        var deal = l.deal === "rent" ? "Rent" : l.deal === "sale" ? "Sale" : l.deal === "both" ? "Rent & Sale" : "";
-        var dealCls = l.deal === "rent" ? "rent" : "sale";
-        return "<div class='item mcard'><div class='card-top'><div class='badges'>" +
-          (deal ? "<span class='tag'>" + deal + "</span>" : "") +
-          (l.deleted ? " <span class='tag off'>Removed</span>" : "") + "</div></div>" +
-          "<div class='t'>" + esc(l.area || "") + "</div>" +
-          "<div class='sp'>" + esc(l.type || "") + "</div>" +
-          "<div class='p'>" + esc(pr) + "</div><div class='sp'>" + esc(specs(l)) + "</div>" +
-          "<div class='sp'>" + esc(l.agent_name || "-") + (ph ? " · " + esc(l.agent_phone) + " <a class='wa' target='_blank' rel='noopener' href='https://wa.me/" + ph + "'>WhatsApp</a>" : "") + "</div>" +
-          "<div class='sp muted'>🎯 " + esc(m.req_title || m.req_kind) + " · " + new Date(m.created_at).toLocaleDateString() + " · " + esc(l.src_id) + "</div>" +
-          (l.text ? "<details><summary>Original Post</summary><pre>" + esc(l.text) + "</pre></details>" : "") + "</div>";
-      }).join("");
+      $("match-list").innerHTML = r.data.map(function (m) { return cardHtml(m); }).join("");
     });
   }
+  // Inbox match alert / email link -> just the listings that alert announced (#matches?n=9 or n=8,10).
+  var focusIds = null;
+  function renderFocus() {
+    var box = $("match-focus");
+    if (!box) return;
+    if (!focusIds) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    box.innerHTML = "<p class='empty-note'>Loading…</p>";
+    var ids = focusIds;
+    sb.rpc("my_notification_matches", { p_ids: ids }).then(function (r) {
+      if (ids !== focusIds) return;
+      var head = "<div class='focus-head'><b>Match alert</b><button type='button' class='link' id='focus-close'>Show all matches</button></div>";
+      if (r.error) { box.innerHTML = head + "<p class='msg'>" + esc(errText(r.error)) + "</p>"; return; }
+      var d = r.data || [];
+      box.innerHTML = head + (d.length
+        ? "<p class='sp muted'>" + d.length + " listing" + (d.length > 1 ? "s" : "") + " from this alert. Tap WhatsApp to contact the agent.</p><div class='list'>" + d.map(function (m) { return cardHtml(m); }).join("") + "</div>"
+        : "<p class='empty-note'>This alert has no listings you can view.</p>");
+      $("focus-close").addEventListener("click", function () { TPG.focusMatches(null); history.replaceState(null, "", "#matches"); });
+    });
+    var pane = $("pane-matches"); if (pane) pane.scrollTop = 0;
+  }
+  TPG.focusMatches = function (ids) {
+    ids = (ids || []).map(Number).filter(function (x) { return x > 0 && isFinite(x); }).slice(0, 20);
+    focusIds = ids.length ? ids : null;
+    renderFocus();
+  };
   var formReady = false;
   TPG.loadMatches = function () {
     if (!formReady) { formReady = true; renderForm(); }

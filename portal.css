@@ -152,3 +152,4 @@ input:read-only,input:disabled,select:disabled{opacity:.75;cursor:not-allowed}
 .checkin-camera { display: grid; gap: 10px; width: min(100%, 420px); margin-top: 10px; }
 .checkin-camera video { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #111; border-radius: 8px; }
 .checkin-camera button { justify-self: start; }
+#inbox-panel #inbox .inbox-open{display:block;width:100%;margin:10px 0 6px;min-height:40px}

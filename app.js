@@ -53,14 +53,14 @@
       var checkinToken = sessionStorage.getItem("tpg-checkin");
       sessionStorage.removeItem("tpg-checkin");
       if (checkinToken) openTab("meeting", null, checkinToken);
-      else openTab(route[0], params.get("listing"), params.get("checkin"));
+      else openTab(route[0], params.get("listing"), params.get("checkin"), params.get("n"));
       refreshInboxBadge();
       sb.from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("email", a.email).then(function () {});
     }).catch(function (e) { $("blocked-msg").textContent = errText(e); show("blocked"); });
   }
 
   // ---------- tabs ----------
-  function openTab(t, listingId, checkinToken) {
+  function openTab(t, listingId, checkinToken, notifIds) {
     if (["industry", "residential", "matches", "meeting", "announcements", "agents"].indexOf(t) < 0
         || (t === "agents" && $("tab-agents").hidden)
         || (t === "announcements" && $("tab-announce").hidden)) t = "industry";
@@ -79,10 +79,11 @@
     else TPG.clearMeetingHub();
     $("pane-matches").hidden = t !== "matches"; $("pane-agents").hidden = t !== "agents";
     $("pane-announcements").hidden = t !== "announcements";
-    if (t === "matches") loadMatches();
+    notifIds = t === "matches" && /^\d+(,\d+)*$/.test(notifIds || "") ? notifIds : null;
+    if (t === "matches") { if (TPG.focusMatches) TPG.focusMatches(notifIds ? notifIds.split(",") : null); loadMatches(); }
     if (t === "agents") loadAgents();
     if (t === "announcements" && TPG.loadAnnouncements) TPG.loadAnnouncements();
-    history.replaceState(null, "", "#" + t + (listingId ? "?listing=" + listingId : ""));
+    history.replaceState(null, "", "#" + t + (listingId ? "?listing=" + listingId : notifIds ? "?n=" + notifIds : ""));
   }
   TPG.openMeetingListing = openTab;
   $("tabs").addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (b) openTab(b.dataset.tab); });
@@ -196,6 +197,7 @@
         (kind ? "<span class='tag kind'>" + esc(kind) + "</span>" : "") +
         esc(n.title || "") + "</div>" +
         (n.body ? "<div class='ann-body'>" + esc(n.body) + "</div>" : "") +
+        (n.kind === "match_digest" && /^n:\d+$/.test(n.id || "") ? "<button type='button' class='btn inbox-open' data-notif='" + n.id.slice(2) + "'>View listings &amp; agents ›</button>" : "") +
         "<small class='muted'>" + esc(whenTxt(n.created_at)) + "</small></div>";
     }).join("");
     [].forEach.call(el.querySelectorAll(".item"), function (item) {
@@ -259,6 +261,8 @@
     $("inbox-close").focus();
   }
   $("inbox").addEventListener("click", function (e) {
+    var go = e.target.closest("[data-notif]");
+    if (go) { closeInbox(); openTab("matches", null, null, go.getAttribute("data-notif")); return; }
     var item = e.target.closest(".item"); if (!item) return;
     var body = item.querySelector(".ann-body");
     var btn = item.querySelector("[data-expand]");

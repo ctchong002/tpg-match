@@ -34,3 +34,8 @@
 
 .mcard .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .mcard .t{font-family:var(--ui);font-size:17.5px;font-weight:700;color:var(--ink);line-height:1.3}
+
+/* Inbox match alert -> its listings (top of My Matches) */
+.match-focus{margin:0 0 18px;padding:12px;border:1px solid var(--gold);border-radius:14px;background:rgba(226,181,126,.06)}
+.match-focus .focus-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink)}
+.match-focus .list{margin-top:8px}
