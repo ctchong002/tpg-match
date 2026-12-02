@@ -158,6 +158,23 @@
     return s.join(" · ");
   }
   function wa(p) { var d = String(p || "").replace(/\D/g, ""); return d ? (d.indexOf("60") === 0 ? d : d.charAt(0) === "0" ? "6" + d : "60" + d) : ""; }
+  function whatsAppDraft(listing, kind) {
+    var greeting = listing.agent_name ? "Hi " + listing.agent_name + "," : "Hi there,";
+    var place = listing.location || listing.area || listing.district || "";
+    var sale = kind !== "WTR" && listing.price_sale ? money(listing.price_sale) : "";
+    var rent = kind !== "WTB" && listing.price_rent ? "RM" + fmt(listing.price_rent) + "/mo" : "";
+    if (listing.category === "residential") {
+      return [greeting + " is this unit still available?", place, sale, rent].filter(Boolean).join(" ");
+    }
+    var area = listing.area || listing.district || "";
+    if (area && place && area.toLowerCase() !== place.toLowerCase()) place = area + " · " + place;
+    var summary = [place, listing.type, listing.built_up && "BU " + fmt(listing.built_up) + "sf",
+      listing.amp && fmt(listing.amp) + "A", rent && "Rent " + rent, sale && "Sale " + sale].filter(Boolean).join(" ");
+    var name = String(TPG.access && TPG.access.full_name || "").trim();
+    var intro = name ? "I'm " + name + " from The Pillars Group – The Roof Realty." : "I'm with The Pillars Group – The Roof Realty.";
+    return greeting + " is this listing still available?" + (summary ? "\n" + summary : "") +
+      "\n\n" + intro + " Nice to meet you! I'd love to co-broke with you on this listing.";
+  }
   function dayTxt(d) {
     if (!d) return "";
     var t = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + "T00:00:00+08:00" : d);
@@ -165,6 +182,7 @@
   }
   function cardHtml(m, open) {
     var l = m.listing || {}, ph = wa(l.agent_phone), pr = m.req_kind === "WTR" ? (l.price_rent ? "Rent " + money(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + money(l.price_sale) : "");
+    var whatsapp = ph ? "https://wa.me/" + ph + "?text=" + encodeURIComponent(whatsAppDraft(l, m.req_kind)) : "";
     var deal = l.deal === "rent" ? "Rent" : l.deal === "sale" ? "Sale" : l.deal === "both" ? "Rent & Sale" : "";
     return "<div class='item mcard'><div class='card-top'><div class='badges'>" +
       (deal ? "<span class='tag'>" + deal + "</span>" : "") +
@@ -172,7 +190,7 @@
       "<div class='t'>" + esc(l.area || "") + "</div>" +
       "<div class='sp'>" + esc(l.type || "") + "</div>" +
       "<div class='p'>" + esc(pr) + "</div><div class='sp'>" + esc(specs(l)) + "</div>" +
-      "<div class='sp'>👤 " + esc(l.agent_name || "-") + (ph ? " · " + esc(l.agent_phone) + " <a class='wa' target='_blank' rel='noopener' href='https://wa.me/" + ph + "'>WhatsApp</a>" : "") + "</div>" +
+      "<div class='sp'>👤 " + esc(l.agent_name || "-") + (whatsapp ? " · <a class='wa' target='_blank' rel='noopener' href='" + esc(whatsapp) + "'>" + esc(l.agent_phone) + " · WhatsApp</a>" : "") + "</div>" +
       (l.last_post_date ? "<div class='sp'>Last posted " + esc(dayTxt(l.last_post_date)) + "</div>" : "") +
       "<div class='sp muted'>🎯 " + esc(m.req_title || m.req_kind) + " · " + esc(dayTxt(m.created_at)) + " · " + esc(l.src_id) + "</div>" +
       (l.text ? "<details" + (open ? " open" : "") + "><summary>Original Post</summary><pre>" + esc(l.text) + "</pre></details>" : "") + "</div>";
