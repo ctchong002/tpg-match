@@ -163,17 +163,17 @@
     var place = listing.location || listing.area || listing.district || "";
     var sale = kind !== "WTR" && listing.price_sale ? money(listing.price_sale) : "";
     var rent = kind !== "WTB" && listing.price_rent ? "RM" + fmt(listing.price_rent) + "/mo" : "";
+    var name = String(TPG.access && TPG.access.full_name || "").trim();
+    var intro = name ? "I'm " + name + " from The Pillars Group – The Roof Realty." : "I'm with The Pillars Group – The Roof Realty.";
+    var signoff = "\n\n" + intro + " Nice to meet you! I'd love to co-broke with you on this listing.";
     if (listing.category === "residential") {
-      return [greeting + " is this unit still available?", place, sale, rent].filter(Boolean).join(" ");
+      return [greeting + " is this unit still available?", place, sale, rent].filter(Boolean).join(" ") + signoff;
     }
     var area = listing.area || listing.district || "";
     if (area && place && area.toLowerCase() !== place.toLowerCase()) place = area + " · " + place;
     var summary = [place, listing.type, listing.built_up && "BU " + fmt(listing.built_up) + "sf",
       listing.amp && fmt(listing.amp) + "A", rent && "Rent " + rent, sale && "Sale " + sale].filter(Boolean).join(" ");
-    var name = String(TPG.access && TPG.access.full_name || "").trim();
-    var intro = name ? "I'm " + name + " from The Pillars Group – The Roof Realty." : "I'm with The Pillars Group – The Roof Realty.";
-    return greeting + " is this listing still available?" + (summary ? "\n" + summary : "") +
-      "\n\n" + intro + " Nice to meet you! I'd love to co-broke with you on this listing.";
+    return greeting + " is this listing still available?" + (summary ? "\n" + summary : "") + signoff;
   }
   function dayTxt(d) {
     if (!d) return "";
