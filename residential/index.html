@@ -249,8 +249,13 @@ function run(){
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtP(v){return v>=1e6?"RM"+(v/1e6).toFixed(v%1e6?2:0).replace(/\.?0+$/,"")+"mil":"RM"+v.toLocaleString()}
 function wa(ag,r){if(!ag[1])return esc(ag[0]||"?")+" <span class='small'>(no phone)</span>";
-  var t=encodeURIComponent("Hi "+(ag[0]||"")+", is this unit still available? "+(r[18]||D.areas[r[17]]||"")+" "+(r[14]&&CURSR!=="R"?fmtP(r[14]):"")+(r[15]&&CURSR!=="S"?" RM"+r[15]+"/mo":""));
-  return "<a href='https://wa.me/"+ag[1]+"?text="+t+"' target='_blank' rel='noopener'>"+esc(ag[0]||ag[1])+" · +"+ag[1]+" 💬</a>"}
+  var access=window.parent.TPG&&window.parent.TPG.access;
+  var name=String(access&&access.full_name||"").trim();
+  var intro=name?"I'm "+name+" from The Pillars Group – The Roof Realty.":"I'm with The Pillars Group – The Roof Realty.";
+  var details=[r[18]||D.areas[r[17]],r[14]&&CURSR!=="R"&&fmtP(r[14]),r[15]&&CURSR!=="S"&&"RM"+r[15]+"/mo"].filter(Boolean);
+  var greeting=ag[0]?"Hi "+ag[0]+",":"Hi there,";
+  var msg=[greeting+" is this unit still available?"].concat(details).join(" ")+"\n\n"+intro+" Nice to meet you! I'd love to co-broke with you on this listing.";
+  return '<a href="https://wa.me/'+ag[1]+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+esc(ag[0]||ag[1])+' · +'+ag[1]+' 💬</a>'}
 function ico(k){
   var p={bu:'<path d="M4 20V8.5L12 4l8 4.5V20"/><path d="M9 20v-6h6v6"/>',
     land:'<path d="M4 18h16M5 18l4-10h6l4 10"/>',
