@@ -203,7 +203,7 @@
         <label>Phone<input id="a-phone" inputmode="tel" autocomplete="off"></label>
         <label id="a-role-wrap">Role<select id="a-role"><option value="agent">Agent</option><option value="admin">Admin</option></select></label>
         <label class="full">Note <small class="muted">(optional)</small><textarea id="a-note" rows="2"></textarea></label>
-        <p class="hint full" id="a-email-hint" hidden>The login email cannot be changed. To use a new email, set this account Inactive and add a new one.</p>
+        <p class="hint full" id="a-email-hint" hidden>This email is used for login and match alerts. After you save, the agent signs in with the new address. No confirmation email is sent.</p>
         <div class="full"><button class="btn" type="submit" id="a-save">Add</button> <button class="btn grey" type="button" id="a-cancel" hidden>Cancel</button> <span id="agent-msg" class="msg"></span></div>
       </form>
       <input id="a-filter" placeholder="Search email / name" class="full-input">
@@ -221,6 +221,6 @@
 <script src="meeting-qr.js?v=meeting-20261126"></script>
 <script src="checkin.js?v=weekly-receipt-20261127"></script>
 <script src="meeting.js?v=meeting-20261126-3"></script>
-<script src="app.js?v=inbox-match-20261201"></script>
+<script src="app.js?v=edit-email-20261204"></script>
 </body>
 </html>

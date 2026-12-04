@@ -132,7 +132,7 @@
       if (!a) return;
       editingAgent = a;
       $("a-email").value = a.email;
-      $("a-email").readOnly = true;
+      $("a-email").readOnly = !(myRole === "owner" || a.role === "agent");
       $("a-name").value = a.full_name || "";
       $("a-phone").value = a.phone || "";
       $("a-note").value = a.note || "";
@@ -145,6 +145,9 @@
       $("a-save").textContent = "Save";
       $("a-cancel").hidden = false;
       $("a-email-hint").hidden = false;
+      $("a-email-hint").textContent = $("a-email").readOnly
+        ? "Only the owner can change an admin or editor email."
+        : "This email is used for login and match alerts. After you save, the agent signs in with the new address. No confirmation email is sent.";
       msg("agent-msg", "");
       $("f-agent").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -158,12 +161,24 @@
     if (editingAgent) {
       var patch = { full_name: name, phone: phone, note: note };
       if (myRole === "owner" && editingAgent.role !== "owner" && !$("a-role").disabled) patch.role = $("a-role").value;
-      sb.from("allowlist").update(patch).eq("email", editingAgent.email).then(function (r) {
+      var newEmail = $("a-email").value.trim().toLowerCase();
+      var key = editingAgent.email;
+      var save = Promise.resolve();
+      if (newEmail && newEmail !== editingAgent.email) {
+        if ($("a-email").readOnly) return msg("agent-msg", "Only the owner can change an admin or editor email.");
+        save = sb.rpc("admin_set_agent_email", { p_old: editingAgent.email, p_new: newEmail }).then(function (r) {
+          if (r.error) throw r.error;
+          key = newEmail;
+        });
+      }
+      save.then(function () {
+        return sb.from("allowlist").update(patch).eq("email", key);
+      }).then(function (r) {
         if (r.error) return msg("agent-msg", errText(r.error));
-        msg("agent-msg", "Updated ✓ " + editingAgent.email, true);
+        msg("agent-msg", "Updated ✓ " + key, true);
         resetAgentForm();
         loadAgents();
-      });
+      }).catch(function (e) { msg("agent-msg", errText(e)); });
       return;
     }
     var row = { email: $("a-email").value.trim().toLowerCase(), full_name: name, phone: phone, note: note, role: myRole === "owner" ? $("a-role").value : "agent" };
