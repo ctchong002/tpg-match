@@ -1,0 +1,71 @@
+/* WhatsApp app-choice chooser, copy-number button, and toast */
+.wa-copy-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-left:6px;padding:4px 9px;min-height:36px;
+  border:1px solid var(--gold,#E2B57E);border-radius:16px;
+  background:transparent;color:var(--gold,#E2B57E);
+  font:650 12px/1.2 var(--ui,system-ui,sans-serif);
+  cursor:pointer;vertical-align:middle;white-space:nowrap;
+}
+.wa-copy-num:active{opacity:.85}
+
+#wa-chooser{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
+#wa-chooser[hidden]{display:none!important}
+.wa-chooser-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.wa-chooser-card{
+  position:relative;z-index:1;width:100%;max-width:420px;
+  background:var(--card,#16130F);color:var(--ink,#F4EDE3);
+  border:1px solid var(--line,rgba(226,181,126,.34));
+  border-radius:16px 16px 0 0;
+  box-shadow:0 16px 40px rgba(0,0,0,.55);
+  padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));
+}
+@media(min-width:560px){
+  #wa-chooser{align-items:center}
+  .wa-chooser-card{border-radius:16px;margin:16px;padding-bottom:18px}
+}
+#wa-chooser-title{margin:0 0 8px;font:650 18px/1.35 var(--ui,system-ui,sans-serif);color:var(--gold,#E2B57E)}
+.wa-chooser-note{margin:0 0 14px;font-size:13px;color:var(--muted,#C4B8A4);line-height:1.45}
+.wa-chooser-btn{
+  display:block;width:100%;margin:0 0 10px;padding:14px 14px;min-height:48px;
+  border:0;border-radius:12px;background:var(--gold,#E2B57E);color:#111;
+  font:700 16px/1.2 var(--ui,system-ui,sans-serif);cursor:pointer;
+}
+.wa-chooser-btn.alt{background:transparent;color:var(--gold,#E2B57E);border:1px solid var(--gold,#E2B57E)}
+.wa-chooser-btn:last-child{margin-bottom:0}
+
+#wa-toast{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);z-index:130;
+  width:calc(100% - 28px);max-width:420px;
+  background:var(--card,#16130F);color:var(--ink,#F4EDE3);
+  border:1px solid var(--gold,#E2B57E);border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  padding:12px 14px;font:14px/1.45 var(--ui,system-ui,sans-serif);
+  white-space:normal;text-align:center;
+}
+#wa-toast[hidden]{display:none!important}
+
+#wa-settings-backdrop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.62)}
+#wa-settings{
+  position:fixed;z-index:91;left:0;right:0;bottom:0;
+  display:flex;justify-content:center;pointer-events:none;
+}
+#wa-settings .wa-settings-card{
+  pointer-events:auto;width:100%;max-width:420px;
+  background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-radius:16px 16px 0 0;
+  box-shadow:0 16px 40px rgba(0,0,0,.55);
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));
+}
+@media(min-width:560px){
+  #wa-settings{align-items:center;top:0;bottom:0}
+  #wa-settings .wa-settings-card{border-radius:16px;margin:16px;padding-bottom:18px}
+}
+#wa-settings h2{margin:0 0 8px;font-size:17px;color:var(--gold)}
+#wa-settings .muted{margin:0 0 12px;font-size:13px}
+#wa-settings label{margin-top:0}
+#wa-settings-close{position:absolute;top:10px;right:10px}
+.wa-settings-card{position:relative}
+
+#wa-settings-btn{white-space:nowrap}

@@ -32,6 +32,16 @@
   });
   $("back").addEventListener("click", function () { $("f-email").hidden = false; $("f-code").hidden = true; msg("login-msg", ""); });
   $("out").addEventListener("click", TPG.signOut); $("out2").addEventListener("click", TPG.signOut);
+  function setSettingsOpen(on) {
+    $("wa-settings").hidden = !on;
+    $("wa-settings-backdrop").hidden = !on;
+  }
+  $("wa-settings-btn").addEventListener("click", function () { setSettingsOpen(true); });
+  $("wa-settings-close").addEventListener("click", function () { setSettingsOpen(false); });
+  $("wa-settings-backdrop").addEventListener("click", function () { setSettingsOpen(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && $("wa-settings") && !$("wa-settings").hidden) setSettingsOpen(false);
+  });
 
   // ---------- after login ----------
   var started = false, myRole = "";
@@ -56,6 +66,7 @@
       else openTab(route[0], params.get("listing"), params.get("checkin"), params.get("n"));
       refreshInboxBadge();
       maybeShowUnreadPopup(a.email || "");
+      if (window.TPGWa) TPGWa.bindProfile(sb, a.email || "");
       sb.from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("email", a.email).then(function () {});
     }).catch(function (e) { $("blocked-msg").textContent = errText(e); show("blocked"); });
   }

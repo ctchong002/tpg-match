@@ -19,7 +19,8 @@
 <meta name="twitter:title" content="TPG Pillar's AI">
 <meta name="twitter:image" content="https://ai.thepillarsgroup.com/assets/og-image.jpg">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="portal.css?v=login-popup-20261206">
+<link rel="stylesheet" href="portal.css?v=wa-app-20261206">
+<link rel="stylesheet" href="wa-app.css?v=wa-app-20261206">
 <link rel="stylesheet" href="matches.css?v=inbox-match-20261201">
 </head>
 <body>
@@ -92,6 +93,7 @@
         <span class="inbox-badge" id="inbox-badge" hidden></span>
       </button>
       <span id="who"></span>
+      <button type="button" class="link" id="wa-settings-btn">设定 Settings</button>
       <button class="link" id="out">Log Out</button>
     </div>
   </nav>
@@ -117,6 +119,23 @@
       <div class="login-popup-actions">
         <button type="button" class="btn" id="login-popup-gotit">知道了 Got it</button>
       </div>
+    </div>
+  </div>
+  <div id="wa-settings-backdrop" hidden></div>
+  <div id="wa-settings" hidden role="dialog" aria-modal="true" aria-labelledby="wa-settings-title">
+    <div class="wa-settings-card">
+      <button type="button" class="inbox-close" id="wa-settings-close" aria-label="关闭 Close">×</button>
+      <h2 id="wa-settings-title">设定 Settings</h2>
+      <p class="muted">我用的 WhatsApp My WhatsApp</p>
+      <label>选择 app Choose app
+        <select id="wa-pref">
+          <option value="">尚未选择 Not set yet</option>
+          <option value="auto">自动 Auto</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="whatsapp_business">WhatsApp Business</option>
+        </select>
+      </label>
+      <p class="muted">选一次后会记住。自动 = 跟现在一样。Android 上选 WhatsApp 或 Business 会直接打开那个 app。iPhone 上选 Business 会复制号码，请自己打开 Business 在新对话搜索栏贴上。<br>Your choice is saved. Auto is the same as today. On Android, WhatsApp / Business opens that app. On iPhone, Business copies the number so you can paste it in New chat search.</p>
     </div>
   </div>
   <iframe id="fr-industry" class="pane" title="Industry"></iframe>
@@ -237,6 +256,7 @@
 <script src="meeting-qr.js?v=meeting-20261126"></script>
 <script src="checkin.js?v=weekly-receipt-20261127"></script>
 <script src="meeting.js?v=meeting-20261126-3"></script>
-<script src="app.js?v=login-popup-20261206"></script>
+<script src="wa-app.js?v=wa-app-20261206"></script>
+<script src="app.js?v=wa-app-20261206"></script>
 </body>
 </html>
