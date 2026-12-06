@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="TPG Pillar's AI">
 <meta name="twitter:image" content="https://ai.thepillarsgroup.com/assets/og-image.jpg">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="portal.css?v=inbox-match-20261201">
+<link rel="stylesheet" href="portal.css?v=login-popup-20261206">
 <link rel="stylesheet" href="matches.css?v=inbox-match-20261201">
 </head>
 <body>
@@ -102,6 +102,22 @@
       <button type="button" class="inbox-close" id="inbox-close" aria-label="Close">×</button>
     </div>
     <div id="inbox" class="list"><p class="empty-note">No notifications yet.</p></div>
+  </div>
+  <div id="login-popup-backdrop" hidden></div>
+  <div id="login-popup" hidden role="dialog" aria-modal="true" aria-labelledby="login-popup-title">
+    <div class="login-popup-card">
+      <div class="login-popup-head">
+        <div>
+          <h2 id="login-popup-title">未读消息 Unread messages</h2>
+          <p class="muted" id="login-popup-count"></p>
+        </div>
+        <button type="button" class="inbox-close" id="login-popup-close" aria-label="关闭 Close">×</button>
+      </div>
+      <div id="login-popup-list" class="list"></div>
+      <div class="login-popup-actions">
+        <button type="button" class="btn" id="login-popup-gotit">知道了 Got it</button>
+      </div>
+    </div>
   </div>
   <iframe id="fr-industry" class="pane" title="Industry"></iframe>
   <iframe id="fr-residential" class="pane" title="Residential" hidden></iframe>
@@ -221,6 +237,6 @@
 <script src="meeting-qr.js?v=meeting-20261126"></script>
 <script src="checkin.js?v=weekly-receipt-20261127"></script>
 <script src="meeting.js?v=meeting-20261126-3"></script>
-<script src="app.js?v=edit-email-20261204"></script>
+<script src="app.js?v=login-popup-20261206"></script>
 </body>
 </html>

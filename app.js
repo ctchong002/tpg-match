@@ -55,6 +55,7 @@
       if (checkinToken) openTab("meeting", null, checkinToken);
       else openTab(route[0], params.get("listing"), params.get("checkin"), params.get("n"));
       refreshInboxBadge();
+      maybeShowUnreadPopup(a.email || "");
       sb.from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("email", a.email).then(function () {});
     }).catch(function (e) { $("blocked-msg").textContent = errText(e); show("blocked"); });
   }
@@ -290,10 +291,134 @@
   $("inbox-btn").addEventListener("click", function (e) { e.stopPropagation(); if (inboxOpen) closeInbox(); else openInbox(); });
   $("inbox-close").addEventListener("click", closeInbox);
   $("inbox-backdrop").addEventListener("click", closeInbox);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeInbox(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (loginPopupOpen) { dismissLoginPopup(); return; }
+    closeInbox();
+  });
   window.addEventListener("resize", function () { if (inboxOpen) placeInboxPanel(); });
   TPG.refreshInboxBadge = refreshInboxBadge;
   inboxTimer = setInterval(function () { if (!$("app").hidden) refreshInboxBadge(); }, 60000);
+
+  // ---------- login unread popup (match alerts + announcements) ----------
+  var loginPopupOpen = false, popupUser = "", popupShownIds = [];
+  var POPUP_KEY = "tpg-login-popup-shown";
+  var KIND_LAB_BI = { match_digest: "配对 Match", broadcast: "公告 Notice", expiry_reminder: "提醒 Reminder", system: "系统 System" };
+  function unreadSetKey(user, ids) { return (user || "") + "::" + ids.slice().sort().join(","); }
+  function alreadyShownPopup(user, ids) {
+    try { return sessionStorage.getItem(POPUP_KEY) === unreadSetKey(user, ids); }
+    catch (e) { return false; }
+  }
+  function rememberShownPopup(user, ids) {
+    try { sessionStorage.setItem(POPUP_KEY, unreadSetKey(user, ids)); }
+    catch (e) {}
+  }
+  function deepLinkNotifIds() {
+    var route = (location.hash || "").slice(1).split("?");
+    if (route[0] !== "matches") return [];
+    var n = new URLSearchParams(route[1] || "").get("n") || "";
+    return /^\d+(,\d+)*$/.test(n) ? n.split(",") : [];
+  }
+  function shouldSkipPopupForDeepLink(unread) {
+    var ns = deepLinkNotifIds();
+    if (!ns.length) return false;
+    return unread.every(function (item) {
+      return item.kind === "match_digest" && /^n:\d+$/.test(item.id || "") && ns.indexOf(item.id.slice(2)) >= 0;
+    });
+  }
+  function markPopupItems(ids) {
+    if (!ids || !ids.length) return Promise.resolve();
+    return sb.rpc("mark_inbox_items_read", { p_ids: ids }).then(function (r) {
+      if (r.error) return;
+      refreshInboxBadge();
+    });
+  }
+  function renderLoginPopup(items) {
+    var el = $("login-popup-list");
+    var n = items.length;
+    $("login-popup-count").textContent = n + " 条未读 · " + n + " unread";
+    el.innerHTML = items.map(function (item) {
+      var kind = KIND_LAB_BI[item.kind] || item.kind || "";
+      return "<div class='item unread' data-inbox-id='" + esc(item.id || "") + "'><div class='t'>" +
+        (kind ? "<span class='tag kind'>" + esc(kind) + "</span>" : "") +
+        esc(item.title || "") + "</div>" +
+        (item.body ? "<div class='ann-body'>" + esc(item.body) + "</div>" : "") +
+        (item.kind === "match_digest" && /^n:\d+$/.test(item.id || "") ? "<button type='button' class='btn inbox-open' data-notif='" + item.id.slice(2) + "'>查看盘源与联系人 View listings &amp; agents ›</button>" : "") +
+        "<small class='muted'>" + esc(whenTxt(item.created_at)) + "</small></div>";
+    }).join("");
+    [].forEach.call(el.querySelectorAll(".item"), function (item) {
+      var body = item.querySelector(".ann-body");
+      if (!body) return;
+      var lh = parseFloat(window.getComputedStyle(body).lineHeight) || 21;
+      if (body.scrollHeight <= lh * 12 + 4) return;
+      body.classList.add("is-clamp");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "link inbox-more";
+      btn.setAttribute("data-expand", "");
+      btn.textContent = "显示更多 Show more";
+      body.insertAdjacentElement("afterend", btn);
+    });
+  }
+  function closeLoginPopup() {
+    if (!loginPopupOpen) return;
+    loginPopupOpen = false;
+    $("login-popup").hidden = true;
+    $("login-popup-backdrop").hidden = true;
+  }
+  function openLoginPopup(items) {
+    popupShownIds = items.map(function (item) { return item.id; });
+    loginPopupOpen = true;
+    renderLoginPopup(items);
+    $("login-popup-backdrop").hidden = false;
+    $("login-popup").hidden = false;
+    $("login-popup-gotit").focus();
+  }
+  function dismissLoginPopup() {
+    rememberShownPopup(popupUser, popupShownIds);
+    closeLoginPopup();
+  }
+  function acknowledgeLoginPopup() {
+    var ids = popupShownIds.slice();
+    rememberShownPopup(popupUser, ids);
+    closeLoginPopup();
+    markPopupItems(ids);
+  }
+  function maybeShowUnreadPopup(user) {
+    popupUser = user || "";
+    return sb.rpc("my_inbox", { p_limit: 50 }).then(function (r) {
+      if (r.error) return;
+      var unread = (r.data || []).filter(function (item) { return !item.read_at; });
+      if (!unread.length) return;
+      var ids = unread.map(function (item) { return item.id; });
+      if (alreadyShownPopup(popupUser, ids)) return;
+      if (shouldSkipPopupForDeepLink(unread)) { rememberShownPopup(popupUser, ids); return; }
+      openLoginPopup(unread);
+    });
+  }
+  $("login-popup-gotit").addEventListener("click", acknowledgeLoginPopup);
+  $("login-popup-close").addEventListener("click", dismissLoginPopup);
+  $("login-popup-backdrop").addEventListener("click", dismissLoginPopup);
+  $("login-popup-list").addEventListener("click", function (e) {
+    var go = e.target.closest("[data-notif]");
+    if (go) {
+      var nid = go.getAttribute("data-notif");
+      var itemId = "n:" + nid;
+      rememberShownPopup(popupUser, popupShownIds);
+      closeLoginPopup();
+      markPopupItems([itemId]);
+      openTab("matches", null, null, nid);
+      return;
+    }
+    var item = e.target.closest(".item"); if (!item) return;
+    var body = item.querySelector(".ann-body");
+    var btn = item.querySelector("[data-expand]");
+    if (!body || !btn) return;
+    if (!(e.target === btn || e.target === body || body.contains(e.target))) return;
+    var open = body.classList.contains("is-clamp");
+    body.classList.toggle("is-clamp", !open);
+    btn.textContent = open ? "收起 Show less" : "显示更多 Show more";
+  });
 
   // ---------- boot ----------
   sb.auth.onAuthStateChange(function (ev, session) { if (ev === "SIGNED_IN" && session) setTimeout(enter, 0); });

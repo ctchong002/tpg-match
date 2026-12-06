@@ -153,3 +153,26 @@ input:read-only,input:disabled,select:disabled{opacity:.75;cursor:not-allowed}
 .checkin-camera video { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #111; border-radius: 8px; }
 .checkin-camera button { justify-self: start; }
 #inbox-panel #inbox .inbox-open{display:block;width:100%;margin:10px 0 6px;min-height:40px}
+
+/* login unread popup — sits above the header inbox; does not change listing footers */
+#login-popup-backdrop{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.62)}
+#login-popup{position:fixed;z-index:90;display:flex;align-items:flex-end;justify-content:center;inset:0;padding:0;pointer-events:none}
+#login-popup .login-popup-card{pointer-events:auto;width:100%;max-height:min(88dvh,720px);background:var(--card);border:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 16px 40px rgba(0,0,0,.55);display:flex;flex-direction:column;min-height:0;padding-bottom:env(safe-area-inset-bottom,0)}
+.login-popup-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 14px 10px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.login-popup-head h2{margin:0;font-size:17px;color:var(--ink);font-weight:650}
+#login-popup-count{margin:4px 0 0;font-size:13px}
+#login-popup-list{overflow:auto;flex:1;padding:8px 10px 6px;margin:0;-webkit-overflow-scrolling:touch}
+#login-popup-list .item{margin:6px 0}
+#login-popup-list .item.unread{border-color:var(--gold)}
+#login-popup-list .kind{margin-right:6px}
+#login-popup-list .ann-body{margin:8px 0 4px}
+#login-popup-list .ann-body.is-clamp{max-height:18em;overflow:hidden}
+#login-popup-list .inbox-more{display:block;margin:0 0 4px;padding:0;font-size:13px;min-height:32px}
+#login-popup-list small.muted{display:block}
+#login-popup-list .inbox-open{display:block;width:100%;margin:10px 0 6px;min-height:40px}
+.login-popup-actions{flex:0 0 auto;padding:10px 14px 14px;border-top:1px solid var(--line)}
+.login-popup-actions .btn{width:100%;margin-top:0}
+@media(min-width:560px){
+  #login-popup{align-items:center;padding:24px}
+  #login-popup .login-popup-card{width:min(440px,94vw);max-height:min(80vh,640px);border-radius:16px}
+}
