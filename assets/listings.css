@@ -78,7 +78,8 @@ footer{color:var(--m)}
 .badge.rent{color:#8FDBB5;border-color:rgba(143,219,181,.45);text-transform:none;letter-spacing:.02em}
 .badge.sale{color:var(--gold);text-transform:none;letter-spacing:.02em}
 .badge.feat{color:#EAD9B8;font-weight:600;letter-spacing:.02em;text-transform:none}
-.card time{font-size:11.5px;color:var(--m);white-space:nowrap}
+.card time{font-size:11px;color:var(--m);text-align:right;line-height:1.3;flex:0 1 auto;min-width:0;max-width:68%;white-space:normal}
+.card time .repost-lbl{white-space:nowrap}
 .card .type{margin:0 0 10px;color:var(--m);font-size:13px}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin:0;padding:10px 0;list-style:none;border-top:1px solid rgba(226,181,126,.16);border-bottom:1px solid rgba(226,181,126,.16)}
 .specs li{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--m);min-width:0}

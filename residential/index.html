@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Residential Finder">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/listings.css?v=orig-20261201">
+<link rel="stylesheet" href="../assets/listings.css?v=repost-date-20261206">
 <style>
 /* page-local: .chips{display:flex} would otherwise override the hidden attribute */
 .chips[hidden]{display:none!important}
@@ -278,7 +278,7 @@ function card(r,idx){
   var h="<article class='card'><div class='card-top'><div class='badges'>";
   if(isNew(r))h+="<span class='badge new'>New</span>";
   if(kind)h+="<span class='badge "+srClass+"'>"+esc(kind)+"</span>";
-  h+="</div><time>"+dstr(r[24])+"</time></div>";
+  h+="</div><time><span class='repost-lbl'>Latest Repost Date</span> "+dstr(r[24])+"</time></div>";
   h+="<h3>"+esc(title)+"</h3><p class='type'>"+esc(typ.join(" · "))+"</p>";
   h+="<ul class='specs'>";
   if(r[7])h+="<li>"+ico("bu")+" <b>"+r[7].toLocaleString()+"</b>&nbsp;sf BU</li>";
