@@ -69,7 +69,7 @@
       var checkinToken = sessionStorage.getItem("tpg-checkin");
       sessionStorage.removeItem("tpg-checkin");
       if (checkinToken) openTab("meeting", null, checkinToken);
-      else openTab(route[0], params.get("listing"), params.get("checkin"), params.get("n"), params.get("sr"));
+      else openTab(route[0], params.get("listing"), params.get("checkin"), params.get("n"), params.get("sr"), params.get("r"));
       refreshInboxBadge();
       maybeShowUnreadPopup(a.email || "");
       if (window.TPGWa) TPGWa.bindProfile(sb, a.email || "");
@@ -95,7 +95,7 @@
     }).catch(function () {});
   }
 
-  function openTab(t, listingId, checkinToken, notifIds, sr) {
+  function openTab(t, listingId, checkinToken, notifIds, sr, reqId) {
     var TYPE_TABS = { industry: "I", commercial: "C", land: "L" };
     if (t === "takeover") { t = "commercial"; sr = "t"; }
     if (["industry", "commercial", "land", "residential", "projects", "matches", "meeting", "announcements", "agents"].indexOf(t) < 0
@@ -127,10 +127,11 @@
     $("pane-matches").hidden = t !== "matches"; $("pane-agents").hidden = t !== "agents";
     $("pane-announcements").hidden = t !== "announcements";
     notifIds = t === "matches" && /^\d+(,\d+)*$/.test(notifIds || "") ? notifIds : null;
-    if (t === "matches") { if (TPG.focusMatches) TPG.focusMatches(notifIds ? notifIds.split(",") : null); loadMatches(); }
+    reqId = notifIds && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reqId || "") ? String(reqId).toLowerCase() : null;
+    if (t === "matches") { if (TPG.focusMatches) TPG.focusMatches(notifIds ? notifIds.split(",") : null, reqId); loadMatches(); }
     if (t === "agents") loadAgents();
     if (t === "announcements" && TPG.loadAnnouncements) TPG.loadAnnouncements();
-    var extra = listingId ? "?listing=" + listingId : notifIds ? "?n=" + notifIds : (sr === "t" ? "?sr=t" : "");
+    var extra = listingId ? "?listing=" + listingId : notifIds ? "?n=" + notifIds + (reqId ? "&r=" + reqId : "") : (sr === "t" ? "?sr=t" : "");
     history.replaceState(null, "", "#" + t + extra);
   }
   TPG.openMeetingListing = openTab;
@@ -251,6 +252,60 @@
     try { return new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Kuala_Lumpur", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }); }
     catch (e) { return iso; }
   }
+  // ---------- inbox: one block per requirement (public.my_notification_groups) ----------
+  // Markup is class-only (no inline styles): .req-groups > .req-group > .req-head/.req-name/.req-previews/.req-open.
+  // Every bilingual label is <span class="bi"><span class="zh">..</span><span class="en">..</span></span> so a later 中/EN switch can hide one.
+  var groupsByNotif = {};
+  function bi(zh, en) { return "<span class='bi'><span class='zh'>" + esc(zh) + "</span><span class='en'>" + esc(en) + "</span></span>"; }
+  function letterOf(seq) { seq = Number(seq) || 0; return seq >= 0 && seq < 26 ? String.fromCharCode(65 + seq) : String(seq + 1); }
+  function moneyShort(v) {
+    v = Number(v); if (!isFinite(v) || v <= 0) return "";
+    var f = function (x) { return x.toLocaleString("en-US", { maximumFractionDigits: 1 }); };
+    if (v >= 1e6) return "RM" + f(Math.round(v / 1e4) / 100) + "mil";
+    if (v >= 1e4) return "RM" + f(Math.round(v / 100) / 10) + "k";
+    return "RM" + f(v);
+  }
+  function reqAutoName(g) {
+    var areas = (g.areas || []).slice(0, 3).join(", ") + ((g.areas || []).length > 3 ? " +" + (g.areas.length - 3) : "");
+    return [(g.kind || "") + " " + (g.property_types || []).join(" / "), areas].map(function (s) { return s.trim(); }).filter(Boolean).join(" · ");
+  }
+  function previewHtml(l, kind) {
+    var price = kind === "WTR" ? (l.price_rent ? "Rent " + moneyShort(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + moneyShort(l.price_sale) : "");
+    if (!price) price = l.price_sale ? "Sale " + moneyShort(l.price_sale) : (l.price_rent ? "Rent " + moneyShort(l.price_rent) + "/mo" : "");
+    var what = [l.type, l.area].filter(Boolean).join(" · ");
+    return "<li><span class='pv-what'>" + esc(what) + "</span>" + (price ? " <span class='pv-price'>" + esc(price) + "</span>" : "") + (l.deleted ? " <span class='tag off'>Removed</span>" : "") + "</li>";
+  }
+  function groupsHtml(nid, groups) {
+    var total = groups.reduce(function (s, g) { return s + (Number(g.count) || 0); }, 0);
+    return "<div class='req-groups'>" + groups.map(function (g) {
+      var L = letterOf(g.seq), title = String(g.title || "").trim(), auto = reqAutoName(g);
+      return "<div class='req-group' data-req-group='" + esc(g.requirement_id) + "'>" +
+        "<div class='req-head'><span class='req-lab'>" + bi("需求 " + L, "Req " + L) + "</span>" +
+        "<span class='req-count'>" + bi(g.count + " 个新盘", g.count + " new") + "</span></div>" +
+        (title ? "<div class='req-title'>" + esc(title) + "</div><div class='req-name req-auto'>" + esc(auto) + "</div>"
+               : "<div class='req-name'>" + esc(auto) + "</div>") +
+        "<ul class='req-previews'>" + (g.previews || []).map(function (l) { return previewHtml(l, g.kind); }).join("") + "</ul>" +
+        "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "'>" + bi("查看这组 ›", "View these ›") + "</button></div>";
+    }).join("") + "</div>" +
+      (groups.length > 1 ? "<button type='button' class='link req-all' data-notif='" + esc(nid) + "'>" + bi("查看全部 " + total + " 个 ›", "View all " + total + " ›") + "</button>" : "");
+  }
+  function loadGroups(items) {
+    var ids = (items || []).filter(function (n) { return n.kind === "match_digest" && /^n:\d+$/.test(n.id || ""); })
+      .map(function (n) { return Number(n.id.slice(2)); }).slice(0, 50);
+    if (!ids.length) return Promise.resolve();
+    return sb.rpc("my_notification_groups", { p_ids: ids }).then(function (r) {
+      if (r.error || !Array.isArray(r.data)) return; // older DB / error: the notice keeps its single "View listings" button
+      r.data.forEach(function (e) { groupsByNotif[String(e.notification_id)] = e.groups || []; });
+    }, function () {});
+  }
+  // Body of a notice: requirement blocks when we have groups, else the old body + single button.
+  function noticeBody(n, btnHtml) {
+    var isN = n.kind === "match_digest" && /^n:\d+$/.test(n.id || ""), g = isN ? groupsByNotif[n.id.slice(2)] : null;
+    if (g && g.length) return groupsHtml(n.id.slice(2), g);
+    return (n.body ? "<div class='ann-body'>" + esc(n.body) + "</div>" : "") +
+      (isN ? "<button type='button' class='btn inbox-open' data-notif='" + n.id.slice(2) + "'>" + btnHtml + "</button>" : "");
+  }
+
   function renderInbox() {
     var el = $("inbox");
     if (!inboxItems.length) { el.innerHTML = "<p class='empty-note'>No notifications yet.</p>"; return; }
@@ -259,8 +314,7 @@
       return "<div class='item" + (n.read_at ? "" : " unread") + "'><div class='t'>" +
         (kind ? "<span class='tag kind'>" + esc(kind) + "</span>" : "") +
         esc(n.title || "") + "</div>" +
-        (n.body ? "<div class='ann-body'>" + esc(n.body) + "</div>" : "") +
-        (n.kind === "match_digest" && /^n:\d+$/.test(n.id || "") ? "<button type='button' class='btn inbox-open' data-notif='" + n.id.slice(2) + "'>View listings &amp; agents ›</button>" : "") +
+        noticeBody(n, "View listings &amp; agents ›") +
         "<small class='muted'>" + esc(whenTxt(n.created_at)) + "</small></div>";
     }).join("");
     [].forEach.call(el.querySelectorAll(".item"), function (item) {
@@ -289,6 +343,9 @@
     return sb.rpc("my_inbox", { p_limit: 50 }).then(function (r) {
       if (r.error) { $("inbox").innerHTML = "<p class='msg'>" + esc(errText(r.error)) + "</p>"; return; }
       inboxItems = r.data || [];
+      return loadGroups(inboxItems).then(function () { return afterInboxLoad(); });
+    });
+    function afterInboxLoad() {
       renderInbox();
       var unread = inboxItems.filter(function (n) { return !n.read_at; }).length;
       if (!unread) { setBadge(0); return; }
@@ -298,7 +355,7 @@
         renderInbox();
         setBadge(0);
       });
-    });
+    }
   }
   function placeInboxPanel() {
     var panel = $("inbox-panel"), btn = $("inbox-btn");
@@ -325,7 +382,7 @@
   }
   $("inbox").addEventListener("click", function (e) {
     var go = e.target.closest("[data-notif]");
-    if (go) { closeInbox(); openTab("matches", null, null, go.getAttribute("data-notif")); return; }
+    if (go) { closeInbox(); openTab("matches", null, null, go.getAttribute("data-notif"), null, go.getAttribute("data-req")); return; }
     var item = e.target.closest(".item"); if (!item) return;
     var body = item.querySelector(".ann-body");
     var btn = item.querySelector("[data-expand]");
@@ -389,8 +446,7 @@
       return "<div class='item unread' data-inbox-id='" + esc(item.id || "") + "'><div class='t'>" +
         (kind ? "<span class='tag kind'>" + esc(kind) + "</span>" : "") +
         esc(item.title || "") + "</div>" +
-        (item.body ? "<div class='ann-body'>" + esc(item.body) + "</div>" : "") +
-        (item.kind === "match_digest" && /^n:\d+$/.test(item.id || "") ? "<button type='button' class='btn inbox-open' data-notif='" + item.id.slice(2) + "'>查看盘源与联系人 View listings &amp; agents ›</button>" : "") +
+        noticeBody(item, "查看盘源与联系人 View listings &amp; agents ›") +
         "<small class='muted'>" + esc(whenTxt(item.created_at)) + "</small></div>";
     }).join("");
     [].forEach.call(el.querySelectorAll(".item"), function (item) {
@@ -440,7 +496,7 @@
       var ids = unread.map(function (item) { return item.id; });
       if (alreadyShownPopup(popupUser, ids)) return;
       if (shouldSkipPopupForDeepLink(unread)) { rememberShownPopup(popupUser, ids); return; }
-      openLoginPopup(unread);
+      return loadGroups(unread).then(function () { openLoginPopup(unread); });
     });
   }
   $("login-popup-gotit").addEventListener("click", acknowledgeLoginPopup);
@@ -454,7 +510,7 @@
       rememberShownPopup(popupUser, popupShownIds);
       closeLoginPopup();
       markPopupItems([itemId]);
-      openTab("matches", null, null, nid);
+      openTab("matches", null, null, nid, null, go.getAttribute("data-req"));
       return;
     }
     var item = e.target.closest(".item"); if (!item) return;

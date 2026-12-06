@@ -203,30 +203,50 @@
       $("match-list").innerHTML = r.data.map(function (m) { return cardHtml(m); }).join("");
     });
   }
-  // Inbox match alert / email link -> just the listings that alert announced (#matches?n=9 or n=8,10).
-  var focusIds = null;
+  // Inbox match alert / email link -> just the listings that alert announced (#matches?n=9 or n=8,10),
+  // grouped by requirement (需求 A/B/C); #matches?n=9&r=<requirement id> shows only that requirement.
+  // Letter = rank of the requirement (created_at, id) among the requirements in the alert, same as the Inbox blocks and the email.
+  var focusIds = null, focusReq = null;
+  function biL(zh, en) { return "<span class='bi'><span class='zh'>" + esc(zh) + "</span><span class='en'>" + esc(en) + "</span></span>"; }
+  function letterOf(i) { return i >= 0 && i < 26 ? String.fromCharCode(65 + i) : String(i + 1); }
+  function focusUrl() { return "#matches" + (focusIds ? "?n=" + focusIds.join(",") + (focusReq ? "&r=" + focusReq : "") : ""); }
   function renderFocus() {
     var box = $("match-focus");
     if (!box) return;
     if (!focusIds) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
     box.innerHTML = "<p class='empty-note'>Loading…</p>";
-    var ids = focusIds;
+    var ids = focusIds, rq = focusReq;
     sb.rpc("my_notification_matches", { p_ids: ids }).then(function (r) {
-      if (ids !== focusIds) return;
+      if (ids !== focusIds || rq !== focusReq) return;
       var head = "<div class='focus-head'><b>Match alert</b><button type='button' class='link' id='focus-close'>Show all matches</button></div>";
       if (r.error) { box.innerHTML = head + "<p class='msg'>" + esc(errText(r.error)) + "</p>"; return; }
-      var d = r.data || [];
-      box.innerHTML = head + (d.length
-        ? "<p class='sp muted'>" + d.length + " listing" + (d.length > 1 ? "s" : "") + " from this alert. Tap WhatsApp to contact the agent.</p><div class='list'>" + d.map(function (m) { return cardHtml(m); }).join("") + "</div>"
-        : "<p class='empty-note'>This alert has no listings you can view.</p>");
-      $("focus-close").addEventListener("click", function () { TPG.focusMatches(null); history.replaceState(null, "", "#matches"); });
+      var d = r.data || [], order = [], byReq = {};
+      d.forEach(function (m) { var k = m.requirement_id; if (!byReq[k]) { byReq[k] = { id: k, title: m.req_title, kind: m.req_kind, at: m.req_created_at || "", rows: [] }; order.push(byReq[k]); } byReq[k].rows.push(m); });
+      order.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : a.id < b.id ? -1 : 1; });
+      order.forEach(function (g, i) { g.letter = letterOf(i); });
+      if (!d.length) { box.innerHTML = head + "<p class='empty-note'>This alert has no listings you can view.</p>"; $("focus-close").addEventListener("click", closeFocus); return; }
+      var groups = rq ? order.filter(function (g) { return g.id === rq; }) : order, tail = "";
+      if (rq && !groups.length) { groups = order; rq = null; tail = "<p class='sp muted'>That requirement is not in this alert, so the whole alert is shown.</p>"; }
+      var shown = groups.reduce(function (s, g) { return s + g.rows.length; }, 0);
+      var intro = "<p class='sp muted'>" + shown + " listing" + (shown > 1 ? "s" : "") + (rq ? " from this requirement" : " from this alert") + ". Tap WhatsApp to contact the agent.</p>";
+      var allLink = rq ? "<button type='button' class='link focus-all' id='focus-all'>" + biL("查看这条提醒的全部 " + d.length + " 个 ›", "Show all " + d.length + " in this alert ›") + "</button>" : "";
+      box.innerHTML = head + intro + allLink + tail + "<div class='list'>" + groups.map(function (g) {
+        return "<div class='req-section' data-req-section='" + esc(g.id) + "'><div class='req-section-head'><span class='req-lab'>" + biL("需求 " + g.letter, "Req " + g.letter) + "</span>" +
+          "<span class='req-count'>" + biL(g.rows.length + " 个新盘", g.rows.length + " new") + "</span></div>" +
+          "<div class='req-section-name'>" + esc(g.title || g.kind || "") + "</div>" +
+          g.rows.map(function (m) { return cardHtml(m); }).join("") + "</div>";
+      }).join("") + "</div>";
+      $("focus-close").addEventListener("click", closeFocus);
+      if ($("focus-all")) $("focus-all").addEventListener("click", function () { focusReq = null; history.replaceState(null, "", focusUrl()); renderFocus(); });
     });
     var pane = $("pane-matches"); if (pane) pane.scrollTop = 0;
   }
-  TPG.focusMatches = function (ids) {
+  function closeFocus() { TPG.focusMatches(null); history.replaceState(null, "", "#matches"); }
+  TPG.focusMatches = function (ids, reqId) {
     ids = (ids || []).map(Number).filter(function (x) { return x > 0 && isFinite(x); }).slice(0, 20);
     focusIds = ids.length ? ids : null;
+    focusReq = focusIds && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reqId || "") ? String(reqId).toLowerCase() : null;
     renderFocus();
   };
   var formReady = false;
