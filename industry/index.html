@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="tpg-glass">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TPG Industrial Finder</title>
 <meta name="description" content="Johor factory, warehouse, industrial land and shoplot listings">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0C0A08">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,6 +26,8 @@
   .listing-other-agents li{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 0;border-bottom:1px solid rgba(226,181,126,.16)}
   .listing-other-agents li:last-child{border-bottom:0}
 </style>
+<link rel="stylesheet" href="../assets/glass.css?v=glass-20261206">
+<link rel="stylesheet" href="../assets/glass-portal.css?v=glass-20261206">
 </head>
 <body>
 <header>
@@ -74,6 +76,7 @@
 var D=window.FDATA;
 if(!D){document.getElementById("cover").textContent="Data failed to load. Please refresh.";return;}
 var $=function(id){return document.getElementById(id)};
+function tc(s){return String(s==null?"":s).replace(/(^|[\s\-\/(\[,&+])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})};
 var TYPES=[["D","Detached"],["S","Semi-D"],["C","Cluster"],["T","Terrace"],["W","Warehouse"],["F","Factory"],["L","Land"],["P","Shoplot"],["K","Commercial Bldg"],["E","Office"],["H","Hostel"],["B","Business Takeover"],["O","Open Shed"],["X","Data Centre"]];
 var TN={D:"Detached factory",S:"Semi-D factory",C:"Cluster factory",T:"Terrace factory",W:"Warehouse",F:"Factory",L:"Land",P:"Shoplot",B:"Business Takeover",E:"Office",K:"Commercial Building",H:"Hostel",O:"Open Shed",X:"Data Centre"};
 var IND={L:"Light industry",M:"Medium industry",H:"Heavy industry"},TEN={F:"Freehold",L:"Leasehold"};
@@ -242,7 +245,7 @@ function card(x,i,s){
   if(srT)h+='<span class="badge '+srClass+'">'+esc(srT)+'</span>';
   if(x.kf)h+='<span class="badge feat">'+esc(x.kf)+'</span>';
   h+='</div><time><span class="repost-lbl">Latest Repost Date</span> '+esc(dstr(x.last))+'</time></div>';
-  h+='<h3>'+esc(place)+'</h3><p class="type">'+esc((TN[x.t]||"Factory")+(x.ten?" · "+TEN[x.ten]:"")+(x.ind?" · "+IND[x.ind]:""))+'</p>';
+  h+='<h3>'+esc(tc(place))+'</h3><p class="type">'+esc((TN[x.t]||"Factory")+(x.ten?" · "+TEN[x.ten]:"")+(x.ind?" · "+IND[x.ind]:""))+'</p>';
   h+='<ul class="specs">';
   if(x.bu)h+='<li>'+ico("bu")+' <b>'+fmtN(x.bu)+'</b>&nbsp;sf BU</li>';
   if(x.ld)h+='<li>'+ico("land")+' <b>'+fmtN(x.ld)+'</b>&nbsp;sf Land Area'+(x.ld>=21780?" ("+(x.ld/43560).toFixed(2).replace(/\\.?0+$/,"")+" ac)":"")+'</li>';

@@ -180,6 +180,7 @@
     var t = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d + "T00:00:00+08:00" : d);
     return isNaN(t) ? String(d) : t.toLocaleDateString("en-GB", { timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", year: "numeric" });
   }
+  function tc(s){return String(s==null?"":s).replace(/(^|[\s\-\/(\[,&+])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
   function cardHtml(m, open) {
     var l = m.listing || {}, ph = wa(l.agent_phone), pr = m.req_kind === "WTR" ? (l.price_rent ? "Rent " + money(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + money(l.price_sale) : "");
     var whatsapp = ph ? "https://wa.me/" + ph + "?text=" + encodeURIComponent(whatsAppDraft(l, m.req_kind)) : "";
@@ -187,7 +188,7 @@
     return "<div class='item mcard'><div class='card-top'><div class='badges'>" +
       (deal ? "<span class='tag'>" + deal + "</span>" : "") +
       (l.deleted ? " <span class='tag off'>Removed</span>" : "") + "</div></div>" +
-      "<div class='t'>" + esc(l.area || "") + "</div>" +
+      "<div class='t'>" + esc(tc(l.area || "")) + "</div>" +
       "<div class='sp'>" + esc(l.type || "") + "</div>" +
       "<div class='p'>" + esc(pr) + "</div><div class='sp'>" + esc(specs(l)) + "</div>" +
       "<div class='sp'>👤 " + esc(l.agent_name || "-") + (whatsapp ? " · <a class='wa' target='_blank' rel='noopener' href='" + esc(whatsapp) + "'>" + esc(l.agent_phone) + " · WhatsApp</a>" : "") + "</div>" +

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="tpg-glass">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>TPG Pillar's AI</title>
 <meta name="description" content="The Pillars Group internal listings and matching portal">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0C0A08">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="portal.css?v=nav2-20261206">
 <link rel="stylesheet" href="wa-app.css?v=wa-app-20261206">
 <link rel="stylesheet" href="matches.css?v=inbox-groups-20261206">
+<link rel="stylesheet" href="assets/glass.css?v=glass-20261206">
+<link rel="stylesheet" href="assets/glass-portal.css?v=glass-20261206">
 </head>
 <body>
 <div id="boot" class="center">
@@ -167,7 +169,7 @@
   <div id="pane-matches" class="pane scroll" hidden>
     <div class="wrap">
       <div id="match-focus" class="match-focus" hidden></div>
-      <h2>🎯 My WTB / WTR <small class="muted">Valid 30 Days</small></h2>
+      <h2>My WTB / WTR <small class="muted">Valid 30 Days</small></h2>
       <div id="reqs" class="list"></div>
 
       <details class="card" id="new-req-box" open>
@@ -201,7 +203,7 @@
         </form>
       </details>
 
-      <h2>✨ Matches</h2>
+      <h2>Matches</h2>
       <div id="match-list" class="list"></div>
 
     </div>
@@ -235,11 +237,11 @@
   <div id="pane-announcements" class="pane scroll" hidden>
     <div class="wrap">
       <div id="ann-read">
-        <h2>📢 Announcements</h2>
+        <h2>Announcements</h2>
         <p class="hint">Notices from the office. 办公室公告</p>
       </div>
       <div id="ann-compose" hidden>
-      <h2>📢 Announcements</h2>
+      <h2>Announcements</h2>
       <p class="hint">A notice you send here appears in every agent’s Inbox. It is not emailed.</p>
       <form id="f-ann" class="grid card" novalidate>
         <label class="full">Title<input id="ann-title" maxlength="200" required placeholder="e.g. Office closed on Friday"></label>
@@ -260,7 +262,7 @@
 
   <div id="pane-agents" class="pane scroll" hidden>
     <div class="wrap">
-      <h2>👥 Authorised Agents</h2>
+      <h2>Authorised Agents</h2>
       <form id="f-agent" class="grid card">
         <label>Email<input id="a-email" type="email" required autocomplete="off"></label>
         <label>Full Name<input id="a-name" autocomplete="off"></label>
@@ -280,12 +282,12 @@
 <script src="config.js"></script>
 <script src="compile.js"></script>
 <script src="portal.js?v=meeting-20261126"></script>
-<script src="matches.js?v=inbox-groups-20261206"></script>
+<script src="matches.js?v=glass-20261206"></script>
 <script src="announcements.js?v=nav2-20261206"></script>
 <script src="meeting-qr.js?v=meeting-20261126"></script>
 <script src="checkin.js?v=weekly-receipt-20261127"></script>
 <script src="meeting.js?v=meeting-20261126-3"></script>
 <script src="wa-app.js?v=wa-app-20261206"></script>
-<script src="app.js?v=inbox-groups-20261206"></script>
+<script src="app.js?v=glass-20261206"></script>
 </body>
 </html>

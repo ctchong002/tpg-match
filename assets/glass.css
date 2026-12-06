@@ -1,0 +1,410 @@
+/* TPG Champagne Glass — shared mockup theme (Settings variant B).
+ *
+ * Path: /workspace/tpg-portal/mockups/theme/glass.css
+ * Mockups only. Do not copy into site/ or commit as live CSS until CT says 上线.
+ *
+ * Usage
+ *   <html class="tpg-glass" lang="zh-Hans">
+ *   <link rel="stylesheet" href="/theme/glass.css">   (load it after portal.css / page CSS)
+ *
+ * What this file does, under html.tpg-glass:
+ *   1. Defines --g-* tokens (and remaps --bg/--card/--gold/--ink/--muted/--line
+ *      so existing portal.css picks up the palette).
+ *   2. Paints the page wash, typography, and portal chrome (topbar, two-row
+ *      nav, buttons, tags, list cards, inbox sheet, match cards, links).
+ *   3. Exposes utility classes prefixed g- for new markup.
+ *
+ * Keep page-specific layouts out of this file (Inbox grouping, Projects map,
+ * Settings sections, listing filters). Those live in each mockup's own CSS
+ * and should use the tokens / utilities below.
+ */
+
+/* ========== tokens ========== */
+html.tpg-glass {
+  --g-bg: #0C0A08;
+  --g-bg-mid: #100e0c;
+  --g-surface: rgba(255, 255, 255, .035);
+  --g-surface-2: linear-gradient(180deg, rgba(36, 30, 22, .78), rgba(16, 13, 10, .82));
+  --g-champagne: #F3D5A5;
+  --g-champagne-hi: #F8E6C4;
+  --g-gold: #E2B57E;
+  --g-gold-2: #C9A06A;
+  --g-ink: #F4EDE3;
+  --g-muted: #D4C6B0;
+  --g-muted-2: #B8AB98;
+  --g-line: rgba(243, 213, 165, .22);
+  --g-line-soft: rgba(243, 213, 165, .14);
+  --g-glow: rgba(226, 181, 126, .28);
+  --g-ink-on-gold: #1A140C;
+  --g-serif: "Cormorant Garamond", "Noto Serif CJK SC", "Noto Serif", serif;
+  --g-display: "Cinzel", "Noto Sans", sans-serif;
+  --g-sans: "Noto Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --g-radius: 18px;
+  --g-radius-lg: 24px;
+  --g-blur: blur(24px) saturate(1.3);
+  --g-grad-text: linear-gradient(180deg, #F8E6C4, #E2B57E 55%, #C9A06A);
+  --g-grad-fill: linear-gradient(180deg, #F8E6C4, #E2B57E 45%, #C9A06A);
+  --g-grad-fill-soft: linear-gradient(180deg, #F3D5A5, #E2B57E);
+  --g-shadow-inset: 0 1px 0 rgba(255, 236, 210, .08) inset;
+  --g-shadow-card: 0 1px 0 rgba(255, 236, 210, .07) inset, 0 12px 32px rgba(0, 0, 0, .3);
+  --g-shadow-glow: 0 0 16px rgba(226, 181, 126, .28);
+  --g-wash:
+    radial-gradient(120% 70% at 50% -8%, rgba(243, 213, 165, .16), transparent 58%),
+    radial-gradient(70% 50% at 100% 110%, rgba(201, 160, 106, .10), transparent 55%),
+    radial-gradient(80% 40% at 0% 80%, rgba(226, 181, 126, .06), transparent 50%),
+    #0C0A08;
+
+  /* remap live portal tokens so unscoped portal.css follows the theme */
+  --bg: var(--g-bg);
+  --card: #16130F;
+  --gold: var(--g-gold);
+  --gold2: var(--g-gold-2);
+  --ink: var(--g-ink);
+  --muted: var(--g-muted);
+  --line: var(--g-line);
+  --line2: var(--g-line-soft);
+  --input: rgba(0, 0, 0, .32);
+  --ui: var(--g-sans);
+  --display: var(--g-display);
+  --serif: var(--g-serif);
+  color-scheme: dark;
+}
+
+/* ========== page wash ========== */
+html.tpg-glass,
+html.tpg-glass body {
+  background: var(--g-bg);
+  color: var(--g-ink);
+  font-family: var(--g-sans);
+}
+html.tpg-glass #app,
+html.tpg-glass .pane,
+html.tpg-glass .scroll,
+html.tpg-glass .g-page {
+  background: var(--g-wash);
+  color: var(--g-ink);
+}
+
+/* ========== typography utilities ========== */
+html.tpg-glass .g-kicker,
+html.tpg-glass .g-sec {
+  font-family: var(--g-display);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--g-champagne);
+}
+html.tpg-glass .g-title,
+html.tpg-glass h1.g-title,
+html.tpg-glass h2.g-title {
+  font-family: var(--g-display);
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--g-champagne-hi);
+  background: none;
+  -webkit-text-fill-color: var(--g-champagne-hi);
+}
+/* Gradient clip is safe on surfaces without backdrop-filter */
+html.tpg-glass .g-title.g-clip {
+  background: linear-gradient(180deg, #F8E6C4, #E2B57E 55%, #C9A06A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+html.tpg-glass .g-serif {
+  font-family: var(--g-serif);
+  font-weight: 400;
+}
+html.tpg-glass .g-hair {
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: 12px 0;
+  background: linear-gradient(90deg, #F3D5A5, transparent);
+  opacity: .7;
+  border: 0;
+}
+html.tpg-glass .g-sub { color: var(--g-muted); }
+html.tpg-glass .g-hint { color: var(--g-muted-2); font-size: 12px; line-height: 1.5; }
+html.tpg-glass .g-price {
+  font-weight: 650;
+  background: linear-gradient(180deg, #F8E6C4, #E2B57E 70%, #C9A06A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html.tpg-glass .g-link,
+html.tpg-glass a.g-link {
+  background: none;
+  border: 0;
+  color: var(--g-champagne);
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+/* ========== glass card / banner / inputs ========== */
+html.tpg-glass .g-card {
+  background: var(--g-surface);
+  border: 1px solid var(--g-line-soft);
+  border-radius: var(--g-radius);
+  box-shadow: var(--g-shadow-card);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  color: var(--g-ink);
+}
+html.tpg-glass .g-card.hl {
+  border-color: rgba(243, 213, 165, .55);
+  box-shadow: 0 0 0 1px rgba(226, 181, 126, .35), 0 0 18px rgba(226, 181, 126, .22), 0 12px 32px rgba(0, 0, 0, .3);
+}
+html.tpg-glass .g-sheet {
+  background: var(--g-surface-2);
+  backdrop-filter: var(--g-blur);
+  -webkit-backdrop-filter: var(--g-blur);
+  border: 1px solid var(--g-line);
+  box-shadow: var(--g-shadow-inset), 0 16px 40px rgba(0, 0, 0, .4);
+  color: var(--g-ink);
+}
+html.tpg-glass .g-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  margin: 4px auto 14px;
+  padding: 7px 14px;
+  border: 1px solid var(--g-line);
+  border-radius: 999px;
+  background: rgba(36, 30, 22, .55);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: var(--g-shadow-inset), 0 8px 24px rgba(0, 0, 0, .2);
+  color: var(--g-champagne);
+  letter-spacing: .06em;
+  font-size: 12px;
+}
+html.tpg-glass .g-banner b {
+  font-family: var(--g-display);
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--g-champagne-hi);
+  font-weight: 500;
+}
+html.tpg-glass .g-input,
+html.tpg-glass.tpg-glass input[type="text"],
+html.tpg-glass.tpg-glass input[type="email"],
+html.tpg-glass.tpg-glass input[type="number"],
+html.tpg-glass.tpg-glass input[type="search"],
+html.tpg-glass.tpg-glass select,
+html.tpg-glass.tpg-glass textarea {
+  background: rgba(0, 0, 0, .32);
+  color: var(--g-ink);
+  border: 1px solid var(--g-line-soft);
+  border-radius: 12px;
+}
+html.tpg-glass.tpg-glass input:focus,
+html.tpg-glass.tpg-glass select:focus,
+html.tpg-glass.tpg-glass textarea:focus,
+html.tpg-glass .g-input:focus {
+  outline: 0;
+  border-color: rgba(243, 213, 165, .55);
+  box-shadow: 0 0 0 3px rgba(226, 181, 126, .12);
+}
+
+/* ========== buttons, tags, segmented ========== */
+html.tpg-glass .g-btn,
+html.tpg-glass .btn {
+  border-radius: 999px;
+  border: 1px solid var(--g-line);
+  background: rgba(0, 0, 0, .28);
+  color: var(--g-champagne);
+  font-family: var(--g-sans);
+  font-weight: 650;
+  letter-spacing: .04em;
+  box-shadow: var(--g-shadow-inset);
+  cursor: pointer;
+}
+html.tpg-glass .g-btn.fill,
+html.tpg-glass .btn:not(.grey):not(.red) {
+  background: var(--g-grad-fill);
+  color: var(--g-ink-on-gold);
+  border: 0;
+  box-shadow: 0 6px 24px rgba(226, 181, 126, .32), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+html.tpg-glass .g-btn.ghost,
+html.tpg-glass .btn.grey {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(243, 213, 165, .35);
+  color: var(--g-champagne-hi);
+  box-shadow: 0 0 16px rgba(226, 181, 126, .12);
+}
+html.tpg-glass .g-tag,
+html.tpg-glass .tag {
+  display: inline-block;
+  border: 1px solid rgba(243, 213, 165, .35);
+  border-radius: 999px;
+  color: var(--g-champagne);
+  background: rgba(226, 181, 126, .08);
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+html.tpg-glass .g-seg {
+  display: flex;
+  gap: 0;
+  background: rgba(0, 0, 0, .28);
+  border: 1px solid var(--g-line-soft);
+  border-radius: 999px;
+  padding: 3px;
+}
+html.tpg-glass .g-seg button,
+html.tpg-glass .seg button {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: #D8CCBA;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+}
+html.tpg-glass .g-seg button.on,
+html.tpg-glass .seg button.on {
+  background: var(--g-grad-fill-soft);
+  color: var(--g-ink-on-gold);
+  font-weight: 650;
+  box-shadow: 0 0 14px rgba(226, 181, 126, .28);
+}
+
+/* ========== portal chrome: topbar + two-row nav ========== */
+html.tpg-glass .topbar {
+  background: rgba(8, 6, 5, .62);
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  border-bottom: 1px solid var(--g-line);
+  box-shadow: 0 1px 0 rgba(255, 236, 210, .06) inset, 0 10px 28px rgba(0, 0, 0, .25);
+}
+html.tpg-glass .brand-name {
+  font-family: var(--g-display);
+  font-weight: 500;
+  letter-spacing: .08em;
+  background: var(--g-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html.tpg-glass .who { color: var(--g-muted); }
+html.tpg-glass .who .link,
+html.tpg-glass .who button.link { color: var(--g-champagne); text-decoration: none; }
+html.tpg-glass .inbox-btn { color: var(--g-champagne); }
+html.tpg-glass .inbox-btn:hover,
+html.tpg-glass .inbox-btn[aria-expanded="true"] {
+  background: rgba(226, 181, 126, .12);
+}
+html.tpg-glass .inbox-badge {
+  background: var(--g-grad-fill);
+  color: var(--g-ink-on-gold);
+  box-shadow: 0 0 10px rgba(226, 181, 126, .45);
+  border: 0;
+}
+
+html.tpg-glass .tabs-types button,
+html.tpg-glass .tabs-apps button,
+html.tpg-glass .tabs-top button {
+  background: rgba(255, 255, 255, .035);
+  color: var(--g-muted);
+  border: 1px solid var(--g-line-soft);
+  border-radius: 14px;
+  box-shadow: var(--g-shadow-inset);
+}
+html.tpg-glass .tabs-types button.on,
+html.tpg-glass .tabs-apps button.on,
+html.tpg-glass .tabs-top button.on,
+html.tpg-glass .tabs-cluster button.on {
+  background-color: #E2B57E;
+  background-image: linear-gradient(180deg, #F8E6C4, #E2B57E 45%, #C9A06A);
+  color: #1A140C;
+  -webkit-text-fill-color: #1A140C;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(226, 181, 126, .32), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+html.tpg-glass .tabs-types button.on small { color: var(--g-ink-on-gold); opacity: .72; }
+
+/* ========== lists, inbox sheet, match focus ========== */
+html.tpg-glass .list .item,
+html.tpg-glass .card {
+  background: var(--g-surface);
+  border: 1px solid var(--g-line-soft);
+  border-radius: var(--g-radius);
+  box-shadow: var(--g-shadow-card);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+}
+html.tpg-glass #inbox-panel #inbox .item.unread,
+html.tpg-glass .list .item.unread {
+  border-color: rgba(243, 213, 165, .5);
+  box-shadow: 0 0 0 1px rgba(226, 181, 126, .2), 0 0 18px rgba(226, 181, 126, .14), var(--g-shadow-card);
+}
+html.tpg-glass #inbox-backdrop { background: rgba(6, 5, 4, .45); }
+html.tpg-glass #inbox-panel {
+  background: var(--g-surface-2);
+  backdrop-filter: var(--g-blur);
+  -webkit-backdrop-filter: var(--g-blur);
+  border: 1px solid var(--g-line);
+  color: var(--g-ink);
+  box-shadow: var(--g-shadow-inset), 0 16px 40px rgba(0, 0, 0, .45);
+}
+html.tpg-glass .inbox-head {
+  border-bottom: 1px solid var(--g-line-soft);
+}
+html.tpg-glass .inbox-head h2 {
+  font-family: var(--g-display);
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--g-champagne-hi);
+  background: none;
+  -webkit-text-fill-color: var(--g-champagne-hi);
+}
+html.tpg-glass .inbox-close { color: var(--g-champagne); }
+
+html.tpg-glass .mcard .p,
+html.tpg-glass .mcard .p.g-price { /* price already gold; give it the gradient */
+  background: linear-gradient(180deg, #F8E6C4, #E2B57E 70%, #C9A06A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html.tpg-glass .wa {
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(243, 213, 165, .45);
+  border-radius: 999px;
+  color: var(--g-champagne-hi);
+  box-shadow: 0 0 14px rgba(226, 181, 126, .16);
+  text-decoration: none;
+}
+html.tpg-glass .match-focus {
+  background: var(--g-surface);
+  border: 1px solid rgba(243, 213, 165, .35);
+  border-radius: var(--g-radius);
+  box-shadow: 0 0 0 1px rgba(226, 181, 126, .15), 0 0 22px rgba(226, 181, 126, .12), var(--g-shadow-card);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+}
+html.tpg-glass .empty-note {
+  border: 1px solid var(--g-line-soft);
+  border-radius: var(--g-radius);
+  background: var(--g-surface);
+  color: var(--g-muted-2);
+}
+html.tpg-glass .muted { color: var(--g-muted-2); }
+html.tpg-glass .link { color: var(--g-champagne); text-decoration: none; }
+
+@media (max-width: 560px) {
+  html.tpg-glass .who { gap: 6px; }
+  html.tpg-glass .who span { max-width: 36vw; }
+}

@@ -257,6 +257,7 @@
   // Every bilingual label is <span class="bi"><span class="zh">..</span><span class="en">..</span></span> so a later 中/EN switch can hide one.
   var groupsByNotif = {};
   function bi(zh, en) { return "<span class='bi'><span class='zh'>" + esc(zh) + "</span><span class='en'>" + esc(en) + "</span></span>"; }
+  function tc(s){return String(s==null?"":s).replace(/(^|[\s\-\/(\[,&+])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
   function letterOf(seq) { seq = Number(seq) || 0; return seq >= 0 && seq < 26 ? String.fromCharCode(65 + seq) : String(seq + 1); }
   function moneyShort(v) {
     v = Number(v); if (!isFinite(v) || v <= 0) return "";
@@ -272,7 +273,7 @@
   function previewHtml(l, kind) {
     var price = kind === "WTR" ? (l.price_rent ? "Rent " + moneyShort(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + moneyShort(l.price_sale) : "");
     if (!price) price = l.price_sale ? "Sale " + moneyShort(l.price_sale) : (l.price_rent ? "Rent " + moneyShort(l.price_rent) + "/mo" : "");
-    var what = [l.type, l.area].filter(Boolean).join(" · ");
+    var what = [l.type, tc(l.area)].filter(Boolean).join(" · ");
     return "<li><span class='pv-what'>" + esc(what) + "</span>" + (price ? " <span class='pv-price'>" + esc(price) + "</span>" : "") + (l.deleted ? " <span class='tag off'>Removed</span>" : "") + "</li>";
   }
   function groupsHtml(nid, groups) {
@@ -285,9 +286,9 @@
         (title ? "<div class='req-title'>" + esc(title) + "</div><div class='req-name req-auto'>" + esc(auto) + "</div>"
                : "<div class='req-name'>" + esc(auto) + "</div>") +
         "<ul class='req-previews'>" + (g.previews || []).map(function (l) { return previewHtml(l, g.kind); }).join("") + "</ul>" +
-        "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "'>" + bi("查看这组 ›", "View these ›") + "</button></div>";
+        "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "'>" + bi("查看这组", "View these") + " ›" + "</button></div>";
     }).join("") + "</div>" +
-      (groups.length > 1 ? "<button type='button' class='link req-all' data-notif='" + esc(nid) + "'>" + bi("查看全部 " + total + " 个 ›", "View all " + total + " ›") + "</button>" : "");
+      (groups.length > 1 ? "<button type='button' class='link req-all' data-notif='" + esc(nid) + "'>" + bi("查看全部 " + total + " 个", "View all " + total) + " ›" + "</button>" : "");
   }
   function loadGroups(items) {
     var ids = (items || []).filter(function (n) { return n.kind === "match_digest" && /^n:\d+$/.test(n.id || ""); })

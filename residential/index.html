@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="tpg-glass">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TPG Residential Finder</title>
 <meta name="description" content="Johor Bahru residential listings: apartments, terrace, semi-D and bungalows for sale or rent">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0C0A08">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,6 +21,8 @@
 .chips[hidden]{display:none!important}
 #chips-ld,#chips-hr{margin-top:10px}
 </style>
+<link rel="stylesheet" href="../assets/glass.css?v=glass-20261206">
+<link rel="stylesheet" href="../assets/glass-portal.css?v=glass-20261206">
 </head>
 <body>
 <header>
@@ -266,6 +268,7 @@ function ico(k){
   return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[k]||"")+"</svg>";
 }
 function isNew(r){var last=BASE+r[24]*864e5;var ref=(D.meta&&D.meta.last)?Date.parse(D.meta.last+"T00:00:00Z"):last;return (ref-last)<=3*864e5 && (ref-last)>=-864e5;}
+function tc(s){return String(s==null?"":s).replace(/(^|[\s\-\/(\[,&+])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
 function card(r,idx){
   var t=TY[r[2]],title=r[18]||D.areas[r[17]]||"(Unnamed project)";
   var typ=[TZH[t]||t];
@@ -280,7 +283,7 @@ function card(r,idx){
   if(isNew(r))h+="<span class='badge new'>New</span>";
   if(kind)h+="<span class='badge "+srClass+"'>"+esc(kind)+"</span>";
   h+="</div><time><span class='repost-lbl'>Latest Repost Date</span> "+dstr(r[24])+"</time></div>";
-  h+="<h3>"+esc(title)+"</h3><p class='type'>"+esc(typ.join(" · "))+"</p>";
+  h+="<h3>"+esc(tc(title))+"</h3><p class='type'>"+esc(typ.join(" · "))+"</p>";
   h+="<ul class='specs'>";
   if(r[7])h+="<li>"+ico("bu")+" <b>"+r[7].toLocaleString()+"</b>&nbsp;sf BU</li>";
   if(r[6])h+="<li>"+ico("land")+" <b>"+r[6].toLocaleString()+"</b>&nbsp;sf Land Area</li>";
