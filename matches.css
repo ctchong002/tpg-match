@@ -55,6 +55,15 @@
 .req-previews li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:1px;background:var(--gold);opacity:.7}
 .req-previews .pv-price{color:var(--gold);font-weight:650;white-space:nowrap}
 .btn.req-open{display:block;width:100%;margin:10px 0 0;min-height:38px;padding:8px 12px;background:transparent;color:var(--gold);border:1px solid var(--gold);font-size:14px}
+.req-subs{margin-top:6px}
+.req-sub{padding:9px 0 2px;border-top:1px solid var(--line2)}
+.req-sub:first-child{margin-top:4px}
+.req-sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.req-sub-name{font-size:14px;font-weight:650;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.req-sub .req-previews{margin-top:3px}
+.req-sub .btn.req-open{display:inline-block;width:auto;min-height:32px;margin:6px 0 4px;padding:5px 14px;font-size:13px}
+.req-more{display:block;margin:6px 0 0;padding:4px 0;font-size:13px;text-decoration:none;color:var(--gold);text-align:left}
+.req-section .req-sub-name{display:block;margin:2px 2px 0;font-size:13px;color:var(--gold)}
 .req-all{display:block;width:100%;margin:6px 0 0;padding:6px 0;text-align:center;font-size:13px;text-decoration:none;color:var(--gold)}
 .match-focus .focus-all{display:block;margin:4px 0 0;padding:4px 0;font-size:13px;text-decoration:none}
 .req-section{margin:12px 0 0}

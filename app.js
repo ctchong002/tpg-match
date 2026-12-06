@@ -36,6 +36,7 @@
     $("wa-settings").hidden = !on;
     $("wa-settings-backdrop").hidden = !on;
   }
+  TPG.setSettingsOpen = setSettingsOpen;
   $("wa-settings-btn").addEventListener("click", function () { setSettingsOpen(true); });
   $("wa-settings-close").addEventListener("click", function () { setSettingsOpen(false); });
   $("wa-settings-backdrop").addEventListener("click", function () { setSettingsOpen(false); });
@@ -69,10 +70,11 @@
       var checkinToken = sessionStorage.getItem("tpg-checkin");
       sessionStorage.removeItem("tpg-checkin");
       if (checkinToken) openTab("meeting", null, checkinToken);
-      else openTab(route[0], params.get("listing"), params.get("checkin"), params.get("n"), params.get("sr"), params.get("r"));
+      else openTab(route[0], params.get("listing"), params.get("checkin"), params.get("n"), params.get("sr"), params.get("r"), params.get("g"));
       refreshInboxBadge();
       maybeShowUnreadPopup(a.email || "");
       if (window.TPGWa) TPGWa.bindProfile(sb, a.email || "");
+      if (window.TPGSettings) TPGSettings.bindProfile(sb, a.email || "");
       sb.from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("email", a.email).then(function () {});
     }).catch(function (e) { $("blocked-msg").textContent = errText(e); show("blocked"); });
   }
@@ -95,7 +97,7 @@
     }).catch(function () {});
   }
 
-  function openTab(t, listingId, checkinToken, notifIds, sr, reqId) {
+  function openTab(t, listingId, checkinToken, notifIds, sr, reqId, sub) {
     var TYPE_TABS = { industry: "I", commercial: "C", land: "L" };
     if (t === "takeover") { t = "commercial"; sr = "t"; }
     if (["industry", "commercial", "land", "residential", "projects", "matches", "meeting", "announcements", "agents"].indexOf(t) < 0
@@ -128,10 +130,11 @@
     $("pane-announcements").hidden = t !== "announcements";
     notifIds = t === "matches" && /^\d+(,\d+)*$/.test(notifIds || "") ? notifIds : null;
     reqId = notifIds && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reqId || "") ? String(reqId).toLowerCase() : null;
-    if (t === "matches") { if (TPG.focusMatches) TPG.focusMatches(notifIds ? notifIds.split(",") : null, reqId); loadMatches(); }
+    sub = reqId && typeof sub === "string" && sub.indexOf("|") >= 0 && sub.length <= 200 ? sub : null;
+    if (t === "matches") { if (TPG.focusMatches) TPG.focusMatches(notifIds ? notifIds.split(",") : null, reqId, sub); loadMatches(); }
     if (t === "agents") loadAgents();
     if (t === "announcements" && TPG.loadAnnouncements) TPG.loadAnnouncements();
-    var extra = listingId ? "?listing=" + listingId : notifIds ? "?n=" + notifIds + (reqId ? "&r=" + reqId : "") : (sr === "t" ? "?sr=t" : "");
+    var extra = listingId ? "?listing=" + listingId : notifIds ? "?n=" + notifIds + (reqId ? "&r=" + reqId : "") + (sub ? "&g=" + encodeURIComponent(sub) : "") : (sr === "t" ? "?sr=t" : "");
     history.replaceState(null, "", "#" + t + extra);
   }
   TPG.openMeetingListing = openTab;
@@ -270,25 +273,42 @@
     var areas = (g.areas || []).slice(0, 3).join(", ") + ((g.areas || []).length > 3 ? " +" + (g.areas.length - 3) : "");
     return [(g.kind || "") + " " + (g.property_types || []).join(" / "), areas].map(function (s) { return s.trim(); }).filter(Boolean).join(" · ");
   }
-  function previewHtml(l, kind) {
+  function previewHtml(l, kind, inSub) {
     var price = kind === "WTR" ? (l.price_rent ? "Rent " + moneyShort(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + moneyShort(l.price_sale) : "");
     if (!price) price = l.price_sale ? "Sale " + moneyShort(l.price_sale) : (l.price_rent ? "Rent " + moneyShort(l.price_rent) + "/mo" : "");
-    var what = [l.type, tc(l.area)].filter(Boolean).join(" · ");
+    var what = inSub ? [l.built_up ? "BU " + Number(l.built_up).toLocaleString("en-US") + " sf" : (l.land ? "Land " + Number(l.land).toLocaleString("en-US") + " sf" : (l.bedrooms != null ? (l.bedrooms === 0 ? "Studio" : l.bedrooms + " bed") : "")), tc(l.location || "")].filter(Boolean).join(" · ") || l.src_id || ""
+      : [l.type, tc(l.area)].filter(Boolean).join(" · ");
     return "<li><span class='pv-what'>" + esc(what) + "</span>" + (price ? " <span class='pv-price'>" + esc(price) + "</span>" : "") + (l.deleted ? " <span class='tag off'>Removed</span>" : "") + "</li>";
   }
+  // Inside each requirement: one row per "type · area" (public.my_notification_groups -> groups[].subgroups, tpg_021)
+  // with its count, up to 2 previews and its own button (#matches?n=..&r=<req>&g=<type>|<area>).
+  // The 需求 A/B label only shows when the alert covers 2+ requirements; otherwise the requirement name is a subtitle.
+  var SUB_MAX = 4;
+  function subRowHtml(nid, g, sg) {
+    var key = (sg.type || "") + "|" + (sg.area || ""), c = Number(sg.count) || 0;
+    return "<div class='req-sub'><div class='req-sub-head'><span class='req-sub-name'>" + esc([tc(sg.type), tc(sg.area)].filter(Boolean).join(" · ") || "Other") + "</span>" +
+      "<span class='req-count'>" + bi(c + " 个", c + " new") + "</span></div>" +
+      "<ul class='req-previews'>" + (sg.previews || []).slice(0, 2).map(function (l) { return previewHtml(l, g.kind, true); }).join("") + "</ul>" +
+      "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "' data-g='" + esc(key) + "'>" + bi("查看这 " + c + " 个", "View these " + c) + " ›</button></div>";
+  }
   function groupsHtml(nid, groups) {
-    var total = groups.reduce(function (s, g) { return s + (Number(g.count) || 0); }, 0);
+    var total = groups.reduce(function (s, g) { return s + (Number(g.count) || 0); }, 0), multi = groups.length > 1;
     return "<div class='req-groups'>" + groups.map(function (g) {
-      var L = letterOf(g.seq), title = String(g.title || "").trim(), auto = reqAutoName(g);
-      return "<div class='req-group' data-req-group='" + esc(g.requirement_id) + "'>" +
-        "<div class='req-head'><span class='req-lab'>" + bi("需求 " + L, "Req " + L) + "</span>" +
-        "<span class='req-count'>" + bi(g.count + " 个新盘", g.count + " new") + "</span></div>" +
-        (title ? "<div class='req-title'>" + esc(title) + "</div><div class='req-name req-auto'>" + esc(auto) + "</div>"
-               : "<div class='req-name'>" + esc(auto) + "</div>") +
-        "<ul class='req-previews'>" + (g.previews || []).map(function (l) { return previewHtml(l, g.kind); }).join("") + "</ul>" +
-        "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "'>" + bi("查看这组", "View these") + " ›" + "</button></div>";
+      var L = letterOf(g.seq), title = String(g.title || "").trim(), auto = reqAutoName(g), subs = g.subgroups || [];
+      var head = multi
+        ? "<div class='req-head'><span class='req-lab'>" + bi("需求 " + L, "Req " + L) + "</span><span class='req-count'>" + bi(g.count + " 个新盘", g.count + " new") + "</span></div>"
+        : "<div class='req-head'><span class='req-lab'>" + bi("你的需求", "Your requirement") + "</span><span class='req-count'>" + bi(g.count + " 个新盘", g.count + " new") + "</span></div>";
+      var name = title ? "<div class='req-title'>" + esc(title) + "</div><div class='req-name req-auto'>" + esc(auto) + "</div>" : "<div class='req-name'>" + esc(auto) + "</div>";
+      if (!subs.length) // older server without tpg_021: one button per requirement
+        return "<div class='req-group' data-req-group='" + esc(g.requirement_id) + "'>" + head + name +
+          "<ul class='req-previews'>" + (g.previews || []).map(function (l) { return previewHtml(l, g.kind); }).join("") + "</ul>" +
+          "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "'>" + bi("查看这组", "View these") + " ›</button></div>";
+      var more = subs.length > SUB_MAX ? "<button type='button' class='link req-more' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "'>" +
+        bi("这个需求的全部 " + g.count + " 个（另有 " + (subs.length - SUB_MAX) + " 组）", "All " + g.count + " for this requirement (" + (subs.length - SUB_MAX) + " more groups)") + " ›</button>" : "";
+      return "<div class='req-group' data-req-group='" + esc(g.requirement_id) + "'>" + head + name +
+        "<div class='req-subs'>" + subs.slice(0, SUB_MAX).map(function (sg) { return subRowHtml(nid, g, sg); }).join("") + "</div>" + more + "</div>";
     }).join("") + "</div>" +
-      (groups.length > 1 ? "<button type='button' class='link req-all' data-notif='" + esc(nid) + "'>" + bi("查看全部 " + total + " 个", "View all " + total) + " ›" + "</button>" : "");
+      (multi ? "<button type='button' class='link req-all' data-notif='" + esc(nid) + "'>" + bi("查看全部 " + total + " 个", "View all " + total) + " ›" + "</button>" : "");
   }
   function loadGroups(items) {
     var ids = (items || []).filter(function (n) { return n.kind === "match_digest" && /^n:\d+$/.test(n.id || ""); })
@@ -383,7 +403,7 @@
   }
   $("inbox").addEventListener("click", function (e) {
     var go = e.target.closest("[data-notif]");
-    if (go) { closeInbox(); openTab("matches", null, null, go.getAttribute("data-notif"), null, go.getAttribute("data-req")); return; }
+    if (go) { closeInbox(); openTab("matches", null, null, go.getAttribute("data-notif"), null, go.getAttribute("data-req"), go.getAttribute("data-g")); return; }
     var item = e.target.closest(".item"); if (!item) return;
     var body = item.querySelector(".ann-body");
     var btn = item.querySelector("[data-expand]");
@@ -511,7 +531,7 @@
       rememberShownPopup(popupUser, popupShownIds);
       closeLoginPopup();
       markPopupItems([itemId]);
-      openTab("matches", null, null, nid, null, go.getAttribute("data-req"));
+      openTab("matches", null, null, nid, null, go.getAttribute("data-req"), go.getAttribute("data-g"));
       return;
     }
     var item = e.target.closest(".item"); if (!item) return;

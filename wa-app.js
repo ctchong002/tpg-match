@@ -215,7 +215,19 @@
     pending = null;
   }
 
+  // Settings > WhatsApp signature (settings.js sets TPGWa.signature in the shell; iframes read the parent's).
+  function signature() {
+    var s = "";
+    try { s = (window.TPGWa && TPGWa.signature) || (window.parent !== window && window.parent.TPGWa && window.parent.TPGWa.signature) || ""; } catch (e) {}
+    return String(s || "").trim();
+  }
+  function withSignature(text) {
+    var sig = signature();
+    if (!text || !sig || text.indexOf(sig) >= 0) return text;
+    return text.replace(/\s+$/, "") + "\n\n" + sig;
+  }
   function onWaClick(phone, text) {
+    text = withSignature(text);
     var pref = getPref();
     if (!pref) showChooser(phone, text);
     else act(phone, text, pref);

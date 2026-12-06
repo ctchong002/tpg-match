@@ -182,4 +182,9 @@ html.tpg-glass .btn.req-open.req-open{
 }
 html.tpg-glass .btn.req-open.req-open:active{background:rgba(255,255,255,.08)}
 html.tpg-glass .req-all,html.tpg-glass .match-focus .focus-all{color:#D4C6B0}
+html.tpg-glass .req-sub{border-top:1px solid rgba(243,213,165,.16)}
+html.tpg-glass .req-sub-name{font-family:var(--serif,inherit);color:#F4EDE3;font-weight:500;letter-spacing:.01em}
+html.tpg-glass .req-sub .btn.req-open.req-open{width:auto;min-height:32px;padding:5px 14px;font-size:12.5px}
+html.tpg-glass .req-more{color:#D4C6B0}
+html.tpg-glass .req-section .req-sub-name{color:#F3D5A5;font-size:12.5px;letter-spacing:.06em}
 html.tpg-glass #inbox-panel #inbox .item.unread{border-color:rgba(243,213,165,.5)}

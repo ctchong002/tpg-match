@@ -189,7 +189,7 @@
       (deal ? "<span class='tag'>" + deal + "</span>" : "") +
       (l.deleted ? " <span class='tag off'>Removed</span>" : "") + "</div></div>" +
       "<div class='t'>" + esc(tc(l.area || "")) + "</div>" +
-      "<div class='sp'>" + esc(l.type || "") + "</div>" +
+      "<div class='sp'>" + esc(tc(l.type || "")) + "</div>" +
       "<div class='p'>" + esc(pr) + "</div><div class='sp'>" + esc(specs(l)) + "</div>" +
       "<div class='sp'>👤 " + esc(l.agent_name || "-") + (whatsapp ? " · <a class='wa' target='_blank' rel='noopener' href='" + esc(whatsapp) + "'>" + esc(l.agent_phone) + " · WhatsApp</a>" : "") + "</div>" +
       (l.last_post_date ? "<div class='sp'>Last posted " + esc(dayTxt(l.last_post_date)) + "</div>" : "") +
@@ -207,19 +207,19 @@
   // Inbox match alert / email link -> just the listings that alert announced (#matches?n=9 or n=8,10),
   // grouped by requirement (需求 A/B/C); #matches?n=9&r=<requirement id> shows only that requirement.
   // Letter = rank of the requirement (created_at, id) among the requirements in the alert, same as the Inbox blocks and the email.
-  var focusIds = null, focusReq = null;
+  var focusIds = null, focusReq = null, focusSub = null;
   function biL(zh, en) { return "<span class='bi'><span class='zh'>" + esc(zh) + "</span><span class='en'>" + esc(en) + "</span></span>"; }
   function letterOf(i) { return i >= 0 && i < 26 ? String.fromCharCode(65 + i) : String(i + 1); }
-  function focusUrl() { return "#matches" + (focusIds ? "?n=" + focusIds.join(",") + (focusReq ? "&r=" + focusReq : "") : ""); }
+  function focusUrl() { return "#matches" + (focusIds ? "?n=" + focusIds.join(",") + (focusReq ? "&r=" + focusReq + (focusSub ? "&g=" + encodeURIComponent(focusSub) : "") : "") : ""); }
   function renderFocus() {
     var box = $("match-focus");
     if (!box) return;
     if (!focusIds) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
     box.innerHTML = "<p class='empty-note'>Loading…</p>";
-    var ids = focusIds, rq = focusReq;
+    var ids = focusIds, rq = focusReq, sg = focusSub;
     sb.rpc("my_notification_matches", { p_ids: ids }).then(function (r) {
-      if (ids !== focusIds || rq !== focusReq) return;
+      if (ids !== focusIds || rq !== focusReq || sg !== focusSub) return;
       var head = "<div class='focus-head'><b>Match alert</b><button type='button' class='link' id='focus-close'>Show all matches</button></div>";
       if (r.error) { box.innerHTML = head + "<p class='msg'>" + esc(errText(r.error)) + "</p>"; return; }
       var d = r.data || [], order = [], byReq = {};
@@ -229,25 +229,33 @@
       if (!d.length) { box.innerHTML = head + "<p class='empty-note'>This alert has no listings you can view.</p>"; $("focus-close").addEventListener("click", closeFocus); return; }
       var groups = rq ? order.filter(function (g) { return g.id === rq; }) : order, tail = "";
       if (rq && !groups.length) { groups = order; rq = null; tail = "<p class='sp muted'>That requirement is not in this alert, so the whole alert is shown.</p>"; }
+      var subKey = function (m) { var l = m.listing || {}; return (l.type || "") + "|" + (l.area || ""); };
+      if (rq && sg) {
+        var hit = groups.map(function (g) { return { id: g.id, title: g.title, kind: g.kind, letter: g.letter, all: g.rows.length, rows: g.rows.filter(function (m) { return subKey(m) === sg; }) }; }).filter(function (g) { return g.rows.length; });
+        if (hit.length) groups = hit; else { sg = null; tail += "<p class='sp muted'>That group is not in this alert any more, so the whole requirement is shown.</p>"; }
+      } else sg = null;
+      var sgName = sg ? sg.split("|").map(tc).filter(Boolean).join(" · ") : "";
       var shown = groups.reduce(function (s, g) { return s + g.rows.length; }, 0);
-      var intro = "<p class='sp muted'>" + shown + " listing" + (shown > 1 ? "s" : "") + (rq ? " from this requirement" : " from this alert") + ". Tap WhatsApp to contact the agent.</p>";
-      var allLink = rq ? "<button type='button' class='link focus-all' id='focus-all'>" + biL("查看这条提醒的全部 " + d.length + " 个 ›", "Show all " + d.length + " in this alert ›") + "</button>" : "";
+      var intro = "<p class='sp muted'>" + shown + " listing" + (shown > 1 ? "s" : "") + (sg ? " · " + sgName : rq ? " from this requirement" : " from this alert") + ". Tap WhatsApp to contact the agent.</p>";
+      var allLink = sg ? "<button type='button' class='link focus-all' id='focus-req'>" + biL("这个需求的全部 " + groups[0].all + " 个", "All " + groups[0].all + " for this requirement") + " ›</button>" : rq ? "<button type='button' class='link focus-all' id='focus-all'>" + biL("查看这条提醒的全部 " + d.length + " 个", "Show all " + d.length + " in this alert") + " ›</button>" : "";
       box.innerHTML = head + intro + allLink + tail + "<div class='list'>" + groups.map(function (g) {
-        return "<div class='req-section' data-req-section='" + esc(g.id) + "'><div class='req-section-head'><span class='req-lab'>" + biL("需求 " + g.letter, "Req " + g.letter) + "</span>" +
+        return "<div class='req-section' data-req-section='" + esc(g.id) + "'><div class='req-section-head'><span class='req-lab'>" + (order.length > 1 ? biL("需求 " + g.letter, "Req " + g.letter) : biL("你的需求", "Your requirement")) + "</span>" +
           "<span class='req-count'>" + biL(g.rows.length + " 个新盘", g.rows.length + " new") + "</span></div>" +
-          "<div class='req-section-name'>" + esc(g.title || g.kind || "") + "</div>" +
+          "<div class='req-section-name'>" + esc(g.title || g.kind || "") + "</div>" + (sg ? "<div class='req-sub-name'>" + esc(sgName) + "</div>" : "") +
           g.rows.map(function (m) { return cardHtml(m); }).join("") + "</div>";
       }).join("") + "</div>";
       $("focus-close").addEventListener("click", closeFocus);
-      if ($("focus-all")) $("focus-all").addEventListener("click", function () { focusReq = null; history.replaceState(null, "", focusUrl()); renderFocus(); });
+      if ($("focus-all")) $("focus-all").addEventListener("click", function () { focusReq = null; focusSub = null; history.replaceState(null, "", focusUrl()); renderFocus(); });
+      if ($("focus-req")) $("focus-req").addEventListener("click", function () { focusSub = null; history.replaceState(null, "", focusUrl()); renderFocus(); });
     });
     var pane = $("pane-matches"); if (pane) pane.scrollTop = 0;
   }
   function closeFocus() { TPG.focusMatches(null); history.replaceState(null, "", "#matches"); }
-  TPG.focusMatches = function (ids, reqId) {
+  TPG.focusMatches = function (ids, reqId, sub) {
     ids = (ids || []).map(Number).filter(function (x) { return x > 0 && isFinite(x); }).slice(0, 20);
     focusIds = ids.length ? ids : null;
     focusReq = focusIds && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reqId || "") ? String(reqId).toLowerCase() : null;
+    focusSub = focusReq && typeof sub === "string" && sub.indexOf("|") >= 0 && sub.length <= 200 ? sub : null;
     renderFocus();
   };
   var formReady = false;
