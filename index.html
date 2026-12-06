@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="TPG Pillar's AI">
 <meta name="twitter:image" content="https://ai.thepillarsgroup.com/assets/og-image.jpg">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="portal.css?v=wa-app-20261206">
+<link rel="stylesheet" href="portal.css?v=nav2-20261206">
 <link rel="stylesheet" href="wa-app.css?v=wa-app-20261206">
 <link rel="stylesheet" href="matches.css?v=inbox-match-20261201">
 </head>
@@ -76,13 +76,20 @@
       <img class="brand-icon" src="/assets/logo-icon-gold.jpg" alt="" width="32" height="32">
       <span class="brand-name">TPG Pillar's AI</span>
     </div>
-    <div class="tabs-top" id="tabs">
-      <button data-tab="industry" class="on">Industry</button>
-      <button data-tab="residential">Residential</button>
-      <button data-tab="matches">My Matches</button>
-      <button data-tab="meeting">Meeting Hub</button>
-      <button data-tab="announcements" id="tab-announce" hidden>Announcements</button>
-      <button data-tab="agents" id="tab-agents" hidden>Agents</button>
+    <div class="tabs-cluster" id="tabs">
+      <div class="tabs-top tabs-types" id="tabs-types" role="tablist" aria-label="Listing type">
+        <button type="button" data-tab="industry" class="on">Industry <small id="nI">–</small></button>
+        <button type="button" data-tab="commercial">Commercial <small id="nC">–</small></button>
+        <button type="button" data-tab="land">Land <small id="nL">–</small></button>
+        <button type="button" data-tab="residential">Residential <small id="nR">–</small></button>
+      </div>
+      <div class="tabs-top tabs-apps" id="tabs-apps" role="tablist" aria-label="Portal">
+        <button type="button" data-tab="projects">Projects</button>
+        <button type="button" data-tab="matches">My Matches</button>
+        <button type="button" data-tab="meeting">Meeting Hub</button>
+        <button type="button" data-tab="announcements" id="tab-announce"><span class="lab-full">Announcements</span><span class="lab-short">Announce</span></button>
+        <button type="button" data-tab="agents" id="tab-agents" hidden>Agents</button>
+      </div>
     </div>
     <div class="who">
       <button type="button" class="inbox-btn" id="inbox-btn" aria-label="Inbox" aria-expanded="false" aria-controls="inbox-panel">
@@ -140,6 +147,22 @@
   </div>
   <iframe id="fr-industry" class="pane" title="Industry"></iframe>
   <iframe id="fr-residential" class="pane" title="Residential" hidden></iframe>
+
+  <div id="pane-projects" class="pane scroll" hidden>
+    <div class="coming-wrap">
+      <div class="coming-card">
+        <svg class="coming-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 5.5c-7.3 0-13.2 5.7-13.2 12.8 0 9.4 11.4 22.2 12.5 23.4a1 1 0 0 0 1.4 0c1.1-1.2 12.5-14 12.5-23.4C37.2 11.2 31.3 5.5 24 5.5Z" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="24" cy="18.2" r="4.2" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+        <p class="coming-kicker">Projects</p>
+        <h2>Coming Soon</h2>
+        <p class="coming-zh">即将推出</p>
+        <div class="coming-hair"></div>
+        <p class="muted">发展商新盘将在这里给 agent 查看和使用。<br>New launches for agents will appear here.</p>
+      </div>
+    </div>
+  </div>
 
   <div id="pane-matches" class="pane scroll" hidden>
     <div class="wrap">
@@ -211,6 +234,11 @@
 
   <div id="pane-announcements" class="pane scroll" hidden>
     <div class="wrap">
+      <div id="ann-read">
+        <h2>📢 Announcements</h2>
+        <p class="hint">Notices from the office. 办公室公告</p>
+      </div>
+      <div id="ann-compose" hidden>
       <h2>📢 Announcements</h2>
       <p class="hint">A notice you send here appears in every agent’s Inbox. It is not emailed.</p>
       <form id="f-ann" class="grid card" novalidate>
@@ -225,6 +253,7 @@
         <div class="full"><button class="btn" type="submit" id="ann-send">Send to All</button> <button class="btn grey" type="button" id="ann-cancel" hidden>Cancel</button> <span id="ann-msg" class="msg"></span></div>
       </form>
       <h2>Past Notices</h2>
+      </div>
       <div id="ann-list" class="list"><p class="empty-note">No announcements yet.</p></div>
     </div>
   </div>
@@ -252,11 +281,11 @@
 <script src="compile.js"></script>
 <script src="portal.js?v=meeting-20261126"></script>
 <script src="matches.js?v=agent-intro-20261202"></script>
-<script src="announcements.js"></script>
+<script src="announcements.js?v=nav2-20261206"></script>
 <script src="meeting-qr.js?v=meeting-20261126"></script>
 <script src="checkin.js?v=weekly-receipt-20261127"></script>
 <script src="meeting.js?v=meeting-20261126-3"></script>
 <script src="wa-app.js?v=wa-app-20261206"></script>
-<script src="app.js?v=wa-app-20261206"></script>
+<script src="app.js?v=nav2-20261206"></script>
 </body>
 </html>

@@ -19,8 +19,8 @@
     el.innerHTML = "<h3>" + esc(title || "(Untitled)") + "</h3>" +
       (body.trim() ? "<p class='ann-body'>" + esc(body) + "</p>" : "<p class='muted'>No message body.</p>");
   }
-  $("ann-title").addEventListener("input", renderPreview);
-  $("ann-body").addEventListener("input", renderPreview);
+  if ($("ann-title")) $("ann-title").addEventListener("input", renderPreview);
+  if ($("ann-body")) $("ann-body").addEventListener("input", renderPreview);
 
   function resetForm() {
     editing = null;
@@ -30,7 +30,7 @@
     renderPreview();
     msg("");
   }
-  $("ann-cancel").addEventListener("click", resetForm);
+  if ($("ann-cancel")) $("ann-cancel").addEventListener("click", resetForm);
 
   function loadList() {
     return sb.from("announcements").select("id,title,body,audience,created_at").eq("audience", "all").order("created_at", { ascending: false }).limit(100).then(function (r) {
@@ -38,11 +38,12 @@
       items = r.data || [];
       if (!items.length) { $("ann-list").innerHTML = "<p class='empty-note'>No announcements yet.</p>"; return; }
       $("ann-list").innerHTML = items.map(function (a) {
+        var can = TPG.access && ["owner", "admin", "editor"].indexOf(TPG.access.role) >= 0;
         return "<div class='item'><div class='t'>" + esc(a.title || "(Untitled)") + "</div>" +
           (a.body ? "<div class='ann-body'>" + esc(a.body) + "</div>" : "") +
           "<small class='muted'>" + esc(whenTxt(a.created_at)) + "</small>" +
-          "<div class='acts'><button class='btn sm grey' data-edit='" + a.id + "'>Edit</button>" +
-          "<button class='btn sm red' data-del='" + a.id + "'>Delete</button></div></div>";
+          (can ? "<div class='acts'><button class='btn sm grey' data-edit='" + a.id + "'>Edit</button>" +
+          "<button class='btn sm red' data-del='" + a.id + "'>Delete</button></div>" : "") + "</div>";
       }).join("");
     });
   }
@@ -70,7 +71,7 @@
     }
   });
 
-  $("f-ann").addEventListener("submit", function (ev) {
+  if ($("f-ann")) $("f-ann").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var title = $("ann-title").value.trim(), body = $("ann-body").value.trim() || null;
     if (!title) return msg("Please enter a title.");
@@ -88,5 +89,5 @@
     });
   });
 
-  TPG.loadAnnouncements = function () { renderPreview(); return loadList(); };
+  TPG.loadAnnouncements = function () { if ($("ann-preview") && $("ann-compose") && !$("ann-compose").hidden) renderPreview(); return loadList(); };
 })();

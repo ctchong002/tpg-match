@@ -53,17 +53,23 @@
       $("a-role").disabled = myRole !== "owner";
       $("who").textContent = (a.full_name || a.email) + " · " + a.role;
       $("tab-agents").hidden = !(a.role === "owner" || a.role === "admin");
-      $("tab-announce").hidden = !(a.role === "owner" || a.role === "admin" || a.role === "editor");
+      $("tab-announce").hidden = false;
+      var canAnn = a.role === "owner" || a.role === "admin" || a.role === "editor";
+      document.body.classList.toggle("is-admin", a.role === "owner" || a.role === "admin");
+      document.body.classList.toggle("can-announce", canAnn);
+      if ($("ann-compose")) $("ann-compose").hidden = !canAnn;
+      if ($("ann-read")) $("ann-read").hidden = canAnn;
       if (a.role === "owner" && !$("a-role").querySelector("option[value='editor']")) {
         var opt = document.createElement("option"); opt.value = "editor"; opt.textContent = "Editor"; $("a-role").appendChild(opt);
       }
       show("app");
+      fillNavCounts();
       var route = (location.hash || "#industry").slice(1).split("?");
       var params = new URLSearchParams(route[1]);
       var checkinToken = sessionStorage.getItem("tpg-checkin");
       sessionStorage.removeItem("tpg-checkin");
       if (checkinToken) openTab("meeting", null, checkinToken);
-      else openTab(route[0], params.get("listing"), params.get("checkin"), params.get("n"));
+      else openTab(route[0], params.get("listing"), params.get("checkin"), params.get("n"), params.get("sr"));
       refreshInboxBadge();
       maybeShowUnreadPopup(a.email || "");
       if (window.TPGWa) TPGWa.bindProfile(sb, a.email || "");
@@ -72,20 +78,49 @@
   }
 
   // ---------- tabs ----------
-  function openTab(t, listingId, checkinToken, notifIds) {
-    if (["industry", "residential", "matches", "meeting", "announcements", "agents"].indexOf(t) < 0
+  function fillNavCounts() {
+    function fmt(n) { return Number(n).toLocaleString("en-US"); }
+    var CAT = { D: "I", S: "I", C: "I", T: "I", W: "I", F: "I", O: "I", X: "I", P: "C", B: "B", E: "C", H: "C", K: "C", L: "L" };
+    if (!TPG.getData) return;
+    TPG.getData("industry").then(function (d) {
+      var L = (d.FDATA && d.FDATA.L) || [], CN = { I: 0, C: 0, L: 0, B: 0 };
+      L.forEach(function (x) { CN[CAT[x.t] || "I"]++; });
+      if ($("nI")) $("nI").textContent = fmt(CN.I);
+      if ($("nC")) $("nC").textContent = fmt(CN.C + CN.B);
+      if ($("nL")) $("nL").textContent = fmt(CN.L);
+    }).catch(function () {});
+    TPG.getData("residential").then(function (d) {
+      var n = (d.RES && d.RES.L && d.RES.L.length) || (d.listingIds && d.listingIds.length) || 0;
+      if ($("nR")) $("nR").textContent = fmt(n);
+    }).catch(function () {});
+  }
+
+  function openTab(t, listingId, checkinToken, notifIds, sr) {
+    var TYPE_TABS = { industry: "I", commercial: "C", land: "L" };
+    if (t === "takeover") { t = "commercial"; sr = "t"; }
+    if (["industry", "commercial", "land", "residential", "projects", "matches", "meeting", "announcements", "agents"].indexOf(t) < 0
         || (t === "agents" && $("tab-agents").hidden)
         || (t === "announcements" && $("tab-announce").hidden)) t = "industry";
-    [].forEach.call($("tabs").children, function (b) { b.classList.toggle("on", b.dataset.tab === t); });
-    listingId = /^(industry|residential)$/.test(t) && /^\d+$/.test(listingId || "") ? listingId : null;
+    [].forEach.call($("tabs").querySelectorAll("button[data-tab]"), function (b) { b.classList.toggle("on", b.dataset.tab === t); });
+    var typeCat = TYPE_TABS[t] || null;
+    var listingPane = typeCat ? "industry" : (t === "residential" ? "residential" : null);
+    listingId = listingPane && /^\d+$/.test(listingId || "") ? listingId : null;
+    if (t !== "commercial") sr = null;
+    else if (sr !== "t") sr = null;
     ["industry", "residential"].forEach(function (c) {
       var frame = $("fr-" + c);
-      frame.hidden = c !== t;
-      if (c === t) {
-        var source = c + "/" + (listingId ? "?listing=" + listingId : "");
+      frame.hidden = c !== listingPane;
+      if (c === listingPane) {
+        var q = [];
+        // A deep-linked listing may be any industry-library type; don't lock the category.
+        if (typeCat && !listingId) q.push("cat=" + typeCat);
+        if (sr === "t" && !listingId) q.push("sr=t");
+        if (listingId) q.push("listing=" + listingId);
+        var source = c + "/" + (q.length ? "?" + q.join("&") : "");
         if (frame.getAttribute("src") !== source) frame.src = source;
       }
     });
+    if ($("pane-projects")) $("pane-projects").hidden = t !== "projects";
     $("pane-meeting").hidden = t !== "meeting";
     if (t === "meeting") TPG.loadMeetingHub(checkinToken);
     else TPG.clearMeetingHub();
@@ -95,7 +130,8 @@
     if (t === "matches") { if (TPG.focusMatches) TPG.focusMatches(notifIds ? notifIds.split(",") : null); loadMatches(); }
     if (t === "agents") loadAgents();
     if (t === "announcements" && TPG.loadAnnouncements) TPG.loadAnnouncements();
-    history.replaceState(null, "", "#" + t + (listingId ? "?listing=" + listingId : notifIds ? "?n=" + notifIds : ""));
+    var extra = listingId ? "?listing=" + listingId : notifIds ? "?n=" + notifIds : (sr === "t" ? "?sr=t" : "");
+    history.replaceState(null, "", "#" + t + extra);
   }
   TPG.openMeetingListing = openTab;
   $("tabs").addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (b) openTab(b.dataset.tab); });

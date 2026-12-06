@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Industrial Finder">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/listings.css?v=repost-date-20261206">
+<link rel="stylesheet" href="../assets/listings.css?v=nav2-20261206">
 <link rel="stylesheet" href="../wa-app.css?v=wa-app-20261206">
 <style>
   .listing-sources{border-top:1px solid var(--l);margin-top:4px;padding-top:10px}
@@ -36,12 +36,14 @@
   <div class="fp-top">
   <div class="search-row"><div class="search"><span class="ico">🔍</span><input id="q" type="search" placeholder="Search area / project" enterkeyhint="search" autocomplete="off"></div><button type="button" class="filt-toggle" id="filt-toggle" aria-expanded="false">Filters</button></div>
   <div class="tabs" id="sr"><button type="button" data-v="" class="on">All</button><button type="button" data-v="s">Buy</button><button type="button" data-v="r">Rent</button></div>
+  <div class="chips types-row" id="types" hidden></div>
   <div class="sticky-chips" id="sticky-chips"></div>
   </div>
   <div class="filt-body" id="filt-body">
+  <div class="prop-type-block">
   <h2>Property Type</h2>
-  <div class="tiles" id="cat"><button type="button" class="all on" data-v="">All Types <small id="cA"></small></button><button type="button" class="tile" data-v="I"><span class="ic">🏭</span>Industry<small id="cI"></small></button><button type="button" class="tile" data-v="C"><span class="ic">🏬</span>Commercial<small id="cC"></small></button><button type="button" class="tile" data-v="L"><span class="ic">🟫</span>Land<small id="cL"></small></button><button type="button" class="tile" data-v="B"><span class="ic">🤝</span>Business Takeover<small id="cB"></small></button></div>
-  <div class="chips" id="types" hidden></div>
+  </div>
+  <div class="tiles" id="cat" hidden><button type="button" class="all on" data-v="">All Types <small id="cA"></small></button><button type="button" class="tile" data-v="I"><span class="ic">🏭</span>Industry<small id="cI"></small></button><button type="button" class="tile" data-v="C"><span class="ic">🏬</span>Commercial<small id="cC"></small></button><button type="button" class="tile" data-v="L"><span class="ic">🟫</span>Land<small id="cL"></small></button><button type="button" class="tile" data-v="B"><span class="ic">🤝</span>Business Takeover<small id="cB"></small></button></div>
   <h2>Price (RM) <small>Rent is monthly</small></h2>
   <div class="mm"><input id="minP" type="number" inputmode="numeric" placeholder="Min" aria-label="Min"><span class="dash">–</span><input id="maxP" type="number" inputmode="numeric" placeholder="Max" aria-label="Max"></div>
   <h2>More Filters</h2>
@@ -92,7 +94,27 @@ L.forEach(function(x){var ar=D.areas[x.a]||["?",""];x.area=ar[0];x.dist=ar[1]||a
   x.s=(x.area+" "+x.dist+" "+x.par+" "+x.loc+" "+(x.kw||"")+" "+(TN[x.t]||"")+" "+x.kf+" "+({L:"light industrial",M:"medium industrial",H:"heavy industrial"}[x.ind]||"")+" "+({F:"freehold",L:"leasehold"}[x.ten]||"")+" "+x.ag.map(function(a){var g=D.agents[a[0]];return g[0]+" "+g[1]+" 0"+g[1].slice(2)}).join(" ")).toLowerCase().replace(/\s+/g," ");
   if(x.dist&&x.dist!=="?")districts[x.dist]=(districts[x.dist]||0)+1;});
 var dlist=Object.keys(districts).sort(function(a,b){return districts[b]-districts[a]});
+var CAT_LAB={I:"Industry",C:"Commercial",L:"Land",B:"Business Takeover"};
+var preset=(new URLSearchParams(location.search).get("cat")||"").toUpperCase();
+if(!(preset&&CAT_LAB[preset]))preset="";
+var srPre=(new URLSearchParams(location.search).get("sr")||"");
 $("cover").textContent=dstr(D.meta.from.replace(/-/g,"").slice(2))+" – "+dstr(D.meta.to.replace(/-/g,"").slice(2))+" · "+fmtN(D.meta.count)+" listings · Updated "+D.meta.built.slice(0,10);
+function setCover(){
+  var from=dstr(D.meta.from.replace(/-/g,"").slice(2))+" – "+dstr(D.meta.to.replace(/-/g,"").slice(2));
+  var built=" · Updated "+D.meta.built.slice(0,10);
+  var sr=$("sr").querySelector(".on");
+  if(preset==="C"&&sr&&sr.dataset.v==="t")$("cover").textContent=from+" · "+fmtN(CN.B)+" Business Takeover listings"+built;
+  else if(preset)$("cover").textContent=from+" · "+fmtN(CN[preset])+" "+CAT_LAB[preset]+" listings"+built;
+}
+function syncParentHash(){
+  if(preset!=="C"||new URLSearchParams(location.search).get("listing"))return;
+  try{
+    if(window.parent&&window.parent!==window&&window.parent.history){
+      var sr=$("sr").querySelector(".on");
+      window.parent.history.replaceState(null,"",(sr&&sr.dataset.v==="t")?"#commercial?sr=t":"#commercial");
+    }
+  }catch(e){}
+}
 function chips(el,items,key){$(el).innerHTML=items.map(function(it){return '<button type="button" class="chip" data-v="'+esc(it[0])+'">'+esc(it[1])+'</button>'}).join("");
   $(el).addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;b.classList.toggle("on");run()})}
 chips("areas",dlist.map(function(d){return [d,d+" "+districts[d]]}));
@@ -103,11 +125,28 @@ function srN(arr){var s=0,r=0;arr.forEach(function(x){if(x.sr==="s"||x.sr==="b"|
 $("cA").textContent=fmtN(L.length)+" · "+srN(L);$("cB").textContent=fmtN(CN.B)+" · takeover";
 ["I","C","L"].forEach(function(k){$("c"+k).textContent=fmtN(CN[k])+" · "+srN(L.filter(function(x){return x.cat===k}))});
 // the type chips show only the subtypes of the chosen category, each with its count
-function typeChips(cat){return;var tc={};L.forEach(function(x){if(!cat||x.cat===cat)tc[x.t]=(tc[x.t]||0)+1});
-  $("types").innerHTML=TYPES.filter(function(t){return tc[t[0]]}).map(function(t){return '<button type="button" class="chip" data-v="'+esc(t[0])+'">'+esc(t[1])+" "+tc[t[0]]+'</button>'}).join("")}
+function typeChips(cat){var tc={};L.forEach(function(x){if(!cat||x.cat===cat)tc[x.t]=(tc[x.t]||0)+1});
+  $("types").innerHTML=TYPES.filter(function(t){return tc[t[0]]}).map(function(t){return '<button type="button" class="chip" data-v="'+esc(t[0])+'">'+esc(t[1])+" "+tc[t[0]]+'</button>'}).join("");
+  var sr=$("sr").querySelector(".on");
+  $("types").hidden=!cat||cat==="L"||(sr&&sr.dataset.v==="t")||Object.keys(tc).length<=1;}
 $("types").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;b.classList.toggle("on");run()});
 typeChips("");
 $("cat").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call($("cat").children,function(c){c.classList.toggle("on",c===b)});typeChips(b.dataset.v);run()});
+if(preset){
+  document.body.classList.add("type-locked");
+  [].forEach.call($("cat").children,function(c){c.classList.toggle("on",c.dataset.v===preset)});
+  if(preset==="C"){
+    var srBox=$("sr");
+    if(srBox&&!srBox.querySelector('[data-v="t"]')){
+      var tb=document.createElement("button");
+      tb.type="button";tb.dataset.v="t";tb.textContent="Takeover";
+      srBox.appendChild(tb);
+    }
+  }
+  if(srPre){[].forEach.call($("sr").children,function(c){c.classList.toggle("on",c.dataset.v===srPre)});}
+  setCover();
+  typeChips(preset==="C"&&srPre==="t"?"":preset);
+}
 chips("groups",G.map(function(g){return [g,g+" · "+GN[g]]}));
 var IC={L:0,M:0,H:0};L.forEach(function(x){if(x.ind==="L"||x.ind==="M"||x.ind==="H")IC[x.ind]++});
 chips("inds",[["L","Light "+fmtN(IC.L)],["M","Medium "+fmtN(IC.M)],["H","Heavy "+fmtN(IC.H)]]);
@@ -119,10 +158,14 @@ function state(){var s={cat:$("cat").querySelector(".on").dataset.v,q:$("q").val
   NUMS.forEach(function(k){s[k]=num(k)});SELS.forEach(function(k){s[k]=$(k).value});return s}
 function price(x,sr){if(sr==="r")return x.rent||0;if(sr==="s")return x.sale||0;return x.rent||x.sale||0}
 function match(x,s){
-  if(x.cat!=="B"&&s.sr==="r"&&!(x.sr==="r"||x.sr==="b"||(!x.sr&&x.rent)))return false;
-  if(x.cat!=="B"&&s.sr==="s"&&!(x.sr==="s"||x.sr==="b"||(!x.sr&&x.sale)))return false;
+  if(s.sr==="t"){if(x.cat!=="B")return false;}
+  else{
+    if(s.cat==="C"&&x.cat==="B")return false;
+    if(x.cat!=="B"&&s.sr==="r"&&!(x.sr==="r"||x.sr==="b"||(!x.sr&&x.rent)))return false;
+    if(x.cat!=="B"&&s.sr==="s"&&!(x.sr==="s"||x.sr==="b"||(!x.sr&&x.sale)))return false;
+  }
   if(s.ar.length&&s.ar.indexOf(x.dist)<0)return false;
-  if(s.cat&&x.cat!==s.cat)return false;
+  if(s.sr!=="t"&&s.cat&&x.cat!==s.cat)return false;
   if(s.ty.length&&s.ty.indexOf(x.t)<0)return false;
   if(s.gr.length&&!s.gr.some(function(g){return x.gm&(1<<G.indexOf(g))}))return false;
   if(s.minAmp!=null&&!(x.amp>=s.minAmp))return false;
@@ -255,9 +298,9 @@ document.querySelectorAll(".sec .sh").forEach(function(h){h.addEventListener("cl
 function stickyChips(){
   var el=$("sticky-chips");if(!el)return;
   var s=state(),bits=[];
-  if(s.sr==="r")bits.push("Rent");else if(s.sr==="s")bits.push("Buy");
+  if(!document.body.classList.contains("type-locked")){if(s.sr==="r")bits.push("Rent");else if(s.sr==="s")bits.push("Buy");}
   var cb=$("cat").querySelector(".on");
-  if(cb&&cb.dataset.v){var lab=cb.childNodes[0]&&cb.childNodes[0].textContent?cb.textContent.replace(/\s+/g," ").trim():cb.dataset.v;lab=lab.replace(/\d[\d,.]*.*$/,"").trim();bits.push(lab)}
+  if(cb&&cb.dataset.v&&!document.body.classList.contains("type-locked")){var lab=cb.childNodes[0]&&cb.childNodes[0].textContent?cb.textContent.replace(/\s+/g," ").trim():cb.dataset.v;lab=lab.replace(/\d[\d,.]*.*$/,"").trim();bits.push(lab)}
   (s.ar||[]).slice(0,4).forEach(function(a){bits.push(a)});
   if(s.minAmp!=null)bits.push("≥"+s.minAmp+"A");
   if(s.minCeil!=null)bits.push("≥"+s.minCeil+"m");
@@ -265,7 +308,7 @@ function stickyChips(){
   if(s.q)bits.push(s.q);
   el.innerHTML=bits.map(function(x){return '<span class="chip on">'+esc(x)+"</span>"}).join("");
 }
-function run(){var s=state();secLab();stickyChips();
+function run(){var s=state();if(typeof setCover==="function")setCover();if(typeof syncParentHash==="function")syncParentHash();if(preset==="C"){var typ=$("types");if(typ)typ.hidden=s.sr==="t"||!typ.innerHTML;}secLab();stickyChips();
   // several words: if some listing has them as one phrase ('desa cemerlang', 'setia business park 1'), match the phrase only
   var ph=s.q.toLowerCase().replace(/\s+/g," ");s.ph=(ph.indexOf(" ")>0&&L.some(function(x){return x.s.indexOf(ph)>=0}))?ph:"";
   res=L.filter(function(x){return match(x,s)});srt(s);shown=0;

@@ -46,7 +46,7 @@ input:read-only,input:disabled,select:disabled{opacity:.75;cursor:not-allowed}
 .tag.off{background:#3A1816;color:var(--danger);border-color:rgba(255,154,144,.4)}
 .tag.warn{background:#3A2E14;color:#F0D48A;border-color:rgba(240,212,138,.4)}
 .full-input{margin:10px 0}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.tabs-top{flex-wrap:wrap}.tabs-top button{padding:8px 10px;font-size:13.5px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tabs-top button{padding:8px 10px;font-size:13.5px}}
 @media(min-width:560px){.tabs-top button .en{display:inline}}
 
 .boot-inner{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted)}
@@ -73,7 +73,7 @@ input:read-only,input:disabled,select:disabled{opacity:.75;cursor:not-allowed}
   .center-card-body{padding:16px 18px 20px}
   .brand{order:0}
   .who{order:1;margin-left:auto}
-  .tabs-top{order:2;flex:1 0 100%}
+  .tabs-top,.tabs-cluster{order:2;flex:1 0 100%}
   .who span{max-width:28vw}
 }
 @media(min-width:560px){
@@ -176,3 +176,38 @@ input:read-only,input:disabled,select:disabled{opacity:.75;cursor:not-allowed}
   #login-popup{align-items:center;padding:24px}
   #login-popup .login-popup-card{width:min(440px,94vw);max-height:min(80vh,640px);border-radius:16px}
 }
+
+/* Two-row nav: listing types + portal apps */
+.tabs-cluster{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tabs-types,.tabs-apps{display:flex;gap:6px;min-width:0;flex-wrap:nowrap;overflow:visible}
+.tabs-types button,.tabs-apps button{
+  flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;text-align:center;line-height:1.15
+}
+.tabs-types button{padding:5px 4px;min-height:44px;font-size:12.5px;white-space:nowrap}
+.tabs-types button small{display:block;font-size:10px;font-weight:600;letter-spacing:0;opacity:.82;font-variant-numeric:tabular-nums;line-height:1.2}
+.tabs-types button.on small{opacity:.72;color:#111}
+.tabs-apps{gap:5px}
+.tabs-apps button{padding:8px 2px;min-height:40px;font-size:11.5px;white-space:nowrap;letter-spacing:-.015em}
+.tabs-apps button .lab-short{display:none}
+body.is-admin .tabs-apps{gap:4px}
+body.is-admin .tabs-apps button{font-size:10.5px;padding:8px 1px;letter-spacing:-.03em}
+body.is-admin .tabs-apps button .lab-full{display:none}
+body.is-admin .tabs-apps button .lab-short{display:inline}
+@media(min-width:560px){
+  .tabs-types button{font-size:14px;padding:8px 12px}
+  .tabs-apps button{font-size:14px;padding:8px 12px;letter-spacing:0}
+  body.is-admin .tabs-apps button{font-size:14px;padding:8px 12px;letter-spacing:0}
+  body.is-admin .tabs-apps button .lab-full{display:inline}
+  body.is-admin .tabs-apps button .lab-short{display:none}
+}
+
+/* Projects — Coming Soon */
+.coming-wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px 20px 72px;background:var(--bg)}
+.coming-card{width:min(360px,100%);text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 24px 32px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.coming-mark{width:44px;height:44px;margin:0 auto 16px;color:var(--gold);display:block}
+.coming-kicker{margin:0 0 8px;font:650 11px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.coming-card h2{margin:0 0 6px;font-family:var(--display);font-weight:500;font-size:28px;letter-spacing:.06em;color:var(--gold)}
+.coming-zh{margin:0 0 16px;font-size:16px;font-weight:650;color:var(--ink)}
+.coming-hair{width:48%;height:1px;margin:0 auto 16px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.coming-card .muted{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
