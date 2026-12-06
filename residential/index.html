@@ -14,16 +14,17 @@
 <meta name="apple-mobile-web-app-title" content="Residential Finder">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../assets/listings.css?v=i18n-rest-20261206">
-<link rel="stylesheet" href="../wa-app.css?v=i18n-rest-20261206">
+<link rel="stylesheet" href="../assets/listings.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../wa-app.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../assets/favorites.css?v=fav-pwa-20261207">
 <style>
 /* page-local: .chips{display:flex} would otherwise override the hidden attribute */
 .chips[hidden]{display:none!important}
 #chips-ld,#chips-hr{margin-top:10px}
 </style>
-<link rel="stylesheet" href="../assets/glass.css?v=i18n-rest-20261206">
-<link rel="stylesheet" href="../assets/glass-portal.css?v=i18n-rest-20261206">
-<link rel="stylesheet" href="../assets/settings.css?v=i18n-rest-20261206">
+<link rel="stylesheet" href="../assets/glass.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../assets/glass-portal.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../assets/settings.css?v=fav-pwa-20261207">
 </head>
 <body>
 <header>
@@ -280,7 +281,7 @@ function card(r,idx){
   var pr=[];if(r[14]&&CURSR!=="R")pr.push(fmtP(r[14])+(r[16]?" (RM"+r[16]+" psf)":""));if(r[15]&&CURSR!=="S")pr.push("Rent RM"+r[15].toLocaleString()+"/mo");
   var kind={S:"Sale",R:"Rent",B:"Rent & Sale"}[r[1]],ag=D.agents[r[19]];
   var srClass=r[1]==="R"?"rent":"sale";
-  var h="<article class='card'><div class='card-top'><div class='badges'>";
+  var h="<article class='card' data-sid='"+esc(r[0])+"'><div class='card-top'><div class='badges'>";
   if(isNew(r))h+="<span class='badge new'>New</span>";
   if(kind)h+="<span class='badge "+srClass+"'>"+esc(kind)+"</span>";
   h+="</div><time><span class='repost-lbl'>Latest Repost Date</span> "+dstr(r[24])+"</time></div>";
@@ -390,10 +391,11 @@ $("reset").addEventListener("click",function(){
 load();showChips();run();
 })();
 </script>
-<script src="../assets/i18n.js?v=i18n-rest-20261206"></script>
-<script src="../agent-orig.js?v=i18n-rest-20261206"></script>
-<script src="../wa-app.js?v=i18n-rest-20261206"></script>
+<script src="../assets/i18n.js?v=fav-pwa-20261207"></script>
+<script src="../agent-orig.js?v=fav-pwa-20261207"></script>
+<script src="../wa-app.js?v=fav-pwa-20261207"></script>
 <script src="../embed.js" data-cat="residential"></script>
-<script src="../assets/frame-settings.js?v=i18n-rest-20261206"></script>
+<script src="../assets/frame-settings.js?v=fav-pwa-20261207"></script>
+<script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>
 </html>

@@ -52,7 +52,7 @@
   function fillLoginCodeLead() {
     var p = $("login-code-lead"); if (!p) return;
     var email = ($("sent-to") && $("sent-to").textContent) || "";
-    var parts = String(t("loginCodeSent")).split("{email}");
+    var parts = String(t(window.TPG_STANDALONE ? "loginCodeSentApp" : "loginCodeSent")).split("{email}");
     p.textContent = "";
     p.appendChild(document.createTextNode(parts[0] || ""));
     var b = document.createElement("b"); b.id = "sent-to"; b.textContent = email;
@@ -110,7 +110,18 @@
       '<section class="set-sec" id="sec-font"><h3 data-i18n="secFont">Font size</h3>' +
         '<div class="seg" id="set-font" role="group"><button type="button" data-v="std" data-i18n="fontStd">Standard</button><button type="button" data-v="lg" data-i18n="fontLg">Large</button><button type="button" data-v="xl" data-i18n="fontXl">Extra large</button></div>' +
         '<p class="hint" data-i18n="fontHint"></p></section>' +
+      '<section class="set-sec" id="sec-a2hs"><h3 data-i18n="secA2hs">Add to Home Screen</h3>' +
+        '<p class="a2hs-installed" id="a2hs-installed" hidden data-i18n="a2hsInstalled"></p>' +
+        '<div id="a2hs-steps"><p class="a2hs-lead" data-i18n="a2hsLead"></p>' +
+        '<details id="a2hs-ios"><summary data-i18n="a2hsIosTitle">iPhone (Safari)</summary><ol><li data-i18n="a2hsIos1"></li><li data-i18n="a2hsIos2"></li><li data-i18n="a2hsIos3"></li></ol></details>' +
+        '<details id="a2hs-and"><summary data-i18n="a2hsAndTitle">Android (Chrome)</summary><ol><li data-i18n="a2hsAnd1"></li><li data-i18n="a2hsAnd2"></li><li data-i18n="a2hsAnd3"></li></ol></details>' +
+        '<p class="a2hs-note" data-i18n="a2hsLoginNote"></p></div></section>' +
       '<button type="button" class="set-save" id="set-save" data-i18n="save">Save</button>';
+    (function () {   // home-screen tip: open the steps that match this phone; when already running as the app, just say so
+      var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), and = /Android/i.test(ua);
+      if ($("a2hs-ios")) $("a2hs-ios").open = ios; if ($("a2hs-and")) $("a2hs-and").open = and;
+      var on = !!window.TPG_STANDALONE; if ($("a2hs-installed")) $("a2hs-installed").hidden = !on; if ($("a2hs-steps")) $("a2hs-steps").hidden = on;
+    })();
     if (close) { close.setAttribute("data-i18n-aria", "close"); card.insertBefore(close, card.firstChild); }
     if (pref) { pref.hidden = true; $("wa-pref-slot").appendChild(pref); [].forEach.call(pref.options, function (o) { o.setAttribute("data-i18n", { "": "waUnset", auto: "waAuto", whatsapp: "waApp", whatsapp_business: "waBiz" }[o.value] || ""); }); }
     if (!$("set-toast")) { var tst = document.createElement("div"); tst.id = "set-toast"; tst.hidden = true; tst.setAttribute("role", "status"); document.body.appendChild(tst); }

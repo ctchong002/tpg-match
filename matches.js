@@ -203,7 +203,8 @@
     var deal = dealLab(l.deal);
     return "<div class='item mcard'><div class='card-top'><div class='badges'>" +
       (deal ? "<span class='tag'>" + esc(deal) + "</span>" : "") +
-      (l.deleted ? " <span class='tag off'>" + esc(t("removed")) + "</span>" : "") + "</div></div>" +
+      (l.deleted ? " <span class='tag off'>" + esc(t("removed")) + "</span>" : "") + "</div>" +
+      (window.TPGFav && l.src_id ? TPGFav.btnHtml(l.category, l.src_id) : "") + "</div>" +
       "<div class='t'>" + esc(tc(l.area || "")) + "</div>" +
       "<div class='sp'>" + esc(tc(l.type || "")) + "</div>" +
       "<div class='p'>" + esc(uiPrice(pr)) + "</div><div class='sp'>" + esc(specs(l)) + "</div>" +

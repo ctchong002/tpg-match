@@ -350,8 +350,10 @@ html.tpg-glass .list .item.unread {
   border-color: rgba(243, 213, 165, .5);
   box-shadow: 0 0 0 1px rgba(226, 181, 126, .2), 0 0 18px rgba(226, 181, 126, .14), var(--g-shadow-card);
 }
-html.tpg-glass #inbox-backdrop { background: rgba(6, 5, 4, .45); }
-html.tpg-glass #inbox-panel {
+html.tpg-glass #inbox-backdrop,
+html.tpg-glass #fav-backdrop { background: rgba(6, 5, 4, .45); }
+html.tpg-glass #inbox-panel,
+html.tpg-glass #fav-panel {
   background: var(--g-surface-2);
   backdrop-filter: var(--g-blur);
   -webkit-backdrop-filter: var(--g-blur);

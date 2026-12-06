@@ -10,6 +10,25 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="application-name" content="TPG AI">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TPG AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<!-- iOS launch images (dark champagne splash); one per common iPhone size -->
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/pwa/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <meta property="og:title" content="TPG Pillar's AI">
 <meta property="og:description" content="The Pillars Group internal listings and matching portal">
 <meta property="og:image" content="https://ai.thepillarsgroup.com/assets/og-image.jpg">
@@ -19,12 +38,13 @@
 <meta name="twitter:title" content="TPG Pillar's AI">
 <meta name="twitter:image" content="https://ai.thepillarsgroup.com/assets/og-image.jpg">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="portal.css?v=i18n-rest-20261206">
-<link rel="stylesheet" href="wa-app.css?v=i18n-rest-20261206">
-<link rel="stylesheet" href="matches.css?v=i18n-rest-20261206">
-<link rel="stylesheet" href="assets/glass.css?v=glass-20261206">
-<link rel="stylesheet" href="assets/glass-portal.css?v=i18n-rest-20261206">
-<link rel="stylesheet" href="assets/settings.css?v=i18n-rest-20261206">
+<link rel="stylesheet" href="portal.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="wa-app.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="matches.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="assets/glass.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="assets/glass-portal.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="assets/settings.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="assets/favorites.css?v=fav-pwa-20261207">
 </head>
 <body>
 <div id="boot" class="center">
@@ -95,6 +115,9 @@
       </div>
     </div>
     <div class="who">
+      <button type="button" class="inbox-btn fav-hbtn" id="fav-btn" hidden aria-label="My Favorites" data-i18n-aria="favTitle" aria-expanded="false" aria-controls="fav-panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3.3l2.55 5.35 5.85.78-4.3 4.07 1.08 5.8L12 16.4l-5.18 2.9 1.08-5.8-4.3-4.07 5.85-.78z"/></svg>
+      </button>
       <button type="button" class="inbox-btn" id="inbox-btn" aria-label="Inbox" aria-expanded="false" aria-controls="inbox-panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 6.5h16A1.5 1.5 0 0 1 21.5 8v9A1.5 1.5 0 0 1 20 18.5H4A1.5 1.5 0 0 1 2.5 17V8A1.5 1.5 0 0 1 4 6.5Z"/>
@@ -114,6 +137,14 @@
       <button type="button" class="inbox-close" id="inbox-close" aria-label="Close" data-i18n-aria="close">×</button>
     </div>
     <div id="inbox" class="list"><p class="empty-note" data-i18n="inboxEmpty">No notifications yet.</p></div>
+  </div>
+  <div id="fav-backdrop" hidden></div>
+  <div id="fav-panel" hidden role="dialog" aria-labelledby="fav-title">
+    <div class="inbox-head">
+      <h2 id="fav-title"><span data-i18n="favTitle">My Favorites</span><small class="fav-head-count" id="fav-count"></small></h2>
+      <button type="button" class="inbox-close" id="fav-close" aria-label="Close" data-i18n-aria="close">×</button>
+    </div>
+    <div id="fav-list" class="list"></div>
   </div>
   <div id="login-popup-backdrop" hidden></div>
   <div id="login-popup" hidden role="dialog" aria-modal="true" aria-labelledby="login-popup-title">
@@ -280,16 +311,18 @@
 
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
+<script src="pwa.js?v=fav-pwa-20261207"></script>
 <script src="compile.js"></script>
-<script src="portal.js?v=i18n-rest-20261206"></script>
-<script src="matches.js?v=i18n-rest-20261206"></script>
-<script src="announcements.js?v=i18n-rest-20261206"></script>
-<script src="meeting-qr.js?v=i18n-rest-20261206"></script>
-<script src="checkin.js?v=i18n-rest-20261206"></script>
-<script src="meeting.js?v=i18n-rest-20261206"></script>
-<script src="wa-app.js?v=i18n-rest-20261206"></script>
-<script src="assets/i18n.js?v=i18n-rest-20261206"></script>
-<script src="settings.js?v=i18n-rest-20261206"></script>
-<script src="app.js?v=i18n-rest-20261206"></script>
+<script src="portal.js?v=fav-pwa-20261207"></script>
+<script src="matches.js?v=fav-pwa-20261207"></script>
+<script src="announcements.js?v=fav-pwa-20261207"></script>
+<script src="meeting-qr.js?v=fav-pwa-20261207"></script>
+<script src="checkin.js?v=fav-pwa-20261207"></script>
+<script src="meeting.js?v=fav-pwa-20261207"></script>
+<script src="wa-app.js?v=fav-pwa-20261207"></script>
+<script src="assets/i18n.js?v=fav-pwa-20261207"></script>
+<script src="settings.js?v=fav-pwa-20261207"></script>
+<script src="favorites.js?v=fav-pwa-20261207"></script>
+<script src="app.js?v=fav-pwa-20261207"></script>
 </body>
 </html>

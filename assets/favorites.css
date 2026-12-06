@@ -1,0 +1,48 @@
+/* TPG Favorites + Add-to-Home-Screen tip — Champagne Glass (2026-12-07). Loaded by the portal shell and both listing iframes. */
+.fav-btn{flex:0 0 auto;width:38px;height:38px;margin:-5px -7px -5px 2px;padding:0;border:0;border-radius:50%;background:transparent;
+  color:var(--g-gold,#E2B57E);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .15s}
+.fav-btn svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;transition:transform .15s,fill .15s}
+@media (hover:hover){.fav-btn:hover{background:rgba(226,181,126,.14)}}
+.fav-btn:focus-visible{outline:2px solid var(--g-champagne,#F3D5A5);outline-offset:1px}
+.fav-btn:active svg{transform:scale(.85)}
+.fav-btn.on{color:var(--g-champagne,#F3D5A5)}
+.fav-btn.on svg{fill:currentColor;stroke:var(--g-gold,#E2B57E);filter:drop-shadow(0 0 5px rgba(226,181,126,.55))}
+.mcard .card-top .fav-btn{margin-top:-8px}
+
+/* header star */
+.fav-hbtn.has svg{fill:currentColor;filter:drop-shadow(0 0 4px rgba(226,181,126,.5))}
+.fav-hbtn svg{stroke-linejoin:round}
+#fav-panel #fav-list{overflow:auto;flex:1;padding:8px 10px 14px;margin:0;-webkit-overflow-scrolling:touch}
+#fav-panel #fav-list .item{margin:6px 0}
+#fav-panel .fav-head-count{font-size:12px;color:var(--muted,#D4C6B0);margin-left:8px;font-weight:400;letter-spacing:0}
+#fav-panel .inbox-head h2{display:flex;align-items:baseline;flex-wrap:wrap}
+.fav-item.gone{opacity:.78}
+.fav-item.gone .t{color:var(--muted,#D4C6B0)}
+.fav-item-top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.fav-item .t{font-weight:700;font-size:16px;line-height:1.3}
+.fav-item .sp{font-size:13px;color:var(--muted,#D4C6B0);margin-top:3px}
+.fav-item .p{font-weight:750;font-size:19px;margin-top:4px;color:var(--gold,#E2B57E);line-height:1.15}
+html.tpg-glass .fav-item .p{background:linear-gradient(180deg,#F8E6C4,#E2B57E 70%,#C9A06A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fav-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fav-actions .btn{margin:0}
+
+/* toast */
+#fav-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;max-width:min(90vw,360px);
+  padding:10px 16px;border-radius:999px;font-size:14px;text-align:center;color:var(--g-ink,#F4EDE3);
+  background:linear-gradient(180deg,rgba(36,30,22,.92),rgba(16,13,10,.94));border:1px solid var(--g-line,rgba(243,213,165,.22));
+  box-shadow:0 10px 28px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .18s}
+#fav-toast.show{opacity:1}
+#fav-toast[hidden]{display:none}
+
+/* Settings: add to home screen */
+#sec-a2hs .a2hs-lead{margin:0 0 10px;font-size:13px;color:var(--muted,#D4C6B0);line-height:1.5}
+#sec-a2hs details{margin:8px 0;border:1px solid var(--g-line-soft,rgba(243,213,165,.14));border-radius:14px;background:var(--g-surface,rgba(255,255,255,.035));overflow:hidden}
+#sec-a2hs summary{cursor:pointer;padding:11px 14px;font-weight:650;font-size:14px;color:var(--g-champagne,#F3D5A5);list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+#sec-a2hs summary::-webkit-details-marker{display:none}
+#sec-a2hs summary::after{content:"+";font-size:18px;line-height:1;color:var(--g-gold,#E2B57E)}
+#sec-a2hs details[open] summary::after{content:"–"}
+#sec-a2hs ol{margin:0;padding:0 14px 12px 34px;font-size:13.5px;line-height:1.55;color:var(--g-ink,#F4EDE3)}
+#sec-a2hs li{margin:5px 0}
+#sec-a2hs .a2hs-note{margin:8px 0 0;font-size:12.5px;color:var(--muted,#D4C6B0);line-height:1.5}
+#sec-a2hs .a2hs-installed{margin:0 0 8px;font-size:13px;color:var(--g-champagne,#F3D5A5);font-weight:650}

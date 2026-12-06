@@ -86,6 +86,7 @@
       maybeShowUnreadPopup(a.email || "");
       if (window.TPGWa) TPGWa.bindProfile(sb, a.email || "");
       if (window.TPGSettings) TPGSettings.bindProfile(sb, a.email || "");
+      if (window.TPGFav) TPGFav.bind(sb);
       sb.from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("email", a.email).then(function () {});
     }).catch(function (e) { $("blocked-msg").textContent = errText(e); show("blocked"); });
   }

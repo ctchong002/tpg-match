@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/listings.css?v=nav2-20261206">
-<link rel="stylesheet" href="../wa-app.css?v=i18n-rest-20261206">
+<link rel="stylesheet" href="../wa-app.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../assets/favorites.css?v=fav-pwa-20261207">
 <style>
   .listing-sources{border-top:1px solid var(--l);margin-top:4px;padding-top:10px}
   .listing-sources-label{display:block;color:var(--m);font-size:12px;font-weight:650;margin-bottom:5px}
@@ -26,9 +27,9 @@
   .listing-other-agents li{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 0;border-bottom:1px solid rgba(226,181,126,.16)}
   .listing-other-agents li:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="../assets/glass.css?v=i18n-rest-20261206">
-<link rel="stylesheet" href="../assets/glass-portal.css?v=i18n-rest-20261206">
-<link rel="stylesheet" href="../assets/settings.css?v=i18n-rest-20261206">
+<link rel="stylesheet" href="../assets/glass.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../assets/glass-portal.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../assets/settings.css?v=fav-pwa-20261207">
 </head>
 <body>
 <header>
@@ -241,7 +242,7 @@ function card(x,i,s){
   var label=x.area+" "+(TN[x.t]||"")+(x.bu?" BU "+fmtN(x.bu)+"sf":"")+(x.amp?" "+x.amp+"A":"")+(x.rent?" Rent "+money(x.rent):x.sale?" Sale "+money(x.sale):"");
   var f=x.ag[0], oth=x.ag.slice(1);
   var srClass=x.sr==="r"?"rent":x.sr==="s"?"sale":"sale";
-  var h='<article class="card"><div class="card-top"><div class="badges">';
+  var h='<article class="card" data-sid="'+esc(x.id||"")+'"><div class="card-top"><div class="badges">';
   if(isNew(x))h+='<span class="badge new">New</span>';
   if(srT)h+='<span class="badge '+srClass+'">'+esc(srT)+'</span>';
   if(x.kf)h+='<span class="badge feat">'+esc(x.kf)+'</span>';
@@ -354,10 +355,11 @@ if(window.TPGAgentOrig)TPGAgentOrig.bind($("list"));
 load();run();
 })();
 </script>
-<script src="../assets/i18n.js?v=i18n-rest-20261206"></script>
-<script src="../agent-orig.js?v=i18n-rest-20261206"></script>
-<script src="../wa-app.js?v=i18n-rest-20261206"></script>
+<script src="../assets/i18n.js?v=fav-pwa-20261207"></script>
+<script src="../agent-orig.js?v=fav-pwa-20261207"></script>
+<script src="../wa-app.js?v=fav-pwa-20261207"></script>
 <script src="../embed.js" data-cat="industry"></script>
-<script src="../assets/frame-settings.js?v=i18n-rest-20261206"></script>
+<script src="../assets/frame-settings.js?v=fav-pwa-20261207"></script>
+<script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>
 </html>

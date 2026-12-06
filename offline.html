@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0C0A08"><title>TPG Pillar's AI</title>
+<style>
+html,body{margin:0;height:100%;background:#0C0A08;color:#F4EDE3;font:16px/1.5 -apple-system,"Noto Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body{display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;
+  background:radial-gradient(120% 70% at 50% -8%,rgba(243,213,165,.16),transparent 58%),#0C0A08}
+.c{max-width:340px;text-align:center;padding:28px 24px;border:1px solid rgba(243,213,165,.22);border-radius:22px;background:rgba(255,255,255,.035)}
+img{width:72px;height:72px;border-radius:16px}
+h1{font-size:19px;margin:14px 0 6px;color:#F8E6C4;letter-spacing:.04em}
+p{margin:6px 0;color:#D4C6B0;font-size:14px}
+button{margin-top:16px;padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(180deg,#F3D5A5,#E2B57E);color:#1A140C;font:650 15px/1 system-ui;cursor:pointer}
+</style></head><body><div class="c">
+<img src="/assets/pwa/icon-192.png" alt="">
+<h1 id="h">No connection</h1><p id="p">Please check your internet, then try again.</p>
+<button id="b" type="button">Retry</button></div>
+<script>
+var g=function(i){return document.getElementById(i)};
+if((navigator.language||"").toLowerCase().indexOf("zh")===0){g("h").textContent="没有网络连接";g("p").textContent="请检查网络，然后再试一次。";g("b").textContent="重试"}
+g("b").onclick=function(){location.href="/"};
+</script></body></html>

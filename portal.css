@@ -85,8 +85,8 @@ input:read-only,input:disabled,select:disabled{opacity:.75;cursor:not-allowed}
 .inbox-btn:hover,.inbox-btn[aria-expanded="true"]{background:rgba(226,181,126,.14)}
 .inbox-btn svg{width:22px;height:22px;display:block}
 .inbox-badge{position:absolute;top:2px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--gold);color:#111;font:700 10px/16px var(--ui);text-align:center;font-variant-numeric:tabular-nums}
-#inbox-backdrop{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45)}
-#inbox-panel{z-index:50;background:var(--card);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;min-height:0}
+#inbox-backdrop,#fav-backdrop{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45)}
+#inbox-panel,#fav-panel{z-index:50;background:var(--card);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;min-height:0}
 .inbox-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex:0 0 auto}
 .inbox-head h2{margin:0;font-size:16px;color:var(--ink);font-weight:650}
 .inbox-close{width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--gold);font-size:24px;line-height:1;cursor:pointer}
@@ -96,11 +96,11 @@ input:read-only,input:disabled,select:disabled{opacity:.75;cursor:not-allowed}
 #inbox-panel #inbox .item.unread{border-color:var(--gold)}
 #inbox-panel #inbox .kind{margin-right:6px}
 @media(max-width:759px){
-  #inbox-panel{position:fixed;inset:0;border:0;border-radius:0}
+  #inbox-panel,#fav-panel{position:fixed;inset:0;border:0;border-radius:0}
 }
 @media(min-width:760px){
-  #inbox-backdrop{background:transparent}
-  #inbox-panel{position:fixed;width:min(400px,92vw);max-height:min(70vh,560px);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  #inbox-backdrop,#fav-backdrop{background:transparent}
+  #inbox-panel,#fav-panel{position:fixed;width:min(400px,92vw);max-height:min(70vh,560px);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 }
 
 .hint{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 10px}
