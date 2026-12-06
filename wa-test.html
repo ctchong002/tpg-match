@@ -62,6 +62,16 @@
     padding: 18px 16px 16px;
   }
   .intro { margin: 0 0 16px; font-size: 15px; color: var(--ink); }
+  .report {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.45;
+    background: var(--input);
+  }
   .num {
     display: block;
     text-align: center;
@@ -76,28 +86,45 @@
     text-align: center;
     color: var(--muted);
     font-size: 13px;
-    margin: 0 0 18px;
+    margin: 0 0 12px;
+  }
+  .section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .section:first-of-type { margin-top: 8px; }
+  h2 {
+    margin: 0 0 12px;
+    font: 700 15px/1.3 var(--ui);
+    color: var(--gold);
+    letter-spacing: .04em;
   }
   .btns { display: flex; flex-direction: column; gap: 12px; }
-  a.btn {
+  a.btn, button.btn {
     display: block;
+    width: 100%;
     text-align: center;
     text-decoration: none;
     background: var(--gold);
     color: #111;
+    border: 0;
     border-radius: 12px;
     padding: 16px 14px;
     font: 700 16px/1.25 var(--ui);
     min-height: 52px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
   }
-  a.btn:active { opacity: .88; }
-  a.btn.alt {
+  a.btn:active, button.btn:active { opacity: .88; }
+  a.btn.alt, button.btn.alt {
     background: transparent;
     color: var(--gold);
     border: 1px solid var(--gold);
   }
   .notes {
-    margin: 20px 0 0;
+    margin: 14px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -108,14 +135,8 @@
     color: var(--muted);
     line-height: 1.45;
   }
+  .notes li:last-child { margin-bottom: 0; }
   .notes strong { color: var(--ink); font-weight: 650; }
-  .hair {
-    width: 48%;
-    height: 1px;
-    margin: 8px auto 16px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    opacity: .7;
-  }
   .status {
     margin-top: 16px;
     font-size: 12px;
@@ -143,19 +164,41 @@
     <h1>WhatsApp 测试</h1>
     <p class="sub">WhatsApp app test · 这是测试页，不是门户<br>This is a test page, not the portal</p>
     <div class="card">
-      <p class="intro">用手机点下面三个按钮，看会打开哪个 WhatsApp。三条都会把短讯「TPG test」发到你自己的号码。<br>Tap the three buttons on your phone and see which WhatsApp app opens. Each one messages your own number with “TPG test”.</p>
+      <p class="intro">用手机点下面的按钮，看会打开哪个 WhatsApp。WhatsApp 按钮都会把短讯「TPG test」发到这个号码。<br>Tap the buttons on your phone and see which WhatsApp app opens. The WhatsApp buttons message this number with “TPG test”.</p>
       <div class="num" id="num-display">+60 10-787 7997</div>
       <p class="num-label">CT Chong · 收讯号码 Recipient</p>
       <div class="btns">
-        <a class="btn" id="btn-auto" href="#">自动 Auto</a>
-        <a class="btn alt" id="btn-wa" href="#">WhatsApp</a>
-        <a class="btn alt" id="btn-w4b" href="#">WhatsApp Business</a>
+        <button type="button" class="btn alt" id="btn-copy">复制号码 Copy number</button>
       </div>
-      <ul class="notes">
-        <li><strong>自动 Auto：</strong>跟现在门户一样，用 wa.me 链接。只装一个 app 会直接打开；两个都装了，系统可能会问你开哪一个。<br>Same as the portal today (wa.me). If only one app is installed it opens that one; if both are installed, Android may ask which to use.</li>
-        <li><strong>WhatsApp：</strong>指定打开普通 WhatsApp（不是 Business）。如果没装这个 app，会退回 wa.me。<br>Opens regular WhatsApp only (not Business). Falls back to wa.me if that app is not installed.</li>
-        <li><strong>WhatsApp Business：</strong>指定打开 WhatsApp Business。如果没装，会退回 wa.me。<br>Opens WhatsApp Business only. Falls back to wa.me if that app is not installed.</li>
-      </ul>
+      <p class="report">请回来说打开了哪个 app，或完全没反应。Please tell us which app opened, or if nothing happened.</p>
+
+      <section class="section" aria-labelledby="android-h">
+        <h2 id="android-h">Android 用</h2>
+        <div class="btns">
+          <a class="btn" id="btn-auto" href="#">自动 Auto</a>
+          <a class="btn alt" id="btn-wa" href="#">WhatsApp</a>
+          <a class="btn alt" id="btn-w4b" href="#">WhatsApp Business</a>
+        </div>
+        <ul class="notes">
+          <li><strong>自动 Auto：</strong>跟现在门户一样，用 wa.me 链接。只装一个 app 会直接打开；两个都装了，系统可能会问你开哪一个。<br>Same as the portal today (wa.me). If only one app is installed it opens that one; if both are installed, Android may ask which to use.</li>
+          <li><strong>WhatsApp：</strong>指定打开普通 WhatsApp（不是 Business）。如果没装这个 app，会退回 wa.me。<br>Opens regular WhatsApp only (not Business). Falls back to wa.me if that app is not installed.</li>
+          <li><strong>WhatsApp Business：</strong>指定打开 WhatsApp Business。如果没装，会退回 wa.me。<br>Opens WhatsApp Business only. Falls back to wa.me if that app is not installed.</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="iphone-h">
+        <h2 id="iphone-h">iPhone 用</h2>
+        <div class="btns">
+          <a class="btn" id="btn-ios-w4b" href="#">WhatsApp Business（iPhone 试验）</a>
+          <a class="btn alt" id="btn-ios-wa" href="#">WhatsApp（iPhone）</a>
+        </div>
+        <ul class="notes">
+          <li><strong>WhatsApp Business（iPhone 试验）：</strong>非官方链接，官方没写，可能打开 Business，也可能完全没反应。请试一下并告诉我们结果。<br>Unofficial link (not documented by WhatsApp). It may open Business, or nothing may happen. Please try it and tell us the result.</li>
+          <li><strong>WhatsApp（iPhone）：</strong>官方的 whatsapp:// 链接，用来对照。两个 app 都装了的话，由 iPhone 决定打开哪一个。<br>Official whatsapp:// link, for comparison. If both apps are installed, iPhone decides which one opens.</li>
+          <li>如果试验按钮没反应，可用上面的「复制号码」，自己打开 Business 再贴上号码。<br>If the trial button does nothing, use Copy number above, open Business yourself, and paste the number.</li>
+        </ul>
+      </section>
+
       <p class="status" id="status" hidden></p>
     </div>
     <p class="foot"><span class="brand">The Pillars Group</span></p>
@@ -163,6 +206,7 @@
   <script>
     (function () {
       var NUM = "60107877997";
+      var DISPLAY = "+60107877997";
       var TEXT = "TPG test";
       var enc = encodeURIComponent(TEXT);
       var waMe = "https://wa.me/" + NUM + "?text=" + enc;
@@ -171,15 +215,24 @@
         "#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=" + fallback + ";end;";
       var w4bIntent = "intent://send?phone=" + NUM + "&text=" + enc +
         "#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=" + fallback + ";end;";
+      var iosW4b = "whatsapp-business://send?phone=" + NUM + "&text=" + enc;
+      var iosWa = "whatsapp://send?phone=" + NUM + "&text=" + enc;
 
       var auto = document.getElementById("btn-auto");
       var wa = document.getElementById("btn-wa");
       var w4b = document.getElementById("btn-w4b");
+      var iosW4bBtn = document.getElementById("btn-ios-w4b");
+      var iosWaBtn = document.getElementById("btn-ios-wa");
+      var copyBtn = document.getElementById("btn-copy");
       var status = document.getElementById("status");
+      var copyLabel = "复制号码 Copy number";
+      var copyTimer = 0;
 
       auto.href = waMe;
       wa.href = waIntent;
       w4b.href = w4bIntent;
+      iosW4bBtn.href = iosW4b;
+      iosWaBtn.href = iosWa;
 
       function mark(label, url) {
         status.hidden = false;
@@ -188,6 +241,53 @@
       auto.addEventListener("click", function () { mark("自动 Auto", waMe); });
       wa.addEventListener("click", function () { mark("WhatsApp", waIntent); });
       w4b.addEventListener("click", function () { mark("WhatsApp Business", w4bIntent); });
+      iosW4bBtn.addEventListener("click", function () { mark("WhatsApp Business（iPhone 试验）", iosW4b); });
+      iosWaBtn.addEventListener("click", function () { mark("WhatsApp（iPhone）", iosWa); });
+
+      function showCopied() {
+        copyBtn.textContent = "已复制 Copied";
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { copyBtn.textContent = copyLabel; }, 2000);
+        mark("复制号码 Copy number", DISPLAY);
+      }
+
+      function execCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.width = "2em";
+        ta.style.height = "2em";
+        ta.style.padding = "0";
+        ta.style.border = "none";
+        ta.style.outline = "none";
+        ta.style.boxShadow = "none";
+        ta.style.background = "transparent";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      copyBtn.addEventListener("click", function () {
+        function fail() { mark("复制失败 Copy failed", DISPLAY); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(DISPLAY).then(showCopied).catch(function () {
+            if (execCopy(DISPLAY)) showCopied(); else fail();
+          });
+        } else if (execCopy(DISPLAY)) {
+          showCopied();
+        } else {
+          fail();
+        }
+      });
     })();
   </script>
 </body>
