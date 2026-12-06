@@ -19,12 +19,12 @@
 <meta name="twitter:title" content="TPG Pillar's AI">
 <meta name="twitter:image" content="https://ai.thepillarsgroup.com/assets/og-image.jpg">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="portal.css?v=nav2-20261206">
-<link rel="stylesheet" href="wa-app.css?v=wa-app-20261206">
-<link rel="stylesheet" href="matches.css?v=settings-20261206">
+<link rel="stylesheet" href="portal.css?v=i18n-rest-20261206">
+<link rel="stylesheet" href="wa-app.css?v=i18n-rest-20261206">
+<link rel="stylesheet" href="matches.css?v=i18n-rest-20261206">
 <link rel="stylesheet" href="assets/glass.css?v=glass-20261206">
-<link rel="stylesheet" href="assets/glass-portal.css?v=settings-20261206">
-<link rel="stylesheet" href="assets/settings.css?v=settings-20261206">
+<link rel="stylesheet" href="assets/glass-portal.css?v=i18n-rest-20261206">
+<link rel="stylesheet" href="assets/settings.css?v=i18n-rest-20261206">
 </head>
 <body>
 <div id="boot" class="center">
@@ -32,7 +32,7 @@
     <div class="logo-panel">
       <img class="boot-logo" src="/assets/logo-gold.jpg" alt="The Pillars Group">
     </div>
-    <div class="boot-msg">Loading…</div>
+    <div class="boot-msg" data-i18n="loading">Loading…</div>
   </div>
 </div>
 
@@ -45,16 +45,16 @@
   <h1>TPG Pillar's AI</h1>
   <div class="login-hair"></div>
   <p class="login-tag">Proud Of Each Others</p>
-  <p class="muted">Authorised emails only</p>
+  <p class="muted" data-i18n="loginEmailOnly">Authorised emails only</p>
   <form id="f-email">
-    <label>Email<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-    <button class="btn" type="submit">Send Login Code</button>
+    <label><span data-i18n="email">Email</span><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <button class="btn" type="submit" data-i18n="sendCode">Send Login Code</button>
   </form>
   <form id="f-code" hidden>
-    <p>We sent a login code and a sign-in link to <b id="sent-to"></b>. Enter the 6-digit code, or open the link in the email.</p>
-    <label>6-Digit Code<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"></label>
-    <button class="btn" type="submit">Log In</button>
-    <button class="link" type="button" id="back">Use a Different Email</button>
+    <p id="login-code-lead">We sent a login code and a sign-in link to <b id="sent-to"></b>. Enter the 6-digit code, or open the link in the email.</p>
+    <label><span data-i18n="codeLabel">6-Digit Code</span><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"></label>
+    <button class="btn" type="submit" data-i18n="logIn">Log In</button>
+    <button class="link" type="button" id="back" data-i18n="useOtherEmail">Use a Different Email</button>
   </form>
   <p id="login-msg" class="msg"></p>
   </div>
@@ -66,9 +66,9 @@
     <img class="login-logo" src="/assets/logo-gold.jpg" alt="The Pillars Group">
   </div>
   <div class="center-card-body">
-  <h1>No Access</h1>
-  <p id="blocked-msg">This account is not authorised, or has been deactivated. Please contact an admin.</p>
-  <button class="btn" id="out2">Log Out</button>
+  <h1 data-i18n="noAccess">No Access</h1>
+  <p id="blocked-msg" data-i18n="blockedMsg">This account is not authorised, or has been deactivated. Please contact an admin.</p>
+  <button class="btn" id="out2" data-i18n="logout">Log Out</button>
   </div>
 </section>
 
@@ -80,13 +80,13 @@
       <span class="brand-name">TPG Pillar's AI</span>
     </div>
     <div class="tabs-cluster" id="tabs">
-      <div class="tabs-top tabs-types" id="tabs-types" role="tablist" aria-label="Listing type">
+      <div class="tabs-top tabs-types" id="tabs-types" role="tablist" aria-label="Listing type" data-i18n-aria="listingType">
         <button type="button" data-tab="industry" class="on">Industry <small id="nI">–</small></button>
         <button type="button" data-tab="commercial">Commercial <small id="nC">–</small></button>
         <button type="button" data-tab="land">Land <small id="nL">–</small></button>
         <button type="button" data-tab="residential">Residential <small id="nR">–</small></button>
       </div>
-      <div class="tabs-top tabs-apps" id="tabs-apps" role="tablist" aria-label="Portal">
+      <div class="tabs-top tabs-apps" id="tabs-apps" role="tablist" aria-label="Portal" data-i18n-aria="portal">
         <button type="button" data-tab="projects">Projects</button>
         <button type="button" data-tab="matches">My Matches</button>
         <button type="button" data-tab="meeting">Meeting Hub</button>
@@ -110,31 +110,31 @@
   <div id="inbox-backdrop" hidden></div>
   <div id="inbox-panel" hidden>
     <div class="inbox-head">
-      <h2>Inbox</h2>
-      <button type="button" class="inbox-close" id="inbox-close" aria-label="Close">×</button>
+      <h2 data-i18n="inbox">Inbox</h2>
+      <button type="button" class="inbox-close" id="inbox-close" aria-label="Close" data-i18n-aria="close">×</button>
     </div>
-    <div id="inbox" class="list"><p class="empty-note">No notifications yet.</p></div>
+    <div id="inbox" class="list"><p class="empty-note" data-i18n="inboxEmpty">No notifications yet.</p></div>
   </div>
   <div id="login-popup-backdrop" hidden></div>
   <div id="login-popup" hidden role="dialog" aria-modal="true" aria-labelledby="login-popup-title">
     <div class="login-popup-card">
       <div class="login-popup-head">
         <div>
-          <h2 id="login-popup-title">未读消息 Unread messages</h2>
+          <h2 id="login-popup-title" data-i18n="unreadMessages">Unread messages</h2>
           <p class="muted" id="login-popup-count"></p>
         </div>
-        <button type="button" class="inbox-close" id="login-popup-close" aria-label="关闭 Close">×</button>
+        <button type="button" class="inbox-close" id="login-popup-close" aria-label="Close" data-i18n-aria="close">×</button>
       </div>
       <div id="login-popup-list" class="list"></div>
       <div class="login-popup-actions">
-        <button type="button" class="btn" id="login-popup-gotit">知道了 Got it</button>
+        <button type="button" class="btn" id="login-popup-gotit" data-i18n="gotIt">Got it</button>
       </div>
     </div>
   </div>
   <div id="wa-settings-backdrop" hidden></div>
   <div id="wa-settings" hidden role="dialog" aria-modal="true" aria-labelledby="wa-settings-title">
     <div class="wa-settings-card">
-      <button type="button" class="inbox-close" id="wa-settings-close" aria-label="关闭 Close">×</button>
+      <button type="button" class="inbox-close" id="wa-settings-close" aria-label="Close" data-i18n-aria="close">×</button>
       <h2 id="wa-settings-title">设定 Settings</h2>
       <p class="muted">我用的 WhatsApp My WhatsApp</p>
       <label>选择 app Choose app
@@ -148,8 +148,8 @@
       <p class="muted">选一次后会记住。自动 = 跟现在一样。Android 上选 WhatsApp 或 Business 会直接打开那个 app。iPhone 上选 Business 会复制号码，请自己打开 Business 在新对话搜索栏贴上。<br>Your choice is saved. Auto is the same as today. On Android, WhatsApp / Business opens that app. On iPhone, Business copies the number so you can paste it in New chat search.</p>
     </div>
   </div>
-  <iframe id="fr-industry" class="pane" title="Industry"></iframe>
-  <iframe id="fr-residential" class="pane" title="Residential" hidden></iframe>
+  <iframe id="fr-industry" class="pane" title="Industry" data-i18n-aria="tabIndustry"></iframe>
+  <iframe id="fr-residential" class="pane" title="Residential" hidden data-i18n-aria="tabResidential"></iframe>
 
   <div id="pane-projects" class="pane scroll" hidden>
     <div class="coming-wrap">
@@ -158,11 +158,10 @@
           <path d="M24 5.5c-7.3 0-13.2 5.7-13.2 12.8 0 9.4 11.4 22.2 12.5 23.4a1 1 0 0 0 1.4 0c1.1-1.2 12.5-14 12.5-23.4C37.2 11.2 31.3 5.5 24 5.5Z" stroke="currentColor" stroke-width="1.7"/>
           <circle cx="24" cy="18.2" r="4.2" stroke="currentColor" stroke-width="1.7"/>
         </svg>
-        <p class="coming-kicker">Projects</p>
-        <h2>Coming Soon</h2>
-        <p class="coming-zh">即将推出</p>
+        <p class="coming-kicker" data-i18n="tabProjects">Projects</p>
+        <h2 data-i18n="comingSoonTitle">Coming Soon</h2>
         <div class="coming-hair"></div>
-        <p class="muted">发展商新盘将在这里给 agent 查看和使用。<br>New launches for agents will appear here.</p>
+        <p class="muted" data-i18n="comingSoonBody">New launches for agents will appear here.</p>
       </div>
     </div>
   </div>
@@ -170,41 +169,41 @@
   <div id="pane-matches" class="pane scroll" hidden>
     <div class="wrap">
       <div id="match-focus" class="match-focus" hidden></div>
-      <h2>My WTB / WTR <small class="muted">Valid 30 Days</small></h2>
+      <h2><span data-i18n="myWtbWtr">My WTB / WTR</span> <small class="muted" data-i18n="valid30">Valid 30 Days</small></h2>
       <div id="reqs" class="list"></div>
 
       <details class="card" id="new-req-box" open>
-        <summary><b id="new-req-title">➕ New Requirement</b></summary>
-        <div class="hint">Fill only what the client needs. A new listing must <b>state and meet</b> every filled field before you are notified. Empty fields are ignored. Only genuinely new units trigger an alert.</div>
+        <summary><b id="new-req-title" data-i18n="newReq">➕ New Requirement</b></summary>
+        <div class="hint" data-i18n="reqHint">Fill only what the client needs. A new listing must state and meet every filled field before you are notified. Empty fields are ignored. Only genuinely new units trigger an alert.</div>
         <form id="f-req" class="grid" novalidate>
-          <label>Kind<div class="seg" id="r-kind"><button type="button" data-v="WTR" class="on">WTR · To Rent</button><button type="button" data-v="WTB">WTB · To Buy</button></div></label>
-          <label>Category<div class="seg" id="r-cat"><button type="button" data-v="industry" class="on">🏭 Industry / Commercial</button><button type="button" data-v="residential">🏠 Residential</button></div></label>
-          <div class="full"><label style="margin-bottom:0">Property Type <small class="muted">(multi-select, required)</small></label><div class="chips" id="r-types"></div></div>
-          <label class="full">Title <small class="muted">(optional)</small><input id="r-title" placeholder="e.g. Client A: Senai factory"></label>
-          <div class="full"><label style="margin-bottom:0">Areas <small class="muted">(multi-select, required)</small><input id="r-area-q" placeholder="Search an area, e.g. Senai" autocomplete="off"></label>
+          <label><span data-i18n="kind">Kind</span><div class="seg" id="r-kind"><button type="button" data-v="WTR" class="on" data-i18n="wtrToRent">WTR · To Rent</button><button type="button" data-v="WTB" data-i18n="wtbToBuy">WTB · To Buy</button></div></label>
+          <label><span data-i18n="category">Category</span><div class="seg" id="r-cat"><button type="button" data-v="industry" class="on" data-i18n="catIndCom">🏭 Industry / Commercial</button><button type="button" data-v="residential" data-i18n="catRes">🏠 Residential</button></div></label>
+          <div class="full"><label style="margin-bottom:0"><span data-i18n="propertyType">Property Type</span> <small class="muted" data-i18n="multiReq">(multi-select, required)</small></label><div class="chips" id="r-types"></div></div>
+          <label class="full"><span data-i18n="titleLbl">Title</span> <small class="muted" data-i18n="optional">(optional)</small><input id="r-title" placeholder="e.g. Client A: Senai factory" data-i18n-placeholder="titlePh"></label>
+          <div class="full"><label style="margin-bottom:0"><span data-i18n="areasLbl">Areas</span> <small class="muted" data-i18n="multiReq">(multi-select, required)</small><input id="r-area-q" placeholder="Search an area, e.g. Senai" autocomplete="off" data-i18n-placeholder="searchAreaPh"></label>
             <div class="chips" id="r-areas-sel"></div><div class="area-sug" id="r-area-sug"></div></div>
-          <label class="full" id="l-price"><span>Monthly Rent (RM)</span><span class="pair"><input id="r-pmin" type="number" inputmode="numeric" min="0" placeholder="Min"><i>–</i><input id="r-pmax" type="number" inputmode="numeric" min="0" placeholder="Max"></span></label>
-          <label class="full"><span>Built-up (sf)</span><span class="pair"><input id="r-bmin" type="number" inputmode="numeric" min="0" placeholder="Min"><i>–</i><input id="r-bmax" type="number" inputmode="numeric" min="0" placeholder="Max"></span></label>
-          <label class="full"><span>Land Area</span><span class="pair"><input id="r-lmin" type="number" inputmode="decimal" min="0" step="any" placeholder="Min"><i>–</i><input id="r-lmax" type="number" inputmode="decimal" min="0" step="any" placeholder="Max"><select id="r-lunit"><option value="sf">sf</option><option value="acre">acre</option></select></span></label>
-          <fieldset class="fs full" id="fs-ind"><legend>Industrial (optional)</legend><div class="grid">
-            <label>Min Power (A)<input id="r-amp" type="number" inputmode="numeric" min="0" placeholder="e.g. 200"></label>
-            <label>Min Ceiling (m)<input id="r-ceil" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 8"></label>
-            <label>Min Floor Load (kN/m²)<input id="r-fl" type="number" inputmode="decimal" min="0" step="any"></label>
-            <label>Tenure<select id="r-ten-i"><option value="">Any</option><option value="freehold">Freehold</option><option value="leasehold">Leasehold</option></select></label>
-            <div class="full"><label style="margin-bottom:0">Industry Class <small class="muted">(multi-select; leave empty for any)</small></label><div class="chips" id="r-zon"></div></div>
+          <label class="full" id="l-price"><span data-i18n="monthlyRent">Monthly Rent (RM)</span><span class="pair"><input id="r-pmin" type="number" inputmode="numeric" min="0" placeholder="Min" data-i18n-placeholder="min"><i>–</i><input id="r-pmax" type="number" inputmode="numeric" min="0" placeholder="Max" data-i18n-placeholder="max"></span></label>
+          <label class="full"><span data-i18n="builtupSf">Built-up (sf)</span><span class="pair"><input id="r-bmin" type="number" inputmode="numeric" min="0" placeholder="Min" data-i18n-placeholder="min" data-i18n-aria="min"><i>–</i><input id="r-bmax" type="number" inputmode="numeric" min="0" placeholder="Max" data-i18n-placeholder="max" data-i18n-aria="max"></span></label>
+          <label class="full"><span data-i18n="landAreaLbl">Land Area</span><span class="pair"><input id="r-lmin" type="number" inputmode="decimal" min="0" step="any" placeholder="Min" data-i18n-placeholder="min"><i>–</i><input id="r-lmax" type="number" inputmode="decimal" min="0" step="any" placeholder="Max" data-i18n-placeholder="max"><select id="r-lunit"><option value="sf">sf</option><option value="acre">acre</option></select></span></label>
+          <fieldset class="fs full" id="fs-ind"><legend data-i18n="industrialOpt">Industrial (optional)</legend><div class="grid">
+            <label><span data-i18n="minPower">Min Power (A)</span><input id="r-amp" type="number" inputmode="numeric" min="0" placeholder="e.g. 200" data-i18n-placeholder="egPower"></label>
+            <label><span data-i18n="minCeiling">Min Ceiling (m)</span><input id="r-ceil" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 8" data-i18n-placeholder="egCeil"></label>
+            <label><span data-i18n="minFloorLoad">Min Floor Load (kN/m²)</span><input id="r-fl" type="number" inputmode="decimal" min="0" step="any"></label>
+            <label><span data-i18n="tenure">Tenure</span><select id="r-ten-i"><option value="" data-i18n="any">Any</option><option value="freehold" data-i18n="freehold">Freehold</option><option value="leasehold" data-i18n="leasehold">Leasehold</option></select></label>
+            <div class="full"><label style="margin-bottom:0"><span data-i18n="industryClass">Industry Class</span> <small class="muted" data-i18n="multiAny">(multi-select; leave empty for any)</small></label><div class="chips" id="r-zon"></div></div>
           </div></fieldset>
-          <fieldset class="fs full" id="fs-res" hidden><legend>Residential (optional)</legend><div class="grid">
-            <label>Min Bedrooms<select id="r-bed"><option value="">Any</option><option value="0">Studio+</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
-            <label>Tenure<select id="r-ten-r"><option value="">Any</option><option value="freehold">Freehold</option><option value="leasehold">Leasehold</option></select></label>
-            <div class="full" id="r-fur-wrap"><label style="margin-bottom:0">Furnishing</label><div class="chips" id="r-fur"></div></div>
-            <div class="full"><label style="margin-bottom:0">Bumi / Non Bumi</label><div class="chips" id="r-lot"></div></div>
+          <fieldset class="fs full" id="fs-res" hidden><legend data-i18n="residentialOpt">Residential (optional)</legend><div class="grid">
+            <label><span data-i18n="minBedrooms">Min Bedrooms</span><select id="r-bed"><option value="" data-i18n="any">Any</option><option value="0" data-i18n="studioPlus">Studio+</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+            <label><span data-i18n="tenure">Tenure</span><select id="r-ten-r"><option value="" data-i18n="any">Any</option><option value="freehold" data-i18n="freehold">Freehold</option><option value="leasehold" data-i18n="leasehold">Leasehold</option></select></label>
+            <div class="full" id="r-fur-wrap"><label style="margin-bottom:0" data-i18n="furnishing">Furnishing</label><div class="chips" id="r-fur"></div></div>
+            <div class="full"><label style="margin-bottom:0" data-i18n="bumiNonBumi">Bumi / Non Bumi</label><div class="chips" id="r-lot"></div></div>
           </div></fieldset>
-          <label class="full">Client Note <small class="muted">(visible only to you; not used for matching)</small><textarea id="r-note" rows="2"></textarea></label>
-          <div class="full"><button class="btn" type="submit" id="req-save">Save</button> <button class="btn grey" type="button" id="req-cancel" hidden>Cancel</button> <span id="req-msg" class="msg"></span></div>
+          <label class="full"><span data-i18n="clientNote">Client Note</span> <small class="muted" data-i18n="clientNoteHint">(visible only to you; not used for matching)</small><textarea id="r-note" rows="2"></textarea></label>
+          <div class="full"><button class="btn" type="submit" id="req-save" data-i18n="save">Save</button> <button class="btn grey" type="button" id="req-cancel" hidden data-i18n="cancel">Cancel</button> <span id="req-msg" class="msg"></span></div>
         </form>
       </details>
 
-      <h2>Matches</h2>
+      <h2 data-i18n="matchesList">Matches</h2>
       <div id="match-list" class="list"></div>
 
     </div>
@@ -212,23 +211,23 @@
 
   <section id="pane-meeting" class="pane scroll" hidden>
     <div class="wrap">
-      <h2>Meeting Hub</h2>
-      <div class="tabs-top" id="meeting-tabs" aria-label="Meeting Hub sections">
-        <button type="button" data-section="stock" class="on">Solid Good Deal</button>
-        <button type="button" data-section="minutes">Weekly announcement</button>
-        <button type="button" data-section="awards">Monthly Top Sales</button>
-        <button type="button" data-section="checkin">Check-in</button>
+      <h2 data-i18n="tabMeeting">Meeting Hub</h2>
+      <div class="tabs-top" id="meeting-tabs" aria-label="Meeting Hub sections" data-i18n-aria="tabMeeting">
+        <button type="button" data-section="stock" class="on" data-i18n="meetSolid">Solid Good Deal</button>
+        <button type="button" data-section="minutes" data-i18n="meetWeekly">Weekly announcement</button>
+        <button type="button" data-section="awards" data-i18n="meetAwards">Monthly Top Sales</button>
+        <button type="button" data-section="checkin" data-i18n="meetCheckin">Check-in</button>
       </div>
       <p class="msg" id="meeting-message" role="status"></p>
       <div id="meeting-filters"></div>
       <details id="meeting-editor" hidden>
-        <summary>Publish an entry</summary>
+        <summary data-i18n="publishEntry">Publish an entry</summary>
         <form id="meeting-form"></form>
       </details>
       <div class="list" id="meeting-results"></div>
       <section id="meeting-checkin" aria-label="Meeting check-in" hidden></section>
       <dialog id="meeting-poster-dialog" aria-labelledby="meeting-poster-title">
-        <form method="dialog"><button class="btn sm" autofocus>Close poster</button></form>
+        <form method="dialog"><button class="btn sm" autofocus data-i18n="closePoster">Close poster</button></form>
         <h3 id="meeting-poster-title"></h3>
         <img class="meeting-poster" alt="">
       </dialog>
@@ -238,42 +237,42 @@
   <div id="pane-announcements" class="pane scroll" hidden>
     <div class="wrap">
       <div id="ann-read">
-        <h2>Announcements</h2>
-        <p class="hint">Notices from the office. 办公室公告</p>
+        <h2 data-i18n="tabAnnounce">Announcements</h2>
+        <p class="hint" data-i18n="annHint">Notices from the office.</p>
       </div>
       <div id="ann-compose" hidden>
-      <h2>Announcements</h2>
-      <p class="hint">A notice you send here appears in every agent’s Inbox. It is not emailed.</p>
+      <h2 data-i18n="tabAnnounce">Announcements</h2>
+      <p class="hint" data-i18n="annComposeHint">A notice you send here appears in every agent’s Inbox. It is not emailed.</p>
       <form id="f-ann" class="grid card" novalidate>
-        <label class="full">Title<input id="ann-title" maxlength="200" required placeholder="e.g. Office closed on Friday"></label>
-        <label class="full">Message <small class="muted">(line breaks are kept)</small>
-          <textarea id="ann-body" rows="7" maxlength="8000" placeholder="Write the notice…"></textarea>
+        <label class="full"><span data-i18n="annTitle">Title</span><input id="ann-title" maxlength="200" required placeholder="e.g. Office closed on Friday" data-i18n-placeholder="annTitlePh"></label>
+        <label class="full"><span data-i18n="messageLbl">Message</span> <small class="muted" data-i18n="lineBreaksKept">(line breaks are kept)</small>
+          <textarea id="ann-body" rows="7" maxlength="8000" placeholder="Write the notice…" data-i18n-placeholder="writeNotice"></textarea>
         </label>
         <div class="full">
-          <div class="ann-preview-lab muted">Preview</div>
-          <div class="ann-preview" id="ann-preview"><p class="muted">The preview will appear here.</p></div>
+          <div class="ann-preview-lab muted" data-i18n="preview">Preview</div>
+          <div class="ann-preview" id="ann-preview"><p class="muted" data-i18n="previewHere">The preview will appear here.</p></div>
         </div>
-        <div class="full"><button class="btn" type="submit" id="ann-send">Send to All</button> <button class="btn grey" type="button" id="ann-cancel" hidden>Cancel</button> <span id="ann-msg" class="msg"></span></div>
+        <div class="full"><button class="btn" type="submit" id="ann-send" data-i18n="sendToAll">Send to All</button> <button class="btn grey" type="button" id="ann-cancel" hidden data-i18n="cancel">Cancel</button> <span id="ann-msg" class="msg"></span></div>
       </form>
-      <h2>Past Notices</h2>
+      <h2 data-i18n="pastNotices">Past Notices</h2>
       </div>
-      <div id="ann-list" class="list"><p class="empty-note">No announcements yet.</p></div>
+      <div id="ann-list" class="list"><p class="empty-note" data-i18n="noAnnYet">No announcements yet.</p></div>
     </div>
   </div>
 
   <div id="pane-agents" class="pane scroll" hidden>
     <div class="wrap">
-      <h2>Authorised Agents</h2>
+      <h2 data-i18n="authorisedAgents">Authorised Agents</h2>
       <form id="f-agent" class="grid card">
-        <label>Email<input id="a-email" type="email" required autocomplete="off"></label>
-        <label>Full Name<input id="a-name" autocomplete="off"></label>
-        <label>Phone<input id="a-phone" inputmode="tel" autocomplete="off"></label>
-        <label id="a-role-wrap">Role<select id="a-role"><option value="agent">Agent</option><option value="admin">Admin</option></select></label>
-        <label class="full">Note <small class="muted">(optional)</small><textarea id="a-note" rows="2"></textarea></label>
-        <p class="hint full" id="a-email-hint" hidden>This email is used for login and match alerts. After you save, the agent signs in with the new address. No confirmation email is sent.</p>
-        <div class="full"><button class="btn" type="submit" id="a-save">Add</button> <button class="btn grey" type="button" id="a-cancel" hidden>Cancel</button> <span id="agent-msg" class="msg"></span></div>
+        <label><span data-i18n="email">Email</span><input id="a-email" type="email" required autocomplete="off"></label>
+        <label><span data-i18n="fullName">Full Name</span><input id="a-name" autocomplete="off"></label>
+        <label><span data-i18n="phone">Phone</span><input id="a-phone" inputmode="tel" autocomplete="off"></label>
+        <label id="a-role-wrap"><span data-i18n="role">Role</span><select id="a-role"><option value="agent" data-i18n="roleAgent">Agent</option><option value="admin" data-i18n="roleAdmin">Admin</option></select></label>
+        <label class="full"><span data-i18n="note">Note</span> <small class="muted" data-i18n="optional">(optional)</small><textarea id="a-note" rows="2"></textarea></label>
+        <p class="hint full" id="a-email-hint" hidden data-i18n="emailHint">This email is used for login and match alerts. After you save, the agent signs in with the new address. No confirmation email is sent.</p>
+        <div class="full"><button class="btn" type="submit" id="a-save" data-i18n="add">Add</button> <button class="btn grey" type="button" id="a-cancel" hidden data-i18n="cancel">Cancel</button> <span id="agent-msg" class="msg"></span></div>
       </form>
-      <input id="a-filter" placeholder="Search email / name" class="full-input">
+      <input id="a-filter" placeholder="Search email / name" class="full-input" data-i18n-placeholder="searchAgentPh">
       <div id="agents" class="list"></div>
     </div>
   </div>
@@ -282,15 +281,15 @@
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="compile.js"></script>
-<script src="portal.js?v=meeting-20261126"></script>
-<script src="matches.js?v=settings-20261206"></script>
-<script src="announcements.js?v=nav2-20261206"></script>
-<script src="meeting-qr.js?v=meeting-20261126"></script>
-<script src="checkin.js?v=weekly-receipt-20261127"></script>
-<script src="meeting.js?v=meeting-20261126-3"></script>
-<script src="wa-app.js?v=settings-20261206"></script>
-<script src="assets/i18n.js?v=settings-20261206"></script>
-<script src="settings.js?v=settings-20261206"></script>
-<script src="app.js?v=settings-20261206"></script>
+<script src="portal.js?v=i18n-rest-20261206"></script>
+<script src="matches.js?v=i18n-rest-20261206"></script>
+<script src="announcements.js?v=i18n-rest-20261206"></script>
+<script src="meeting-qr.js?v=i18n-rest-20261206"></script>
+<script src="checkin.js?v=i18n-rest-20261206"></script>
+<script src="meeting.js?v=i18n-rest-20261206"></script>
+<script src="wa-app.js?v=i18n-rest-20261206"></script>
+<script src="assets/i18n.js?v=i18n-rest-20261206"></script>
+<script src="settings.js?v=i18n-rest-20261206"></script>
+<script src="app.js?v=i18n-rest-20261206"></script>
 </body>
 </html>

@@ -13,6 +13,11 @@
   var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
+  function t(key, vars) {
+    var I = (typeof window !== "undefined" && window.TPG_I18N) || (window.parent && window.parent !== window && window.parent.TPG_I18N);
+    return I ? I.tx(key, vars) : key;
+  }
+
   function email() {
     var a = (window.TPG && TPG.access && TPG.access.email) ||
       (window.parent !== window && window.parent.TPG && window.parent.TPG.access && window.parent.TPG.access.email) ||
@@ -161,8 +166,8 @@
     var plus = plusPhone(phone);
     if (!plus) return;
     copyText(plus).then(function (ok) {
-      if (ok) showToastHtml("已复制号码。请打开 WhatsApp Business，在新对话搜索栏贴上。<br>Number copied — open WhatsApp Business and paste it in New chat search");
-      else showToast("复制失败 Copy failed");
+      if (ok) showToast(t("numberCopied"));
+      else showToast(t("copyFailedWa"));
     });
   }
 
@@ -176,6 +181,18 @@
     launch(hrefFor(phone, text, pref || "auto"));
   }
 
+  function applyChooserLang(wrap) {
+    wrap = wrap || document.getElementById("wa-chooser");
+    if (!wrap) return;
+    var title = wrap.querySelector("#wa-chooser-title");
+    if (title) title.textContent = t("waChooserTitle");
+    var note = wrap.querySelector(".wa-chooser-note");
+    if (note) note.textContent = t("waChooserNote");
+    document.querySelectorAll(".wa-copy-num").forEach(function (btn) {
+      btn.textContent = t("copyNumber");
+      btn.setAttribute("aria-label", t("copyNumber"));
+    });
+  }
   function ensureChooser() {
     var wrap = document.getElementById("wa-chooser");
     if (wrap) return wrap;
@@ -185,12 +202,13 @@
     wrap.innerHTML =
       '<div id="wa-chooser-backdrop" class="wa-chooser-backdrop"></div>' +
       '<div class="wa-chooser-card" role="dialog" aria-modal="true" aria-labelledby="wa-chooser-title">' +
-      '<h2 id="wa-chooser-title">你想用哪个 WhatsApp？<br>Which WhatsApp?</h2>' +
-      '<p class="wa-chooser-note">选一次后会记住，可在「设定 Settings」里更改。<br>Your choice is saved. You can change it later in Settings.</p>' +
+      '<h2 id="wa-chooser-title"></h2>' +
+      '<p class="wa-chooser-note"></p>' +
       '<button type="button" class="wa-chooser-btn" data-wa-pref="whatsapp">WhatsApp</button>' +
       '<button type="button" class="wa-chooser-btn alt" data-wa-pref="whatsapp_business">WhatsApp Business</button>' +
       '</div>';
     document.body.appendChild(wrap);
+    applyChooserLang(wrap);
     wrap.querySelector("#wa-chooser-backdrop").addEventListener("click", hideChooser);
     wrap.addEventListener("click", function (e) {
       var b = e.target.closest("[data-wa-pref]");
@@ -207,7 +225,9 @@
 
   function showChooser(phone, text) {
     pending = { phone: phone, text: text };
-    ensureChooser().hidden = false;
+    var w = ensureChooser();
+    applyChooserLang(w);
+    w.hidden = false;
   }
   function hideChooser() {
     var wrap = document.getElementById("wa-chooser");
@@ -246,8 +266,8 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "wa-copy-num";
-      btn.setAttribute("aria-label", "复制号码 Copy number");
-      btn.textContent = "复制号码";
+      btn.setAttribute("aria-label", t("copyNumber"));
+      btn.textContent = t("copyNumber");
       a.insertAdjacentElement("afterend", btn);
     }
   }
@@ -346,6 +366,11 @@
       });
     }
   }
+  document.addEventListener("tpg-langchange", function () { applyChooserLang(); });
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin) return;
+    if (e.data && e.data.type === "tpg-settings") applyChooserLang();
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 

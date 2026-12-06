@@ -4,15 +4,21 @@
   var form = $("meeting-form"), results = $("meeting-results"), filters = $("meeting-filters");
   var bucket = sb.storage.from("meeting-hub-posters");
   var formats = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
-  var statusLabels = { unconfirmed: "Availability unconfirmed", available: "Confirmed available", closed: "Closed" };
+  function t(key, vars) { return window.TPG_I18N ? TPG_I18N.tx(key, vars) : key; }
+  var statusLabels = {};
   var section = "stock", rows = [], minutes = [], generation = 0, listingSearch = 0, saving = false;
   var posterURLs = new Set();
-  var awardTypes = [["Top 5", "Top Sales · Top 5"], ["Rookie", "Top Rookies · Top 5"],
-    ["Project Performance", "Project Performance"]];
+  var awardTypes = [];
+  function refreshLabs() {
+    statusLabels = { unconfirmed: t("statusUnconfirmed"), available: t("statusAvailable"), closed: t("statusClosed") };
+    awardTypes = [["Top 5", t("awardTop5")], ["Rookie", t("awardRookie")], ["Project Performance", t("awardProject")]];
+  }
+  refreshLabs();
   var posterDialog = $("meeting-poster-dialog");
 
   function monthLabel(month) {
-    return new Intl.DateTimeFormat("en-MY", { month: "long", year: "numeric", timeZone: "UTC" })
+    var loc = (window.TPGSettings && TPGSettings.lang && TPGSettings.lang() === "zh") ? "zh-CN" : "en-MY";
+    return new Intl.DateTimeFormat(loc, { month: "long", year: "numeric", timeZone: "UTC" })
       .format(new Date(month + "-01T00:00:00Z"));
   }
 
@@ -58,13 +64,13 @@
   function makeFilters() {
     filters.replaceChildren();
     if (section === "stock") {
-      filters.append(field("Search listing or recommendation", "search", "search"), field("Status", "status", "select",
-        [["", "All active and unconfirmed"], ["available", "Confirmed available"], ["unconfirmed", "Unconfirmed"], ["closed", "Closed"]]));
+      filters.append(field(t("searchListingRec"), "search", "search"), field(t("status"), "status", "select",
+        [["", t("allActiveUnconf")], ["available", t("statusAvailable")], ["unconfirmed", t("unconfirmed")], ["closed", t("statusClosed")]]));
     } else {
       var months = Array.from(new Set(rows.map(function (r) { return r.event_date.slice(0, 7); })));
       var choices = months.map(function (m) { return [m, monthLabel(m)]; });
-      if (section !== "awards" || !choices.length) choices.unshift(["", "All months"]);
-      filters.appendChild(field("Month", "month", "select", choices));
+      if (section !== "awards" || !choices.length) choices.unshift(["", t("allMonths")]);
+      filters.appendChild(field(t("month"), "month", "select", choices));
       if (section === "awards" && months.length) filters.querySelector("select").value = months[0];
     }
   }
@@ -89,7 +95,7 @@
       var order = awardTypes.map(function (type) { return type[0]; });
       visible.sort(function (a, b) { return order.indexOf(a.award_type) - order.indexOf(b.award_type); });
     }
-    if (!visible.length) results.appendChild(el("p", "No entries to show.", "muted"));
+    if (!visible.length) results.appendChild(el("p", t("noEntries"), "muted"));
     visible.forEach(function (row) {
       var card = el("article", null, "item meeting-entry");
       var title = section === "awards"
@@ -99,19 +105,19 @@
       if (row.body) card.appendChild(el("p", row.body, "meeting-copy"));
       if (row.kind === "stock") {
         var bits = [statusLabels[row.stock_status]];
-        if (row.meeting_price) bits.push("Meeting price: " + row.meeting_price);
-        if (row.checked_on) bits.push("Last checked: " + row.checked_on);
-        card.append(el("p", bits.join(" · "), "muted"), button("Open listing", function () { openListing(row); }));
+        if (row.meeting_price) bits.push(t("meetingPrice", { p: row.meeting_price }));
+        if (row.checked_on) bits.push(t("lastChecked", { d: row.checked_on }));
+        card.append(el("p", bits.join(" · "), "muted"), button(t("openListing"), function () { openListing(row); }));
         if (staff()) {
-          var statusField = field("Update status", "new-status", "select", Object.entries(statusLabels));
+          var statusField = field(t("updateStatus"), "new-status", "select", Object.entries(statusLabels));
           statusField.querySelector("select").value = row.stock_status;
-          var saveStatus = button("Save status", async function () {
+          var saveStatus = button(t("saveStatus"), async function () {
             saveStatus.disabled = true;
             var response = await sb.from("meeting_hub_entries").update({
               stock_status: statusField.querySelector("select").value, checked_on: today()
             }).eq("id", row.id).select("id").single();
             saveStatus.disabled = false;
-            if (response.error) message("Status could not be saved. Check your access and try again.");
+            if (response.error) message(t("statusSaveFail"));
             else load();
           });
           var statusTools = el("div", null, "meeting-fields");
@@ -123,20 +129,20 @@
           card.appendChild(button("Solid Good Deal · " + stock.title, function () { openListing(stock); }));
         });
       } else {
-        var loadNote = el("p", "Loading poster…", "muted");
+        var loadNote = el("p", t("loadingPoster"), "muted");
         card.appendChild(loadNote);
         function loadPoster() {
           bucket.download(row.poster_path).then(function (response) {
             if (!card.isConnected) return;
             if (response.error) {
-              loadNote.replaceChildren(button("Retry poster", loadPoster));
+              loadNote.replaceChildren(button(t("retryPoster"), loadPoster));
               return;
             }
             var url = URL.createObjectURL(response.data);
             posterURLs.add(url);
             var trigger = el("button", null, "meeting-poster-trigger");
             trigger.type = "button";
-            trigger.setAttribute("aria-label", "Enlarge " + row.title);
+            trigger.setAttribute("aria-label", t("enlarge", { title: row.title }));
             var thumbnail = el("img", null, "meeting-poster");
             thumbnail.alt = row.title;
             thumbnail.src = url;
@@ -161,7 +167,7 @@
     var current = ++listingSearch;
     var cat = value("listing_category"), target = form.elements.listing_id;
     var query = value("listing_search").toLowerCase();
-    target.replaceChildren(new Option("Loading listings…", ""));
+    target.replaceChildren(new Option(t("loadingListings"), ""));
     try {
       var data = await TPG.getData(cat);
       if (current !== listingSearch) return;
@@ -173,16 +179,16 @@
         if (Array.isArray(area)) area = area.filter(Boolean).join(" ");
         var heading = data.FDATA ? [area, row.loc].filter(Boolean).join(" · ") : (row[18] || area || "Residential");
         var details = data.FDATA ? [row.t, row.bu ? row.bu + " sf BU" : "", row.amp ? row.amp + "A" : ""]
-          : [catalog.types[row[2]], row[14] ? "Sale RM" + row[14] : "", row[15] ? "Rent RM" + row[15] : ""];
+          : [catalog.types[row[2]], row[14] ? t("saleLbl") + " RM" + row[14] : "", row[15] ? t("rentLbl") + " RM" + row[15] : ""];
         var label = [heading].concat(details.filter(Boolean)).join(" · ");
         if (words.every(function (word) { return label.toLowerCase().includes(word); })) {
           choices.push(new Option(label + " · #" + data.listingIds[index], data.listingIds[index]));
         }
         return choices.length >= 30;
       });
-      target.replaceChildren(new Option(choices.length ? "Select a listing" : "No listings found", ""), ...choices);
+      target.replaceChildren(new Option(choices.length ? t("selectListing") : t("noListingsFound"), ""), ...choices);
     } catch (_) {
-      if (current === listingSearch) target.replaceChildren(new Option("Listings could not be loaded", ""));
+      if (current === listingSearch) target.replaceChildren(new Option(t("listingsLoadFail"), ""));
     }
   }
 
@@ -190,44 +196,44 @@
     ++listingSearch;
     form.replaceChildren();
     if (!staff()) return;
-    var title = field("Title", "title", "text");
+    var title = field(t("fieldTitle"), "title", "text");
     title.querySelector("input").required = true;
     title.querySelector("input").maxLength = 160;
-    var date = field(section === "awards" ? "Award month" : "Meeting date", "event_date", section === "awards" ? "month" : "date");
+    var date = field(section === "awards" ? t("awardMonth") : t("meetingDate"), "event_date", section === "awards" ? "month" : "date");
     date.querySelector("input").value = section === "awards" ? today().slice(0, 7) : today();
     date.querySelector("input").required = true;
     form.append(title, date);
     if (section !== "awards") {
-      var body = field(section === "stock" ? "Why this listing is recommended" : "Decisions and follow-up", "body", "textarea");
+      var body = field(section === "stock" ? t("whyRecommend") : t("decisionsFollow"), "body", "textarea");
       body.querySelector("textarea").maxLength = 12000;
       const requireBody = body.querySelector("textarea");
       requireBody.required = true;
       form.appendChild(body);
     }
     if (section === "stock") {
-      var search = field("Find existing listing", "listing_search", "search");
-      var picker = field("Listing", "listing_id", "select", [["", "Search to select a listing"]]);
+      var search = field(t("findExisting"), "listing_search", "search");
+      var picker = field(t("listing"), "listing_id", "select", [["", t("searchToSelect")]]);
       picker.querySelector("select").required = true;
-      var category = field("Listing category", "listing_category", "select", [["industry", "Industry"], ["residential", "Residential"]]);
+      var category = field(t("listingCategory"), "listing_category", "select", [["industry", t("tabIndustry")], ["residential", t("tabResidential")]]);
       function resetPicker() {
         ++listingSearch;
-        form.elements.listing_id.replaceChildren(new Option("Search to select a listing", ""));
+        form.elements.listing_id.replaceChildren(new Option(t("searchToSelect"), ""));
       }
       search.querySelector("input").addEventListener("input", resetPicker);
       category.querySelector("select").addEventListener("change", resetPicker);
-      var price = field("Price shared at the meeting", "meeting_price", "text");
+      var price = field(t("priceAtMeeting"), "meeting_price", "text");
       price.querySelector("input").maxLength = 100;
-      form.append(category, search, button("Find listings", findListings), picker, price,
-        field("Link to Weekly announcement", "meeting_id", "select", [["", "Select later / none"]].concat(minutes.map(function (m) {
+      form.append(category, search, button(t("findListings"), findListings), picker, price,
+        field(t("linkWeekly"), "meeting_id", "select", [["", t("selectLater")]].concat(minutes.map(function (m) {
           return [m.id, m.event_date + " · " + m.title];
         }))));
     } else if (section === "awards") {
-      var poster = field("Poster (JPG, PNG or WebP, up to 5 MB)", "poster", "file");
+      var poster = field(t("posterFile"), "poster", "file");
       poster.querySelector("input").accept = Object.keys(formats).join(",");
       poster.querySelector("input").required = true;
-      form.append(field("Award", "award_type", "select", awardTypes), poster, field("Source or update note (optional)", "award_note", "text"));
+      form.append(field(t("award"), "award_type", "select", awardTypes), poster, field(t("sourceNote"), "award_note", "text"));
     }
-    var publish = el("button", "Publish", "btn");
+    var publish = el("button", t("publish"), "btn");
     publish.type = "submit";
     form.appendChild(publish);
   }
@@ -239,7 +245,7 @@
     var row = { kind: section, title: value("title"), event_date: value("event_date"), body: "" };
     if (section !== "awards") {
       row.body = value("body");
-      if (!row.body) return message("Enter the weekly announcement or recommendation.");
+      if (!row.body) return message(t("enterBody"));
     }
     if (section === "stock") {
       row.meeting_id = value("meeting_id") || null;
@@ -254,7 +260,7 @@
       row.award_type = value("award_type");
       row.body = value("award_note");
       image = form.elements.poster.files[0];
-      if (!image || !(image.type in formats) || image.size > 5242880) return message("Choose a JPG, PNG or WebP image up to 5 MB.");
+      if (!image || !(image.type in formats) || image.size > 5242880) return message(t("chooseImage"));
     }
     saving = true;
     var publish = form.querySelector("[type='submit']");
@@ -263,7 +269,7 @@
     try {
       if (image) {
         var user = await sb.auth.getUser();
-        if (user.error || !user.data.user) throw new Error("Access expired.");
+        if (user.error || !user.data.user) throw new Error(t("accessExpired"));
         row.poster_path = user.data.user.id + "/" + crypto.randomUUID() + "." + formats[image.type];
         var upload = await bucket.upload(row.poster_path, image, { contentType: image.type, upsert: false });
         if (upload.error) throw upload.error;
@@ -275,12 +281,12 @@
       if (current === generation) {
         $("meeting-editor").open = false;
         await load();
-        message("Published.");
+        message(t("published"));
       }
     } catch (error) {
       if (uploaded && !published && error.code) await bucket.remove([row.poster_path]);
       if (current === generation) message(error.code === "23505"
-        ? "This award already has a poster for that month." : "Could not confirm publication. Refresh the list before trying again.");
+        ? t("awardExists") : t("publishFail"));
     } finally {
       saving = false;
       publish.disabled = false;
@@ -303,7 +309,7 @@
       return;
     }
     TPG.checkin.clear();
-    message("Loading…");
+    message(t("loading"));
     var query = sb.from("meeting_hub_entries").select("*").eq("kind", section).order("event_date", { ascending: false }).order("created_at", { ascending: false });
     var extra = section === "stock" && staff()
       ? sb.from("meeting_hub_entries").select("id,title,event_date").eq("kind", "minutes").order("event_date", { ascending: false })
@@ -312,7 +318,7 @@
         : Promise.resolve({ data: [] });
     var responses = await Promise.all([query.limit(500), Promise.resolve(extra)]);
     if (current !== generation) return;
-    if (responses.some(function (r) { return r.error; })) return message("Meeting Hub is unavailable. Please contact an administrator.");
+    if (responses.some(function (r) { return r.error; })) return message(t("meetingUnavailable"));
     rows = responses[0].data || [];
     if (section === "stock") minutes = responses[1].data || [];
     if (section === "minutes") {
@@ -349,6 +355,14 @@
     }
     load();
   };
+  document.addEventListener("tpg-langchange", function () {
+    refreshLabs();
+    if ($("app") && !$("app").hidden && $("pane-meeting") && !$("pane-meeting").hidden) {
+      makeFilters();
+      makeForm();
+      if (section !== "checkin") render();
+    }
+  });
   TPG.clearMeetingHub = function () {
     ++generation;
     ++listingSearch;

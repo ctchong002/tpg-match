@@ -1,6 +1,15 @@
 // Per-agent "看原文 View original" on industry/residential cards (TA-11).
 // Texts are fetched on demand via parent.TPG.getAgentTexts; panels start collapsed and can be hidden again.
 (function (root) {
+  function tr(key, vars) {
+    var I;
+    try { I = root.TPG_I18N || (root.parent && root.parent !== root && root.parent.TPG_I18N); } catch (e) {}
+    return I ? I.tx(key, vars) : key;
+  }
+  function viewOrigLabel(open) {
+    var arrow = open ? "▴" : "▾";
+    return (open ? tr("hideOriginal") : tr("viewOriginal")) + ' <span class="arrow">' + arrow + "</span>";
+  }
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -15,7 +24,7 @@
   function dateLine(t) {
     var a = fmtDate(t.first), b = fmtDate(t.last);
     var d = a === b ? a : a + "–" + b;
-    var n = t.n > 1 ? " · " + t.n + " 次" : "";
+    var n = t.n > 1 ? tr("timesN", { n: t.n }) : "";
     return esc((t.groups || []).join(", ")) + " · " + esc(d) + n;
   }
   function phoneKey(p) {
@@ -43,13 +52,13 @@
   }
   function panelHtml(a) {
     if (!a || !a.texts || !a.texts.length) {
-      return '<div class="orig-meta">暂无原文 No original post stored.</div>';
+      return '<div class="orig-meta">' + esc(tr("noOrigStored")) + "</div>";
     }
     var h = "";
     a.texts.forEach(function (t, i) {
-      h += '<div class="orig-meta">' + (a.texts.length > 1 ? ("原文 " + (i + 1) + " / " + a.texts.length + " · ") : "") + dateLine(t) + "</div>";
+      h += '<div class="orig-meta">' + (a.texts.length > 1 ? (esc(tr("origNofM", { i: i + 1, n: a.texts.length })) + " · ") : "") + dateLine(t) + "</div>";
       h += "<pre>" + esc(t.text) + "</pre>";
-      h += '<button type="button" class="copy-orig copy-agent-orig">复制全文 Copy</button>';
+      h += '<button type="button" class="copy-orig copy-agent-orig">' + esc(tr("copyFull")) + "</button>";
     });
     return h;
   }
@@ -59,17 +68,17 @@
     return '<button type="button" class="view-orig" aria-expanded="false" aria-controls="' + esc(id) +
       '" data-pid="' + esc(String(pid)) + '" data-phone="' + esc(phone || "") +
       '" data-name="' + esc(name || "") + '" data-open="' + esc(id) +
-      '">看原文 View original <span class="arrow">▾</span></button>' +
+      '">' + viewOrigLabel(false) + "</button>" +
       '<div class="orig-panel" id="' + esc(id) + '" hidden></div>';
   }
   function hideBtn() {
-    return '<button type="button" class="hide-all-orig" hidden>全部收起 Hide all</button>';
+    return '<button type="button" class="hide-all-orig" hidden>' + esc(tr("hideAll")) + "</button>";
   }
   function hideAll(card) {
     if (!card) return;
     card.querySelectorAll(".view-orig[aria-expanded='true']").forEach(function (b) {
       b.setAttribute("aria-expanded", "false");
-      b.innerHTML = '看原文 View original <span class="arrow">▾</span>';
+      b.innerHTML = viewOrigLabel(false);
       var pan = document.getElementById(b.getAttribute("data-open"));
       if (pan) pan.hidden = true;
     });
@@ -103,10 +112,10 @@
         while (pre && pre.tagName !== "PRE") pre = pre.previousElementSibling;
         var text = pre ? pre.textContent : "";
         function done() {
-          c.textContent = "已复制 ✓";
+          c.textContent = tr("copied");
           c.classList.add("ok");
           clearTimeout(c._ct);
-          c._ct = setTimeout(function () { c.textContent = "复制全文 Copy"; c.classList.remove("ok"); }, 2000);
+          c._ct = setTimeout(function () { c.textContent = tr("copyFull"); c.classList.remove("ok"); }, 2000);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done).catch(done);
@@ -122,23 +131,23 @@
       if (open) {
         b.setAttribute("aria-expanded", "false");
         if (pan) pan.hidden = true;
-        b.innerHTML = '看原文 View original <span class="arrow">▾</span>';
+        b.innerHTML = viewOrigLabel(false);
         syncToggle(b.closest(".card"));
         return;
       }
       function show(html) {
         if (pan) { if (html != null) pan.innerHTML = html; pan.hidden = false; }
         b.setAttribute("aria-expanded", "true");
-        b.innerHTML = '收起 Hide <span class="arrow">▴</span>';
+        b.innerHTML = viewOrigLabel(true);
         syncToggle(b.closest(".card"));
       }
       if (pan && pan.getAttribute("data-loaded") === "1") { show(null); return; }
-      b.innerHTML = "载入中… Loading";
+      b.innerHTML = tr("loading");
       var P = tpg();
       var pid = b.getAttribute("data-pid");
       if (!P || !P.getAgentTexts || !pid) {
         if (pan) pan.setAttribute("data-loaded", "1");
-        show('<div class="orig-meta">暂无原文 No original post stored.</div>');
+        show('<div class="orig-meta">' + esc(tr("noOrigStored")) + "</div>");
         return;
       }
       P.getAgentTexts(pid).then(function (agents) {
@@ -146,7 +155,7 @@
         if (pan) pan.setAttribute("data-loaded", "1");
         show(panelHtml(a));
       }).catch(function (err) {
-        show('<div class="orig-meta">无法载入原文 Failed to load' + (err && err.message ? ": " + esc(err.message) : "") + "</div>");
+        show('<div class="orig-meta">' + esc(err && err.message ? tr("loadOrigFailMsg", { m: err.message }) : tr("loadOrigFail")) + "</div>");
       });
     });
   }

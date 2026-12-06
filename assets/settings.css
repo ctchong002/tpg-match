@@ -1,6 +1,5 @@
 /* TPG Settings sheet (TA-20 variant B, Champagne Glass) + font-size classes. Built 2026-12-06 from mockups/settings/{settings,lux}.css.
    Loaded by the shell and both listing iframes (font-lg / font-xl apply everywhere). */
-/* TA-20 Settings mockup only — not for live site */
 html.font-lg{font-size:17px}
 html.font-xl{font-size:19px}
 html.font-lg body,html.font-xl body{font-size:inherit}

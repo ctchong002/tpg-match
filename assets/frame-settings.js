@@ -1,6 +1,6 @@
-/* TPG Settings inside the listing iframes (2026-12-06, from the TA-20 mockup).
-   Industry/Commercial/Land: translate fixed chrome only (area names, titles, agent names, original posts stay).
-   Residential: font size + default sort only.
+/* TPG Settings inside the listing iframes (2026-12-06).
+   Industry, Commercial, Land and Residential: translate fixed chrome only
+   (area names, titles, agent names, original posts stay as written).
    The shell posts {type:"tpg-settings", lang, font, sort}; same-origin messages only. */
 (function () {
   var lang = "en", font = "std", sortPref = "new", hooked = false, everZh = false, sortDone = false, gotMsg = false, appliedSort = "";
@@ -30,6 +30,25 @@
     Land: "tabLand",
     "Unspecified": "typUns",
     Other: "typOth",
+    Landed: "typLanded",
+    Highrise: "typHighrise",
+    "Low Medium Cost": "typLmc",
+    Bungalow: "typBungalow",
+    Apartment: "typApt",
+    Townhouse: "typTownhouse",
+    Condo: "typCondo",
+    "Serviced Apt": "typServiced",
+    Flat: "typFlat",
+    Penthouse: "typPenthouse",
+    "Duplex/Loft": "typDuplex",
+    "Residential Land": "typResLand",
+    Room: "typRoom",
+    Residential: "typRes",
+    "Fully Furnished": "fullyFur",
+    "Partly Furnished": "partlyFur",
+    Bare: "bare",
+    "Non-Bumi": "nonBumi",
+    Bumi: "bumi",
     "独立厂房": "typDetachedF",
     "半独立厂房": "typSemiF",
     "组屋厂房": "typClusterF",
@@ -145,6 +164,12 @@
       if (TN_KEY[p]) return t(TN_KEY[p]);
       if (TEN_KEY[p]) return t(TEN_KEY[p]);
       if (IND_KEY[p]) return t(IND_KEY[p]);
+      var m;
+      if ((m = p.match(/^(\d+)-storey$/))) return t("nStorey", { n: m[1] });
+      if ((m = p.match(/^Level\s+(.+)$/))) return t("nLevel", { n: m[1] });
+      if ((m = p.match(/^(.+) floor$/))) return t("nFloor", { n: m[1] });
+      if ((m = p.match(/^(\d+) bath$/))) return t("nBath", { n: m[1] });
+      if (p === "Studio") return t("studio");
       return p;
     }).join(" · ");
   }
@@ -188,11 +213,15 @@
       if (lang === "zh") {
         html = html.replace(/sf BU|sf 建筑面积|平方尺建筑面积/g, "sf 建筑面积")
           .replace(/sf Land Area|sf 土地面积|平方尺土地面积/g, "sf 土地面积")
-          .replace(/Floor Load|楼面荷载/g, "楼面荷载");
+          .replace(/Floor Load|楼面荷载/g, "楼面荷载")
+          .replace(/\bbath\b|卫/g, "卫")
+          .replace(/\bbed\b|房(?!间)/g, "房");
       } else {
         html = html.replace(/sf 建筑面积|平方尺建筑面积/g, "sf BU")
           .replace(/sf 土地面积|平方尺土地面积/g, "sf Land Area")
-          .replace(/楼面荷载/g, "Floor Load");
+          .replace(/楼面荷载/g, "Floor Load")
+          .replace(/\b卫\b/g, "bath")
+          .replace(/\b房\b/g, "bed");
       }
       el.innerHTML = html;
     });
@@ -231,7 +260,36 @@
         : t("viewOriginal")) + ' <span class="arrow">' + arrow + "</span>";
     });
     document.querySelectorAll(".hide-all-orig").forEach(function (el) {
-      el.textContent = lang === "zh" ? "全部收起" : "Hide all";
+      el.textContent = t("hideAll");
+    });
+    document.querySelectorAll("details.oth > summary, details.listing-other-agents > summary").forEach(function (el) {
+      var m = el.textContent.match(/Also posted by \((\d+)\)|其他经纪人也发过（(\d+)）/);
+      if (m) { el.textContent = t("alsoPostedBy", { n: m[1] || m[2] }); return; }
+      if (/Other agents|其他经纪人/.test(el.textContent)) el.textContent = t("otherAgents");
+    });
+    document.querySelectorAll(".card .small, .ag .small").forEach(function (el) {
+      var html = el.innerHTML;
+      html = lang === "zh"
+        ? html.replace(/\(no phone\)|（没有电话）/g, "（没有电话）")
+              .replace(/Tenanted|有租客/g, "有租客")
+              .replace(/\(indicative rent on a sale listing\)|（售盘参考租金）/g, "（售盘参考租金）")
+              .replace(/Posted (\d+) times|已发布 (\d+) 次/g, function (_, a, b) { return "已发布 " + (a || b) + " 次"; })
+              .replace(/Rent RM|租 RM/g, "租 RM")
+              .replace(/\bLatest\b|最近(?!重发)/g, "最近")
+        : html.replace(/（没有电话）/g, "(no phone)")
+              .replace(/有租客/g, "Tenanted")
+              .replace(/（售盘参考租金）/g, "(indicative rent on a sale listing)")
+              .replace(/已发布 (\d+) 次|Posted (\d+) times/g, function (_, a, b) { return "Posted " + (a || b) + " times"; })
+              .replace(/租 RM/g, "Rent RM")
+              .replace(/最近(?!重发)/g, "Latest");
+      // only write if this node does not look like an area line starting with a pin of only names
+      if (html !== el.innerHTML) el.innerHTML = html;
+    });
+    document.querySelectorAll(".price-row .amt").forEach(function (el) {
+      if (/Price n\/a|价格未提供/.test(el.textContent)) el.textContent = t("priceNa");
+    });
+    document.querySelectorAll(".empty").forEach(function (el) {
+      if (/No matching listings|没有符合的盘/.test(el.textContent)) el.textContent = t("noMatching");
     });
   }
 
@@ -254,11 +312,108 @@
     try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
   }
 
+  function setSh(sec, label) {
+    var sh = sec.querySelector(".sh");
+    if (!sh) return;
+    var sv = sh.querySelector(".sv"), ar = sh.querySelector(".ar");
+    sh.textContent = "";
+    sh.appendChild(document.createTextNode(label));
+    if (sv) sh.appendChild(sv);
+    if (ar) sh.appendChild(ar);
+  }
+  function transResStatic() {
+    if (!IS_RES) return;
+    var h1 = document.querySelector("header h1");
+    if (h1) h1.textContent = t("resFinder");
+    document.querySelectorAll("#cat button").forEach(function (b) {
+      var v = b.getAttribute("data-v");
+      var small = b.querySelector("small");
+      var ic = b.querySelector(".ic");
+      var count = small ? small.textContent : "";
+      var label = (v === "" || b.classList.contains("all")) ? t("typAllTypes")
+        : v === "ld" ? t("typLanded")
+        : v === "hr" ? t("typHighrise")
+        : null;
+      if (!label) return;
+      b.textContent = "";
+      if (ic) b.appendChild(ic);
+      b.appendChild(document.createTextNode(label + " "));
+      if (small) { small.textContent = transSaleRentCount(count); b.appendChild(small); }
+    });
+    document.querySelectorAll("#chips-ld button[data-v], #chips-hr button[data-v]").forEach(function (b) {
+      var map = { lmc: "typLmc", terrace: "typTerrace", cluster: "typCluster", semi: "typSemi", bung: "typBungalow", apt: "typApt", townhouse: "typTownhouse" };
+      var key = map[b.getAttribute("data-v")];
+      if (key) b.textContent = t(key);
+    });
+    var hs = document.querySelectorAll("#filt-body > h2");
+    if (hs[0]) hs[0].textContent = t("propertyType");
+    if (hs[1]) {
+      hs[1].textContent = "";
+      hs[1].appendChild(document.createTextNode(t("priceRm") + " "));
+      var sm = document.createElement("small"); sm.textContent = t("rentMonthly"); hs[1].appendChild(sm);
+    }
+    if (hs[2]) hs[2].textContent = t("moreFilters");
+    var shMap = { ar: "area", bu: "builtupSf", ld: "landAreaLbl", beds: "bedrooms", ten: "tenure", kw: "keywords", furn: "furnishing", bumi: "bumiNonBumi", gr: "sourceGroup" };
+    document.querySelectorAll(".sec[data-k]").forEach(function (sec) {
+      var key = shMap[sec.getAttribute("data-k")];
+      if (key) setSh(sec, key === "landAreaLbl" ? t("landAreaLbl") + " (sf)" : key === "builtupSf" ? t("builtupSf") : t(key));
+    });
+    document.querySelectorAll("#beds button[data-v]").forEach(function (b) {
+      if (b.getAttribute("data-v") === "0") b.textContent = t("studioPlus");
+    });
+    document.querySelectorAll("#ten option, #furn option, #bumi option").forEach(function (opt) {
+      var v = opt.value;
+      if (v === "") opt.textContent = t("any");
+      else if (v === "FH") opt.textContent = t("freehold");
+      else if (v === "LH") opt.textContent = t("leasehold");
+      else if (v === "F") opt.textContent = t("fullyFur");
+      else if (v === "P") opt.textContent = t("partlyFur");
+      else if (v === "B") opt.textContent = t("bare");
+      else if (v === "N") opt.textContent = t("nonBumi");
+    });
+    var kw = document.getElementById("kw");
+    if (kw) kw.setAttribute("placeholder", t("keywordsPh"));
+    var hint = document.querySelector("[data-k='kw'] .hint");
+    if (hint) hint.textContent = t("keywordsHint");
+    document.querySelectorAll("#minP, #maxP, #bumin, #bumax, #landmin, #landmax").forEach(function (el) {
+      var key = /max|Max/.test(el.id) || el.getAttribute("aria-label") === "Max" || el.id.indexOf("max") >= 0 || el.id.slice(-3) === "max" ? "max" : "min";
+      if (/max$/i.test(el.id)) key = "max"; else key = "min";
+      el.setAttribute("placeholder", t(key));
+      el.setAttribute("aria-label", t(key));
+    });
+    var reset = document.getElementById("reset");
+    if (reset) reset.textContent = t("reset");
+    var sortEl = document.getElementById("sort");
+    if (sortEl) {
+      [].forEach.call(sortEl.options, function (opt) {
+        if (opt.value === "n") opt.textContent = t("newest");
+        else if (opt.value === "p") opt.textContent = t("sortPa");
+        else if (opt.value === "pd") opt.textContent = t("sortPd");
+        else if (opt.value === "psf") opt.textContent = t("sortPsf");
+        else if (opt.value === "bu") opt.textContent = t("sortBu");
+        else if (opt.value === "ld") opt.textContent = t("sortLand");
+      });
+    }
+    document.querySelectorAll(".sec .sv").forEach(function (sv) {
+      var x = sv.textContent;
+      var map = { Any: "any", Freehold: "freehold", Leasehold: "leasehold", Fully: "fullyShort", Partly: "partlyShort", Bare: "bare", "Non-Bumi": "nonBumi", Bumi: "bumi",
+        "不限": "any", "永久地权": "freehold", "租地权": "leasehold", "全装": "fullyShort", "部分": "partlyShort", "空房": "bare", "非土著": "nonBumi", "土著": "bumi" };
+      if (map[x]) sv.textContent = t(map[x]);
+    });
+  }
+  function transSaleRentCount(txt) {
+    var m = String(txt || "").match(/Sale\s+([\d,]+)\s*·\s*Rent\s+([\d,]+)|卖\s+([\d,]+)\s*·\s*租\s+([\d,]+)/);
+    if (m) return t("saleRentCount", { s: m[1] || m[3], r: m[2] || m[4] });
+    return txt;
+  }
   function apply() {
     applyFont();
+    document.documentElement.classList.toggle("lang-zh", lang === "zh");
+    document.documentElement.classList.toggle("lang-en", lang === "en");
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     applySortOnce();
-    if (IS_RES || (lang !== "zh" && !everZh)) return; // English stays the page's own text until 中文 was chosen once
     transStatic();
+    transResStatic();
     transCoverAndCount();
     transCards();
   }

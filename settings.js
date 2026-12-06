@@ -46,6 +46,18 @@
     c.toggle("lang-zh", L === "zh"); c.toggle("lang-en", L === "en");
     I.applyAttrs(document, L);
     updateAlertHint(); updatePreview();
+    fillLoginCodeLead();
+    try { document.dispatchEvent(new CustomEvent("tpg-langchange", { detail: { lang: L } })); } catch (e) {}
+  }
+  function fillLoginCodeLead() {
+    var p = $("login-code-lead"); if (!p) return;
+    var email = ($("sent-to") && $("sent-to").textContent) || "";
+    var parts = String(t("loginCodeSent")).split("{email}");
+    p.textContent = "";
+    p.appendChild(document.createTextNode(parts[0] || ""));
+    var b = document.createElement("b"); b.id = "sent-to"; b.textContent = email;
+    p.appendChild(b);
+    if (parts.length > 1) p.appendChild(document.createTextNode(parts.slice(1).join("{email}")));
   }
   function applyAll() { applyFont(); applyLang(); postFrames(); if (window.TPGWa) TPGWa.signature = P.wa_signature || ""; }
 

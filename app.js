@@ -2,11 +2,22 @@
   var TPG = window.TPG, sb = TPG.sb, $ = function (i) { return document.getElementById(i); };
   function show(id) { ["boot", "login", "blocked", "app"].forEach(function (x) { $(x).hidden = x !== id; }); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function msg(id, t, ok) { var e = $(id); e.textContent = t || ""; e.className = "msg" + (ok ? " ok" : ""); }
+  function t(key, vars) { return window.TPG_I18N ? TPG_I18N.tx(key, vars) : key; }
+  function roleLab(r) { return t({ owner: "roleOwner", admin: "roleAdmin", editor: "roleEditor", agent: "roleAgent" }[r] || "") || r; }
+  function typLab(v) {
+    var map = { highrise: "typHighrise", landed: "typLanded", industry: "typIndustry", commercial: "typCommercial", land: "typLand", "business takeover": "bizTakeover", terrace: "typTerrace", "semi-d": "typSemi", cluster: "typCluster", bungalow: "typBungalow", apartment: "typApt", townhouse: "typTownhouse", condo: "typCondo", factory: "typFactory", warehouse: "typWarehouse", shoplot: "typShoplot" };
+    return t(map[String(v || "").toLowerCase()] || "") || v;
+  }
+  function displayTitle(title) {
+    var m = String(title || "").match(/^(\d+) 个新盘符合你的需求 · \1 new matching listings?$/);
+    if (m) return t(Number(m[1]) === 1 ? "notifTitleMatch" : "notifTitleMatchPl", { n: m[1] });
+    return title;
+  }
+  function msg(id, text, ok) { var e = $(id); e.textContent = text || ""; e.className = "msg" + (ok ? " ok" : ""); }
   function errText(e) {
     var m = (e && (e.message || e.msg)) || String(e);
-    if (/Database error saving new user|not authori[sz]ed|42501/i.test(m)) return "This email is not authorised. Please contact an admin.";
-    if (/rate limit|too many|security purposes/i.test(m)) return "Too many requests. Please wait and try again. (" + m + ")";
+    if (/Database error saving new user|not authori[sz]ed|42501/i.test(m)) return t("emailNotAuthorised");
+    if (/rate limit|too many|security purposes/i.test(m)) return t("tooManyRequests", { m: m });
     return m;
   }
 
@@ -17,14 +28,14 @@
     sessionStorage.setItem("tpg-checkin", pendingCheckin);
   }
   $("f-email").addEventListener("submit", function (ev) {
-    ev.preventDefault(); email = $("email").value.trim().toLowerCase(); msg("login-msg", "Sending…", true);
+    ev.preventDefault(); email = $("email").value.trim().toLowerCase(); msg("login-msg", t("sending"), true);
     sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
       if (r.error) return msg("login-msg", errText(r.error));
       $("sent-to").textContent = email; $("f-email").hidden = true; $("f-code").hidden = false; msg("login-msg", ""); $("code").focus();
     });
   });
   $("f-code").addEventListener("submit", function (ev) {
-    ev.preventDefault(); msg("login-msg", "Verifying…", true);
+    ev.preventDefault(); msg("login-msg", t("verifying"), true);
     sb.auth.verifyOtp({ email: email, token: $("code").value.trim(), type: "email" }).then(function (r) {
       if (r.error) return msg("login-msg", errText(r.error));
       msg("login-msg", ""); enter();
@@ -52,7 +63,7 @@
       if (started) return; started = true;
       myRole = a.role;
       $("a-role").disabled = myRole !== "owner";
-      $("who").textContent = (a.full_name || a.email) + " · " + a.role;
+      $("who").textContent = (a.full_name || a.email) + " · " + roleLab(a.role);
       $("tab-agents").hidden = !(a.role === "owner" || a.role === "admin");
       $("tab-announce").hidden = false;
       var canAnn = a.role === "owner" || a.role === "admin" || a.role === "editor";
@@ -61,7 +72,7 @@
       if ($("ann-compose")) $("ann-compose").hidden = !canAnn;
       if ($("ann-read")) $("ann-read").hidden = canAnn;
       if (a.role === "owner" && !$("a-role").querySelector("option[value='editor']")) {
-        var opt = document.createElement("option"); opt.value = "editor"; opt.textContent = "Editor"; $("a-role").appendChild(opt);
+        var opt = document.createElement("option"); opt.value = "editor"; opt.setAttribute("data-i18n", "roleEditor"); opt.textContent = t("roleEditor"); $("a-role").appendChild(opt);
       }
       show("app");
       fillNavCounts();
@@ -152,7 +163,7 @@
     var own = $("a-role").querySelector("option[value='owner']"); if (own) own.remove();
     $("a-role").disabled = myRole !== "owner";
     if (myRole !== "owner") $("a-role").value = "agent";
-    $("a-save").textContent = "Add";
+    $("a-save").textContent = t("add");
     $("a-cancel").hidden = true;
     $("a-email-hint").hidden = true;
     msg("agent-msg", "");
@@ -161,14 +172,14 @@
     var f = $("a-filter").value.trim().toLowerCase();
     $("agents").innerHTML = agents.filter(function (a) { return !f || (a.email + " " + (a.full_name || "")).toLowerCase().indexOf(f) >= 0; }).map(function (a) {
       var on = a.status === "active";
-      var acts = "<button class='btn sm grey' data-edit='" + esc(a.email) + "'>Edit</button>";
+      var acts = "<button class='btn sm grey' data-edit='" + esc(a.email) + "'>" + esc(t("edit")) + "</button>";
       if (a.role !== "owner" && (myRole === "owner" || a.role === "agent")) {
-        acts += "<button class='btn sm " + (on ? "grey" : "") + "' data-toggle='" + esc(a.email) + "' data-to='" + (on ? "inactive" : "active") + "'>" + (on ? "Set Inactive" : "Restore Active") + "</button>";
+        acts += "<button class='btn sm " + (on ? "grey" : "") + "' data-toggle='" + esc(a.email) + "' data-to='" + (on ? "inactive" : "active") + "'>" + esc(on ? t("setInactive") : t("restoreActive")) + "</button>";
       }
-      return "<div class='item'><div class='t'>" + esc(a.full_name || "-") + " <span class='tag'>" + a.role + "</span><span class='tag " + (on ? "" : "off") + "'>" + (on ? "active" : "inactive") + "</span></div>" +
+      return "<div class='item'><div class='t'>" + esc(a.full_name || "-") + " <span class='tag'>" + esc(roleLab(a.role)) + "</span><span class='tag " + (on ? "" : "off") + "'>" + esc(on ? t("statusActive") : t("statusInactive")) + "</span></div>" +
         "<div class='muted'>" + esc(a.email) + (a.phone ? " · " + esc(a.phone) : "") + "</div>" +
         "<div class='acts' style='margin-top:6px'>" + acts + "</div></div>";
-    }).join("") || "<p class='muted'>No agents yet.</p>";
+    }).join("") || "<p class='muted'>" + esc(t("noAgents")) + "</p>";
   }
   function loadAgents() {
     sb.from("allowlist").select("email,full_name,phone,note,role,status,created_at").order("created_at").then(function (r) {
@@ -190,16 +201,14 @@
       $("a-note").value = a.note || "";
       var own = $("a-role").querySelector("option[value='owner']");
       if (a.role === "owner") {
-        if (!own) { own = document.createElement("option"); own.value = "owner"; own.textContent = "Owner"; $("a-role").appendChild(own); }
+        if (!own) { own = document.createElement("option"); own.value = "owner"; own.setAttribute("data-i18n", "roleOwner"); own.textContent = t("roleOwner"); $("a-role").appendChild(own); }
       } else if (own) own.remove();
       $("a-role").value = a.role;
       $("a-role").disabled = myRole !== "owner" || a.role === "owner";
-      $("a-save").textContent = "Save";
+      $("a-save").textContent = t("save");
       $("a-cancel").hidden = false;
       $("a-email-hint").hidden = false;
-      $("a-email-hint").textContent = $("a-email").readOnly
-        ? "Only the owner can change an admin or editor email."
-        : "This email is used for login and match alerts. After you save, the agent signs in with the new address. No confirmation email is sent.";
+      $("a-email-hint").textContent = $("a-email").readOnly ? t("emailHintOwnerOnly") : t("emailHint");
       msg("agent-msg", "");
       $("f-agent").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -217,7 +226,7 @@
       var key = editingAgent.email;
       var save = Promise.resolve();
       if (newEmail && newEmail !== editingAgent.email) {
-        if ($("a-email").readOnly) return msg("agent-msg", "Only the owner can change an admin or editor email.");
+        if ($("a-email").readOnly) return msg("agent-msg", t("emailHintOwnerOnly"));
         save = sb.rpc("admin_set_agent_email", { p_old: editingAgent.email, p_new: newEmail }).then(function (r) {
           if (r.error) throw r.error;
           key = newEmail;
@@ -227,7 +236,7 @@
         return sb.from("allowlist").update(patch).eq("email", key);
       }).then(function (r) {
         if (r.error) return msg("agent-msg", errText(r.error));
-        msg("agent-msg", "Updated ✓ " + key, true);
+        msg("agent-msg", t("updatedKey", { key: key }), true);
         resetAgentForm();
         loadAgents();
       }).catch(function (e) { msg("agent-msg", errText(e)); });
@@ -235,31 +244,30 @@
     }
     var row = { email: $("a-email").value.trim().toLowerCase(), full_name: name, phone: phone, note: note, role: myRole === "owner" ? $("a-role").value : "agent" };
     sb.from("allowlist").insert(row).then(function (r) {
-      if (r.error) return msg("agent-msg", /duplicate/i.test(r.error.message) ? "This email is already on the list." : errText(r.error));
-      msg("agent-msg", "Added ✓ " + row.email, true); resetAgentForm(); loadAgents();
+      if (r.error) return msg("agent-msg", /duplicate/i.test(r.error.message) ? t("alreadyOnList") : errText(r.error));
+      msg("agent-msg", t("addedOk", { email: row.email }), true); resetAgentForm(); loadAgents();
     });
   });
 
 
   // ---------- header inbox (match alerts + company announcements) ----------
   var inboxOpen = false, inboxTimer = null, inboxItems = [];
-  var KIND_LAB = { match_digest: "Match", broadcast: "Notice", expiry_reminder: "Reminder", system: "System" };
+  function kindLab(k) { return t({ match_digest: "kindMatch", broadcast: "kindNotice", expiry_reminder: "kindReminder", system: "kindSystem" }[k] || "") || k || ""; }
   function setBadge(n) {
     var b = $("inbox-badge");
     if (!b) return;
     if (n > 0) { b.hidden = false; b.textContent = n > 99 ? "99+" : String(n); }
     else { b.hidden = true; b.textContent = ""; }
-    $("inbox-btn").setAttribute("aria-label", n > 0 ? ("Inbox, " + n + " unread") : "Inbox");
+    $("inbox-btn").setAttribute("aria-label", n > 0 ? t("inboxAriaUnread", { n: n }) : t("inbox"));
   }
   function whenTxt(iso) {
-    try { return new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Kuala_Lumpur", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }); }
+    try { var loc = (window.TPGSettings && TPGSettings.lang && TPGSettings.lang() === "zh") ? "zh-CN" : "en-GB"; return new Date(iso).toLocaleString(loc, { timeZone: "Asia/Kuala_Lumpur", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }); }
     catch (e) { return iso; }
   }
   // ---------- inbox: one block per requirement (public.my_notification_groups) ----------
   // Markup is class-only (no inline styles): .req-groups > .req-group > .req-head/.req-name/.req-previews/.req-open.
   // Every bilingual label is <span class="bi"><span class="zh">..</span><span class="en">..</span></span> so a later 中/EN switch can hide one.
   var groupsByNotif = {};
-  function bi(zh, en) { return "<span class='bi'><span class='zh'>" + esc(zh) + "</span><span class='en'>" + esc(en) + "</span></span>"; }
   function tc(s){return String(s==null?"":s).replace(/(^|[\s\-\/(\[,&+])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
   function letterOf(seq) { seq = Number(seq) || 0; return seq >= 0 && seq < 26 ? String.fromCharCode(65 + seq) : String(seq + 1); }
   function moneyShort(v) {
@@ -271,14 +279,14 @@
   }
   function reqAutoName(g) {
     var areas = (g.areas || []).slice(0, 3).join(", ") + ((g.areas || []).length > 3 ? " +" + (g.areas.length - 3) : "");
-    return [(g.kind || "") + " " + (g.property_types || []).join(" / "), areas].map(function (s) { return s.trim(); }).filter(Boolean).join(" · ");
+    return [(g.kind || "") + " " + (g.property_types || []).map(typLab).join(" / "), areas].map(function (s) { return s.trim(); }).filter(Boolean).join(" · ");
   }
   function previewHtml(l, kind, inSub) {
-    var price = kind === "WTR" ? (l.price_rent ? "Rent " + moneyShort(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + moneyShort(l.price_sale) : "");
-    if (!price) price = l.price_sale ? "Sale " + moneyShort(l.price_sale) : (l.price_rent ? "Rent " + moneyShort(l.price_rent) + "/mo" : "");
-    var what = inSub ? [l.built_up ? "BU " + Number(l.built_up).toLocaleString("en-US") + " sf" : (l.land ? "Land " + Number(l.land).toLocaleString("en-US") + " sf" : (l.bedrooms != null ? (l.bedrooms === 0 ? "Studio" : l.bedrooms + " bed") : "")), tc(l.location || "")].filter(Boolean).join(" · ") || l.src_id || ""
+    var price = kind === "WTR" ? (l.price_rent ? t("rentLbl") + " " + moneyShort(l.price_rent) + "/mo" : "") : (l.price_sale ? t("saleLbl") + " " + moneyShort(l.price_sale) : "");
+    if (!price) price = l.price_sale ? t("saleLbl") + " " + moneyShort(l.price_sale) : (l.price_rent ? t("rentLbl") + " " + moneyShort(l.price_rent) + "/mo" : "");
+    var what = inSub ? [l.built_up ? t("buLbl") + " " + Number(l.built_up).toLocaleString("en-US") + " sf" : (l.land ? t("landAreaLbl") + " " + Number(l.land).toLocaleString("en-US") + " sf" : (l.bedrooms != null ? (l.bedrooms === 0 ? t("studio") : t("bedN", { n: l.bedrooms })) : "")), tc(l.location || "")].filter(Boolean).join(" · ") || l.src_id || ""
       : [l.type, tc(l.area)].filter(Boolean).join(" · ");
-    return "<li><span class='pv-what'>" + esc(what) + "</span>" + (price ? " <span class='pv-price'>" + esc(price) + "</span>" : "") + (l.deleted ? " <span class='tag off'>Removed</span>" : "") + "</li>";
+    return "<li><span class='pv-what'>" + esc(what) + "</span>" + (price ? " <span class='pv-price'>" + esc(price) + "</span>" : "") + (l.deleted ? " <span class='tag off'>" + esc(t("removed")) + "</span>" : "") + "</li>";
   }
   // Inside each requirement: one row per "type · area" (public.my_notification_groups -> groups[].subgroups, tpg_021)
   // with its count, up to 2 previews and its own button (#matches?n=..&r=<req>&g=<type>|<area>).
@@ -286,29 +294,29 @@
   var SUB_MAX = 4;
   function subRowHtml(nid, g, sg) {
     var key = (sg.type || "") + "|" + (sg.area || ""), c = Number(sg.count) || 0;
-    return "<div class='req-sub'><div class='req-sub-head'><span class='req-sub-name'>" + esc([tc(sg.type), tc(sg.area)].filter(Boolean).join(" · ") || "Other") + "</span>" +
-      "<span class='req-count'>" + bi(c + " 个", c + " new") + "</span></div>" +
+    return "<div class='req-sub'><div class='req-sub-head'><span class='req-sub-name'>" + esc([tc(typLab(sg.type)), tc(sg.area)].filter(Boolean).join(" · ") || t("other")) + "</span>" +
+      "<span class='req-count'>" + esc(t("nNew", { n: c })) + "</span></div>" +
       "<ul class='req-previews'>" + (sg.previews || []).slice(0, 2).map(function (l) { return previewHtml(l, g.kind, true); }).join("") + "</ul>" +
-      "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "' data-g='" + esc(key) + "'>" + bi("查看这 " + c + " 个", "View these " + c) + " ›</button></div>";
+      "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "' data-g='" + esc(key) + "'>" + esc(t("viewTheseN", { n: c })) + " ›</button></div>";
   }
   function groupsHtml(nid, groups) {
     var total = groups.reduce(function (s, g) { return s + (Number(g.count) || 0); }, 0), multi = groups.length > 1;
     return "<div class='req-groups'>" + groups.map(function (g) {
       var L = letterOf(g.seq), title = String(g.title || "").trim(), auto = reqAutoName(g), subs = g.subgroups || [];
       var head = multi
-        ? "<div class='req-head'><span class='req-lab'>" + bi("需求 " + L, "Req " + L) + "</span><span class='req-count'>" + bi(g.count + " 个新盘", g.count + " new") + "</span></div>"
-        : "<div class='req-head'><span class='req-lab'>" + bi("你的需求", "Your requirement") + "</span><span class='req-count'>" + bi(g.count + " 个新盘", g.count + " new") + "</span></div>";
+        ? "<div class='req-head'><span class='req-lab'>" + esc(t("reqLetter", { L: L })) + "</span><span class='req-count'>" + esc(t("nNewListings", { n: g.count })) + "</span></div>"
+        : "<div class='req-head'><span class='req-lab'>" + esc(t("yourReq")) + "</span><span class='req-count'>" + esc(t("nNewListings", { n: g.count })) + "</span></div>";
       var name = title ? "<div class='req-title'>" + esc(title) + "</div><div class='req-name req-auto'>" + esc(auto) + "</div>" : "<div class='req-name'>" + esc(auto) + "</div>";
       if (!subs.length) // older server without tpg_021: one button per requirement
         return "<div class='req-group' data-req-group='" + esc(g.requirement_id) + "'>" + head + name +
           "<ul class='req-previews'>" + (g.previews || []).map(function (l) { return previewHtml(l, g.kind); }).join("") + "</ul>" +
-          "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "'>" + bi("查看这组", "View these") + " ›</button></div>";
+          "<button type='button' class='btn req-open' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "'>" + esc(t("viewThese")) + " ›</button></div>";
       var more = subs.length > SUB_MAX ? "<button type='button' class='link req-more' data-notif='" + esc(nid) + "' data-req='" + esc(g.requirement_id) + "'>" +
-        bi("这个需求的全部 " + g.count + " 个（另有 " + (subs.length - SUB_MAX) + " 组）", "All " + g.count + " for this requirement (" + (subs.length - SUB_MAX) + " more groups)") + " ›</button>" : "";
+        esc(t("allForReq", { n: g.count, more: subs.length - SUB_MAX })) + " ›</button>" : "";
       return "<div class='req-group' data-req-group='" + esc(g.requirement_id) + "'>" + head + name +
         "<div class='req-subs'>" + subs.slice(0, SUB_MAX).map(function (sg) { return subRowHtml(nid, g, sg); }).join("") + "</div>" + more + "</div>";
     }).join("") + "</div>" +
-      (multi ? "<button type='button' class='link req-all' data-notif='" + esc(nid) + "'>" + bi("查看全部 " + total + " 个", "View all " + total) + " ›" + "</button>" : "");
+      (multi ? "<button type='button' class='link req-all' data-notif='" + esc(nid) + "'>" + esc(t("viewAllN", { n: total })) + " ›" + "</button>" : "");
   }
   function loadGroups(items) {
     var ids = (items || []).filter(function (n) { return n.kind === "match_digest" && /^n:\d+$/.test(n.id || ""); })
@@ -329,13 +337,13 @@
 
   function renderInbox() {
     var el = $("inbox");
-    if (!inboxItems.length) { el.innerHTML = "<p class='empty-note'>No notifications yet.</p>"; return; }
+    if (!inboxItems.length) { el.innerHTML = "<p class='empty-note'>" + esc(t("inboxEmpty")) + "</p>"; return; }
     el.innerHTML = inboxItems.map(function (n) {
-      var kind = KIND_LAB[n.kind] || n.kind || "";
+      var kind = kindLab(n.kind);
       return "<div class='item" + (n.read_at ? "" : " unread") + "'><div class='t'>" +
         (kind ? "<span class='tag kind'>" + esc(kind) + "</span>" : "") +
-        esc(n.title || "") + "</div>" +
-        noticeBody(n, "View listings &amp; agents ›") +
+        esc(displayTitle(n.title || "")) + "</div>" +
+        noticeBody(n, esc(t("viewListingsAgents"))) +
         "<small class='muted'>" + esc(whenTxt(n.created_at)) + "</small></div>";
     }).join("");
     [].forEach.call(el.querySelectorAll(".item"), function (item) {
@@ -348,7 +356,7 @@
       btn.type = "button";
       btn.className = "link inbox-more";
       btn.setAttribute("data-expand", "");
-      btn.textContent = "Show more";
+      btn.textContent = t("showMore");
       body.insertAdjacentElement("afterend", btn);
     });
   }
@@ -411,7 +419,7 @@
     if (!(e.target === btn || e.target === body || body.contains(e.target))) return;
     var open = body.classList.contains("is-clamp");
     body.classList.toggle("is-clamp", !open);
-    btn.textContent = open ? "Show less" : "Show more";
+    btn.textContent = open ? t("showLess") : t("showMore");
   });
   $("inbox-btn").addEventListener("click", function (e) { e.stopPropagation(); if (inboxOpen) closeInbox(); else openInbox(); });
   $("inbox-close").addEventListener("click", closeInbox);
@@ -428,7 +436,7 @@
   // ---------- login unread popup (match alerts + announcements) ----------
   var loginPopupOpen = false, popupUser = "", popupShownIds = [];
   var POPUP_KEY = "tpg-login-popup-shown";
-  var KIND_LAB_BI = { match_digest: "配对 Match", broadcast: "公告 Notice", expiry_reminder: "提醒 Reminder", system: "系统 System" };
+  /* kind labels come from kindLab() */
   function unreadSetKey(user, ids) { return (user || "") + "::" + ids.slice().sort().join(","); }
   function alreadyShownPopup(user, ids) {
     try { return sessionStorage.getItem(POPUP_KEY) === unreadSetKey(user, ids); }
@@ -461,13 +469,13 @@
   function renderLoginPopup(items) {
     var el = $("login-popup-list");
     var n = items.length;
-    $("login-popup-count").textContent = n + " 条未读 · " + n + " unread";
+    $("login-popup-count").textContent = t("inboxUnreadN", { n: n });
     el.innerHTML = items.map(function (item) {
-      var kind = KIND_LAB_BI[item.kind] || item.kind || "";
+      var kind = kindLab(item.kind);
       return "<div class='item unread' data-inbox-id='" + esc(item.id || "") + "'><div class='t'>" +
         (kind ? "<span class='tag kind'>" + esc(kind) + "</span>" : "") +
-        esc(item.title || "") + "</div>" +
-        noticeBody(item, "查看盘源与联系人 View listings &amp; agents ›") +
+        esc(displayTitle(item.title || "")) + "</div>" +
+        noticeBody(item, esc(t("viewListingsAgents"))) +
         "<small class='muted'>" + esc(whenTxt(item.created_at)) + "</small></div>";
     }).join("");
     [].forEach.call(el.querySelectorAll(".item"), function (item) {
@@ -480,7 +488,7 @@
       btn.type = "button";
       btn.className = "link inbox-more";
       btn.setAttribute("data-expand", "");
-      btn.textContent = "显示更多 Show more";
+      btn.textContent = t("showMore");
       body.insertAdjacentElement("afterend", btn);
     });
   }
@@ -541,7 +549,24 @@
     if (!(e.target === btn || e.target === body || body.contains(e.target))) return;
     var open = body.classList.contains("is-clamp");
     body.classList.toggle("is-clamp", !open);
-    btn.textContent = open ? "收起 Show less" : "显示更多 Show more";
+    btn.textContent = open ? t("showLess") : t("showMore");
+  });
+
+  var popupShownItems = [];
+  var _openLoginPopup = openLoginPopup;
+  openLoginPopup = function (items) { popupShownItems = items || []; _openLoginPopup(items); };
+  document.addEventListener("tpg-langchange", function () {
+    var who = $("who"), acc = TPG.access;
+    if (who && acc) who.textContent = (acc.full_name || acc.email) + " · " + roleLab(acc.role);
+    if ($("a-save")) $("a-save").textContent = editingAgent ? t("save") : t("add");
+    if (agents && agents.length) renderAgents();
+    if (inboxItems && inboxItems.length && $("inbox") && $("inbox-panel") && !$("inbox-panel").hidden) renderInbox();
+    if (loginPopupOpen && popupShownItems.length) renderLoginPopup(popupShownItems);
+    if ($("inbox-btn")) {
+      var raw = $("inbox-badge") && !$("inbox-badge").hidden ? $("inbox-badge").textContent : "0";
+      var n = raw === "99+" ? 99 : parseInt(raw, 10);
+      setBadge(isFinite(n) ? n : 0);
+    }
   });
 
   // ---------- boot ----------
