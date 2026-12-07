@@ -1,22 +1,22 @@
 /* TPG Settings (variant B, Champagne Glass) — 2026-12-06.
    Saved on the agent's own profiles row (columns from sql/022_settings.sql):
      locale (null = follow the browser; zh | en), alerts_on, alerts_freq (daily | weekly = Monday),
-     whatsapp_app (via wa-app.js #wa-pref), wa_signature, sort (new | pa | pd), font (std | lg | xl).
+     whatsapp_app (via wa-app.js #wa-pref), wa_signature, sort (new | pa | pd), font (std | lg | xl), appearance (dark | light).
    Language changes fixed UI text only: listing wording, area names, agent names and original posts are never translated.
    A copy is kept in localStorage so the page opens in the right language/size before the profile loads. */
 (function () {
   var I = window.TPG_I18N;
   if (!I) return;
   var LS = "tpg-settings:";
-  var P = { locale: null, alerts_on: true, alerts_freq: "daily", wa_signature: "", sort: "new", font: "std" };
-  var sb = null, email = "";
+  var P = { locale: null, alerts_on: true, alerts_freq: "daily", wa_signature: "", sort: "new", font: "std", appearance: "dark" };
+  var sb = null, email = "", appearanceRevision = 0, appearanceWrite = Promise.resolve();
   function $(id) { return document.getElementById(id); }
   function browserLang() { return (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en"; }
   function lang() { return P.locale === "zh" || P.locale === "en" ? P.locale : browserLang(); }
   function t(key) { return I.t(lang(), key); }
   function cacheKey() { return LS + (email || "local"); }
   function readCache(key) { try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v && typeof v === "object" ? v : null; } catch (e) { return null; } }
-  function writeCache() { try { localStorage.setItem(cacheKey(), JSON.stringify(P)); localStorage.setItem(LS + "last", JSON.stringify({ locale: P.locale, font: P.font })); } catch (e) {} }
+  function writeCache() { try { localStorage.setItem(cacheKey(), JSON.stringify(P)); localStorage.setItem(LS + "last", JSON.stringify({ locale: P.locale, font: P.font, appearance: P.appearance })); } catch (e) {} }
   function clean(v) {
     var o = {};
     o.locale = v.locale === "zh" || v.locale === "en" ? v.locale : null;
@@ -25,15 +25,33 @@
     o.wa_signature = typeof v.wa_signature === "string" ? v.wa_signature.slice(0, 300) : "";
     o.sort = v.sort === "pa" || v.sort === "pd" ? v.sort : "new";
     o.font = v.font === "lg" || v.font === "xl" ? v.font : "std";
+    o.appearance = v.appearance === "light" ? "light" : "dark";
     return o;
   }
 
   // ---------- apply ----------
+  function applyAppearance(doc) {
+    var light = P.appearance === "light";
+    if (light && !doc.getElementById("tpg-appearance-css")) {
+      var link = doc.createElement("link");
+      link.id = "tpg-appearance-css";
+      link.rel = "stylesheet";
+      link.href = new URL("appearance.css?v=20261207", window.location.href).href;
+      doc.head.appendChild(link);
+    }
+    doc.documentElement.classList.toggle("theme-light", light);
+    var meta = doc.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = light ? "#ffffff" : "#0C0A08";
+  }
   function postFrames() {
     var msg = { type: "tpg-settings", lang: lang(), font: P.font, sort: P.sort };
     ["fr-industry", "fr-residential"].forEach(function (id) {
       var fr = $(id);
-      try { if (fr && fr.contentWindow) fr.contentWindow.postMessage(msg, location.origin); } catch (e) {}
+      try {
+        if (!fr || !fr.contentDocument || !fr.getAttribute("src")) return;
+        applyAppearance(fr.contentDocument);
+        fr.contentWindow.postMessage(msg, location.origin);
+      } catch (e) {}
     });
   }
   function applyFont() {
@@ -45,6 +63,13 @@
     document.documentElement.lang = L === "zh" ? "zh-CN" : "en";
     c.toggle("lang-zh", L === "zh"); c.toggle("lang-en", L === "en");
     I.applyAttrs(document, L);
+    var appearance = $("sec-appearance");
+    if (appearance) {
+      var labels = L === "zh" ? ["外观", "深色模式", "浅色模式"] : ["Appearance", "Dark mode", "Light mode"];
+      $("appearance-title").textContent = labels[0];
+      $("appearance-dark").textContent = labels[1];
+      $("appearance-light").textContent = labels[2];
+    }
     updateAlertHint(); updatePreview();
     fillLoginCodeLead();
     try { document.dispatchEvent(new CustomEvent("tpg-langchange", { detail: { lang: L } })); } catch (e) {}
@@ -59,7 +84,7 @@
     p.appendChild(b);
     if (parts.length > 1) p.appendChild(document.createTextNode(parts.slice(1).join("{email}")));
   }
-  function applyAll() { applyFont(); applyLang(); postFrames(); if (window.TPGWa) TPGWa.signature = P.wa_signature || ""; }
+  function applyAll() { applyAppearance(document); applyFont(); applyLang(); postFrames(); if (window.TPGWa) TPGWa.signature = P.wa_signature || ""; }
 
   // ---------- sheet ----------
   function tagChrome() {
@@ -89,6 +114,10 @@
       '<section class="set-sec" id="sec-lang"><h3 data-i18n="secLang">Language</h3>' +
         '<div class="seg" id="set-lang" role="group"><button type="button" data-v="zh">中文</button><button type="button" data-v="en">English</button></div>' +
         '<p class="hint" data-i18n="langHint"></p></section>' +
+      '<section class="set-sec" id="sec-appearance"><h3 id="appearance-title">Appearance</h3>' +
+        '<div class="seg" id="set-appearance" role="group" aria-labelledby="appearance-title">' +
+        '<button type="button" id="appearance-dark" data-v="dark">Dark mode</button>' +
+        '<button type="button" id="appearance-light" data-v="light">Light mode</button></div></section>' +
       '<section class="set-sec" id="sec-alerts"><h3 data-i18n="secAlerts">Match alerts</h3>' +
         '<div class="set-row"><span class="lbl" data-i18n="alertsOn">Receive email alerts</span>' +
           '<button type="button" class="lux-switch" id="set-alerts-switch" role="switch" aria-checked="true" data-i18n-aria="alertsOn"><span class="knob"></span></button></div>' +
@@ -146,6 +175,10 @@
   }
   function fill() {
     setSeg("set-lang", lang()); setSeg("set-alerts-freq", P.alerts_freq); setSeg("set-sort", P.sort); setSeg("set-font", P.font);
+    setSeg("set-appearance", P.appearance);
+    if ($("set-appearance")) $("set-appearance").querySelectorAll("button").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.v === P.appearance));
+    });
     var s = signParts(); if ($("set-sign-name")) { $("set-sign-name").value = s.name; $("set-sign-ren").value = s.ren; $("set-sign-extra").value = s.extra; }
     var pref = $("wa-pref"); setSeg("set-wa-app", pref ? pref.value : "");
     updateAlertHint(); updatePreview();
@@ -161,11 +194,19 @@
     P = clean(P); writeCache(); applyAll(); fill();
     if (!sb || !email) { toast(); return Promise.resolve(); }
     var body = {}; for (var k2 in patch) body[k2] = P[k2];
-    try {
+    var client = sb, profileEmail = email;
+    function persist() {
       window.__tpgLastSave = body;
-      return sb.from("profiles").update(body).eq("email", email).then(function (r) {
+      return client.from("profiles").update(body).eq("email", profileEmail).then(function (r) {
         if (r && r.error) toast("saveFailed"); else toast();
       }, function () { toast("saveFailed"); });
+    }
+    try {
+      if (patch.appearance) {
+        appearanceWrite = appearanceWrite.then(persist).catch(function () { toast("saveFailed"); });
+        return appearanceWrite;
+      }
+      return persist();
     } catch (e) { toast("saveFailed"); return Promise.resolve(); }
   }
   function bind() {
@@ -173,6 +214,9 @@
     onSeg("set-lang", function (v) { save({ locale: v }); });
     onSeg("set-alerts-freq", function (v) { save({ alerts_freq: v }); });
     onSeg("set-sort", function (v) { save({ sort: v }); });
+    onSeg("set-appearance", function (v) {
+      if (v !== P.appearance) { appearanceRevision++; save({ appearance: v }); }
+    });
     onSeg("set-font", function (v) { save({ font: v }); });
     onSeg("set-wa-app", function (v) { if (window.TPGWa) TPGWa.setPref(v); else if ($("wa-pref")) $("wa-pref").value = v; setSeg("set-wa-app", v); toast(); });
     $("set-alerts-switch").addEventListener("click", function () { save({ alerts_on: !P.alerts_on }); });
@@ -191,11 +235,15 @@
   // Called by app.js after login (my_access): load this agent's row, cache it, apply.
   function bindProfile(client, userEmail) {
     sb = client; email = String(userEmail || "").toLowerCase();
-    var cached = readCache(cacheKey()); if (cached) { P = clean(cached); applyAll(); fill(); }
+    var cached = readCache(cacheKey()); P = clean(cached || {}); applyAll(); fill();
     if (!sb || !email) return;
+    var profileEmail = email, initialAppearanceRevision = appearanceRevision;
     try {
-      sb.from("profiles").select("locale,alerts_on,alerts_freq,wa_signature,sort,font").eq("email", email).maybeSingle().then(function (r) {
-        if (r && r.data) { P = clean(r.data); writeCache(); applyAll(); fill(); }
+      sb.from("profiles").select("locale,alerts_on,alerts_freq,wa_signature,sort,font,appearance").eq("email", email).maybeSingle().then(function (r) {
+        if (r && r.data && email === profileEmail) {
+          if (appearanceRevision !== initialAppearanceRevision) r.data.appearance = P.appearance;
+          P = clean(r.data); writeCache(); applyAll(); fill();
+        }
       }, function () {});
     } catch (e) {}
   }
@@ -206,9 +254,9 @@
     postFrames();
   });
   function start() {
-    var last = !email && readCache(LS + "last"); if (last) { P.locale = clean(last).locale; P.font = clean(last).font; }
+    var last = !email && readCache(LS + "last"); if (last) { P.locale = clean(last).locale; P.font = clean(last).font; P.appearance = clean(last).appearance; }
     tagChrome(); sheet(); applyAll(); fill();
-    ["fr-industry", "fr-residential"].forEach(function (id) { var fr = $(id); if (fr) fr.addEventListener("load", function () { setTimeout(postFrames, 150); }); });
+    ["fr-industry", "fr-residential"].forEach(function (id) { var fr = $(id); if (fr) fr.addEventListener("load", function () { postFrames(); }); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

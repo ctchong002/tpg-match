@@ -1,0 +1,96 @@
+/* Light palette for the portal and its same-origin Finder frames. */
+html.tpg-glass.theme-light {
+  color-scheme: light;
+  --g-bg: #fff;
+  --g-bg-mid: #f8f5ef;
+  --g-wash: #fff;
+  --g-surface: #fff;
+  --g-surface-2: #fff;
+  --g-champagne: #755018;
+  --g-champagne-hi: #684411;
+  --g-gold: #93662b;
+  --g-gold-2: #755018;
+  --g-ink: #262018;
+  --g-muted: #625648;
+  --g-muted-2: #6b5e4e;
+  --g-line: #d5c5ad;
+  --g-line-soft: #e5dccf;
+  --g-grad-text: linear-gradient(#74501d, #624113);
+  --g-shadow-card: 0 8px 24px #44300e12;
+  --g-shadow-inset: none;
+  --card: #fff;
+  --input: #faf7f2;
+  --rent: #216347;
+  --ok: #216347;
+  --danger: #9f332c;
+  --c: #fff;
+  --l: var(--g-line);
+  --m: var(--g-muted);
+  --t: var(--g-ink);
+  --b: var(--g-champagne);
+  --y: var(--g-champagne);
+  --b2: #f5ecdf;
+  --g: var(--rent);
+  --p: var(--g-champagne);
+  --champ: var(--g-champagne);
+  --champ-hi: var(--g-champagne-hi);
+  --grad-gold: var(--g-grad-text);
+  --glass: #fff;
+  --hi: none;
+  --glow: 0 3px 13px #93662b20;
+}
+html.tpg-glass.theme-light,
+html.tpg-glass.theme-light body { background: var(--g-bg); }
+html.tpg-glass.theme-light.in-portal,
+html.tpg-glass.theme-light.in-portal body { background: transparent; }
+html.tpg-glass.theme-light :is(.topbar, .fp-top) { background: #fffcf7; box-shadow: var(--g-shadow-card); }
+html.tpg-glass.theme-light :is(.who span, .card h3, .mcard .t, .specs b, .req-title, .req-name, .req-section-name, .req-sub-name) { color: var(--ink); }
+html.tpg-glass.theme-light :is(.card, .list .item, #new-req-box, .coming-card, .center-card, .area-sug, .match-focus,
+  #inbox-panel, #fav-panel, #wa-settings .wa-settings-card, #login-popup .login-popup-card,
+  .wa-chooser-card, #meeting-poster-dialog, #wa-toast, #fav-toast, #set-toast) {
+  background: var(--card);
+  border-color: var(--g-line);
+  box-shadow: var(--g-shadow-card);
+}
+html.tpg-glass.theme-light :is(.search, .ann-preview, .hint, .req-group, .orig-panel, details pre, .mcard pre,
+  .orig-panel pre, .set-preview, #set-preview-body, .set-sec, .seg, .btn.grey) {
+  background: var(--input);
+  color: var(--ink);
+  border-color: var(--g-line-soft);
+  box-shadow: none;
+}
+html.tpg-glass.theme-light :is(input, textarea, select, #wa-settings .set-fld input, #info select) {
+  background: var(--input);
+  color: var(--ink);
+  border-color: var(--g-line);
+  box-shadow: none;
+}
+html.tpg-glass.theme-light :is(input, textarea)::placeholder { color: var(--muted); }
+html.tpg-glass.theme-light .search.search input { background: transparent; border: 0; box-shadow: none; }
+html.tpg-glass.theme-light select option { background: #fff; color: var(--ink); }
+html.tpg-glass.theme-light :is(.seg button, #wa-settings .seg button):not(.on),
+html.tpg-glass.theme-light :is(.login-tag, .hint, .req-name.req-auto, .req-previews li, .req-all,
+  .match-focus .focus-all, .req-more, #wa-settings .set-lead, #wa-settings .hint, .set-row .lbl, .set-fld label) {
+  color: var(--muted);
+}
+html.tpg-glass.theme-light :is(summary, .view-orig, .hide-all-orig, .wa-copy-num, .price-row .per, .specs .ic, .sec.act .sh .sv,
+  .tabs button.on, .tile.on, .filt-toggle:not(.on), #more, .acts button:not(.pri), .wa-chooser-btn.alt,
+  .attendance-metrics dd, .coming-kicker, .coming-mark, .ann-preview h3, .req-lab, .req-count,
+  .req-previews .pv-price, .req-section .req-sub-name, .btn.req-open.req-open, #wa-settings h3,
+  #wa-settings .pv-lab, #set-toast, footer .f-brand b) {
+  color: var(--g-champagne);
+  text-shadow: none;
+}
+html.tpg-glass.theme-light .filt-toggle[aria-expanded="true"] { color: var(--g-ink-on-gold); }
+html.tpg-glass.theme-light :is(.ag a, .wa, .wa-copy-num, .badge:not(.new):not(.rent)) {
+  color: var(--g-champagne);
+  border-color: var(--g-line);
+  background: #fcf7ef;
+}
+html.tpg-glass.theme-light .badge.rent { color: var(--rent); border-color: #9ec0ad; }
+html.tpg-glass.theme-light .tag.warn { color: #775213; }
+html.tpg-glass.theme-light :is(.mcard .p, .mcard .p.g-price, .fav-item .p, #wa-settings h2) { background-image: var(--grad-gold); }
+html.tpg-glass.theme-light .copy-orig.ok { color: #fff; }
+html.tpg-glass.theme-light :is(.tabs, .sec, .specs, .req-sub, .listing-sources, .listing-other-agents .ag-row) {
+  border-color: var(--g-line-soft);
+}
