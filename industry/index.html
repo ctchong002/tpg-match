@@ -323,7 +323,7 @@ function stickyChips(){
   if(s.q)bits.push(s.q);
   el.innerHTML=bits.map(function(x){return '<span class="chip on">'+esc(x)+"</span>"}).join("");
 }
-function run(){var s=state();if(typeof setCover==="function")setCover();if(typeof syncParentHash==="function")syncParentHash();if(preset==="C"){var typ=$("types");if(typ)typ.hidden=s.sr==="t"||!typ.innerHTML;}secLab();stickyChips();
+function run(){if(window.TPGMatchListingId&&TPGMatchListingId(run))return;var s=state();if(typeof setCover==="function")setCover();if(typeof syncParentHash==="function")syncParentHash();if(preset==="C"){var typ=$("types");if(typ)typ.hidden=s.sr==="t"||!typ.innerHTML;}secLab();stickyChips();
   // several words: if some listing has them as one phrase ('desa cemerlang', 'setia business park 1'), match the phrase only
   var ph=s.q.toLowerCase().replace(/\s+/g," ");s.ph=(ph.indexOf(" ")>0&&L.some(function(x){return x.s.indexOf(ph)>=0}))?ph:"";
   res=L.filter(function(x){return match(x,s)});srt(s);shown=0;
@@ -368,7 +368,7 @@ load();typeChips(state().cat);run();
 <script src="../assets/i18n.js?v=price-tab-20261208"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
 <script src="../wa-app.js?v=fav-pwa-20261207"></script>
-<script src="../embed.js" data-cat="industry"></script>
+<script src="../embed.js?v=listing-id-20261208" data-cat="industry"></script>
 <script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>
