@@ -45,6 +45,15 @@
 <link rel="stylesheet" href="assets/glass-portal.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="assets/settings.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="assets/favorites.css?v=fav-pwa-20261207">
+<style>
+.meeting-trip-table { width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; }
+.meeting-trip-table th, .meeting-trip-table td { padding:8px 6px; border-bottom:1px solid var(--line); }
+.meeting-trip-table td:nth-child(n+3) { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.meeting-trip-grid { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:14px; }
+.meeting-trip-grid .meeting-entry { min-width:0; }
+.meeting-trip-grid .meeting-poster { width:100%; aspect-ratio:3/4; object-fit:contain; }
+@media (max-width:480px) { .meeting-trip-table { font-size:.82rem; } .meeting-trip-grid .meeting-entry { padding:8px; } }
+</style>
 </head>
 <body>
 <div id="boot" class="center">
@@ -267,10 +276,11 @@
     <div class="wrap">
       <h2 data-i18n="tabMeeting">Meeting Hub</h2>
       <div class="tabs-top" id="meeting-tabs" aria-label="Meeting Hub sections" data-i18n-aria="tabMeeting">
-        <button type="button" data-section="stock" class="on" data-i18n="meetSolid">Solid Good Deal</button>
+        <button type="button" data-section="checkin" class="on" data-i18n="meetCheckin">Check-in</button>
+        <button type="button" data-section="stock" data-i18n="meetSolid">Solid Good Deal</button>
         <button type="button" data-section="minutes" data-i18n="meetWeekly">Weekly announcement</button>
         <button type="button" data-section="awards" data-i18n="meetAwards">Monthly Top Sales</button>
-        <button type="button" data-section="checkin" data-i18n="meetCheckin">Check-in</button>
+        <button type="button" data-section="trips">Incentive Trips</button>
       </div>
       <p class="msg" id="meeting-message" role="status"></p>
       <div id="meeting-filters"></div>
@@ -342,7 +352,7 @@
 <script src="announcements.js?v=fav-pwa-20261207"></script>
 <script src="meeting-qr.js?v=fav-pwa-20261207"></script>
 <script src="checkin.js?v=fav-pwa-20261207"></script>
-<script src="meeting.js?v=fav-pwa-20261207"></script>
+<script src="meeting.js?v=incentive-trips-20261208"></script>
 <script src="wa-app.js?v=fav-pwa-20261207"></script>
 <script src="assets/i18n.js?v=listing-id-20261208"></script>
 <script src="settings.js?v=listing-id-always-20261208"></script>
