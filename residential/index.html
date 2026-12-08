@@ -111,7 +111,7 @@ var areaList=D.areas.map(function(a,i){return {i:i,a:a,n:AC[i]||0}}).filter(func
 areaList.forEach(function(x){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.v=String(x.i);b.textContent=x.a+" "+x.n;$("areas").appendChild(b)});
 D.groups.forEach(function(g,i){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.v=String(i);b.textContent=g;$("groups").appendChild(b)});
 function fmtN(n){return Math.round(n).toLocaleString("en-US")}
-function srN(pred){var s=0,r=0;L.forEach(function(x){if(!pred(x))return;if(x[1]==="S"||x[1]==="B")s++;if(x[1]==="R"||x[1]==="B")r++});return "Sale "+fmtN(s)+" · Rent "+fmtN(r)}
+function srN(pred){var s=0,r=0;L.forEach(function(x){if(!pred(x))return;if(x[1]==="S"||(x[1]==="B"&&x[14]))s++;if(x[1]==="R"||(x[1]==="B"&&x[15]))r++});return "Sale "+fmtN(s)+" · Rent "+fmtN(r)}
 $("n-all").textContent=fmtN(L.length)+" · "+srN(function(){return true});
 $("n-ld").textContent=fmtN(L.filter(function(x){return LD[x[2]]}).length)+" · "+srN(function(x){return LD[x[2]]});
 $("n-hr").textContent=fmtN(L.filter(function(x){return HR[x[2]]}).length)+" · "+srN(function(x){return HR[x[2]]});
@@ -222,6 +222,8 @@ function run(){
   summaries();
   res=L.filter(function(r){
     if(sr&&r[1]!==sr&&r[1]!=="B")return false;
+    if(r[1]==="B"&&sr==="S"&&!r[14])return false;   // CT 8/12: Rent & Sale only in Buy if it has a sale price
+    if(r[1]==="B"&&sr==="R"&&!r[15])return false;   // CT 8/12: Rent & Sale only in Rent if it has a rent price
     if(!typeOk(r))return false;
     if(ar.length&&(r[27]&&r[27].length? !ar.some(function(i){return r[27].indexOf(i)>=0}):ar.indexOf(+r[17])<0))return false;
     if(bd>=0&&(r[8]<0||r[8]<bd))return false;
@@ -391,11 +393,11 @@ $("reset").addEventListener("click",function(){
 load();showChips();run();
 })();
 </script>
-<script src="../assets/i18n.js?v=fav-pwa-20261207"></script>
+<script src="../assets/i18n.js?v=price-tab-20261208"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
 <script src="../wa-app.js?v=fav-pwa-20261207"></script>
 <script src="../embed.js" data-cat="residential"></script>
-<script src="../assets/frame-settings.js?v=fav-pwa-20261207"></script>
+<script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>
 </html>

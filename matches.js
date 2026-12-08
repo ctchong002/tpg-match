@@ -18,6 +18,8 @@
   function uiPrice(pr) {
     if (!pr) return pr;
     return String(pr)
+      .replace(/Sale price: see original|售价：见原文/g, t("saleSeeOrig"))
+      .replace(/Rent price: see original|租金：见原文/g, t("rentSeeOrig"))
       .replace(/Takeover Fee|顶手费/g, t("takeoverFee"))
       .replace(/Shop Rent|店租/g, t("shopRent"))
       .replace(/Rent & Sale|租售/g, t("rentSale"))
@@ -199,6 +201,7 @@
   function tc(s){return String(s==null?"":s).replace(/(^|[\s\-\/(\[,&+])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
   function cardHtml(m, open) {
     var l = m.listing || {}, ph = wa(l.agent_phone), pr = m.req_kind === "WTR" ? (l.price_rent ? "Rent " + money(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + money(l.price_sale) : "");
+    if (!pr && (l.deal === "both" || (m.req_kind === "WTR" ? l.price_sale : l.price_rent))) pr = m.req_kind === "WTR" ? "Rent price: see original" : "Sale price: see original";   // CT 8/12: never show the other side's price
     var whatsapp = ph ? "https://wa.me/" + ph + "?text=" + encodeURIComponent(whatsAppDraft(l, m.req_kind)) : "";
     var deal = dealLab(l.deal);
     return "<div class='item mcard'><div class='card-top'><div class='badges'>" +
