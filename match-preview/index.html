@@ -146,7 +146,8 @@ details[open]>summary::after{content:"－"}
 
   <div class="card note">
     <b>这是测试页。</b>这里的配对只是试算，<b>不会发送任何提醒，也不会改动你现有的需求</b>。资料来自目前的盘源（<span id="built"></span>），只显示盘的基本资料，不含 agent 联络方式。<br>
-    <b>Commercial 已包含 Business Takeover（出顶）</b>，不再单独列出。<br>
+    <b>Commercial 已包含 Business Takeover（出顶）</b>，也可以在 Commercial 里单独选 Takeover。<br>
+    住宅分类跟 Residential Search 一样：Townhouse 在 High-rise 里；Low Medium Cost 是 Search 标出来的盘。<br>
     试完请把<b>意见直接告诉 CT</b>：哪些选项好用、缺哪些选项、结果准不准、哪里看不懂。谢谢！
   </div>
 </div>
@@ -169,21 +170,30 @@ var $=function(i){return document.getElementById(i)};
 var CFG={
  ind:{lib:"ind",groups:["I"],
   fine:[
-   {key:"f",group:"I",title:"工厂类型 Factory type",opts:[["T","Terrace"],["C","Cluster"],["S","Semi-D"],["D","Detached"]],unk:"没写工厂类型"},
-   {key:"ic",group:"I",title:"工业级别 Industry class",opts:[["L","Light"],["M","Medium"],["H","Heavy"]],unk:"没写工业级别"}]},
- com:{lib:"ind",groups:["C","B"],fine:[]},
+   {key:"f",groups:["I"],title:"工厂类型 Factory type",opts:[["T","Terrace"],["C","Cluster"],["S","Semi-D"],["D","Detached"]],unk:"没写工厂类型"},
+   {key:"ic",groups:["I"],title:"工业级别 Industry class",opts:[["L","Light"],["M","Medium"],["H","Heavy"]],unk:"没写工业级别"}]},
+ com:{lib:"ind",groups:["C","B"],
+  fine:[
+   {key:"cf",groups:["C","B"],title:"商业类型 Commercial type",opts:[["S","Shop Lot"],["K","Takeover 出顶"],["O","Office"]],unk:"没写商业类型"}]},
  land:{lib:"ind",groups:["L"],fine:[]},
  res:{lib:"res",sub:[["L","Landed"],["H","High-rise"]],
   fine:[
-   {key:"f",group:"L",title:"房屋类型 Property type",opts:[["T","Terrace"],["C","Cluster"],["S","Semi-D"],["B","Bungalow"]],unk:"没写房屋类型"},
-   {key:"st",group:"L",title:"层数 Storey",opts:[["s","Single storey 单层"],["d","Double storey 双层"]],unk:"没写层数"}],
-  hint:"Landed ＝ Terrace / Cluster / Semi-D / Bungalow 等有地住宅；High-rise 只有一类，没有细分。"}
+   {key:"lL",groups:["L"],title:"Low Medium Cost",opts:[["1","Low Medium Cost"]],unk:"",flag:true},
+   {key:"f",groups:["L"],title:"Landed 类型 Property type",opts:[["T","Terrace"],["C","Cluster"],["S","Semi-D"],["B","Bungalow"]],unk:"没写房屋类型"},
+   {key:"st",groups:["L"],title:"层数 Storey",opts:[["s","Single storey 单层"],["d","Double storey 双层"]],unk:"没写层数"},
+   {key:"lH",groups:["H"],title:"Low Medium Cost",opts:[["1","Low Medium Cost"]],unk:"",flag:true},
+   {key:"hf",groups:["H"],title:"High-rise 类型 Property type",opts:[["A","Apartment"],["W","Townhouse"]],unk:"没写房屋类型"}],
+  hint:"跟 Residential Search 一样：Landed 有 Low Medium Cost / Terrace / Cluster / Semi-D / Bungalow；High-rise 有 Low Medium Cost / Apartment / Townhouse。"}
 };
+/* filter value of a listing: col 3 = subtype, col 4 = storey / industry class, col 12 = Low Medium Cost flag (residential) */
+var COL={f:3,cf:3,hf:3,st:4,ic:4,lL:12,lH:12};
+function fval(r,f){var v=r[COL[f.key]];if(f.flag)return v?"1":"0";return v||""}
+function fgroups(f){return f.groups||[f.group]}
 function lib(){return CFG[S.cat].lib}
 function selGroups(){return S.cat==="res"?S.resSub:CFG[S.cat].groups}
 function data(){return DATA[lib()]}
 var IDX={id:0,deal:1,g:2,f:3,x:4,ps:5,rn:6,bu:7,ld:8,a:9,t:10,day:11};
-var S={cat:"res",kind:"b",resSub:["L"],fine:{res:{f:[],st:[]},ind:{f:[],ic:[]}},areas:[]};
+var S={cat:"res",kind:"b",resSub:["L"],fine:{res:{f:[],st:[],hf:[],lL:[],lH:[]},ind:{f:[],ic:[],cf:[]}},areas:[]};
 var DATA={},LOADING={};
 var BASE=location.pathname.replace(/[^\/]*$/,"");
 function fmt(n){return Number(n).toLocaleString("en-US")}
@@ -194,7 +204,7 @@ function load(cat,cb){
   if(DATA[cat])return cb();
   if(LOADING[cat]){LOADING[cat].push(cb);return}
   LOADING[cat]=[cb];
-  fetch(BASE+cat+".json?v=20261208").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+  fetch(BASE+cat+".json?v=20261208c").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
     DATA[cat]=j;var q=LOADING[cat];LOADING[cat]=null;q.forEach(function(f){f()})
   }).catch(function(e){$("resBody").className="loading";$("resBody").textContent="资料载入失败，请刷新再试（"+e.message+"）"});
 }
@@ -211,22 +221,21 @@ function buildGroups(){
     if(sel.indexOf(g[0])>=0&&sel.length===1)return; toggle(sel,g[0]);render()}))});
   $("grpHint").textContent=c.hint;
 }
+function applies(f,sel){return fgroups(f).some(function(g){return sel.indexOf(g)>=0})}
 function buildFine(){
   var c=CFG[S.cat],box=$("newBody");box.innerHTML="";var sel=selGroups();
   var any=false;
   c.fine.forEach(function(f){
-    if(sel.indexOf(f.group)<0)return; any=true;
-    var l=document.createElement("div");l.className="lab";l.textContent=f.title;box.appendChild(l);
-    var ch=document.createElement("div");ch.className="chips";
+    if(!applies(f,sel))return; any=true;
+    if(!f.flag){var l=document.createElement("div");l.className="lab";l.textContent=f.title;box.appendChild(l)}
+    var ch=document.createElement("div");ch.className="chips";if(f.flag)ch.style.marginTop="2px";
     var cur=S.fine[lib()][f.key];
     f.opts.forEach(function(o){ch.appendChild(chip(o[1],cur.indexOf(o[0])>=0,function(){toggle(cur,o[0]);render()}))});
     box.appendChild(ch);
   });
   if(!any){box.innerHTML='<p class="hint" style="margin:0">'+
-    (S.cat==="res"?"High-rise 没有细分类型，这里不需要选。":S.cat==="com"?"Commercial 没有新增细分。<br>这里已包含 Business Takeover（出顶），只按下面的其他条件配对。":"Land（土地）没有新增细分。<br>只按下面的其他条件配对。")+'</p>'}
+    (S.cat==="res"?"":S.cat==="com"?"Commercial 没有新增细分。<br>这里已包含 Business Takeover（出顶），只按下面的其他条件配对。":"Land（土地）没有新增细分。<br>只按下面的其他条件配对。")+'</p>'}
   $("fineHint").classList.toggle("hide",!any);
-  if(S.cat==="res"&&sel.indexOf("L")>=0&&sel.indexOf("H")>=0){
-    var p=document.createElement("p");p.className="hint";p.textContent="同时选了 High-rise：High-rise 不受以上筛选影响，会全部算入。";box.appendChild(p)}
 }
 function buildAreas(){
   var d=data();if(!d)return;var q=($("areaQ").value||"").toLowerCase().trim();
@@ -265,8 +274,8 @@ function run(){
     out.oldN++;                                              // = what the current coarse rule would send
     var mis=false,unk=[];
     for(var k=0;k<active.length;k++){var f=active[k];
-      if(r[2]!==f.group)continue;                            // filter only applies to its own group
-      var v=r[f.key==="f"?3:4];
+      if(fgroups(f).indexOf(r[2])<0)continue;                // filter only applies to its own group
+      var v=fval(r,f);
       if(!v)unk.push(f);else if(fine[f.key].indexOf(v)<0)mis=true}
     if(mis){out.mis++;continue}
     if(unk.length){out.unkN++;unk.forEach(function(f){out.reasons[f.key]=(out.reasons[f.key]||0)+1});out.unkSamples.push(r);continue}
@@ -284,6 +293,7 @@ function li(r,d){
   var tags="";
   if(lib()==="res"&&r[2]==="L"){tags=r[4]?'<span class="tagx">'+STO[r[4]]+'</span>':'<span class="tagx">层数未注明</span>'}
   if(lib()==="ind"&&r[2]==="I"){tags=(r[4]?'<span class="tagx">'+CL[r[4]]+'</span>':'<span class="tagx">级别未注明</span>')}
+  if(lib()==="res"&&r[12])tags+='<span class="tagx">Low Medium Cost</span>';
   var sz=[];if(r[7])sz.push("Built-up "+fmt(r[7])+" sf");if(r[8])sz.push("Land "+fmt(r[8])+" sf");
   var dl=r[1]==="b"?" · Rent & Sale":"";
   return '<li><div class="li1"><span class="id">'+esc(r[0])+'</span><span class="price">'+ptxt+'</span></div>'+
@@ -293,7 +303,7 @@ var SHOW=8,SHOWU=5;
 function renderResult(o){
   var d=data(),c=CFG[S.cat],sel=selGroups();
   $("bOld").textContent=fmt(o.oldN);$("bNew").textContent=fmt(o.newN);$("bUnk").textContent=fmt(o.unkN);
-  var diff=o.oldN-o.newN,act=false;c.fine.forEach(function(f){if(S.fine[lib()][f.key].length&&sel.indexOf(f.group)>=0)act=true});
+  var diff=o.oldN-o.newN,act=false;c.fine.forEach(function(f){if(S.fine[lib()][f.key].length&&applies(f,sel))act=true});
   var h='<div class="big"><div class="stat"><div class="n">'+fmt(o.oldN)+'</div><div class="t">现在的规则会推给你</div></div>'+
         '<div class="stat hi"><div class="n">'+fmt(o.newN)+'</div><div class="t">新规则会推给你</div></div></div>';
   if(!act)h+='<p class="save">'+(c.fine.length&&(S.cat!=="res"||sel.indexOf("L")>=0)?"还没选新增筛选，所以两边一样。选几个试试看 👆":"这一类没有新增细分，所以两边一样。")+'</p>';
@@ -325,11 +335,15 @@ function coverage(){
       out+='<table><tr><th colspan="2">住宅（Landed '+fmt(r.landed)+' 个）</th></tr>'+
       '<tr><td>房屋类型已知</td><td class="n">'+r.fine_type_known_in_landed_pct+'%</td></tr>'+
       '<tr><td>层数已知</td><td class="n">'+r.storey_known_in_landed_pct+'%</td></tr>'+
-      '<tr><td>其中明确 Single / Double</td><td class="n">'+r.storey_single_or_double_in_landed_pct+'%</td></tr></table>'}
+      '<tr><td>其中明确 Single / Double</td><td class="n">'+r.storey_single_or_double_in_landed_pct+'%</td></tr>'+
+      '<tr><td>High-rise 类型已知（Apartment / Townhouse）</td><td class="n">'+r.fine_type_known_in_highrise_pct+'%</td></tr>'+
+      '<tr><td>标了 Low Medium Cost</td><td class="n">Landed '+fmt(r.lmc_landed)+' · High-rise '+fmt(r.lmc_highrise)+'</td></tr></table>'}
     else{var i=c.industrial;
       out+='<table style="margin-top:8px"><tr><th colspan="2">工业（Industry '+fmt(i.industry_group)+' 个）</th></tr>'+
       '<tr><td>工厂类型（Terrace/Cluster/Semi-D/Detached）已知</td><td class="n">'+i.fine_type_known_in_industry_group_pct+'%</td></tr>'+
-      '<tr><td>工业级别 Light/Medium/Heavy 已知</td><td class="n">'+i.industry_class_known_in_industry_group_pct+'%</td></tr></table>'}
+      '<tr><td>工业级别 Light/Medium/Heavy 已知</td><td class="n">'+i.industry_class_known_in_industry_group_pct+'%</td></tr></table>';
+      var m=c.commercial;if(m)out+='<table style="margin-top:8px"><tr><th colspan="2">Commercial（含 Takeover '+fmt(m.commercial_incl_takeover)+' 个）</th></tr>'+
+      '<tr><td>商业类型（Shop Lot / Takeover / Office）已知</td><td class="n">'+m.subtype_known_pct+'%</td></tr></table>'}
   });
   $("cov").innerHTML=out+'<p class="hint">没写明的盘，选了该筛选就不会出现，会算在『未注明』里。</p>';
 }
@@ -342,7 +356,7 @@ bindSeg("segKind",function(v){S.kind=v;$("pmin").value="";$("pmax").value="";SHO
 $("areaQ").addEventListener("input",buildAreas);
 $("areaClear").onclick=function(){S.areas=[];render()};
 $("reset").onclick=function(){
-  S.resSub=["L"];S.fine={res:{f:[],st:[]},ind:{f:[],ic:[]}};S.areas=[];SHOW=8;
+  S.resSub=["L"];S.fine={res:{f:[],st:[],hf:[],lL:[],lH:[]},ind:{f:[],ic:[],cf:[]}};S.areas=[];SHOW=8;
   ["pmin","pmax","bmin","bmax","lmin","lmax","areaQ"].forEach(function(i){$(i).value=""});render()};
 render();
 // coverage + build time once both files are available
