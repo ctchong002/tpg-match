@@ -41,6 +41,9 @@ h1{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:.06e
 .chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink);font:500 15px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip.on{background:linear-gradient(180deg,#F8E6C4,#E2B57E 55%,#C9A06A);border-color:#F3D5A5;color:var(--on-gold);font-weight:700}
 .chip.on::before{content:"✓";font-weight:800}
+.chips.tight{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chips.tight .chip{padding:5px 3px;font-size:13px;justify-content:center;text-align:center;line-height:1.2;border-radius:16px;white-space:normal}
+.chips.tight .chip.on::before{content:none}
 .chip small{font-size:12px;opacity:.75}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fld label{display:block;font-size:13px;color:var(--muted2);margin-bottom:4px}
@@ -104,7 +107,7 @@ details[open]>summary::after{content:"－"}
 
   <div class="card" id="grpCard">
     <div class="sec">住宅类型</div>
-    <div class="chips" id="grp"></div>
+    <div class="chips seg-radio" id="grp" role="radiogroup" aria-label="住宅类型"></div>
     <p class="hint" id="grpHint"></p>
   </div>
 
@@ -178,12 +181,14 @@ var CFG={
  land:{lib:"ind",groups:["L"],fine:[]},
  res:{lib:"res",sub:[["L","Landed"],["H","High-rise"]],
   fine:[
-   {key:"lL",groups:["L"],title:"Low Medium Cost",opts:[["1","Low Medium Cost"]],unk:"",flag:true},
    {key:"f",groups:["L"],title:"Landed 类型 Property type",opts:[["T","Terrace"],["C","Cluster"],["S","Semi-D"],["B","Bungalow"]],unk:"没写房屋类型"},
-   {key:"st",groups:["L"],title:"层数 Storey",opts:[["s","Single storey 单层"],["d","Double storey 双层"]],unk:"没写层数"},
-   {key:"lH",groups:["H"],title:"Low Medium Cost",opts:[["1","Low Medium Cost"]],unk:"",flag:true},
-   {key:"hf",groups:["H"],title:"High-rise 类型 Property type",opts:[["A","Apartment"],["W","Townhouse"]],unk:"没写房屋类型"}],
-  hint:"跟 Residential Search 一样：Landed 有 Low Medium Cost / Terrace / Cluster / Semi-D / Bungalow；High-rise 有 Low Medium Cost / Apartment / Townhouse。"}
+   {title:"层数 Storey",parts:[
+     {key:"st",groups:["L"],opts:[["s","Single<br>storey"],["d","Double<br>storey"]],unk:"没写层数",brk:true},
+     {key:"lL",groups:["L"],opts:[["1","Low Medium<br>Cost"]],unk:"",flag:true,brk:true}]},
+   {title:"High-rise 类型 Property type",parts:[
+     {key:"hf",groups:["H"],opts:[["A","Apartment"],["W","Townhouse"]],unk:"没写房屋类型"},
+     {key:"lH",groups:["H"],opts:[["1","Low Medium Cost"]],unk:"",flag:true}]}],
+  hint:"Landed 和 High-rise 是不同类别，只能二选一。跟 Residential Search 一样：Landed 有 Low Medium Cost / Terrace / Cluster / Semi-D / Bungalow；High-rise 有 Low Medium Cost / Apartment / Townhouse。"}
 };
 /* filter value of a listing: col 3 = subtype, col 4 = storey / industry class, col 12 = Low Medium Cost flag (residential) */
 var COL={f:3,cf:3,hf:3,st:4,ic:4,lL:12,lH:12};
@@ -204,13 +209,14 @@ function load(cat,cb){
   if(DATA[cat])return cb();
   if(LOADING[cat]){LOADING[cat].push(cb);return}
   LOADING[cat]=[cb];
-  fetch(BASE+cat+".json?v=20261208c").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+  fetch(BASE+cat+".json?v=20261209a").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
     DATA[cat]=j;var q=LOADING[cat];LOADING[cat]=null;q.forEach(function(f){f()})
   }).catch(function(e){$("resBody").className="loading";$("resBody").textContent="资料载入失败，请刷新再试（"+e.message+"）"});
 }
 
 /* ---------- UI build ---------- */
-function chip(label,on,fn,extra){var b=document.createElement("button");b.type="button";b.className="chip"+(on?" on":"");b.innerHTML=esc(label)+(extra||"");b.onclick=fn;return b}
+function chip(label,on,fn,extra,raw){var b=document.createElement("button");b.type="button";b.className="chip"+(on?" on":"");b.innerHTML=(raw?label.split("<br>").map(esc).join("<br>"):esc(label))+(extra||"");b.onclick=fn;return b}
+function clearFine(lb){var o=S.fine[lb];for(var k in o)o[k]=[]}
 function toggle(arr,v){var i=arr.indexOf(v);if(i<0)arr.push(v);else arr.splice(i,1)}
 function buildGroups(){
   var c=CFG[S.cat],card=$("grpCard");
@@ -218,19 +224,23 @@ function buildGroups(){
   card.classList.remove("hide");
   var box=$("grp");box.innerHTML="";var sel=S.resSub;
   c.sub.forEach(function(g){box.appendChild(chip(g[1],sel.indexOf(g[0])>=0,function(){
-    if(sel.indexOf(g[0])>=0&&sel.length===1)return; toggle(sel,g[0]);render()}))});
+    if(sel.indexOf(g[0])>=0)return;                  // single choice: Landed OR High-rise
+    S.resSub=[g[0]];clearFine("res");SHOW=8;render()}))});
   $("grpHint").textContent=c.hint;
 }
 function applies(f,sel){return fgroups(f).some(function(g){return sel.indexOf(g)>=0})}
+/* flat list of filters (rows with several parts are split) */
+function filtersOf(c){var out=[];c.fine.forEach(function(e){if(e.parts)e.parts.forEach(function(p){out.push(p)});else out.push(e)});return out}
 function buildFine(){
   var c=CFG[S.cat],box=$("newBody");box.innerHTML="";var sel=selGroups();
   var any=false;
-  c.fine.forEach(function(f){
-    if(!applies(f,sel))return; any=true;
-    if(!f.flag){var l=document.createElement("div");l.className="lab";l.textContent=f.title;box.appendChild(l)}
-    var ch=document.createElement("div");ch.className="chips";if(f.flag)ch.style.marginTop="2px";
-    var cur=S.fine[lib()][f.key];
-    f.opts.forEach(function(o){ch.appendChild(chip(o[1],cur.indexOf(o[0])>=0,function(){toggle(cur,o[0]);render()}))});
+  c.fine.forEach(function(e){
+    var parts=(e.parts||[e]).filter(function(f){return applies(f,sel)});
+    if(!parts.length)return; any=true;
+    var l=document.createElement("div");l.className="lab";l.textContent=e.title;box.appendChild(l);
+    var ch=document.createElement("div");ch.className="chips"+(e.parts&&e.parts.length>1?" tight":"");
+    parts.forEach(function(f){var cur=S.fine[lib()][f.key];
+      f.opts.forEach(function(o){ch.appendChild(chip(o[1],cur.indexOf(o[0])>=0,function(){toggle(cur,o[0]);render()},"",f.brk))})});
     box.appendChild(ch);
   });
   if(!any){box.innerHTML='<p class="hint" style="margin:0">'+
@@ -260,7 +270,7 @@ function run(){
   var wantDeal=S.kind==="b"?"s":"r";
   var out={oldN:0,newN:0,unkN:0,mis:0,reasons:{},samples:[],unkSamples:[]};
   // fine filter keys that are active for each group
-  var active=[];c.fine.forEach(function(f){if(fine[f.key].length)active.push(f)});
+  var active=[];filtersOf(c).forEach(function(f){if(fine[f.key].length)active.push(f)});
   var L=d.L;
   for(var i=0;i<L.length;i++){
     var r=L[i];
@@ -303,7 +313,7 @@ var SHOW=8,SHOWU=5;
 function renderResult(o){
   var d=data(),c=CFG[S.cat],sel=selGroups();
   $("bOld").textContent=fmt(o.oldN);$("bNew").textContent=fmt(o.newN);$("bUnk").textContent=fmt(o.unkN);
-  var diff=o.oldN-o.newN,act=false;c.fine.forEach(function(f){if(S.fine[lib()][f.key].length&&applies(f,sel))act=true});
+  var diff=o.oldN-o.newN,act=false;filtersOf(c).forEach(function(f){if(S.fine[lib()][f.key].length&&applies(f,sel))act=true});
   var h='<div class="big"><div class="stat"><div class="n">'+fmt(o.oldN)+'</div><div class="t">现在的规则会推给你</div></div>'+
         '<div class="stat hi"><div class="n">'+fmt(o.newN)+'</div><div class="t">新规则会推给你</div></div></div>';
   if(!act)h+='<p class="save">'+(c.fine.length&&(S.cat!=="res"||sel.indexOf("L")>=0)?"还没选新增筛选，所以两边一样。选几个试试看 👆":"这一类没有新增细分，所以两边一样。")+'</p>';
@@ -317,7 +327,7 @@ function renderResult(o){
   // unknown
   var uc=$("unkCard");uc.style.display=o.unkN>0?"":"none";$("unkN").textContent=fmt(o.unkN);
   if(o.unkN>0){
-    var why=c.fine.filter(function(f){return o.reasons[f.key]}).map(function(f){return f.unk+" "+fmt(o.reasons[f.key])+" 个"}).join("；");
+    var why=filtersOf(c).filter(function(f){return o.reasons[f.key]}).map(function(f){return f.unk+" "+fmt(o.reasons[f.key])+" 个"}).join("；");
     $("unkWhy").textContent="这些盘符合你的其他条件，但"+why+"。按『选了才算』的规则，它们这次不会推给你。若你觉得不该漏掉，请告诉 CT。";
     $("unkList").innerHTML=o.unkSamples.slice(0,SHOWU).map(function(r){return li(r,d)}).join("");
   }
@@ -350,12 +360,14 @@ function coverage(){
 
 /* ---------- events ---------- */
 function bindSeg(id,fn){var b=$(id).querySelectorAll("button");b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.remove("on")});x.classList.add("on");fn(x.dataset.v)}})}
-bindSeg("segCat",function(v){S.cat=v;S.areas=[];$("areaQ").value="";SHOW=8;render()});
+bindSeg("segCat",function(v){if(v===S.cat)return;S.cat=v;clearFine("res");clearFine("ind");S.areas=[];$("areaQ").value="";SHOW=8;render()});
 bindSeg("segKind",function(v){S.kind=v;$("pmin").value="";$("pmax").value="";SHOW=8;render()});
 ["pmin","pmax","bmin","bmax","lmin","lmax"].forEach(function(i){$(i).addEventListener("input",function(){SHOW=8;if(data())renderResult(run())})});
 $("areaQ").addEventListener("input",buildAreas);
 $("areaClear").onclick=function(){S.areas=[];render()};
+function syncSeg(id,v){[].forEach.call($(id).querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.v===v)})}
 $("reset").onclick=function(){
+  S.cat="res";S.kind="b";syncSeg("segCat","res");syncSeg("segKind","b");
   S.resSub=["L"];S.fine={res:{f:[],st:[],hf:[],lL:[],lH:[]},ind:{f:[],ic:[],cf:[]}};S.areas=[];SHOW=8;
   ["pmin","pmax","bmin","bmax","lmin","lmax","areaQ"].forEach(function(i){$(i).value=""});render()};
 render();
