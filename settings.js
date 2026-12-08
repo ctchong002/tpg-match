@@ -43,8 +43,16 @@
     var meta = doc.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = light ? "#ffffff" : "#0C0A08";
   }
+  var listingIdSearch = false;
+  function listingIdKey() { return LS + "listing-id:" + email; }
+  function syncListingIdSwitch() {
+    var button = $("set-listing-id");
+    if (!button) return;
+    button.classList.toggle("on", listingIdSearch);
+    button.setAttribute("aria-checked", String(listingIdSearch));
+  }
   function postFrames() {
-    var msg = { type: "tpg-settings", lang: lang(), font: P.font, sort: P.sort };
+    var msg = { type: "tpg-settings", lang: lang(), font: P.font, sort: P.sort, listingIdSearch: listingIdSearch };
     ["fr-industry", "fr-residential"].forEach(function (id) {
       var fr = $(id);
       try {
@@ -145,6 +153,10 @@
         '<details id="a2hs-ios"><summary data-i18n="a2hsIosTitle">iPhone (Safari)</summary><ol><li data-i18n="a2hsIos1"></li><li data-i18n="a2hsIos2"></li><li data-i18n="a2hsIos3"></li></ol></details>' +
         '<details id="a2hs-and"><summary data-i18n="a2hsAndTitle">Android (Chrome)</summary><ol><li data-i18n="a2hsAnd1"></li><li data-i18n="a2hsAnd2"></li><li data-i18n="a2hsAnd3"></li></ol></details>' +
         '<p class="a2hs-note" data-i18n="a2hsLoginNote"></p></div></section>' +
+      '<section class="set-sec"><div class="set-row"><label id="set-listing-id-label" data-i18n="listingIdSearch">Search by listing ID (trial)</label>' +
+        '<button type="button" class="lux-switch" role="switch" aria-checked="false" aria-labelledby="set-listing-id-label" id="set-listing-id"><span class="knob"></span></button></div></section>' +
+      '<section class="set-sec" id="set-demand-admin" hidden><div class="set-row"><label id="set-demand-label">Match to Demand</label>' +
+        '<button type="button" class="lux-switch" role="switch" aria-checked="false" aria-labelledby="set-demand-label" id="set-demand-enabled"><span class="knob"></span></button></div></section>' +
       '<button type="button" class="set-save" id="set-save" data-i18n="save">Save</button>';
     (function () {   // home-screen tip: open the steps that match this phone; when already running as the app, just say so
       var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), and = /Android/i.test(ua);
@@ -210,6 +222,12 @@
     } catch (e) { toast("saveFailed"); return Promise.resolve(); }
   }
   function bind() {
+    $("set-listing-id").addEventListener("click", function () {
+      listingIdSearch = !listingIdSearch;
+      try { if (email) localStorage.setItem(listingIdKey(), listingIdSearch ? "1" : "0"); } catch (e) {}
+      syncListingIdSwitch();
+      postFrames();
+    });
     function onSeg(id, fn) { var r = $(id); if (r) r.addEventListener("click", function (e) { var b = e.target.closest("button[data-v]"); if (b && r.contains(b)) fn(b.getAttribute("data-v")); }); }
     onSeg("set-lang", function (v) { save({ locale: v }); });
     onSeg("set-alerts-freq", function (v) { save({ alerts_freq: v }); });
@@ -235,6 +253,8 @@
   // Called by app.js after login (my_access): load this agent's row, cache it, apply.
   function bindProfile(client, userEmail) {
     sb = client; email = String(userEmail || "").toLowerCase();
+    try { listingIdSearch = !!email && localStorage.getItem(listingIdKey()) === "1"; } catch (e) { listingIdSearch = false; }
+    syncListingIdSwitch();
     var cached = readCache(cacheKey()); P = clean(cached || {}); applyAll(); fill();
     if (!sb || !email) return;
     var profileEmail = email, initialAppearanceRevision = appearanceRevision;
@@ -247,7 +267,7 @@
       }, function () {});
     } catch (e) {}
   }
-  window.TPGSettings = { bindProfile: bindProfile, get: function () { return P; }, lang: lang, postFrames: postFrames };
+  window.TPGSettings = { bindProfile: bindProfile, get: function () { return P; }, lang: lang, postFrames: postFrames, listingIdEnabled: function () { return listingIdSearch; } };
 
   window.addEventListener("message", function (e) {
     if (e.origin !== location.origin || !e.data || e.data.type !== "tpg-settings-hello") return;
@@ -256,6 +276,7 @@
   function start() {
     var last = !email && readCache(LS + "last"); if (last) { P.locale = clean(last).locale; P.font = clean(last).font; P.appearance = clean(last).appearance; }
     tagChrome(); sheet(); applyAll(); fill();
+    if (window.TPGDemand) TPGDemand.bindAdminSwitch();
     ["fr-industry", "fr-residential"].forEach(function (id) { var fr = $(id); if (fr) fr.addEventListener("load", function () { postFrames(); }); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
