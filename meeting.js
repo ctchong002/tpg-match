@@ -6,10 +6,11 @@
   var formats = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
   function t(key, vars) { return window.TPG_I18N ? TPG_I18N.tx(key, vars) : key; }
   var statusLabels = {};
-  var section = "stock", rows = [], minutes = [], generation = 0, listingSearch = 0, saving = false;
+  var section = "checkin", rows = [], minutes = [], generation = 0, listingSearch = 0, saving = false;
   var posterURLs = new Set();
   var awardTypes = [];
   function refreshLabs() {
+    $("meeting-tabs").querySelector("[data-section=trips]").textContent = tripText("Incentive Trips", "旅游奖励");
     statusLabels = { unconfirmed: t("statusUnconfirmed"), available: t("statusAvailable"), closed: t("statusClosed") };
     awardTypes = [["Top 5", t("awardTop5")], ["Rookie", t("awardRookie")], ["Project Performance", t("awardProject")]];
   }
@@ -61,6 +62,76 @@
     posterURLs.clear();
   }
 
+  function tripText(en, zh) { return document.documentElement.lang.toLowerCase().startsWith("zh") ? zh : en; }
+
+  function renderTrips() {
+    var trips = [
+      [4, "Hanoi", "河内", 158000, 1580000],
+      [3, "Seoul & Jeju", "首尔＋济州", 268000, 2680000],
+      [2, "Northern Xinjiang", "北疆", 368000, 3680000],
+      [1, "Central Europe", "中欧", 468000, 4680000]
+    ];
+    var table = el("table", null, "meeting-trip-table");
+    var headers = table.createTHead().insertRow();
+    var body = table.createTBody();
+    var gallery = el("section", null, "meeting-trip-grid");
+    var money = new Intl.NumberFormat("en-MY", { maximumFractionDigits: 0 });
+    ["Tier", tripText("Destination", "目的地"), tripText("Personal Sales", "个人目标"), tripText("Group Direct Line", "直线团队")].forEach(function (text) {
+      var cell = el("th", text);
+      cell.scope = "col";
+      headers.appendChild(cell);
+    });
+    trips.forEach(function (trip) {
+      var name = tripText(trip[1], trip[2]);
+      var row = body.insertRow();
+      [trip[0], name, "RM" + money.format(trip[3]), "RM" + money.format(trip[4])].forEach(function (text) {
+        row.insertCell().textContent = text;
+      });
+      var card = el("article", null, "item meeting-entry");
+      card.appendChild(el("h4", name, "t"));
+      gallery.appendChild(card);
+      appendPoster(card, name, function () {
+        return sb.rpc("meeting_incentive_poster", { p_year: 2027, p_tier: trip[0] }).then(function (response) {
+          if (response.error || !response.data) throw new Error("Poster unavailable");
+          var bytes = Uint8Array.from(atob(response.data), function (c) { return c.charCodeAt(0); });
+          return new Blob([bytes], { type: "image/webp" });
+        });
+      });
+    });
+    results.append(el("h3", tripText("TRR 2027 Incentive Trip", "TRR 2027 旅游奖励"), "t"), table, gallery);
+  }
+
+  function appendPoster(card, title, getImage) {
+    var loadNote = el("p", t("loadingPoster"), "muted");
+    card.appendChild(loadNote);
+    function loadPoster() {
+      loadNote.textContent = t("loadingPoster");
+      getImage().then(function (blob) {
+        if (!card.isConnected) return;
+        var url = URL.createObjectURL(blob);
+        posterURLs.add(url);
+        var trigger = el("button", null, "meeting-poster-trigger");
+        trigger.type = "button";
+        trigger.setAttribute("aria-label", t("enlarge", { title: title }));
+        var thumbnail = el("img", null, "meeting-poster");
+        thumbnail.alt = title;
+        thumbnail.src = url;
+        trigger.appendChild(thumbnail);
+        trigger.addEventListener("click", function () {
+          $("meeting-poster-title").textContent = title;
+          var large = posterDialog.querySelector("img");
+          large.alt = title;
+          large.src = url;
+          posterDialog.showModal();
+        });
+        loadNote.replaceWith(trigger);
+      }).catch(function () {
+        if (card.isConnected) loadNote.replaceChildren(button(t("retryPoster"), loadPoster));
+      });
+    }
+    loadPoster();
+  }
+
   function makeFilters() {
     filters.replaceChildren();
     if (section === "stock") {
@@ -80,6 +151,12 @@
   function render() {
     clearPosters();
     results.replaceChildren();
+    if (section === "trips") return renderTrips();
+    if (section === "minutes") {
+      results.appendChild(button(tripText("2027 Incentive Trips", "2027 旅游奖励"), function () {
+        $("meeting-tabs").querySelector("[data-section=trips]").click();
+      }));
+    }
     var search = (filters.querySelector("[name='search']")?.value || "").toLowerCase().trim();
     var status = filters.querySelector("[name='status']")?.value;
     var month = filters.querySelector("[name='month']")?.value;
@@ -129,35 +206,12 @@
           card.appendChild(button("Solid Good Deal · " + stock.title, function () { openListing(stock); }));
         });
       } else {
-        var loadNote = el("p", t("loadingPoster"), "muted");
-        card.appendChild(loadNote);
-        function loadPoster() {
-          bucket.download(row.poster_path).then(function (response) {
-            if (!card.isConnected) return;
-            if (response.error) {
-              loadNote.replaceChildren(button(t("retryPoster"), loadPoster));
-              return;
-            }
-            var url = URL.createObjectURL(response.data);
-            posterURLs.add(url);
-            var trigger = el("button", null, "meeting-poster-trigger");
-            trigger.type = "button";
-            trigger.setAttribute("aria-label", t("enlarge", { title: row.title }));
-            var thumbnail = el("img", null, "meeting-poster");
-            thumbnail.alt = row.title;
-            thumbnail.src = url;
-            trigger.appendChild(thumbnail);
-            trigger.addEventListener("click", function () {
-              $("meeting-poster-title").textContent = row.title;
-              var large = posterDialog.querySelector("img");
-              large.alt = row.title;
-              large.src = url;
-              posterDialog.showModal();
-            });
-            loadNote.replaceWith(trigger);
+        appendPoster(card, row.title, function () {
+          return bucket.download(row.poster_path).then(function (response) {
+            if (response.error) throw response.error;
+            return response.data;
           });
-        }
-        loadPoster();
+        });
       }
       results.appendChild(card);
     });
@@ -309,6 +363,7 @@
       return;
     }
     TPG.checkin.clear();
+    if (section === "trips") { message(""); render(); return; }
     message(t("loading"));
     var query = sb.from("meeting_hub_entries").select("*").eq("kind", section).order("event_date", { ascending: false }).order("created_at", { ascending: false });
     var extra = section === "stock" && staff()
@@ -358,9 +413,9 @@
   document.addEventListener("tpg-langchange", function () {
     refreshLabs();
     if ($("app") && !$("app").hidden && $("pane-meeting") && !$("pane-meeting").hidden) {
-      makeFilters();
-      makeForm();
-      if (section !== "checkin") render();
+      if (section === "checkin") return;
+      if (section !== "trips") { makeFilters(); makeForm(); }
+      render();
     }
   });
   TPG.clearMeetingHub = function () {
