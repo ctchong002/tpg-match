@@ -126,12 +126,14 @@ chips("areas",dlist.map(function(d){return [d,d+" "+districts[d]]}));
 // CT 23/11: one site, three categories. Every type code belongs to exactly one category.
 var CAT={D:"I",S:"I",C:"I",T:"I",W:"I",F:"I",O:"I",X:"I",P:"C",B:"B",E:"C",H:"C",K:"C",L:"L"};
 var CN={I:0,C:0,L:0,B:0};L.forEach(function(x){x.cat=CAT[x.t]||"I";CN[x.cat]++});
-function srN(arr){var s=0,r=0;arr.forEach(function(x){if(x.sr==="s"||x.sr==="b"||(!x.sr&&x.sale))s++;if(x.sr==="r"||x.sr==="b"||(!x.sr&&x.rent))r++});return "Sale "+s+" · Rent "+r}
+function srN(arr){var s=0,r=0;arr.forEach(function(x){if(inSale(x))s++;if(inRent(x))r++});return "Sale "+s+" · Rent "+r}
 $("cA").textContent=fmtN(L.length)+" · "+srN(L);$("cB").textContent=fmtN(CN.B)+" · takeover";
 ["I","C","L"].forEach(function(k){$("c"+k).textContent=fmtN(CN[k])+" · "+srN(L.filter(function(x){return x.cat===k}))});
 // the type chips show only the subtypes of the chosen category, each with its count
-function typeChips(cat){var tc={};L.forEach(function(x){if(!cat||x.cat===cat)tc[x.t]=(tc[x.t]||0)+1});
-  $("types").innerHTML=TYPES.filter(function(t){return tc[t[0]]}).map(function(t){return '<button type="button" class="chip" data-v="'+esc(t[0])+'">'+esc(t[1])+" "+tc[t[0]]+'</button>'}).join("");
+function typeChips(cat){var tc={},sel=on("types"),srb=$("sr").querySelector(".on"),srv=srb&&srb.dataset.v;
+  L.forEach(function(x){if(cat&&x.cat!==cat)return;if(srv==="s"&&x.cat!=="B"&&!inSale(x))return;if(srv==="r"&&x.cat!=="B"&&!inRent(x))return;tc[x.t]=(tc[x.t]||0)+1});
+  sel.forEach(function(v){if(!tc[v])tc[v]=0});
+  $("types").innerHTML=TYPES.filter(function(t){return tc[t[0]]||sel.indexOf(t[0])>=0}).map(function(t){return '<button type="button" class="chip'+(sel.indexOf(t[0])>=0?" on":"")+'" data-v="'+esc(t[0])+'">'+esc(t[1])+" "+tc[t[0]]+'</button>'}).join("");
   var sr=$("sr").querySelector(".on");
   $("types").hidden=!cat||cat==="L"||(sr&&sr.dataset.v==="t")||Object.keys(tc).length<=1;}
 $("types").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;b.classList.toggle("on");run()});
@@ -155,19 +157,22 @@ if(preset){
 chips("groups",G.map(function(g){return [g,g+" · "+GN[g]]}));
 var IC={L:0,M:0,H:0};L.forEach(function(x){if(x.ind==="L"||x.ind==="M"||x.ind==="H")IC[x.ind]++});
 chips("inds",[["L","Light "+fmtN(IC.L)],["M","Medium "+fmtN(IC.M)],["H","Heavy "+fmtN(IC.H)]]);
-$("sr").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call($("sr").children,function(c){c.classList.toggle("on",c===b)});run()});
+$("sr").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call($("sr").children,function(c){c.classList.toggle("on",c===b)});typeChips(state().cat);run()});
 function on(el){return [].map.call($(el).querySelectorAll(".chip.on"),function(b){return b.dataset.v})}
 function num(id){var v=parseFloat($(id).value);return isNaN(v)?null:v}
 var NUMS=["minAmp","maxAmp","minBu","maxBu","minLd","maxLd","minCeil","minFl","minP","maxP"],SELS=["ten","sort"];
 function state(){var s={cat:$("cat").querySelector(".on").dataset.v,q:$("q").value.trim(),sr:$("sr").querySelector(".on").dataset.v,ar:on("areas"),ty:on("types"),gr:on("groups"),ind:on("inds"),kw:$("kw").value.trim()};
   NUMS.forEach(function(k){s[k]=num(k)});SELS.forEach(function(k){s[k]=$(k).value});return s}
 function price(x,sr){if(sr==="r")return x.rent||0;if(sr==="s")return x.sale||0;return x.rent||x.sale||0}
+// CT 8/12: a Rent & Sale unit is in the Buy tab only if it has a sale price, in the Rent tab only if it has a rent price
+function inSale(x){return x.sr==="b"?!!x.sale:(x.sr==="s"||(!x.sr&&!!x.sale))}
+function inRent(x){return x.sr==="b"?!!x.rent:(x.sr==="r"||(!x.sr&&!!x.rent))}
 function match(x,s){
   if(s.sr==="t"){if(x.cat!=="B")return false;}
   else{
     if(s.cat==="C"&&x.cat==="B")return false;
-    if(x.cat!=="B"&&s.sr==="r"&&!(x.sr==="r"||x.sr==="b"||(!x.sr&&x.rent)))return false;
-    if(x.cat!=="B"&&s.sr==="s"&&!(x.sr==="s"||x.sr==="b"||(!x.sr&&x.sale)))return false;
+    if(x.cat!=="B"&&s.sr==="r"&&!inRent(x))return false;
+    if(x.cat!=="B"&&s.sr==="s"&&!inSale(x))return false;
   }
   if(s.ar.length&&s.ar.indexOf(x.dist)<0)return false;
   if(s.sr!=="t"&&s.cat&&x.cat!==s.cat)return false;
@@ -234,10 +239,10 @@ function card(x,i,s){
   if(x.sale)pr.push("Sale "+money(x.sale)+(x.psf&&x.psf>20?" (RM"+fmtN(x.psf)+"psf)":(x.bu&&x.t!=="L"?" (≈RM"+fmtN(x.sale/x.bu)+"psf BU)":x.ld?" (≈RM"+(x.sale/x.ld).toFixed(1)+"psf land)":"")));
   // CT 23/11: several agents, different prices - show the earliest and the latest, each with its agent and date
   // CT 8/12: price follows the active tab - Buy tab shows the sale price, Rent tab the rent price (All shows both, as before)
-  var tab=s&&s.sr||"", rBoth=x.sr==="b";
+  var tab=s&&s.sr||"";
   var isRent=function(z){return /^Rent /.test(z)}, isSale=function(z){return /^Sale /.test(z)};
-  if(tab==="s"){pr=pr.filter(function(z){return !isRent(z)});if(!pr.some(isSale)&&(rBoth||x.rent))pr.unshift("Sale price: see original")}
-  if(tab==="r"){pr=pr.filter(function(z){return !isSale(z)});if(!pr.some(isRent)&&(rBoth||x.sale))pr.unshift("Rent price: see original")}
+  if(tab==="s")pr=pr.filter(function(z){return !isRent(z)});
+  if(tab==="r")pr=pr.filter(function(z){return !isSale(z)});
   var pp=[];if(x.pp){[["r","Rent"],["s","Sale"]].forEach(function(k){var v=x.pp[k[0]];if(!v)return;if(tab==="s"&&k[0]==="r"||tab==="r"&&k[0]==="s")return;
     function one(e,lab){var a=D.agents[e[1]]||["",""];return lab+" "+money(e[0])+(k[0]==="r"?"/mo":"")+" ("+(a[0]||("0"+(a[1]||"").slice(2)))+" "+e[2].slice(4,6)+"/"+e[2].slice(2,4)+")"}
     pp.push(k[1]+" prices differ: "+one(v[0],"Earliest")+" · "+one(v[1],"Latest"))})}
@@ -357,7 +362,7 @@ $("list").addEventListener("click",function(e){
 });
 $("more").addEventListener("click",function(){render(true)});
 if(window.TPGAgentOrig)TPGAgentOrig.bind($("list"));
-load();run();
+load();typeChips(state().cat);run();
 })();
 </script>
 <script src="../assets/i18n.js?v=price-tab-20261208"></script>
