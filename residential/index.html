@@ -214,6 +214,7 @@ function stickyChips(){
   el.innerHTML=bits.map(function(x){return '<span class="chip on">'+esc(x)+"</span>"}).join("");
 }
 function run(){
+  if(window.TPGMatchListingId&&TPGMatchListingId(run))return;
   var q=$("q").value.trim(),kw=$("kw").value.trim(),sr=tabSR();
   var bumin=money($("bumin").value),bumax=money($("bumax").value),landmin=money($("landmin").value),landmax=money($("landmax").value);
   var pmin=money($("minP").value),pmax=money($("maxP").value),bd=bedMin(),fu=$("furn").value,te=$("ten").value,bm=$("bumi").value;
@@ -396,7 +397,7 @@ load();showChips();run();
 <script src="../assets/i18n.js?v=price-tab-20261208"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
 <script src="../wa-app.js?v=fav-pwa-20261207"></script>
-<script src="../embed.js" data-cat="residential"></script>
+<script src="../embed.js?v=listing-id-20261208" data-cat="residential"></script>
 <script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>

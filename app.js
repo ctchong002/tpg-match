@@ -92,13 +92,27 @@
   }
 
   // ---------- tabs ----------
+  var listingTypes = { D: "I", S: "I", C: "I", T: "I", W: "I", F: "I", O: "I", X: "I", P: "C", B: "B", E: "C", H: "C", K: "C", L: "L" };
+  TPG.findListingId = function (id) {
+    var tabs = { I: "industry", C: "commercial", B: "commercial", L: "land" };
+    var cat = id.charAt(0) === "R" ? "residential" : "industry";
+    return TPG.getData(cat).then(function (data) {
+      var rows = cat === "industry" ? data.FDATA.L : data.RES.L;
+      var index = rows.findIndex(function (row) {
+        var reference = cat === "industry" ? row.id : row[0];
+        return String(reference || "").toUpperCase() === id;
+      });
+      if (index < 0) return null;
+      var row = rows[index];
+      return { id: data.listingIds[index], tab: cat === "industry" ? tabs[listingTypes[row.t] || "I"] : cat };
+    });
+  };
   function fillNavCounts() {
     function fmt(n) { return Number(n).toLocaleString("en-US"); }
-    var CAT = { D: "I", S: "I", C: "I", T: "I", W: "I", F: "I", O: "I", X: "I", P: "C", B: "B", E: "C", H: "C", K: "C", L: "L" };
     if (!TPG.getData) return;
     TPG.getData("industry").then(function (d) {
       var L = (d.FDATA && d.FDATA.L) || [], CN = { I: 0, C: 0, L: 0, B: 0 };
-      L.forEach(function (x) { CN[CAT[x.t] || "I"]++; });
+      L.forEach(function (x) { CN[listingTypes[x.t] || "I"]++; });
       if ($("nI")) $("nI").textContent = fmt(CN.I);
       if ($("nC")) $("nC").textContent = fmt(CN.C + CN.B);
       if ($("nL")) $("nL").textContent = fmt(CN.L);
@@ -143,7 +157,11 @@
     notifIds = t === "matches" && /^\d+(,\d+)*$/.test(notifIds || "") ? notifIds : null;
     reqId = notifIds && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reqId || "") ? String(reqId).toLowerCase() : null;
     sub = reqId && typeof sub === "string" && sub.indexOf("|") >= 0 && sub.length <= 200 ? sub : null;
-    if (t === "matches") { if (TPG.focusMatches) TPG.focusMatches(notifIds ? notifIds.split(",") : null, reqId, sub); loadMatches(); }
+    if (t === "matches") {
+      if (window.TPGDemand) TPGDemand.enter(!!notifIds);
+      if (TPG.focusMatches) TPG.focusMatches(notifIds ? notifIds.split(",") : null, reqId, sub);
+      loadMatches();
+    }
     if (t === "agents") loadAgents();
     if (t === "announcements" && TPG.loadAnnouncements) TPG.loadAnnouncements();
     var extra = listingId ? "?listing=" + listingId : notifIds ? "?n=" + notifIds + (reqId ? "&r=" + reqId : "") + (sub ? "&g=" + encodeURIComponent(sub) : "") : (sr === "t" ? "?sr=t" : "");

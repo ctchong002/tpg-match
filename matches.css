@@ -70,3 +70,9 @@
 .req-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px}
 .req-section-name{margin:3px 2px 0;font-size:14.5px;font-weight:650;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
 .req-section .list,.req-section>.item:first-of-type{margin-top:6px}
+
+.demand-switch{max-width:390px;margin:8px 0 16px}
+.demand-switch span{align-self:center;padding:0 10px;color:var(--muted);font-style:italic}
+.demand-switch button+span+button{border-left:0}
+#req-share-wrap .req-share-checkbox{display:inline-block;width:auto;margin:0 4px 0 0;vertical-align:middle}
+#reverse-demand .reverse-contact{margin:8px 0 0}
