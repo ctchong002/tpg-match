@@ -182,6 +182,8 @@
         .replace(/Rent & Sale|租售/g, "租售")
         .replace(/\bSale\b|\b卖\b/g, "卖")
         .replace(/\bRent\b|\b租\b/g, "租")
+        .replace(/Sale price: see original|售价：见原文/g, "售价：见原文")
+        .replace(/Rent price: see original|租金：见原文/g, "租金：见原文")
         .replace(/Ask agent for price|向经纪人询价/g, "向经纪人询价");
     }
     return txt
@@ -189,6 +191,8 @@
       .replace(/租售/g, "Rent & Sale")
       .replace(/\b卖\b/g, "Sale")
       .replace(/\b租\b/g, "Rent")
+      .replace(/售价：见原文/g, "Sale price: see original")
+      .replace(/租金：见原文/g, "Rent price: see original")
       .replace(/向经纪人询价/g, "Ask agent for price");
   }
 

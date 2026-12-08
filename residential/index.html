@@ -279,6 +279,9 @@ function card(r,idx){
   if(r[12])typ.push(r[12]==="FH"?"Freehold":"Leasehold");
   if(r[13])typ.push({N:"Non-Bumi",B:"Bumi",M:"Bumi"}[r[13]]);
   var pr=[];if(r[14]&&CURSR!=="R")pr.push(fmtP(r[14])+(r[16]?" (RM"+r[16]+" psf)":""));if(r[15]&&CURSR!=="S")pr.push("Rent RM"+r[15].toLocaleString()+"/mo");
+  // CT 8/12: Buy tab shows the sale price, Rent tab the rent price; a Rent & Sale unit with no price for this tab says so instead of "Price n/a"
+  if(!pr.length&&r[1]==="B"&&CURSR==="S")pr.push("Sale price: see original");
+  if(!pr.length&&r[1]==="B"&&CURSR==="R")pr.push("Rent price: see original");
   var kind={S:"Sale",R:"Rent",B:"Rent & Sale"}[r[1]],ag=D.agents[r[19]];
   var srClass=r[1]==="R"?"rent":"sale";
   var h="<article class='card' data-sid='"+esc(r[0])+"'><div class='card-top'><div class='badges'>";
@@ -391,11 +394,11 @@ $("reset").addEventListener("click",function(){
 load();showChips();run();
 })();
 </script>
-<script src="../assets/i18n.js?v=fav-pwa-20261207"></script>
+<script src="../assets/i18n.js?v=price-tab-20261208"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
 <script src="../wa-app.js?v=fav-pwa-20261207"></script>
 <script src="../embed.js" data-cat="residential"></script>
-<script src="../assets/frame-settings.js?v=fav-pwa-20261207"></script>
+<script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>
 </html>

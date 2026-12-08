@@ -233,13 +233,18 @@ function card(x,i,s){
   else if(x.rent)pr.push("Rent "+money(x.rent)+"/mo"+(x.psf&&x.sr!=="s"&&x.psf<=20?" (RM"+x.psf+"psf)":(x.bu&&x.t!=="L"?" (≈RM"+(x.rent/x.bu).toFixed(2)+"psf)":"")));
   if(x.sale)pr.push("Sale "+money(x.sale)+(x.psf&&x.psf>20?" (RM"+fmtN(x.psf)+"psf)":(x.bu&&x.t!=="L"?" (≈RM"+fmtN(x.sale/x.bu)+"psf BU)":x.ld?" (≈RM"+(x.sale/x.ld).toFixed(1)+"psf land)":"")));
   // CT 23/11: several agents, different prices - show the earliest and the latest, each with its agent and date
-  var pp=[];if(x.pp){[["r","Rent"],["s","Sale"]].forEach(function(k){var v=x.pp[k[0]];if(!v)return;
+  // CT 8/12: price follows the active tab - Buy tab shows the sale price, Rent tab the rent price (All shows both, as before)
+  var tab=s&&s.sr||"", rBoth=x.sr==="b";
+  var isRent=function(z){return /^Rent /.test(z)}, isSale=function(z){return /^Sale /.test(z)};
+  if(tab==="s"){pr=pr.filter(function(z){return !isRent(z)});if(!pr.some(isSale)&&(rBoth||x.rent))pr.unshift("Sale price: see original")}
+  if(tab==="r"){pr=pr.filter(function(z){return !isSale(z)});if(!pr.some(isRent)&&(rBoth||x.sale))pr.unshift("Rent price: see original")}
+  var pp=[];if(x.pp){[["r","Rent"],["s","Sale"]].forEach(function(k){var v=x.pp[k[0]];if(!v)return;if(tab==="s"&&k[0]==="r"||tab==="r"&&k[0]==="s")return;
     function one(e,lab){var a=D.agents[e[1]]||["",""];return lab+" "+money(e[0])+(k[0]==="r"?"/mo":"")+" ("+(a[0]||("0"+(a[1]||"").slice(2)))+" "+e[2].slice(4,6)+"/"+e[2].slice(2,4)+")"}
     pp.push(k[1]+" prices differ: "+one(v[0],"Earliest")+" · "+one(v[1],"Latest"))})}
   if(x.tf)pr.push("Takeover Fee "+money(x.tf)+(x.tsr?" · Shop Rent RM"+fmtN(x.tsr)+"/mo":""));
-  if(x.tr&&x.sale)pr.push(x.tn==="t"?"Tenanted · Rent RM"+fmtN(x.tr)+"/mo":"Also states rent RM"+fmtN(x.tr)+"/mo");
+  if(x.tr&&x.sale&&tab!=="r")pr.push(x.tn==="t"?"Tenanted · Rent RM"+fmtN(x.tr)+"/mo":"Also states rent RM"+fmtN(x.tr)+"/mo");
 
-  var label=x.area+" "+(TN[x.t]||"")+(x.bu?" BU "+fmtN(x.bu)+"sf":"")+(x.amp?" "+x.amp+"A":"")+(x.rent?" Rent "+money(x.rent):x.sale?" Sale "+money(x.sale):"");
+  var label=x.area+" "+(TN[x.t]||"")+(x.bu?" BU "+fmtN(x.bu)+"sf":"")+(x.amp?" "+x.amp+"A":"")+(tab==="s"?(x.sale?" Sale "+money(x.sale):""):tab==="r"?(x.rent?" Rent "+money(x.rent):""):x.rent?" Rent "+money(x.rent):x.sale?" Sale "+money(x.sale):"");
   var f=x.ag[0], oth=x.ag.slice(1);
   var srClass=x.sr==="r"?"rent":x.sr==="s"?"sale":"sale";
   var h='<article class="card" data-sid="'+esc(x.id||"")+'"><div class="card-top"><div class="badges">';
@@ -355,11 +360,11 @@ if(window.TPGAgentOrig)TPGAgentOrig.bind($("list"));
 load();run();
 })();
 </script>
-<script src="../assets/i18n.js?v=fav-pwa-20261207"></script>
+<script src="../assets/i18n.js?v=price-tab-20261208"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
 <script src="../wa-app.js?v=fav-pwa-20261207"></script>
 <script src="../embed.js" data-cat="industry"></script>
-<script src="../assets/frame-settings.js?v=fav-pwa-20261207"></script>
+<script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>
 </html>
