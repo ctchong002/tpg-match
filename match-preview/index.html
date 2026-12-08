@@ -33,6 +33,9 @@ h1{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:.06e
 .hint{color:var(--muted2);font-size:13px;line-height:1.55;margin:8px 0 0}
 .seg{display:flex;gap:6px;background:rgba(0,0,0,.32);border:1px solid var(--line-soft);border-radius:14px;padding:4px}
 .seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:600 15px var(--sans);cursor:pointer}
+.seg.four{gap:4px}
+.seg.four{flex-wrap:wrap}
+.seg.four button{padding:6px 2px;font-size:13.5px;flex:1 0 auto;letter-spacing:0;white-space:nowrap;min-width:0}
 .seg button.on{background:linear-gradient(180deg,#F8E6C4,#E2B57E 55%,#C9A06A);color:var(--on-gold)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink);font:500 15px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -84,6 +87,7 @@ details[open]>summary::after{content:"－"}
 .cov td,.cov th{padding:5px 6px;font-size:13px;text-align:left;border-top:1px solid var(--line-soft)}
 .cov th{color:var(--champ);font-weight:600}.cov table{width:100%;border-collapse:collapse}
 .cov td.n{text-align:right;color:var(--champ-hi);font-weight:700;white-space:nowrap}
+@media (max-width:370px){.seg.four button{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -93,11 +97,13 @@ details[open]>summary::after{content:"－"}
   <p class="sub">这是<b>测试页</b>：请试试下面的新筛选，看看配对结果会不会更准、更少打扰。<b>选了才算，没选就不限。</b></p>
   <div class="hair"></div>
 
-  <div class="seg" id="segCat" role="tablist"><button data-v="res" class="on">住宅 Residential</button><button data-v="ind">工业 Industrial</button></div>
+  <div class="seg four" id="segCat" role="radiogroup" aria-label="类别">
+    <button data-v="ind">Industry</button><button data-v="com">Commercial</button><button data-v="res" class="on">Residential</button><button data-v="land">Land</button>
+  </div>
   <div class="seg" id="segKind" style="margin-top:8px"><button data-v="b" class="on">我要买 WTB</button><button data-v="r">我要租 WTR</button></div>
 
-  <div class="card">
-    <div class="sec">物业大类</div>
+  <div class="card" id="grpCard">
+    <div class="sec">住宅类型</div>
     <div class="chips" id="grp"></div>
     <p class="hint" id="grpHint"></p>
   </div>
@@ -105,7 +111,7 @@ details[open]>summary::after{content:"－"}
   <div class="card new" id="newCard">
     <div class="sec">新增筛选 <span class="badge">NEW</span></div>
     <div id="newBody"></div>
-    <p class="hint">可多选。<b>选了</b>＝只收你选的（资料没写明的盘不会推给你）；<b>不选</b>＝不限，什么都收。</p>
+    <p class="hint" id="fineHint">可多选。<b>选了</b>＝只收你选的（资料没写明的盘不会推给你）；<b>不选</b>＝不限，什么都收。</p>
   </div>
 
   <div class="card">
@@ -140,6 +146,7 @@ details[open]>summary::after{content:"－"}
 
   <div class="card note">
     <b>这是测试页。</b>这里的配对只是试算，<b>不会发送任何提醒，也不会改动你现有的需求</b>。资料来自目前的盘源（<span id="built"></span>），只显示盘的基本资料，不含 agent 联络方式。<br>
+    <b>Commercial 已包含 Business Takeover（出顶）</b>，不再单独列出。<br>
     试完请把<b>意见直接告诉 CT</b>：哪些选项好用、缺哪些选项、结果准不准、哪里看不懂。谢谢！
   </div>
 </div>
@@ -156,20 +163,27 @@ details[open]>summary::after{content:"－"}
 (function(){
 "use strict";
 var $=function(i){return document.getElementById(i)};
+/* S.cat = one of the 4 top choices. lib = which snapshot file; groups = data group codes (r[2]) inside that file.
+   Industry/Commercial/Land come from the industrial snapshot (I / C+B / L); Residential from the residential snapshot (Landed L, High-rise H).
+   Business Takeover (B) is folded into Commercial. */
 var CFG={
- res:{groups:[["L","Landed"],["H","High-rise"]],defGroups:["L"],
+ ind:{lib:"ind",groups:["I"],
+  fine:[
+   {key:"f",group:"I",title:"工厂类型 Factory type",opts:[["T","Terrace"],["C","Cluster"],["S","Semi-D"],["D","Detached"]],unk:"没写工厂类型"},
+   {key:"ic",group:"I",title:"工业级别 Industry class",opts:[["L","Light"],["M","Medium"],["H","Heavy"]],unk:"没写工业级别"}]},
+ com:{lib:"ind",groups:["C","B"],fine:[]},
+ land:{lib:"ind",groups:["L"],fine:[]},
+ res:{lib:"res",sub:[["L","Landed"],["H","High-rise"]],
   fine:[
    {key:"f",group:"L",title:"房屋类型 Property type",opts:[["T","Terrace"],["C","Cluster"],["S","Semi-D"],["B","Bungalow"]],unk:"没写房屋类型"},
    {key:"st",group:"L",title:"层数 Storey",opts:[["s","Single storey 单层"],["d","Double storey 双层"]],unk:"没写层数"}],
-  hint:"Landed ＝ Terrace / Cluster / Semi-D / Bungalow 等有地住宅；High-rise 只有一类，没有细分。"},
- ind:{groups:[["I","Industry 工厂/仓库"],["C","Commercial 商业"],["L","Land 土地"],["B","Business Takeover 顶让"]],defGroups:["I"],
-  fine:[
-   {key:"f",group:"I",title:"工厂类型 Factory type",opts:[["T","Terrace"],["C","Cluster"],["S","Semi-D"],["D","Detached"]],unk:"没写工厂类型"},
-   {key:"ic",group:"I",title:"工业级别 Industry class",opts:[["L","Light"],["M","Medium"],["H","Heavy"]],unk:"没写工业级别"}],
-  hint:"新筛选只作用在 Industry（工厂/仓库）；Commercial / Land / Takeover 不受影响。"}
+  hint:"Landed ＝ Terrace / Cluster / Semi-D / Bungalow 等有地住宅；High-rise 只有一类，没有细分。"}
 };
+function lib(){return CFG[S.cat].lib}
+function selGroups(){return S.cat==="res"?S.resSub:CFG[S.cat].groups}
+function data(){return DATA[lib()]}
 var IDX={id:0,deal:1,g:2,f:3,x:4,ps:5,rn:6,bu:7,ld:8,a:9,t:10,day:11};
-var S={cat:"res",kind:"b",groups:{res:["L"],ind:["I"]},fine:{res:{f:[],st:[]},ind:{f:[],ic:[]}},areas:[]};
+var S={cat:"res",kind:"b",resSub:["L"],fine:{res:{f:[],st:[]},ind:{f:[],ic:[]}},areas:[]};
 var DATA={},LOADING={};
 var BASE=location.pathname.replace(/[^\/]*$/,"");
 function fmt(n){return Number(n).toLocaleString("en-US")}
@@ -189,28 +203,33 @@ function load(cat,cb){
 function chip(label,on,fn,extra){var b=document.createElement("button");b.type="button";b.className="chip"+(on?" on":"");b.innerHTML=esc(label)+(extra||"");b.onclick=fn;return b}
 function toggle(arr,v){var i=arr.indexOf(v);if(i<0)arr.push(v);else arr.splice(i,1)}
 function buildGroups(){
-  var c=CFG[S.cat],box=$("grp");box.innerHTML="";var sel=S.groups[S.cat];
-  c.groups.forEach(function(g){box.appendChild(chip(g[1],sel.indexOf(g[0])>=0,function(){
+  var c=CFG[S.cat],card=$("grpCard");
+  if(S.cat!=="res"){card.classList.add("hide");return}
+  card.classList.remove("hide");
+  var box=$("grp");box.innerHTML="";var sel=S.resSub;
+  c.sub.forEach(function(g){box.appendChild(chip(g[1],sel.indexOf(g[0])>=0,function(){
     if(sel.indexOf(g[0])>=0&&sel.length===1)return; toggle(sel,g[0]);render()}))});
   $("grpHint").textContent=c.hint;
 }
 function buildFine(){
-  var c=CFG[S.cat],box=$("newBody");box.innerHTML="";var sel=S.groups[S.cat];
+  var c=CFG[S.cat],box=$("newBody");box.innerHTML="";var sel=selGroups();
   var any=false;
   c.fine.forEach(function(f){
     if(sel.indexOf(f.group)<0)return; any=true;
     var l=document.createElement("div");l.className="lab";l.textContent=f.title;box.appendChild(l);
     var ch=document.createElement("div");ch.className="chips";
-    var cur=S.fine[S.cat][f.key];
+    var cur=S.fine[lib()][f.key];
     f.opts.forEach(function(o){ch.appendChild(chip(o[1],cur.indexOf(o[0])>=0,function(){toggle(cur,o[0]);render()}))});
     box.appendChild(ch);
   });
-  if(!any){box.innerHTML='<p class="hint" style="margin:0">'+(S.cat==="res"?"High-rise 没有细分类型，这里不需要选。":"这个大类没有新增筛选。")+'</p>'}
+  if(!any){box.innerHTML='<p class="hint" style="margin:0">'+
+    (S.cat==="res"?"High-rise 没有细分类型，这里不需要选。":S.cat==="com"?"Commercial 没有新增细分。<br>这里已包含 Business Takeover（出顶），只按下面的其他条件配对。":"Land（土地）没有新增细分。<br>只按下面的其他条件配对。")+'</p>'}
+  $("fineHint").classList.toggle("hide",!any);
   if(S.cat==="res"&&sel.indexOf("L")>=0&&sel.indexOf("H")>=0){
     var p=document.createElement("p");p.className="hint";p.textContent="同时选了 High-rise：High-rise 不受以上筛选影响，会全部算入。";box.appendChild(p)}
 }
 function buildAreas(){
-  var d=DATA[S.cat];if(!d)return;var q=($("areaQ").value||"").toLowerCase().trim();
+  var d=data();if(!d)return;var q=($("areaQ").value||"").toLowerCase().trim();
   var cnt={};d.L.forEach(function(r){if(r[9]>=0)cnt[r[9]]=(cnt[r[9]]||0)+1});
   var ids=Object.keys(cnt).map(Number).sort(function(a,b){return cnt[b]-cnt[a]});
   var box=$("areaList");box.innerHTML="";var shown=0;
@@ -227,7 +246,7 @@ function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:null}
 function readNums(){return{pmin:num("pmin"),pmax:num("pmax"),bmin:num("bmin"),bmax:num("bmax"),lmin:num("lmin"),lmax:num("lmax")}}
 function inr(v,lo,hi){if(lo==null&&hi==null)return true;if(!v)return false;if(lo!=null&&v<lo)return false;if(hi!=null&&v>hi)return false;return true}
 function run(){
-  var d=DATA[S.cat],c=CFG[S.cat],N=readNums(),sel=S.groups[S.cat],fine=S.fine[S.cat];
+  var d=data(),c=CFG[S.cat],N=readNums(),sel=selGroups(),fine=S.fine[lib()];
   var areaIdx=null;if(S.areas.length){areaIdx={};S.areas.forEach(function(nm){var i=d.areas.indexOf(nm);if(i>=0)areaIdx[i]=1})}
   var wantDeal=S.kind==="b"?"s":"r";
   var out={oldN:0,newN:0,unkN:0,mis:0,reasons:{},samples:[],unkSamples:[]};
@@ -263,8 +282,8 @@ function li(r,d){
   var ptxt=p?rm(p)+(S.kind==="r"?" / 月":""):"价钱请看原文";
   var tt=d.types[r[10]]||"";tt=tt.charAt(0).toUpperCase()+tt.slice(1);
   var tags="";
-  if(S.cat==="res"&&r[2]==="L"){tags=r[4]?'<span class="tagx">'+STO[r[4]]+'</span>':'<span class="tagx">层数未注明</span>'}
-  if(S.cat==="ind"&&r[2]==="I"){tags=(r[4]?'<span class="tagx">'+CL[r[4]]+'</span>':'<span class="tagx">级别未注明</span>')}
+  if(lib()==="res"&&r[2]==="L"){tags=r[4]?'<span class="tagx">'+STO[r[4]]+'</span>':'<span class="tagx">层数未注明</span>'}
+  if(lib()==="ind"&&r[2]==="I"){tags=(r[4]?'<span class="tagx">'+CL[r[4]]+'</span>':'<span class="tagx">级别未注明</span>')}
   var sz=[];if(r[7])sz.push("Built-up "+fmt(r[7])+" sf");if(r[8])sz.push("Land "+fmt(r[8])+" sf");
   var dl=r[1]==="b"?" · Rent & Sale":"";
   return '<li><div class="li1"><span class="id">'+esc(r[0])+'</span><span class="price">'+ptxt+'</span></div>'+
@@ -272,12 +291,12 @@ function li(r,d){
 }
 var SHOW=8,SHOWU=5;
 function renderResult(o){
-  var d=DATA[S.cat],c=CFG[S.cat];
+  var d=data(),c=CFG[S.cat],sel=selGroups();
   $("bOld").textContent=fmt(o.oldN);$("bNew").textContent=fmt(o.newN);$("bUnk").textContent=fmt(o.unkN);
-  var diff=o.oldN-o.newN,act=false;for(var k in S.fine[S.cat])if(S.fine[S.cat][k].length&&S.groups[S.cat].indexOf(c.fine.filter(function(f){return f.key===k})[0].group)>=0)act=true;
+  var diff=o.oldN-o.newN,act=false;c.fine.forEach(function(f){if(S.fine[lib()][f.key].length&&sel.indexOf(f.group)>=0)act=true});
   var h='<div class="big"><div class="stat"><div class="n">'+fmt(o.oldN)+'</div><div class="t">现在的规则会推给你</div></div>'+
         '<div class="stat hi"><div class="n">'+fmt(o.newN)+'</div><div class="t">新规则会推给你</div></div></div>';
-  if(!act)h+='<p class="save">还没选新增筛选，所以两边一样。选几个试试看 👆</p>';
+  if(!act)h+='<p class="save">'+(c.fine.length&&(S.cat!=="res"||sel.indexOf("L")>=0)?"还没选新增筛选，所以两边一样。选几个试试看 👆":"这一类没有新增细分，所以两边一样。")+'</p>';
   else if(o.oldN>0)h+='<p class="save">少收 <b>'+fmt(diff)+'</b> 个（<b>'+Math.round(100*diff/o.oldN)+'%</b>）：其中 '+fmt(o.mis)+' 个资料写明了但不是你要的，'+fmt(o.unkN)+' 个资料没写明。</p>';
   else h+='<p class="save">现在的规则下也没有符合的盘，请放宽价钱/面积/地区。</p>';
   h+='<p class="hint" style="margin-top:10px">最新的 '+Math.min(SHOW,o.samples.length)+' 个（共 '+fmt(o.newN)+'）：</p>';
@@ -295,8 +314,8 @@ function renderResult(o){
 }
 function render(){
   buildGroups();buildFine();
-  $("priceLab").textContent=S.kind==="b"?"买价 Sale price (RM)":"月租 Monthly rent (RM)";
-  if(!DATA[S.cat]){$("resBody").className="loading";$("resBody").textContent="载入资料中…";load(S.cat,render);return}
+  $("priceLab").textContent=S.kind==="b"?"买价 Sale price (RM)":S.cat==="com"?"月租 / 顶让价 Monthly rent (RM)":"月租 Monthly rent (RM)";
+  if(!data()){$("resBody").className="loading";$("resBody").textContent="载入资料中…";load(lib(),render);return}
   buildAreas();renderResult(run());
 }
 function coverage(){
@@ -319,11 +338,11 @@ function coverage(){
 function bindSeg(id,fn){var b=$(id).querySelectorAll("button");b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.remove("on")});x.classList.add("on");fn(x.dataset.v)}})}
 bindSeg("segCat",function(v){S.cat=v;S.areas=[];$("areaQ").value="";SHOW=8;render()});
 bindSeg("segKind",function(v){S.kind=v;$("pmin").value="";$("pmax").value="";SHOW=8;render()});
-["pmin","pmax","bmin","bmax","lmin","lmax"].forEach(function(i){$(i).addEventListener("input",function(){SHOW=8;if(DATA[S.cat])renderResult(run())})});
+["pmin","pmax","bmin","bmax","lmin","lmax"].forEach(function(i){$(i).addEventListener("input",function(){SHOW=8;if(data())renderResult(run())})});
 $("areaQ").addEventListener("input",buildAreas);
 $("areaClear").onclick=function(){S.areas=[];render()};
 $("reset").onclick=function(){
-  S.groups={res:["L"],ind:["I"]};S.fine={res:{f:[],st:[]},ind:{f:[],ic:[]}};S.areas=[];SHOW=8;
+  S.resSub=["L"];S.fine={res:{f:[],st:[]},ind:{f:[],ic:[]}};S.areas=[];SHOW=8;
   ["pmin","pmax","bmin","bmax","lmin","lmax","areaQ"].forEach(function(i){$(i).value=""});render()};
 render();
 // coverage + build time once both files are available
