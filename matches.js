@@ -28,7 +28,27 @@
   }
   function dealLab(d) { return d === "rent" ? t("rent") : d === "sale" ? t("sale") : d === "both" ? t("rentSale") : ""; }
 
-  var st = { kind: "WTR", cat: "industry", types: [], areas: [], zon: [], fur: [], lot: [], editing: null };
+  // Top category (CT 8-9 Dec): ind / com / res / land. Commercial includes Business Takeover. Residential is Landed OR Highrise.
+  // Fine filters (tpg_026): a picked option must be stated in the listing; an empty row is open.
+  var st = { kind: "WTR", top: "ind", cat: "industry", res: "", types: [], typesTop: null, areas: [], zon: [], fur: [], lot: [], fine: [], storeys: [], lmc: false, editing: null };
+  var TOP_CAT = { ind: "industry", com: "industry", land: "industry", res: "residential" };
+  var TOP_TYPES = { ind: ["Industry"], com: ["Commercial", "Business Takeover"], land: ["Land"] };
+  var FINE = {   // [value, i18n key]
+    Landed: [["terrace", "typTerrace"], ["cluster", "typCluster"], ["semi-d", "typSemi"], ["bungalow", "typBungalow"]],
+    Highrise: [["apartment", "typApt"], ["townhouse", "typTownhouse"]],
+    ind: [["terrace", "typTerrace"], ["cluster", "typCluster"], ["semi-d", "typSemi"], ["detached", "typDetached"]],
+    com: [["shoplot", "fineShopLot"], ["takeover", "takeover"], ["office", "typOffice"]]
+  };
+  function fineLab(v) { var all = FINE.Landed.concat(FINE.Highrise, FINE.ind, FINE.com); for (var i = 0; i < all.length; i++) if (all[i][0] === v) return t(all[i][1]); return v; }
+  function topOf(q) {
+    if (q.category === "residential") return "res";
+    var ty = q.property_types || [];
+    if (ty.indexOf("Industry") >= 0) return "ind";
+    if (ty.indexOf("Commercial") >= 0 || ty.indexOf("Business Takeover") >= 0) return "com";
+    if (ty.indexOf("Land") >= 0) return "land";
+    return "ind";
+  }
+  function TOPL(top) { return t({ ind: "topInd", com: "topCom", res: "topRes", land: "topLand" }[top]); }
   var opts = {};   // category -> {types, areas}
   function getOpts(cat) {
     if (opts[cat]) return Promise.resolve(opts[cat]);
@@ -49,22 +69,62 @@
     }).join("");
   }
   function renderForm() {
-    seg("r-kind", st.kind); seg("r-cat", st.cat);
+    seg("r-kind", st.kind); seg("r-cat", st.top);
     var ind = st.cat === "industry";
     $("fs-ind").hidden = !ind; $("fs-res").hidden = ind;
     $("l-price").firstElementChild.textContent = st.kind === "WTR" ? t("monthlyRent") : t("salePrice");
     // Sale (WTB) does not use furnishing; rent (WTR) keeps it.
     if (st.kind !== "WTR") st.fur = [];
     $("r-fur-wrap").hidden = st.kind !== "WTR";
-    $("r-zon").innerHTML = chipsHtml(["L", "M", "H"], st.zon, ZON);
     $("r-fur").innerHTML = chipsHtml(["F", "P", "B"], st.fur, FUR);
     $("r-lot").innerHTML = chipsHtml(["N", "B"], st.lot, LOT);
     $("r-areas-sel").innerHTML = st.areas.map(function (a) { return "<button type='button' class='chip on x' data-v='" + esc(a) + "'>" + esc(a) + "</button>"; }).join("") || "<span class='muted' style='font-size:13px'>" + esc(t("noneSelected")) + "</span>";
-    $("r-types").innerHTML = "<span class='muted'>" + esc(t("loading")) + "</span>";
-    getOpts(st.cat).then(function (o) {
-      $("r-types").innerHTML = chipsHtml(o.types, st.types);
-      renderSug();
-    }).catch(function (e) { $("r-types").innerHTML = "<span class='msg'>" + esc(errText(e)) + "</span>"; });
+    renderFine(opts[st.cat]);
+    getOpts(st.cat).then(function (o) { renderFine(o); renderSug(); })
+      .catch(function (e) { $("r-fine").innerHTML = "<span class='msg'>" + esc(errText(e)) + "</span>"; });
+  }
+  function cnt(o, g, v) {   // listing count behind a chip (from match_options), or "" while loading
+    if (!o || !o.fine) return "";
+    var n = 0; (o.fine || []).forEach(function (x) { if (x.v === v && (!g || g.indexOf(x.g) >= 0)) n += x.n; }); return n;
+  }
+  function fineChips(list, sel, o, groups, row) {
+    return list.map(function (p) {
+      return { v: p[0], label: t(p[1]), n: cnt(o, groups, p[0]) };
+    }).map(function (x) {
+      return "<button type='button' class='chip" + (sel.indexOf(x.v) >= 0 ? " on" : "") + "' data-row='" + row + "' data-v='" + esc(x.v) + "'>" + esc(x.label) + (x.n ? "<small>" + x.n + "</small>" : "") + "</button>";
+    }).join("");
+  }
+  function row(title, chips) { return "<div class='fine-row'><div class='fine-lab'>" + esc(title) + "</div><div class='chips'>" + chips + "</div></div>"; }
+  function renderFine(o) {
+    var h = "", top = st.top;
+    if (top === "res") {
+      h += "<div class='fine-lab'>" + esc(t("resPick")) + "</div><div class='seg' id='r-resgrp'>" +
+        ["Landed", "Highrise"].map(function (g) {
+          var n = o && o.types ? ((o.types.filter(function (x) { return x.v === g; })[0] || {}).n || "") : "";
+          return "<button type='button' data-v='" + g + "' class='" + (st.res === g ? "on" : "") + "'>" + esc(TYP(g)) + (n ? " <small>" + n + "</small>" : "") + "</button>";
+        }).join("") + "</div>";
+      var lmcN = o && o.lmc ? ((o.lmc.filter(function (x) { return x.g === st.res; })[0] || {}).n || "") : "";
+      var lmcChip = "<button type='button' class='chip" + (st.lmc ? " on" : "") + "' data-row='lmc' data-v='1'>" + esc(t("typLmc")) + (lmcN ? "<small>" + lmcN + "</small>" : "") + "</button>";
+      if (st.res === "Landed") {
+        h += row(t("fineType"), fineChips(FINE.Landed, st.fine, o, ["Landed"], "fine"));
+        var sn = function (v) { return o && o.storeys ? ((o.storeys.filter(function (x) { return +x.v === v; })[0] || {}).n || "") : ""; };
+        h += row(t("fineStorey"), [[1, "fineSingle"], [2, "fineDouble"]].map(function (p) {
+          return "<button type='button' class='chip" + (st.storeys.indexOf(p[0]) >= 0 ? " on" : "") + "' data-row='storey' data-v='" + p[0] + "'>" + esc(t(p[1])) + (sn(p[0]) ? "<small>" + sn(p[0]) + "</small>" : "") + "</button>";
+        }).join("") + lmcChip);
+      } else if (st.res === "Highrise") {
+        h += row(t("fineType"), fineChips(FINE.Highrise, st.fine, o, ["Highrise"], "fine") + lmcChip);
+      }
+      if (st.res) h += "<div class='fine-note'>" + esc(t("fineLmcNote")) + "</div>";
+    } else if (top === "ind") {
+      h += row(t("fineType"), fineChips(FINE.ind, st.fine, o, ["Industry"], "fine"));
+      h += row(t("industryClass"), chipsHtml(["L", "M", "H"], st.zon, ZON).replace(/class='chip/g, "data-row='zon' class='chip"));
+    } else if (top === "com") {
+      h += row(t("fineType"), fineChips(FINE.com, st.fine, o, ["Commercial", "Business Takeover"], "fine"));
+    } else {
+      h += "<div class='fine-note'>" + esc(t("landNoSub")) + "</div>";
+    }
+    h += "<div class='fine-note'>" + esc(t("fineHint")) + "</div>";
+    $("r-fine").innerHTML = h;
   }
   function renderSug() {
     var o = opts[st.cat]; if (!o) return;
@@ -76,9 +136,27 @@
   function toggle(arr, v) { var i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); }
 
   $("r-kind").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.kind = b.dataset.v; renderForm(); } });
-  $("r-cat").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.dataset.v !== st.cat) { st.cat = b.dataset.v; st.types = []; st.areas = []; renderForm(); } });
-  $("r-types").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { toggle(st.types, b.dataset.v); b.classList.toggle("on"); } });
-  [["r-zon", "zon"], ["r-fur", "fur"], ["r-lot", "lot"]].forEach(function (p) {
+  $("r-cat").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.dataset.v === st.top) return;
+    var cat = TOP_CAT[b.dataset.v];
+    if (cat !== st.cat) st.areas = [];      // areas come from the other library
+    st.top = b.dataset.v; st.cat = cat; st.res = ""; st.fine = []; st.storeys = []; st.lmc = false; st.zon = [];
+    renderForm();
+  });
+  $("r-fine").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.parentNode.id === "r-resgrp") {
+      if (st.res !== b.dataset.v) { st.res = b.dataset.v; st.fine = []; st.storeys = []; st.lmc = false; }
+      return renderFine(opts[st.cat]);
+    }
+    var r = b.dataset.row;
+    if (r === "fine") toggle(st.fine, b.dataset.v);
+    else if (r === "storey") toggle(st.storeys, +b.dataset.v);
+    else if (r === "lmc") st.lmc = !st.lmc;
+    else if (r === "zon") toggle(st.zon, b.dataset.v);
+    b.classList.toggle("on");
+  });
+  [["r-fur", "fur"], ["r-lot", "lot"]].forEach(function (p) {
     $(p[0]).addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { toggle(st[p[1]], b.dataset.v); b.classList.toggle("on"); } });
   });
   $("r-area-q").addEventListener("input", renderSug);
@@ -89,20 +167,28 @@
   function num(id) { var v = $(id).value.trim(); return v === "" ? null : +v; }
   function landVal(id) { var v = num(id); return v == null ? null : $("r-lunit").value === "acre" ? Math.round(v * AC) : v; }
   function resetForm() {
-    $("f-req").reset(); st.types = []; st.areas = []; st.zon = []; st.fur = []; st.lot = []; st.editing = null;
+    $("f-req").reset(); st.types = []; st.typesTop = null; st.areas = []; st.zon = []; st.fur = []; st.lot = []; st.fine = []; st.storeys = []; st.lmc = false; st.res = ""; st.editing = null;
     $("req-save").textContent = t("save"); $("req-cancel").hidden = true; $("new-req-title").textContent = t("newReq"); renderForm();
   }
   $("req-cancel").addEventListener("click", function () { resetForm(); msg(""); });
   $("f-req").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    if (!st.types.length) return msg(t("chooseType"));
+    if (st.top === "res" && !st.res) return msg(t("chooseResGroup"));
     if (!st.areas.length) return msg(t("chooseArea"));
-    var ind = st.cat === "industry";
-    var row = { kind: st.kind, category: st.cat, title: $("r-title").value.trim() || null, property_types: st.types.slice(), areas: st.areas.slice(),
+    var ind = st.cat === "industry", types;
+    if (st.top === "res") types = [st.res];
+    else if (st.typesTop === st.top && st.types.length) types = st.types.slice();   // editing: keep the saved groups (e.g. legacy Commercial only)
+    else types = TOP_TYPES[st.top].slice();
+    if (st.top === "com") {
+      if (st.fine.indexOf("takeover") >= 0 && types.indexOf("Business Takeover") < 0) types.push("Business Takeover");
+      if ((st.fine.indexOf("shoplot") >= 0 || st.fine.indexOf("office") >= 0) && types.indexOf("Commercial") < 0) types.push("Commercial");
+    }
+    var row = { kind: st.kind, category: st.cat, title: $("r-title").value.trim() || null, property_types: types, areas: st.areas.slice(),
+      fine_types: st.top === "land" ? [] : st.fine.slice(), storeys: st.top === "res" && st.res === "Landed" ? st.storeys.slice() : [], lmc: st.top === "res" && st.lmc,
       price_min: num("r-pmin"), price_max: num("r-pmax"), built_up_min: num("r-bmin"), built_up_max: num("r-bmax"),
       land_min: landVal("r-lmin"), land_max: landVal("r-lmax"), client_note: $("r-note").value.trim() || null,
       power_min: ind ? num("r-amp") : null, ceiling_min_m: ind ? num("r-ceil") : null, ceiling_min_ft: null, floor_load_min: ind ? num("r-fl") : null,
-      zonings: ind ? st.zon.slice() : [], tenure: (ind ? $("r-ten-i").value : $("r-ten-r").value) || null,
+      zonings: st.top === "ind" ? st.zon.slice() : [], tenure: (ind ? $("r-ten-i").value : $("r-ten-r").value) || null,
       bedrooms_min: !ind && $("r-bed").value !== "" ? +$("r-bed").value : null, furnishings: (!ind && st.kind === "WTR") ? st.fur.slice() : [], lot_types: ind ? [] : st.lot.slice() };
     if (!$("req-share-wrap").hidden) row.shared_with_tpg = $("r-share-tpg").checked;
     if ([row.price_min, row.price_max, row.built_up_min, row.built_up_max, row.land_min, row.land_max].some(function (v) { return v != null && (isNaN(v) || v < 0); })) return msg(t("invalidNumber"));
@@ -118,7 +204,10 @@
   // ---------- my requirements ----------
   var reqs = [], matchCount = {};
   function crit(q) {
-    var rent = q.kind === "WTR", p = [q.property_types.map(function (x) { return TYP(x); }).join(" / "), q.areas.join(", ")];
+    var rent = q.kind === "WTR", top = topOf(q), ty = q.property_types || [];
+    var tl = top === "com" && ty.length === 2 && ty.indexOf("Commercial") >= 0 && ty.indexOf("Business Takeover") >= 0 ? TOPL("com") : ty.map(function (x) { return TYP(x); }).join(" / ");
+    var fine = (q.fine_types || []).map(fineLab).concat((q.storeys || []).map(function (n) { return +n === 1 ? t("fineSingle") : +n === 2 ? t("fineDouble") : n; }), q.lmc ? [t("typLmc")] : []);
+    var p = [tl + (fine.length ? ": " + fine.join(" / ") : ""), q.areas.join(", ")];
     var pr = rng(q.price_min, q.price_max, money); if (pr) p.push((rent ? t("rentLbl") + " " : t("priceLbl") + " ") + pr);
     var bu = rng(q.built_up_min, q.built_up_max, fmt); if (bu) p.push(t("buLbl") + " " + bu + " sf");
     var ld = rng(q.land_min, q.land_max, landTxt); if (ld) p.push(t("landAreaLbl") + " " + ld);
@@ -143,7 +232,7 @@
       $("reqs").innerHTML = reqs.map(function (q) {
         var dl = Math.ceil((new Date(q.expires_at) - Date.now()) / 864e5), off = q.status !== "active" || dl <= 0;
         var badge = q.status === "active" && dl > 0 ? t("daysLeft", { n: dl }) : q.status === "paused" ? t("paused") : t("expired");
-        return "<div class='item req'><div class='t'><span class='tag'>" + esc(q.kind) + "</span><span class='tag'>" + esc(q.category === "industry" ? t("tabIndustry") : t("tabResidential")) + "</span>" + esc(q.title || t("untitled")) +
+        return "<div class='item req'><div class='t'><span class='tag'>" + esc(q.kind) + "</span><span class='tag'>" + esc(TOPL(topOf(q))) + "</span>" + esc(q.title || t("untitled")) +
           " <span class='tag " + (off ? "off" : dl <= 5 ? "warn" : "") + "'>" + esc(badge) + "</span>" + (matchCount[q.id] ? " <span class='tag'>✨ " + esc(t("nMatches", { n: matchCount[q.id] })) + "</span>" : "") + "</div>" +
           "<div class='crit'>" + esc(crit(q)) + "</div>" + (q.client_note ? "<div><small>📝 " + esc(q.client_note) + "</small></div>" : "") +
           "<div class='acts'><button class='btn sm' data-renew='" + q.id + "'>" + esc(t("renew30")) + "</button><button class='btn sm grey' data-edit='" + q.id + "'>" + esc(t("edit")) + "</button><button class='btn sm red' data-del='" + q.id + "'>" + esc(t("delete")) + "</button></div></div>";
@@ -156,7 +245,9 @@
     if (b.dataset.renew) sb.from("requirements").update({ status: "active", expires_at: new Date(Date.now() + 30 * 864e5).toISOString() }).eq("id", b.dataset.renew).then(function (r) { if (r.error) alert(errText(r.error)); loadReqs(); });
     if (b.dataset.edit) {
       var q = reqs.filter(function (x) { return x.id === b.dataset.edit; })[0]; if (!q) return;
-      st.kind = q.kind; st.cat = q.category; st.types = q.property_types.slice(); st.areas = q.areas.slice();
+      st.kind = q.kind; st.cat = q.category; st.top = topOf(q); st.types = q.property_types.slice(); st.typesTop = st.top; st.areas = q.areas.slice();
+      st.res = st.top === "res" ? (q.property_types[0] || "") : ""; st.fine = (q.fine_types || []).slice(); st.storeys = (q.storeys || []).map(Number); st.lmc = q.lmc === true;
+      if (st.top === "com" && !st.fine.length && q.property_types.length === 1 && q.property_types[0] === "Business Takeover") st.fine = ["takeover"];   // legacy Takeover-only requirement
       st.zon = (q.zonings || []).slice(); st.fur = (q.furnishings || []).slice(); st.lot = (q.lot_types || []).slice(); st.editing = q.id;
       var set = function (id, v) { $(id).value = v == null ? "" : v; };
       set("r-title", q.title); set("r-pmin", q.price_min); set("r-pmax", q.price_max); set("r-bmin", q.built_up_min); set("r-bmax", q.built_up_max);

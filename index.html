@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="portal.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="wa-app.css?v=fav-pwa-20261207">
-<link rel="stylesheet" href="matches.css?v=match-to-demand-20261208">
+<link rel="stylesheet" href="matches.css?v=fine-filters-20261209">
 <link rel="stylesheet" href="assets/glass.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="assets/glass-portal.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="assets/settings.css?v=fav-pwa-20261207">
@@ -238,8 +238,8 @@
         <div class="hint" data-i18n="reqHint">Fill only what the client needs. A new listing must state and meet every filled field before you are notified. Empty fields are ignored. Only genuinely new units trigger an alert.</div>
         <form id="f-req" class="grid" novalidate>
           <label><span data-i18n="kind">Kind</span><div class="seg" id="r-kind"><button type="button" data-v="WTR" class="on" data-i18n="wtrToRent">WTR · To Rent</button><button type="button" data-v="WTB" data-i18n="wtbToBuy">WTB · To Buy</button></div></label>
-          <label><span data-i18n="category">Category</span><div class="seg" id="r-cat"><button type="button" data-v="industry" class="on" data-i18n="catIndCom">🏭 Industry / Commercial</button><button type="button" data-v="residential" data-i18n="catRes">🏠 Residential</button></div></label>
-          <div class="full"><label style="margin-bottom:0"><span data-i18n="propertyType">Property Type</span> <small class="muted" data-i18n="multiReq">(multi-select, required)</small></label><div class="chips" id="r-types"></div></div>
+          <label class="full"><span data-i18n="category">Category</span><div class="seg seg-top" id="r-cat"><button type="button" data-v="ind" class="on" data-i18n="topInd">Industry</button><button type="button" data-v="com" data-i18n="topCom">Commercial</button><button type="button" data-v="res" data-i18n="topRes">Residential</button><button type="button" data-v="land" data-i18n="topLand">Land</button></div></label>
+          <div class="full fine-box" id="r-fine"></div>
           <label class="full"><span data-i18n="titleLbl">Title</span> <small class="muted" data-i18n="optional">(optional)</small><input id="r-title" placeholder="e.g. Client A: Senai factory" data-i18n-placeholder="titlePh"></label>
           <div class="full"><label style="margin-bottom:0"><span data-i18n="areasLbl">Areas</span> <small class="muted" data-i18n="multiReq">(multi-select, required)</small><input id="r-area-q" placeholder="Search an area, e.g. Senai" autocomplete="off" data-i18n-placeholder="searchAreaPh"></label>
             <div class="chips" id="r-areas-sel"></div><div class="area-sug" id="r-area-sug"></div></div>
@@ -251,7 +251,6 @@
             <label><span data-i18n="minCeiling">Min Ceiling (m)</span><input id="r-ceil" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 8" data-i18n-placeholder="egCeil"></label>
             <label><span data-i18n="minFloorLoad">Min Floor Load (kN/m²)</span><input id="r-fl" type="number" inputmode="decimal" min="0" step="any"></label>
             <label><span data-i18n="tenure">Tenure</span><select id="r-ten-i"><option value="" data-i18n="any">Any</option><option value="freehold" data-i18n="freehold">Freehold</option><option value="leasehold" data-i18n="leasehold">Leasehold</option></select></label>
-            <div class="full"><label style="margin-bottom:0"><span data-i18n="industryClass">Industry Class</span> <small class="muted" data-i18n="multiAny">(multi-select; leave empty for any)</small></label><div class="chips" id="r-zon"></div></div>
           </div></fieldset>
           <fieldset class="fs full" id="fs-res" hidden><legend data-i18n="residentialOpt">Residential (optional)</legend><div class="grid">
             <label><span data-i18n="minBedrooms">Min Bedrooms</span><select id="r-bed"><option value="" data-i18n="any">Any</option><option value="0" data-i18n="studioPlus">Studio+</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
@@ -347,14 +346,14 @@
 <script src="pwa.js?v=fav-pwa-20261207"></script>
 <script src="compile.js"></script>
 <script src="portal.js?v=fav-pwa-20261207"></script>
-<script src="matches.js?v=match-to-demand-20261208"></script>
+<script src="matches.js?v=fine-filters-20261209"></script>
 <script src="demand.js?v=20261208"></script>
 <script src="announcements.js?v=fav-pwa-20261207"></script>
 <script src="meeting-qr.js?v=fav-pwa-20261207"></script>
 <script src="checkin.js?v=fav-pwa-20261207"></script>
 <script src="meeting.js?v=incentive-trips-20261208"></script>
 <script src="wa-app.js?v=fav-pwa-20261207"></script>
-<script src="assets/i18n.js?v=listing-id-20261208"></script>
+<script src="assets/i18n.js?v=fine-filters-20261209"></script>
 <script src="settings.js?v=listing-id-always-20261208"></script>
 <script src="favorites.js?v=fav-pwa-20261207"></script>
 <script src="app.js?v=listing-id-always-20261208"></script>

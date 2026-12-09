@@ -76,3 +76,15 @@
 .demand-switch button+span+button{border-left:0}
 #req-share-wrap .req-share-checkbox{display:inline-block;width:auto;margin:0 4px 0 0;vertical-align:middle}
 #reverse-demand .reverse-contact{margin:8px 0 0}
+
+/* Fine filters in the requirement form (tpg_026, 9 Dec 2026): top category x4, Landed/Highrise pick-one, sub-type rows */
+#r-cat.seg-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#r-cat.seg-top button{padding:8px 2px;font-size:13.5px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fine-box{display:flex;flex-direction:column;gap:2px}
+.fine-box .seg small{font-size:11px;opacity:.75;font-weight:500}
+.fine-row{margin-top:10px}
+.fine-lab{font-size:13px;font-weight:650;color:var(--muted);margin:8px 0 0}
+.fine-row .fine-lab{margin:0}
+.fine-row .chip{min-height:38px}
+.fine-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+@media (max-width:430px){#r-cat.seg-top{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:18px;gap:4px}#r-cat.seg-top button{font-size:14px}.fine-row .chip{padding:6px 11px}}
