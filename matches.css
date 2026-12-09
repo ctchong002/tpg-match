@@ -78,8 +78,8 @@
 #reverse-demand .reverse-contact{margin:8px 0 0}
 
 /* Fine filters in the requirement form (tpg_026, 9 Dec 2026): top category x4, Landed/Highrise pick-one, sub-type rows */
-#r-cat.seg-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
-#r-cat.seg-top button{padding:8px 2px;font-size:13.5px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#r-cat.seg-top,#rv-cat.seg-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#r-cat.seg-top button,#rv-cat.seg-top button{padding:8px 2px;font-size:13.5px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .fine-box{display:flex;flex-direction:column;gap:2px}
 .fine-box .seg small{font-size:11px;opacity:.75;font-weight:500}
 .fine-row{margin-top:10px}
@@ -87,4 +87,11 @@
 .fine-row .fine-lab{margin:0}
 .fine-row .chip{min-height:38px}
 .fine-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5}
-@media (max-width:430px){#r-cat.seg-top{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:18px;gap:4px}#r-cat.seg-top button{font-size:14px}.fine-row .chip{padding:6px 11px}}
+@media (max-width:430px){#r-cat.seg-top,#rv-cat.seg-top{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:18px;gap:4px}#r-cat.seg-top button,#rv-cat.seg-top button{font-size:14px}.fine-row .chip{padding:6px 11px}}
+
+/* tpg_027 Demand board: meeting demands + fit line */
+#reverse-demand .fine-box{margin-top:-2px}
+.demand-card .dm-badge{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:650;color:#1e1e1f;background:linear-gradient(135deg,#F3D5A5,#E0B784)}
+.demand-card .dm-agent{margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)}
+.demand-card .dm-fit{color:var(--gold)}
+.demand-card .dm-note{color:var(--ink);opacity:.9}
