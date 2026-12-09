@@ -290,10 +290,19 @@
     var loc = (window.TPGSettings && TPGSettings.lang && TPGSettings.lang() === "zh") ? "zh-CN" : "en-GB"; return isNaN(t) ? String(d) : t.toLocaleDateString(loc, { timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", year: "numeric" });
   }
   function tc(s){return String(s==null?"":s).replace(/(^|[\s\-\/(\[,&+])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
+  function matchContact(contact, listing, kind) {
+    var name = esc(contact.name || "-"), phone = wa(contact.phone);
+    if (contact.member) name = "<mark class='tpg-listing-member'>" + name + "</mark>";
+    if (!phone) return name;
+    var draft = whatsAppDraft(Object.assign({}, listing, { agent_name: contact.name }), kind);
+    var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(draft);
+    return name + " · <a class='wa' target='_blank' rel='noopener' href='" + esc(url) + "'>" + esc(contact.phone) + " · WhatsApp</a>";
+  }
   function cardHtml(m, open) {
-    var l = m.listing || {}, ph = wa(l.agent_phone), pr = m.req_kind === "WTR" ? (l.price_rent ? "Rent " + money(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + money(l.price_sale) : "");
+    var l = m.listing || {}, pr = m.req_kind === "WTR" ? (l.price_rent ? "Rent " + money(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + money(l.price_sale) : "");
     if (!pr && (l.deal === "both" || (m.req_kind === "WTR" ? l.price_sale : l.price_rent))) pr = m.req_kind === "WTR" ? "Rent price: see original" : "Sale price: see original";   // CT 8/12: never show the other side's price
-    var whatsapp = ph ? "https://wa.me/" + ph + "?text=" + encodeURIComponent(whatsAppDraft(l, m.req_kind)) : "";
+    var contacts = TPG.listingContacts(l.contacts && l.contacts.length ? l.contacts : [[l.agent_name, l.agent_phone]]);
+    var others = contacts.slice(1);
     var deal = dealLab(l.deal);
     return "<div class='item mcard'><div class='card-top'><div class='badges'>" +
       (deal ? "<span class='tag'>" + esc(deal) + "</span>" : "") +
@@ -302,13 +311,18 @@
       "<div class='t'>" + esc(tc(l.area || "")) + "</div>" +
       "<div class='sp'>" + esc(tc(l.type || "")) + "</div>" +
       "<div class='p'>" + esc(uiPrice(pr)) + "</div><div class='sp'>" + esc(specs(l)) + "</div>" +
-      "<div class='sp'>👤 " + esc(l.agent_name || "-") + (whatsapp ? " · <a class='wa' target='_blank' rel='noopener' href='" + esc(whatsapp) + "'>" + esc(l.agent_phone) + " · WhatsApp</a>" : "") + "</div>" +
+      "<div class='sp'>👤 " + (contacts.length ? matchContact(contacts[0], l, m.req_kind) : "-") + "</div>" +
+      (others.length ? "<details><summary>" + esc(t("otherAgents")) + " (" + others.length + ")</summary>" +
+        others.map(function (contact) { return "<div class='sp'>" + matchContact(contact, l, m.req_kind) + "</div>"; }).join("") + "</details>" : "") +
       (l.last_post_date ? "<div class='sp'>" + esc(t("lastPosted")) + " " + esc(dayTxt(l.last_post_date)) + "</div>" : "") +
       "<div class='sp muted'>🎯 " + esc(m.req_title || m.req_kind) + " · " + esc(dayTxt(m.created_at)) + " · " + esc(l.src_id) + "</div>" +
       (l.text ? "<details" + (open ? " open" : "") + "><summary>" + esc(t("originalPost")) + "</summary><pre>" + esc(l.text) + "</pre></details>" : "") + "</div>";
   }
+  function matchesWithTeamContacts(rpc, args) {
+    return Promise.all([sb.rpc(rpc, args), TPG.loadTeamContacts()]).then(function (results) { return results[0]; });
+  }
   function loadMatchList() {
-    return sb.rpc("my_matches", { p_limit: 100 }).then(function (r) {
+    return matchesWithTeamContacts("my_matches", { p_limit: 100 }).then(function (r) {
       if (r.error) { $("match-list").innerHTML = "<p class='msg'>" + esc(errText(r.error)) + "</p>"; return; }
       matchCount = {}; (r.data || []).forEach(function (m) { matchCount[m.requirement_id] = (matchCount[m.requirement_id] || 0) + 1; });
       if (!r.data.length) { $("match-list").innerHTML = "<p class='empty-note'>" + esc(t("noMatchesYet")) + "</p>"; return; }
@@ -328,7 +342,7 @@
     box.hidden = false;
     box.innerHTML = "<p class='empty-note'>" + esc(t("loading")) + "</p>";
     var ids = focusIds, rq = focusReq, sg = focusSub;
-    sb.rpc("my_notification_matches", { p_ids: ids }).then(function (r) {
+    matchesWithTeamContacts("my_notification_matches", { p_ids: ids }).then(function (r) {
       if (ids !== focusIds || rq !== focusReq || sg !== focusSub) return;
       var head = "<div class='focus-head'><b>" + esc(t("matchAlert")) + "</b><button type='button' class='link' id='focus-close'>" + esc(t("showAllMatches")) + "</button></div>";
       if (r.error) { box.innerHTML = head + "<p class='msg'>" + esc(errText(r.error)) + "</p>"; return; }

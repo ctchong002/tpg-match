@@ -68,7 +68,11 @@
     lastEnabled = current;
   });
   function start() { var s = document.createElement("script"); s.textContent = document.getElementById("app").textContent; document.body.appendChild(s); }
-  P.getData(cat, function (c, n) { if (cover) cover.textContent = "Loading… " + n.toLocaleString("en-US"); }).then(function (d) {
+  Promise.all([
+    P.getData(cat, function (c, n) { if (cover) cover.textContent = "Loading… " + n.toLocaleString("en-US"); }),
+    P.loadTeamContacts()
+  ]).then(function (results) {
+    var d = results[0];
     var listing = new URLSearchParams(location.search).get("listing");
     var index = listing === null ? -1 : d.listingIds.indexOf(listing);
     if (cat === "industry") {

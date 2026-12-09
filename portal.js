@@ -22,6 +22,43 @@
     });
   };
 
+  // The directory is fetched after login and kept in memory only.
+  var teamDirectory, teamRequest;
+  function contactPhone(value) {
+    var phone = String(value || "").replace(/\D/g, "");
+    if (/^01\d{8,9}$/.test(phone)) phone = "6" + phone;
+    return /^601\d{8,9}$/.test(phone) ? phone : "";
+  }
+  function contactName(value) {
+    return String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  }
+  TPG.loadTeamContacts = function () {
+    if (teamRequest) return teamRequest;
+    teamRequest = sb.rpc("listing_team_directory").then(function (reply) {
+      if (reply.error) throw reply.error;
+      var phones = new Set(), names = new Map();
+      (reply.data || []).forEach(function (row) {
+        var phone = contactPhone(row.phone), name = contactName(row.name);
+        if (phone) phones.add(phone);
+        if (name && phone) names.set(name, names.has(name) && names.get(name) !== phone ? null : phone);
+      });
+      teamDirectory = { phones: phones, names: names };
+    }).catch(function () { teamRequest = null; });
+    return teamRequest;
+  };
+  TPG.listingContacts = function (contacts, resolve) {
+    var team = [], others = [];
+    contacts.forEach(function (entry) {
+      var agent = resolve ? resolve(entry) : entry;
+      if (!agent) return;
+      var name = agent[0] || "", phone = String(agent[1] || "").trim();
+      var memberPhone = teamDirectory && (phone ? (teamDirectory.phones.has(contactPhone(phone)) && contactPhone(phone)) : teamDirectory.names.get(contactName(name)));
+      var contact = { entry: entry, name: name, phone: memberPhone || phone, member: !!memberPhone };
+      (contact.member ? team : others).push(contact);
+    });
+    return team.concat(others);
+  };
+
   // ---------- incremental sync ----------
   function syncCategory(cat, progress) {
     var key = "cat:" + cat;
