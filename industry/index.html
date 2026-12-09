@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../assets/listings.css?v=nav2-20261206">
 <link rel="stylesheet" href="../wa-app.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="../assets/favorites.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../listing_team_contacts.css">
 <style>
   .listing-sources{border-top:1px solid var(--l);margin-top:4px;padding-top:10px}
   .listing-sources-label{display:block;color:var(--m);font-size:12px;font-weight:650;margin-bottom:5px}
@@ -201,14 +202,15 @@ function srt(s){var k=s.sort;res.sort(function(a,b){
   if(k==="bu")return (b.bu||0)-(a.bu||0)||(b.last>a.last?1:-1);
   if(k==="ceil")return (ceilM(b)||0)-(ceilM(a)||0)||(b.last>a.last?1:-1);
   return b.last>a.last?1:b.last<a.last?-1:0})}
-function agLink(a,x,label){var g=D.agents[a[0]],nm=g[0]||("0"+g[1].slice(2))||"?",ph=g[1];
-  if(!ph)return '<b>'+esc(nm)+'</b>';
+function agLink(contact,label){var ph=contact.phone,nm=contact.name||(ph?"0"+ph.slice(2):"?");
+  var display=contact.member?'<mark class="tpg-listing-member">'+esc(nm)+'</mark>':esc(nm);
+  if(!ph)return '<b>'+display+'</b>';
   var access=window.parent.TPG&&window.parent.TPG.access;
   var sender=String(access&&access.full_name||"").trim();
   var intro=sender?"I'm "+sender+" from The Pillars Group – The Roof Realty.":"I'm with The Pillars Group – The Roof Realty.";
-  var msg=(g[0]?"Hi "+g[0]+",":"Hi there,")+" is this listing still available?\n"+label+
+  var msg=(contact.name?"Hi "+contact.name+",":"Hi there,")+" is this listing still available?\n"+label+
     "\n\n"+intro+" Nice to meet you! I'd love to co-broke with you on this listing.";
-  return '<a href="https://wa.me/'+ph+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+esc(nm)+' 0'+ph.slice(2).replace(/^(1\d)(\d{3,4})(\d{4})$/,"$1-$2 $3")+'</a>'}
+  return '<a href="https://wa.me/'+esc(ph)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+display+' 0'+esc(ph.slice(2).replace(/^(1\d)(\d{3,4})(\d{4})$/,"$1-$2 $3"))+'</a>'}
 
 function ico(k){
   var p={bu:'<path d="M4 20V8.5L12 4l8 4.5V20"/><path d="M9 20v-6h6v6"/>',
@@ -250,7 +252,8 @@ function card(x,i,s){
   if(x.tr&&x.sale&&tab!=="r")pr.push(x.tn==="t"?"Tenanted · Rent RM"+fmtN(x.tr)+"/mo":"Also states rent RM"+fmtN(x.tr)+"/mo");
 
   var label=x.area+" "+(TN[x.t]||"")+(x.bu?" BU "+fmtN(x.bu)+"sf":"")+(x.amp?" "+x.amp+"A":"")+(tab==="s"?(x.sale?" Sale "+money(x.sale):""):tab==="r"?(x.rent?" Rent "+money(x.rent):""):x.rent?" Rent "+money(x.rent):x.sale?" Sale "+money(x.sale):"");
-  var f=x.ag[0], oth=x.ag.slice(1);
+  var contacts=window.parent.TPG.listingContacts(x.ag,function(a){return D.agents[a[0]];});
+  var first=contacts[0], oth=contacts.slice(1);
   var srClass=x.sr==="r"?"rent":x.sr==="s"?"sale":"sale";
   var h='<article class="card" data-sid="'+esc(x.id||"")+'"><div class="card-top"><div class="badges">';
   if(isNew(x))h+='<span class="badge new">New</span>';
@@ -271,10 +274,12 @@ function card(x,i,s){
   extra=extra.replace(/psf/g," psf").replace(/  +/g," ");
   h+='<div class="price-row"><span class="amt">'+esc(amt)+'</span>'+(extra?'<span class="psf">'+esc(extra)+'</span>':'')+'</div>';
   if(pp.length)h+='<div class="small pp">💬 '+esc(pp.join("；"))+'</div>';
-  var fAg=D.agents[f[0]]||["",""];
-  h+='<div class="agent"><div class="ag-row main"><div class="ag-top"><div class="ag">'+agLink(f,x,label)+' <span class="small">First posted '+dstr(f[1])+'</span></div></div>';
-  h+=(window.TPGAgentOrig?TPGAgentOrig.button(x.portalId,fAg[1],fAg[0]):"");
-  h+='</div></div>';
+  if(first){
+    var f=first.entry,fAg=D.agents[f[0]];
+    h+='<div class="agent"><div class="ag-row main"><div class="ag-top"><div class="ag">'+agLink(first,label)+' <span class="small">'+(f===x.ag[0]?"First posted ":"Posted ")+dstr(f[1])+'</span></div></div>';
+    h+=(window.TPGAgentOrig?TPGAgentOrig.button(x.portalId,fAg[1],fAg[0]):"");
+    h+='</div></div>';
+  }
   var groups=gtags(x.gm);
   if(groups.length){
     h+='<div class="listing-sources"><span class="listing-sources-label">Source groups</span><div class="listing-source-tags">'+
@@ -286,9 +291,10 @@ function card(x,i,s){
   h+=(window.TPGAgentOrig?TPGAgentOrig.hideBtn():"");
   if(oth.length){
     h+='<details class="oth listing-other-agents"><summary>Other agents ('+oth.length+')</summary><ul>'+
-      oth.map(function(a){
+      oth.map(function(contact){
+        var a=contact.entry;
         var g=D.agents[a[0]]||["",""], sources=gtags(a[2]).join(" / ");
-        return '<li class="ag-row"><div class="ag-top">'+agLink(a,x,label)+(sources?'<span class="small">'+esc(sources)+'</span>':'')+'</div>'+
+        return '<li class="ag-row"><div class="ag-top">'+agLink(contact,label)+(sources?'<span class="small">'+esc(sources)+'</span>':'')+'</div>'+
           (window.TPGAgentOrig?TPGAgentOrig.button(x.portalId,g[1],g[0]):"")+'</li>';
       }).join("")+'</ul></details>';
   }
@@ -368,7 +374,7 @@ load();typeChips(state().cat);run();
 <script src="../assets/i18n.js?v=price-tab-20261208"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
 <script src="../wa-app.js?v=fav-pwa-20261207"></script>
-<script src="../embed.js?v=listing-id-20261208" data-cat="industry"></script>
+<script src="../embed.js?v=team-contacts-20261209" data-cat="industry"></script>
 <script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>

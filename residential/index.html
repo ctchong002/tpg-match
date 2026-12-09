@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../assets/listings.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="../wa-app.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="../assets/favorites.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../listing_team_contacts.css">
 <style>
 /* page-local: .chips{display:flex} would otherwise override the hidden attribute */
 .chips[hidden]{display:none!important}
@@ -256,14 +257,16 @@ function run(){
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtP(v){return v>=1e6?"RM"+(v/1e6).toFixed(v%1e6?2:0).replace(/\.?0+$/,"")+"mil":"RM"+v.toLocaleString()}
-function wa(ag,r){if(!ag[1])return esc(ag[0]||"?")+" <span class='small'>(no phone)</span>";
+function wa(contact,r){var ph=contact.phone,agentName=contact.name,display=esc(agentName||ph||"?");
+  if(contact.member)display="<mark class='tpg-listing-member'>"+display+"</mark>";
+  if(!ph)return display+" <span class='small'>(no phone)</span>";
   var access=window.parent.TPG&&window.parent.TPG.access;
   var name=String(access&&access.full_name||"").trim();
   var intro=name?"I'm "+name+" from The Pillars Group – The Roof Realty.":"I'm with The Pillars Group – The Roof Realty.";
   var details=[r[18]||D.areas[r[17]],r[14]&&CURSR!=="R"&&fmtP(r[14]),r[15]&&CURSR!=="S"&&"RM"+r[15]+"/mo"].filter(Boolean);
-  var greeting=ag[0]?"Hi "+ag[0]+",":"Hi there,";
+  var greeting=agentName?"Hi "+agentName+",":"Hi there,";
   var msg=[greeting+" is this unit still available?"].concat(details).join(" ")+"\n\n"+intro+" Nice to meet you! I'd love to co-broke with you on this listing.";
-  return '<a href="https://wa.me/'+ag[1]+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+esc(ag[0]||ag[1])+' · +'+ag[1]+' 💬</a>'}
+  return '<a href="https://wa.me/'+esc(ph)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+display+' · +'+esc(ph)+' 💬</a>'}
 function ico(k){
   var p={bu:'<path d="M4 20V8.5L12 4l8 4.5V20"/><path d="M9 20v-6h6v6"/>',
     land:'<path d="M4 18h16M5 18l4-10h6l4 10"/>',
@@ -282,7 +285,10 @@ function card(r,idx){
   if(r[12])typ.push(r[12]==="FH"?"Freehold":"Leasehold");
   if(r[13])typ.push({N:"Non-Bumi",B:"Bumi",M:"Bumi"}[r[13]]);
   var pr=[];if(r[14]&&CURSR!=="R")pr.push(fmtP(r[14])+(r[16]?" (RM"+r[16]+" psf)":""));if(r[15]&&CURSR!=="S")pr.push("Rent RM"+r[15].toLocaleString()+"/mo");
-  var kind={S:"Sale",R:"Rent",B:"Rent & Sale"}[r[1]],ag=D.agents[r[19]];
+  var kind={S:"Sale",R:"Rent",B:"Rent & Sale"}[r[1]];
+  var original=[r[19],r[20],r[21]];
+  var contacts=window.parent.TPG.listingContacts([original].concat(r[22]),function(a){return D.agents[a[0]];});
+  var first=contacts[0],others=contacts.slice(1);
   var srClass=r[1]==="R"?"rent":"sale";
   var h="<article class='card' data-sid='"+esc(r[0])+"'><div class='card-top'><div class='badges'>";
   if(isNew(r))h+="<span class='badge new'>New</span>";
@@ -297,13 +303,16 @@ function card(r,idx){
   h+="<div class='price-row'><span class='amt'>"+(pr[0]||"Price n/a")+"</span>"+(pr[1]?"<span class='per'>"+pr[1]+"</span>":"")+"</div>";
   if(r[26])h+="<div class='small'>Tenanted · Rent RM"+r[26].toLocaleString()+"/mo <small>(indicative rent on a sale listing)</small></div>";
   if(r[17]>=0||(r[27]&&r[27].length))h+="<div class='small'>📍 "+esc(tagNames(r).join(" · "))+"</div>";
-  h+="<div class='agent'><div class='ag-row main'><div class='ag-top'><div class='ag'>"+wa(ag,r)+"</div></div>";
-  h+=(window.TPGAgentOrig?TPGAgentOrig.button(r.portalId,ag&&ag[1],ag&&ag[0]):"");
-  h+="</div></div>";
+  if(first){
+    var ag=D.agents[first.entry[0]];
+    h+="<div class='agent'><div class='ag-row main'><div class='ag-top'><div class='ag'>"+wa(first,r)+"</div></div>";
+    h+=(window.TPGAgentOrig?TPGAgentOrig.button(r.portalId,ag[1],ag[0]):"");
+    h+="</div></div>";
+  }
   h+="<div class='small'>"+dstr(r[20])+" · "+esc(D.groups[r[21]]||"")+" · Posted "+r[23]+" times · Latest "+dstr(r[24])+" · "+r[0]+"</div>";
   h+=(window.TPGAgentOrig?TPGAgentOrig.hideBtn():"");
-  if(r[22].length){h+="<details class='oth listing-other-agents'><summary>Also posted by ("+r[22].length+")</summary>";
-    r[22].forEach(function(a){var g=D.agents[a[0]];h+="<div class='ag-row'><div class='ag-top'>"+wa(g,r)+" <span class='small'>"+dstr(a[1])+" · "+esc(D.groups[a[2]]||"")+"</span></div>"+(window.TPGAgentOrig?TPGAgentOrig.button(r.portalId,g&&g[1],g&&g[0]):"")+"</div>"});h+="</details>"}
+  if(others.length){h+="<details class='oth listing-other-agents'><summary>Also posted by ("+others.length+")</summary>";
+    others.forEach(function(contact){var a=contact.entry,g=D.agents[a[0]];h+="<div class='ag-row'><div class='ag-top'>"+wa(contact,r)+" <span class='small'>"+dstr(a[1])+" · "+esc(D.groups[a[2]]||"")+"</span></div>"+(window.TPGAgentOrig?TPGAgentOrig.button(r.portalId,g[1],g[0]):"")+"</div>"});h+="</details>"}
   h+="<details class='orig'><summary>Original Post</summary><pre id='raw"+idx+"'></pre><button type='button' class='copy-orig' id='cp"+idx+"' data-i='"+idx+"'>Copy Post</button></details></article>";
   return h;
 }
@@ -397,7 +406,7 @@ load();showChips();run();
 <script src="../assets/i18n.js?v=price-tab-20261208"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
 <script src="../wa-app.js?v=fav-pwa-20261207"></script>
-<script src="../embed.js?v=listing-id-20261208" data-cat="residential"></script>
+<script src="../embed.js?v=team-contacts-20261209" data-cat="residential"></script>
 <script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>
