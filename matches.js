@@ -223,7 +223,7 @@
   function loadReqs() {
     return sb.auth.getSession().then(function (s) {
       var uid = s.data.session && s.data.session.user.id;
-      return sb.from("requirements").select("*").eq("owner_id", uid).order("created_at", { ascending: false });
+      return sb.from("requirements").select("*").eq("owner_id", uid).eq("source", "portal").order("created_at", { ascending: false });
     }).then(function (r) {
       if (r.error) { $("reqs").innerHTML = "<p class='msg'>" + esc(errText(r.error)) + "</p>"; return; }
       reqs = r.data;

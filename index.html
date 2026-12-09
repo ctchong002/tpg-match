@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="portal.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="wa-app.css?v=fav-pwa-20261207">
-<link rel="stylesheet" href="matches.css?v=fine-filters-20261209">
+<link rel="stylesheet" href="matches.css?v=meeting-demand-live-20261209">
 <link rel="stylesheet" href="assets/glass.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="assets/glass-portal.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="assets/settings.css?v=fav-pwa-20261207">
@@ -215,14 +215,16 @@
       </div>
       <section id="reverse-demand" hidden>
         <h2 data-i18n="reverseTitle">Match a listing</h2>
-        <p class="muted" data-i18n="reverseIntro">Find shared TPG requirements from the last 60 days by area and price.</p>
-        <form id="reverse-demand-form" class="grid card">
+        <p class="muted" data-i18n="reverseIntro">Describe the unit you just got. See which agents have a buyer or tenant waiting.</p>
+        <form id="reverse-demand-form" class="grid card" novalidate>
           <label><span data-i18n="kind">Kind</span><select id="reverse-kind">
             <option value="WTR" data-i18n="rent">Rent</option>
             <option value="WTB" data-i18n="sale">Sale</option>
           </select></label>
           <label><span id="reverse-price-label" data-i18n="monthlyRent">Monthly Rent (RM)</span><input id="reverse-price" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
-          <label class="full"><span data-i18n="areasLbl">Areas</span><input id="reverse-area" maxlength="120" placeholder="e.g. Senai" data-i18n-placeholder="searchAreaPh" required></label>
+          <label class="full"><span data-i18n="category">Category</span><div class="seg seg-top" id="rv-cat"><button type="button" data-v="ind" class="on" data-i18n="topInd">Industry</button><button type="button" data-v="com" data-i18n="topCom">Commercial</button><button type="button" data-v="res" data-i18n="topRes">Residential</button><button type="button" data-v="land" data-i18n="topLand">Land</button></div></label>
+          <div class="full fine-box" id="rv-fine"></div>
+          <label class="full"><span data-i18n="rvAreaLbl">Area</span><input id="reverse-area" maxlength="120" list="rv-area-list" autocomplete="off" placeholder="e.g. Senai" data-i18n-placeholder="searchAreaPh" required><datalist id="rv-area-list"></datalist></label>
           <div class="full"><button class="btn" type="submit" data-i18n="reverseFind">Find Demand</button></div>
         </form>
         <p id="reverse-status" class="muted" role="status"></p>
@@ -346,14 +348,14 @@
 <script src="pwa.js?v=fav-pwa-20261207"></script>
 <script src="compile.js"></script>
 <script src="portal.js?v=fav-pwa-20261207"></script>
-<script src="matches.js?v=auto-share-20261209"></script>
-<script src="demand.js?v=20261208"></script>
+<script src="matches.js?v=meeting-demand-live-20261209"></script>
+<script src="demand.js?v=meeting-demand-live-20261209"></script>
 <script src="announcements.js?v=fav-pwa-20261207"></script>
 <script src="meeting-qr.js?v=fav-pwa-20261207"></script>
 <script src="checkin.js?v=fav-pwa-20261207"></script>
 <script src="meeting.js?v=incentive-trips-20261208"></script>
 <script src="wa-app.js?v=fav-pwa-20261207"></script>
-<script src="assets/i18n.js?v=auto-share-20261209"></script>
+<script src="assets/i18n.js?v=meeting-demand-live-20261209"></script>
 <script src="settings.js?v=listing-id-always-20261208"></script>
 <script src="favorites.js?v=fav-pwa-20261207"></script>
 <script src="app.js?v=listing-id-always-20261208"></script>
