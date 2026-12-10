@@ -267,22 +267,25 @@
     return s.join(" · ");
   }
   function wa(p) { var d = String(p || "").replace(/\D/g, ""); return d ? (d.indexOf("60") === 0 ? d : d.charAt(0) === "0" ? "6" + d : "60" + d) : ""; }
-  function whatsAppDraft(listing, kind) {
-    var greeting = listing.agent_name ? "Hi " + listing.agent_name + "," : "Hi there,";
+  function whatsAppSummary(listing, kind) {
     var place = listing.location || listing.area || listing.district || "";
     var sale = kind !== "WTR" && listing.price_sale ? money(listing.price_sale) : "";
     var rent = kind !== "WTB" && listing.price_rent ? "RM" + fmt(listing.price_rent) + "/mo" : "";
-    var name = String(TPG.access && TPG.access.full_name || "").trim();
-    var intro = name ? "I'm " + name + " from The Pillars Group – The Roof Realty." : "I'm with The Pillars Group – The Roof Realty.";
-    var signoff = "\n\n" + intro + " Nice to meet you! I'd love to co-broke with you on this listing.";
     if (listing.category === "residential") {
-      return [greeting + " is this unit still available?", place, sale, rent].filter(Boolean).join(" ") + signoff;
+      return [place, sale, rent].filter(Boolean).join(" ");
     }
     var area = listing.area || listing.district || "";
     if (area && place && area.toLowerCase() !== place.toLowerCase()) place = area + " · " + place;
-    var summary = [place, listing.type, listing.built_up && "BU " + fmt(listing.built_up) + "sf",
+    return [place, listing.type, listing.built_up && "BU " + fmt(listing.built_up) + "sf",
       listing.amp && fmt(listing.amp) + "A", rent && "Rent " + rent, sale && "Sale " + sale].filter(Boolean).join(" ");
-    return greeting + " is this listing still available?" + (summary ? "\n" + summary : "") + signoff;
+  }
+  function whatsAppDraft(listing, contact, summary) {
+    var greeting = contact.name ? "Hi " + contact.name + "," : "Hi there,";
+    var name = String(TPG.access && TPG.access.full_name || "").trim();
+    var intro = name ? "I'm " + name + " from The Pillars Group – The Roof Realty." : "I'm with The Pillars Group – The Roof Realty.";
+    var residential = listing.category === "residential";
+    return greeting + (residential ? " is this unit still available?" : " is this listing still available?") +
+      (summary ? (residential ? " " : "\n") + summary : "") + "\n\n" + intro + " Nice to meet you! I'd love to co-broke with you on this listing.";
   }
   function dayTxt(d) {
     if (!d) return "";
@@ -294,9 +297,10 @@
     var name = esc(contact.name || "-"), phone = wa(contact.phone);
     if (contact.member) name = "<mark class='tpg-listing-member'>" + name + "</mark>";
     if (!phone) return name;
-    var draft = whatsAppDraft(Object.assign({}, listing, { agent_name: contact.name }), kind);
+    var summary = whatsAppSummary(listing, kind), draft = whatsAppDraft(listing, contact, summary);
     var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(draft);
-    return name + " · <a class='wa' target='_blank' rel='noopener' href='" + esc(url) + "'>" + esc(contact.phone) + " · WhatsApp</a>";
+    return name + " · <a class='wa' target='_blank' rel='noopener' href='" + esc(url) + "' data-wa-listing-id='" + esc(listing.id || "") +
+      "' data-wa-agent='" + esc(contact.name) + "' data-wa-summary='" + esc(summary) + "'>" + esc(contact.phone) + " · WhatsApp</a>";
   }
   function cardHtml(m, open) {
     var l = m.listing || {}, pr = m.req_kind === "WTR" ? (l.price_rent ? "Rent " + money(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + money(l.price_sale) : "");

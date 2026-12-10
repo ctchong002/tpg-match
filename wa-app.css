@@ -11,6 +11,11 @@
 
 #wa-chooser{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
 #wa-chooser[hidden]{display:none!important}
+#wa-original-draft{width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;overflow:auto}
+#wa-original-draft::backdrop{background:rgba(0,0,0,.62)}
+#wa-original-draft h2{margin:0 0 8px;font-size:18px}
+#wa-original-draft textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:8px;border:1px solid var(--line,#7f7464);border-radius:8px;background:transparent;color:inherit;resize:vertical}
+#wa-original-draft [hidden]{display:none}
 .wa-chooser-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62)}
 .wa-chooser-card{
   position:relative;z-index:1;width:100%;max-width:420px;

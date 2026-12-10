@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/listings.css?v=fav-pwa-20261207">
-<link rel="stylesheet" href="../wa-app.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../wa-app.css?v=wa-drafts-20261210">
 <link rel="stylesheet" href="../assets/favorites.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="../listing_team_contacts.css?v=contact-pill-20261210">
 <style>
@@ -266,7 +266,7 @@ function wa(contact,r){var ph=contact.phone,agentName=contact.name,display=esc(a
   var details=[r[18]||D.areas[r[17]],r[14]&&CURSR!=="R"&&fmtP(r[14]),r[15]&&CURSR!=="S"&&"RM"+r[15]+"/mo"].filter(Boolean);
   var greeting=agentName?"Hi "+agentName+",":"Hi there,";
   var msg=[greeting+" is this unit still available?"].concat(details).join(" ")+"\n\n"+intro+" Nice to meet you! I'd love to co-broke with you on this listing.";
-  return '<a href="https://wa.me/'+esc(ph)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+display+' · +'+esc(ph)+' 💬</a>'}
+  return '<a href="https://wa.me/'+esc(ph)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener" data-wa-listing-id="'+esc(r.portalId||"")+'" data-wa-agent="'+esc(agentName)+'" data-wa-summary="'+esc(details.join(" "))+'">'+display+' · +'+esc(ph)+' 💬</a>'}
 function ico(k){
   var p={bu:'<path d="M4 20V8.5L12 4l8 4.5V20"/><path d="M9 20v-6h6v6"/>',
     land:'<path d="M4 18h16M5 18l4-10h6l4 10"/>',
@@ -403,9 +403,9 @@ $("reset").addEventListener("click",function(){
 load();showChips();run();
 })();
 </script>
-<script src="../assets/i18n.js?v=price-tab-20261208"></script>
+<script src="../assets/i18n.js?v=wa-drafts-20261210"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
-<script src="../wa-app.js?v=fav-pwa-20261207"></script>
+<script src="../wa-app.js?v=wa-drafts-20261210"></script>
 <script src="../embed.js?v=team-contacts-20261209" data-cat="residential"></script>
 <script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
