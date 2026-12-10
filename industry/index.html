@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/listings.css?v=nav2-20261206">
-<link rel="stylesheet" href="../wa-app.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="../wa-app.css?v=wa-drafts-20261210">
 <link rel="stylesheet" href="../assets/favorites.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="../listing_team_contacts.css?v=contact-pill-20261210">
 <style>
@@ -202,7 +202,7 @@ function srt(s){var k=s.sort;res.sort(function(a,b){
   if(k==="bu")return (b.bu||0)-(a.bu||0)||(b.last>a.last?1:-1);
   if(k==="ceil")return (ceilM(b)||0)-(ceilM(a)||0)||(b.last>a.last?1:-1);
   return b.last>a.last?1:b.last<a.last?-1:0})}
-function agLink(contact,label){var ph=contact.phone,nm=contact.name||(ph?"0"+ph.slice(2):"?");
+function agLink(contact,label,listingId){var ph=contact.phone,nm=contact.name||(ph?"0"+ph.slice(2):"?");
   var display=contact.member?'<mark class="tpg-listing-member">'+esc(nm)+'</mark>':esc(nm);
   if(!ph)return '<b>'+display+'</b>';
   var access=window.parent.TPG&&window.parent.TPG.access;
@@ -210,7 +210,7 @@ function agLink(contact,label){var ph=contact.phone,nm=contact.name||(ph?"0"+ph.
   var intro=sender?"I'm "+sender+" from The Pillars Group – The Roof Realty.":"I'm with The Pillars Group – The Roof Realty.";
   var msg=(contact.name?"Hi "+contact.name+",":"Hi there,")+" is this listing still available?\n"+label+
     "\n\n"+intro+" Nice to meet you! I'd love to co-broke with you on this listing.";
-  return '<a href="https://wa.me/'+esc(ph)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+display+' 0'+esc(ph.slice(2).replace(/^(1\d)(\d{3,4})(\d{4})$/,"$1-$2 $3"))+'</a>'}
+  return '<a href="https://wa.me/'+esc(ph)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener" data-wa-listing-id="'+esc(listingId||"")+'" data-wa-agent="'+esc(contact.name)+'" data-wa-summary="'+esc(label)+'">'+display+' 0'+esc(ph.slice(2).replace(/^(1\d)(\d{3,4})(\d{4})$/,"$1-$2 $3"))+'</a>'}
 
 function ico(k){
   var p={bu:'<path d="M4 20V8.5L12 4l8 4.5V20"/><path d="M9 20v-6h6v6"/>',
@@ -276,7 +276,7 @@ function card(x,i,s){
   if(pp.length)h+='<div class="small pp">💬 '+esc(pp.join("；"))+'</div>';
   if(first){
     var f=first.entry,fAg=D.agents[f[0]];
-    h+='<div class="agent"><div class="ag-row main"><div class="ag-top"><div class="ag">'+agLink(first,label)+' <span class="small">'+(f===x.ag[0]?"First posted ":"Posted ")+dstr(f[1])+'</span></div></div>';
+    h+='<div class="agent"><div class="ag-row main"><div class="ag-top"><div class="ag">'+agLink(first,label,x.portalId)+' <span class="small">'+(f===x.ag[0]?"First posted ":"Posted ")+dstr(f[1])+'</span></div></div>';
     h+=(window.TPGAgentOrig?TPGAgentOrig.button(x.portalId,fAg[1],fAg[0]):"");
     h+='</div></div>';
   }
@@ -294,7 +294,7 @@ function card(x,i,s){
       oth.map(function(contact){
         var a=contact.entry;
         var g=D.agents[a[0]]||["",""], sources=gtags(a[2]).join(" / ");
-        return '<li class="ag-row"><div class="ag-top">'+agLink(contact,label)+(sources?'<span class="small">'+esc(sources)+'</span>':'')+'</div>'+
+        return '<li class="ag-row"><div class="ag-top">'+agLink(contact,label,x.portalId)+(sources?'<span class="small">'+esc(sources)+'</span>':'')+'</div>'+
           (window.TPGAgentOrig?TPGAgentOrig.button(x.portalId,g[1],g[0]):"")+'</li>';
       }).join("")+'</ul></details>';
   }
@@ -371,9 +371,9 @@ if(window.TPGAgentOrig)TPGAgentOrig.bind($("list"));
 load();typeChips(state().cat);run();
 })();
 </script>
-<script src="../assets/i18n.js?v=price-tab-20261208"></script>
+<script src="../assets/i18n.js?v=wa-drafts-20261210"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
-<script src="../wa-app.js?v=fav-pwa-20261207"></script>
+<script src="../wa-app.js?v=wa-drafts-20261210"></script>
 <script src="../embed.js?v=team-contacts-20261209" data-cat="industry"></script>
 <script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
