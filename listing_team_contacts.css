@@ -1,7 +1,32 @@
-.tpg-listing-member {
-  padding: .08em .24em;
-  border-radius: .22em;
+html .ag-row .ag-top a:has(> .tpg-listing-member),
+.mcard .sp:has(> .tpg-listing-member) {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: .32em .7em;
+  border: 1px solid #e3c269;
+  border-radius: 999px;
   background: #fff0b3;
   color: #312300;
-  font-weight: 650;
+  box-shadow: none;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.tpg-listing-member {
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+}
+
+.mcard .sp:has(> .tpg-listing-member) > a.wa {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .14em;
 }
