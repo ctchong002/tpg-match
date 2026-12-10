@@ -8,8 +8,9 @@
   var I = window.TPG_I18N;
   if (!I) return;
   var LS = "tpg-settings:";
-  var P = { locale: null, alerts_on: true, alerts_freq: "daily", wa_signature: "", sort: "new", font: "std", appearance: "dark" };
+  var P = { locale: null, alerts_on: true, alerts_freq: "daily", wa_signature: "", wa_draft_mode: "suggested", wa_draft_template: "", sort: "new", font: "std", appearance: "dark" };
   var sb = null, email = "", appearanceRevision = 0, appearanceWrite = Promise.resolve();
+  var draftDirty = false, draftRevision = 0;
   function $(id) { return document.getElementById(id); }
   function browserLang() { return (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en"; }
   function lang() { return P.locale === "zh" || P.locale === "en" ? P.locale : browserLang(); }
@@ -23,6 +24,8 @@
     o.alerts_on = v.alerts_on !== false;
     o.alerts_freq = v.alerts_freq === "weekly" ? "weekly" : "daily";
     o.wa_signature = typeof v.wa_signature === "string" ? v.wa_signature.slice(0, 300) : "";
+    o.wa_draft_mode = v.wa_draft_mode === "custom" || v.wa_draft_mode === "original" ? v.wa_draft_mode : "suggested";
+    o.wa_draft_template = typeof v.wa_draft_template === "string" ? v.wa_draft_template.slice(0, 600) : "";
     o.sort = v.sort === "pa" || v.sort === "pd" ? v.sort : "new";
     o.font = v.font === "lg" || v.font === "xl" ? v.font : "std";
     o.appearance = v.appearance === "light" ? "light" : "dark";
@@ -127,6 +130,15 @@
       '<section class="set-sec" id="sec-wa-app"><h3 data-i18n="secWaApp">WhatsApp app</h3>' +
         '<div class="seg" id="set-wa-app" role="group"><button type="button" data-v="auto" data-i18n="waAuto">Auto</button><button type="button" data-v="whatsapp" data-i18n="waApp">WhatsApp</button><button type="button" data-v="whatsapp_business" data-i18n="waBiz">WhatsApp Business</button></div>' +
         '<span id="wa-pref-slot"></span><p class="hint" data-i18n="waAppHint"></p></section>' +
+      '<section class="set-sec" id="sec-wa-draft"><h3 data-i18n="waDraftTitle">WhatsApp message</h3>' +
+        '<div class="set-fld"><label for="set-wa-draft-mode" data-i18n="waDraftMode">Listing message</label>' +
+        '<select id="set-wa-draft-mode"><option value="suggested" data-i18n="waDraftSuggested">TPG suggested message</option>' +
+        '<option value="custom" data-i18n="waDraftCustom">My preset message</option>' +
+        '<option value="original" data-i18n="waDraftOriginal">Include original listing post</option></select></div>' +
+        '<div class="set-fld" id="set-wa-draft-custom" hidden><label for="set-wa-draft-template" data-i18n="waDraftTemplate">My message</label>' +
+        '<textarea id="set-wa-draft-template" rows="4" maxlength="600" spellcheck="true" aria-describedby="set-wa-draft-tags"></textarea>' +
+        '<p class="hint" id="set-wa-draft-tags" data-i18n="waDraftTags"></p></div>' +
+        '<p class="hint" data-i18n="waDraftHint"></p></section>' +
       '<section class="set-sec" id="sec-sign"><h3 data-i18n="secSign">WhatsApp signature</h3>' +
         '<div class="set-fld"><label for="set-sign-name" data-i18n="signName">Your name</label><input id="set-sign-name" type="text" maxlength="80" autocomplete="name"></div>' +
         '<div class="set-fld"><label for="set-sign-ren" data-i18n="signRen">REN number</label><input id="set-sign-ren" type="text" maxlength="40" placeholder="REN 12345"></div>' +
@@ -183,7 +195,16 @@
     });
     var s = signParts(); if ($("set-sign-name")) { $("set-sign-name").value = s.name; $("set-sign-ren").value = s.ren; $("set-sign-extra").value = s.extra; }
     var pref = $("wa-pref"); setSeg("set-wa-app", pref ? pref.value : "");
+    if ($("set-wa-draft-mode") && !draftDirty) {
+      $("set-wa-draft-mode").value = P.wa_draft_mode;
+      $("set-wa-draft-template").value = P.wa_draft_template;
+      showDraftTemplate();
+    }
     updateAlertHint(); updatePreview();
+  }
+  function showDraftTemplate() {
+    $("set-wa-draft-custom").hidden = $("set-wa-draft-mode").value !== "custom";
+    $("set-wa-draft-template").setCustomValidity("");
   }
   var toastT = 0;
   function toast(key) {
@@ -221,14 +242,25 @@
     });
     onSeg("set-font", function (v) { save({ font: v }); });
     onSeg("set-wa-app", function (v) { if (window.TPGWa) TPGWa.setPref(v); else if ($("wa-pref")) $("wa-pref").value = v; setSeg("set-wa-app", v); toast(); });
+    $("set-wa-draft-mode").addEventListener("change", function () { draftDirty = true; showDraftTemplate(); });
+    $("set-wa-draft-template").addEventListener("input", function () { draftDirty = true; this.setCustomValidity(""); });
     $("set-alerts-switch").addEventListener("click", function () { save({ alerts_on: !P.alerts_on }); });
     var sigT = 0;
     ["set-sign-name", "set-sign-ren", "set-sign-extra"].forEach(function (id) {
       $(id).addEventListener("input", function () { updatePreview(); clearTimeout(sigT); sigT = setTimeout(function () { save({ wa_signature: signFromInputs() }); }, 900); });
     });
     $("set-save").addEventListener("click", function () {
+      var mode = $("set-wa-draft-mode").value, template = $("set-wa-draft-template"), preset = template.value.trim();
+      if (mode === "custom" && !preset) {
+        template.setCustomValidity(t("waDraftTemplateRequired")); template.reportValidity(); return;
+      }
       clearTimeout(sigT);
-      save({ wa_signature: signFromInputs() }).then(function () { if (window.TPG && TPG.setSettingsOpen) TPG.setSettingsOpen(false); else { $("wa-settings").hidden = true; $("wa-settings-backdrop").hidden = true; } });
+      var patch = { wa_signature: signFromInputs() };
+      if (draftDirty) {
+        patch.wa_draft_mode = mode; patch.wa_draft_template = preset;
+        draftDirty = false; draftRevision++;
+      }
+      save(patch).then(function () { if (window.TPG && TPG.setSettingsOpen) TPG.setSettingsOpen(false); else { $("wa-settings").hidden = true; $("wa-settings-backdrop").hidden = true; } });
     });
     var pref = $("wa-pref"); if (pref) pref.addEventListener("change", function () { setSeg("set-wa-app", pref.value); });
   }
@@ -237,13 +269,17 @@
   // Called by app.js after login (my_access): load this agent's row, cache it, apply.
   function bindProfile(client, userEmail) {
     sb = client; email = String(userEmail || "").toLowerCase();
+    draftDirty = false;
     var cached = readCache(cacheKey()); P = clean(cached || {}); applyAll(); fill();
     if (!sb || !email) return;
-    var profileEmail = email, initialAppearanceRevision = appearanceRevision;
+    var profileEmail = email, initialAppearanceRevision = appearanceRevision, initialDraftRevision = draftRevision;
     try {
-      sb.from("profiles").select("locale,alerts_on,alerts_freq,wa_signature,sort,font,appearance").eq("email", email).maybeSingle().then(function (r) {
+      sb.from("profiles").select("locale,alerts_on,alerts_freq,wa_signature,wa_draft_mode,wa_draft_template,sort,font,appearance").eq("email", email).maybeSingle().then(function (r) {
         if (r && r.data && email === profileEmail) {
           if (appearanceRevision !== initialAppearanceRevision) r.data.appearance = P.appearance;
+          if (draftRevision !== initialDraftRevision) {
+            r.data.wa_draft_mode = P.wa_draft_mode; r.data.wa_draft_template = P.wa_draft_template;
+          }
           P = clean(r.data); writeCache(); applyAll(); fill();
         }
       }, function () {});

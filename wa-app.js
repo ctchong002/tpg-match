@@ -171,9 +171,9 @@
     });
   }
 
-  function act(phone, text, pref) {
+  function act(phone, text, pref, listingDraft) {
     pref = pref || getPref();
-    if (pref === "whatsapp_business" && !isAndroid) {
+    if (pref === "whatsapp_business" && !isAndroid && !listingDraft) {
       copyNumber(phone);
       TPGWa.lastLaunch = "copy:" + plusPhone(phone);
       return;
@@ -218,13 +218,13 @@
       pending = null;
       hideChooser();
       setPref(choice);
-      if (job) act(job.phone, job.text, choice);
+      if (job) act(job.phone, job.text, choice, job.listingDraft);
     });
     return wrap;
   }
 
-  function showChooser(phone, text) {
-    pending = { phone: phone, text: text };
+  function showChooser(phone, text, listingDraft) {
+    pending = { phone: phone, text: text, listingDraft: listingDraft };
     var w = ensureChooser();
     applyChooserLang(w);
     w.hidden = false;
@@ -246,11 +246,95 @@
     if (!text || !sig || text.indexOf(sig) >= 0) return text;
     return text.replace(/\s+$/, "") + "\n\n" + sig;
   }
-  function onWaClick(phone, text) {
+  function onWaClick(phone, text, listingDraft) {
     text = withSignature(text);
     var pref = getPref();
-    if (!pref) showChooser(phone, text);
-    else act(phone, text, pref);
+    if (!pref) showChooser(phone, text, listingDraft);
+    else act(phone, text, pref, listingDraft);
+  }
+
+  function listingSettings() {
+    var shell = window.parent === window ? window : window.parent;
+    return { app: shell.TPG, prefs: shell.TPGSettings ? shell.TPGSettings.get() : {} };
+  }
+  function phoneKey(phone) {
+    var digits = String(phone || "").replace(/\D/g, "");
+    return digits.charAt(0) === "0" ? "6" + digits : digits;
+  }
+  function originalFor(agents, phone, name) {
+    var exact = agents.filter(function (a) { return phoneKey(a.phone) === phoneKey(phone); });
+    if (!exact.length && name) {
+      exact = agents.filter(function (a) { return !phoneKey(a.phone) && String(a.name || "").trim().toLowerCase() === name.toLowerCase(); });
+      if (exact.length !== 1) return "";
+    }
+    return exact.flatMap(function (a) { return a.texts || []; })
+      .filter(function (post) { return typeof post.text === "string" && post.text.trim(); })
+      .sort(function (a, b) { return String(b.last || b.first || "").localeCompare(String(a.last || a.first || "")) || a.text.length - b.text.length; })
+      .map(function (post) { return post.text.trim(); })[0] || "";
+  }
+  var originalRequest = 0;
+  function showOriginalDraft(app, listing, parsed) {
+    var dialog = document.getElementById("wa-original-draft");
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.id = "wa-original-draft";
+      dialog.className = "wa-chooser-card";
+      dialog.setAttribute("aria-labelledby", "wa-original-title");
+      dialog.innerHTML = '<h2 id="wa-original-title"></h2><p class="wa-chooser-note" role="status"></p>' +
+        '<textarea rows="6" readonly hidden></textarea>' +
+        '<button type="button" class="wa-chooser-btn" data-action="open" disabled></button>' +
+        '<button type="button" class="wa-chooser-btn alt" data-action="copy" hidden></button>' +
+        '<form method="dialog"><button type="submit" class="wa-chooser-btn alt" data-action="close"></button></form>';
+      document.body.appendChild(dialog);
+    }
+    var request = ++originalRequest;
+    var note = dialog.querySelector("[role=status]"), preview = dialog.querySelector("textarea");
+    var open = dialog.querySelector("[data-action=open]"), copy = dialog.querySelector("[data-action=copy]");
+    dialog.querySelector("h2").textContent = t("waDraftOriginal");
+    preview.setAttribute("aria-label", t("signPreview"));
+    dialog.querySelector("[data-action=close]").textContent = t("close");
+    open.textContent = t("waDraftOpen"); open.disabled = true;
+    copy.textContent = t("waDraftCopy"); copy.hidden = true;
+    preview.hidden = true;
+    note.textContent = t("loading");
+    if (!dialog.open) dialog.showModal();
+
+    function ready(original) {
+      if (!dialog.open || request !== originalRequest) return;
+      var greeting = listing.agent ? "Hi " + listing.agent + "," : "Hi there,";
+      var message = original ? greeting + " is this listing still available?\n\n" + original : parsed.text;
+      var tooLong = encodeURIComponent(withSignature(message)).length > 3000;
+      preview.value = withSignature(message);
+      preview.hidden = false;
+      note.textContent = t(tooLong ? "waDraftLong" : original ? "waDraftReview" : "waDraftNoOriginal");
+      open.textContent = t(tooLong ? "waDraftOpenShort" : "waDraftOpen");
+      open.disabled = false;
+      open.onclick = function () {
+        dialog.close();
+        onWaClick(parsed.phone, tooLong ? parsed.text : message, true);
+      };
+      copy.hidden = !tooLong;
+      copy.onclick = function () {
+        copyText(preview.value).then(function (ok) { note.textContent = t(ok ? "waDraftCopied" : "copyFailedWa"); });
+      };
+    }
+    if (!app || !app.getAgentTexts || !listing.id) { ready(""); return; }
+    app.getAgentTexts(listing.id).then(function (agents) {
+      ready(originalFor(agents, parsed.phone, listing.agent));
+    }).catch(function () { ready(""); });
+  }
+  function listingDraft(a, parsed) {
+    if (!a.hasAttribute("data-wa-listing-id")) { onWaClick(parsed.phone, parsed.text); return; }
+    var ctx = listingSettings();
+    var info = { id: a.dataset.waListingId, agent: a.dataset.waAgent || "", summary: a.dataset.waSummary || "" };
+    if (ctx.prefs.wa_draft_mode === "original") { showOriginalDraft(ctx.app, info, parsed); return; }
+    var template = ctx.prefs.wa_draft_template;
+    if (ctx.prefs.wa_draft_mode === "custom" && template && template.trim()) {
+      var values = { my_name: ctx.app && ctx.app.access && ctx.app.access.full_name || "", agent: info.agent || "there", listing: info.summary };
+      var custom = template.replace(/\{(my_name|agent|listing)\}/g, function (_, key) { return values[key]; }).trim();
+      if (custom) parsed.text = custom;
+    }
+    onWaClick(parsed.phone, parsed.text, true);
   }
 
   function decorate(root) {
@@ -301,7 +385,7 @@
     if (!parsed || !parsed.phone) return;
     e.preventDefault();
     e.stopPropagation();
-    onWaClick(parsed.phone, parsed.text);
+    listingDraft(a, parsed);
   }, true);
 
   document.addEventListener("keydown", function (e) {
