@@ -9,9 +9,9 @@
   function I() {
     return (window.parent && window.parent.TPG_I18N) || window.TPG_I18N;
   }
-  function t(key) {
+  function t(key, vars) {
     var api = I();
-    return api ? api.t(lang, key) : key;
+    return api ? api.t(lang, key, vars) : key;
   }
 
   var TYPE_CODE = {
@@ -165,7 +165,7 @@
       if (TEN_KEY[p]) return t(TEN_KEY[p]);
       if (IND_KEY[p]) return t(IND_KEY[p]);
       var m;
-      if ((m = p.match(/^(\d+)-storey$/))) return t("nStorey", { n: m[1] });
+      if ((m = p.match(/^(\d+(?:\.\d+)?)(?:-storey|\s*层楼)$/))) return t("nStorey", { n: m[1] });
       if ((m = p.match(/^Level\s+(.+)$/))) return t("nLevel", { n: m[1] });
       if ((m = p.match(/^(.+) floor$/))) return t("nFloor", { n: m[1] });
       if ((m = p.match(/^(\d+) bath$/))) return t("nBath", { n: m[1] });
@@ -184,6 +184,7 @@
         .replace(/\bRent\b|\b租\b/g, "租")
         .replace(/Sale price: see original|售价：见原文/g, "售价：见原文")
         .replace(/Rent price: see original|租金：见原文/g, "租金：见原文")
+        .replace(/Ground floor only/g, "仅租底层")
         .replace(/Ask agent for price|向经纪人询价/g, "向经纪人询价");
     }
     return txt
@@ -193,6 +194,7 @@
       .replace(/\b租\b/g, "Rent")
       .replace(/售价：见原文/g, "Sale price: see original")
       .replace(/租金：见原文/g, "Rent price: see original")
+      .replace(/仅租底层/g, "Ground floor only")
       .replace(/向经纪人询价/g, "Ask agent for price");
   }
 
@@ -217,12 +219,14 @@
       if (lang === "zh") {
         html = html.replace(/sf BU|sf 建筑面积|平方尺建筑面积/g, "sf 建筑面积")
           .replace(/sf Land Area|sf 土地面积|平方尺土地面积/g, "sf 土地面积")
+          .replace(/sf Whole building/g, "sf 整栋建筑面积")
           .replace(/Floor Load|楼面荷载/g, "楼面荷载")
           .replace(/\bbath\b|卫/g, "卫")
           .replace(/\bbed\b|房(?!间)/g, "房");
       } else {
         html = html.replace(/sf 建筑面积|平方尺建筑面积/g, "sf BU")
           .replace(/sf 土地面积|平方尺土地面积/g, "sf Land Area")
+          .replace(/sf 整栋建筑面积/g, "sf Whole building")
           .replace(/楼面荷载/g, "Floor Load")
           .replace(/\b卫\b/g, "bath")
           .replace(/\b房\b/g, "bed");
