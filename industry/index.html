@@ -236,7 +236,8 @@ function card(x,i,s){
   if(x.ind)sp.push(IND[x.ind]);
   if(x.ten)sp.push(TEN[x.ten]);
   var pr=[];
-  if(x.rent&&x.rf)pr.push("Rent "+money(x.rent)+"/mo (per floor)");
+  if(x.rent&&x.rent_floor==="ground")pr.push("Rent "+money(x.rent)+"/mo (Ground floor only)");
+  else if(x.rent&&x.rf)pr.push("Rent "+money(x.rent)+"/mo (per floor)");
   else if(x.rent)pr.push("Rent "+money(x.rent)+"/mo"+(x.psf&&x.sr!=="s"&&x.psf<=20?" (RM"+x.psf+"psf)":(x.bu&&x.t!=="L"?" (≈RM"+(x.rent/x.bu).toFixed(2)+"psf)":"")));
   if(x.sale)pr.push("Sale "+money(x.sale)+(x.psf&&x.psf>20?" (RM"+fmtN(x.psf)+"psf)":(x.bu&&x.t!=="L"?" (≈RM"+fmtN(x.sale/x.bu)+"psf BU)":x.ld?" (≈RM"+(x.sale/x.ld).toFixed(1)+"psf land)":"")));
   // CT 23/11: several agents, different prices - show the earliest and the latest, each with its agent and date
@@ -252,6 +253,7 @@ function card(x,i,s){
   if(x.tr&&x.sale&&tab!=="r")pr.push(x.tn==="t"?"Tenanted · Rent RM"+fmtN(x.tr)+"/mo":"Also states rent RM"+fmtN(x.tr)+"/mo");
 
   var label=x.area+" "+(TN[x.t]||"")+(x.bu?" BU "+fmtN(x.bu)+"sf":"")+(x.amp?" "+x.amp+"A":"")+(tab==="s"?(x.sale?" Sale "+money(x.sale):""):tab==="r"?(x.rent?" Rent "+money(x.rent):""):x.rent?" Rent "+money(x.rent):x.sale?" Sale "+money(x.sale):"");
+  if(x.rent_floor==="ground"&&tab!=="s"&&x.rent)label+=" (Ground floor only)";
   var contacts=window.parent.TPG.listingContacts(x.ag,function(a){return D.agents[a[0]];});
   var first=contacts[0], oth=contacts.slice(1);
   var srClass=x.sr==="r"?"rent":x.sr==="s"?"sale":"sale";
@@ -260,9 +262,10 @@ function card(x,i,s){
   if(srT)h+='<span class="badge '+srClass+'">'+esc(srT)+'</span>';
   if(x.kf)h+='<span class="badge feat">'+esc(x.kf)+'</span>';
   h+='</div><time><span class="repost-lbl">Latest Repost Date</span> '+esc(dstr(x.last))+'</time></div>';
-  h+='<h3>'+esc(tc(place))+'</h3><p class="type">'+esc((TN[x.t]||"Factory")+(x.ten?" · "+TEN[x.ten]:"")+(x.ind?" · "+IND[x.ind]:""))+'</p>';
+  h+='<h3>'+esc(tc(place))+'</h3><p class="type">'+esc((TN[x.t]||"Factory")+(x.building_storeys?" · "+x.building_storeys+"-storey":"")+(x.ten?" · "+TEN[x.ten]:"")+(x.ind?" · "+IND[x.ind]:""))+'</p>';
   h+='<ul class="specs">';
   if(x.bu)h+='<li>'+ico("bu")+' <b>'+fmtN(x.bu)+'</b>&nbsp;sf BU</li>';
+  if(x.total_bu)h+='<li>'+ico("bu")+' <b>'+fmtN(x.total_bu)+'</b>&nbsp;sf Whole building</li>';
   if(x.ld)h+='<li>'+ico("land")+' <b>'+fmtN(x.ld)+'</b>&nbsp;sf Land Area'+(x.ld>=21780?" ("+(x.ld/43560).toFixed(2).replace(/\\.?0+$/,"")+" ac)":"")+'</li>';
   if(x.amp)h+='<li>'+ico("bolt")+' <b>'+x.amp+'</b>&nbsp;A</li>';
   if(cH!=null)h+='<li>'+ico("height")+' <b>'+(+cH.toFixed(1))+'</b>&nbsp;m</li>';
@@ -375,7 +378,7 @@ load();typeChips(state().cat);run();
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
 <script src="../wa-app.js?v=wa-drafts-20261210"></script>
 <script src="../embed.js?v=team-contacts-20261209" data-cat="industry"></script>
-<script src="../assets/frame-settings.js?v=price-tab-20261208"></script>
+<script src="../assets/frame-settings.js?v=listing-details-20261211"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>
 </html>
