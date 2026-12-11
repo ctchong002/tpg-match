@@ -1,6 +1,6 @@
 /* TPG Settings (variant B, Champagne Glass) — 2026-12-06.
    Saved on the agent's own profiles row (columns from sql/022_settings.sql):
-     locale (null = follow the browser; zh | en), alerts_on, alerts_freq (daily | weekly = Monday),
+     locale (null = follow the browser; zh | en),
      whatsapp_app (via wa-app.js #wa-pref), wa_signature, sort (new | pa | pd), font (std | lg | xl), appearance (dark | light).
    Language changes fixed UI text only: listing wording, area names, agent names and original posts are never translated.
    A copy is kept in localStorage so the page opens in the right language/size before the profile loads. */
@@ -8,7 +8,7 @@
   var I = window.TPG_I18N;
   if (!I) return;
   var LS = "tpg-settings:";
-  var P = { locale: null, alerts_on: true, alerts_freq: "daily", wa_signature: "", wa_draft_mode: "suggested", wa_draft_template: "", sort: "new", font: "std", appearance: "dark" };
+  var P = { locale: null, wa_signature: "", wa_draft_mode: "suggested", wa_draft_template: "", sort: "new", font: "std", appearance: "dark" };
   var sb = null, email = "", appearanceRevision = 0, appearanceWrite = Promise.resolve();
   var draftDirty = false, draftRevision = 0;
   function $(id) { return document.getElementById(id); }
@@ -21,8 +21,6 @@
   function clean(v) {
     var o = {};
     o.locale = v.locale === "zh" || v.locale === "en" ? v.locale : null;
-    o.alerts_on = v.alerts_on !== false;
-    o.alerts_freq = v.alerts_freq === "weekly" ? "weekly" : "daily";
     o.wa_signature = typeof v.wa_signature === "string" ? v.wa_signature.slice(0, 300) : "";
     o.wa_draft_mode = v.wa_draft_mode === "custom" || v.wa_draft_mode === "original" ? v.wa_draft_mode : "suggested";
     o.wa_draft_template = typeof v.wa_draft_template === "string" ? v.wa_draft_template.slice(0, 600) : "";
@@ -73,7 +71,7 @@
       $("appearance-dark").textContent = labels[1];
       $("appearance-light").textContent = labels[2];
     }
-    updateAlertHint(); updatePreview();
+    updatePreview();
     fillLoginCodeLead();
     try { document.dispatchEvent(new CustomEvent("tpg-langchange", { detail: { lang: L } })); } catch (e) {}
   }
@@ -122,11 +120,7 @@
         '<button type="button" id="appearance-dark" data-v="dark">Dark mode</button>' +
         '<button type="button" id="appearance-light" data-v="light">Light mode</button></div></section>' +
       '<section class="set-sec" id="sec-alerts"><h3 data-i18n="secAlerts">Match alerts</h3>' +
-        '<div class="set-row"><span class="lbl" data-i18n="alertsOn">Receive email alerts</span>' +
-          '<button type="button" class="lux-switch" id="set-alerts-switch" role="switch" aria-checked="true" data-i18n-aria="alertsOn"><span class="knob"></span></button></div>' +
-        '<div class="set-row" id="set-freq-row"><span class="lbl" data-i18n="alertsFreq">How often</span>' +
-          '<div class="seg" id="set-alerts-freq" role="group"><button type="button" data-v="daily" data-i18n="alertsDaily">Daily</button><button type="button" data-v="weekly" data-i18n="alertsWeekly">Weekly</button></div></div>' +
-        '<p class="hint" id="set-alerts-hint"></p></section>' +
+        '<p class="hint" data-i18n="alertsInboxOnly">New matches appear in the app Inbox.</p></section>' +
       '<section class="set-sec" id="sec-wa-app"><h3 data-i18n="secWaApp">WhatsApp app</h3>' +
         '<div class="seg" id="set-wa-app" role="group"><button type="button" data-v="auto" data-i18n="waAuto">Auto</button><button type="button" data-v="whatsapp" data-i18n="waApp">WhatsApp</button><button type="button" data-v="whatsapp_business" data-i18n="waBiz">WhatsApp Business</button></div>' +
         '<span id="wa-pref-slot"></span><p class="hint" data-i18n="waAppHint"></p></section>' +
@@ -173,12 +167,6 @@
   function setSeg(id, v) { var r = $(id); if (r) [].forEach.call(r.querySelectorAll("button"), function (b) { b.classList.toggle("on", b.getAttribute("data-v") === String(v)); }); }
   function signParts() { var a = String(P.wa_signature || "").split("\n"); return { name: a[0] || "", ren: a[1] || "", extra: a.slice(2).join(" ") }; }
   function signFromInputs() { return [$("set-sign-name").value, $("set-sign-ren").value, $("set-sign-extra").value].map(function (s) { return s.replace(/\s+/g, " ").trim(); }).filter(Boolean).join("\n").slice(0, 300); }
-  function updateAlertHint() {
-    var el = $("set-alerts-hint"); if (!el) return;
-    el.textContent = !P.alerts_on ? t("alertsHintOff") : P.alerts_freq === "weekly" ? t("alertsHintWeekly") : t("alertsHintOn");
-    if ($("set-freq-row")) $("set-freq-row").hidden = !P.alerts_on;
-    var sw = $("set-alerts-switch"); if (sw) { sw.classList.toggle("on", P.alerts_on); sw.setAttribute("aria-checked", P.alerts_on ? "true" : "false"); }
-  }
   function updatePreview() {
     var pre = $("set-preview-body"); if (!pre) return;
     var me = String(window.TPG && TPG.access && TPG.access.full_name || "").trim();
@@ -188,7 +176,7 @@
       " Nice to meet you! I'd love to co-broke with you on this listing." + (sig ? "\n\n" + sig : "");
   }
   function fill() {
-    setSeg("set-lang", lang()); setSeg("set-alerts-freq", P.alerts_freq); setSeg("set-sort", P.sort); setSeg("set-font", P.font);
+    setSeg("set-lang", lang()); setSeg("set-sort", P.sort); setSeg("set-font", P.font);
     setSeg("set-appearance", P.appearance);
     if ($("set-appearance")) $("set-appearance").querySelectorAll("button").forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.v === P.appearance));
@@ -200,7 +188,7 @@
       $("set-wa-draft-template").value = P.wa_draft_template;
       showDraftTemplate();
     }
-    updateAlertHint(); updatePreview();
+    updatePreview();
   }
   function showDraftTemplate() {
     $("set-wa-draft-custom").hidden = $("set-wa-draft-mode").value !== "custom";
@@ -235,7 +223,6 @@
   function bind() {
     function onSeg(id, fn) { var r = $(id); if (r) r.addEventListener("click", function (e) { var b = e.target.closest("button[data-v]"); if (b && r.contains(b)) fn(b.getAttribute("data-v")); }); }
     onSeg("set-lang", function (v) { save({ locale: v }); });
-    onSeg("set-alerts-freq", function (v) { save({ alerts_freq: v }); });
     onSeg("set-sort", function (v) { save({ sort: v }); });
     onSeg("set-appearance", function (v) {
       if (v !== P.appearance) { appearanceRevision++; save({ appearance: v }); }
@@ -244,7 +231,6 @@
     onSeg("set-wa-app", function (v) { if (window.TPGWa) TPGWa.setPref(v); else if ($("wa-pref")) $("wa-pref").value = v; setSeg("set-wa-app", v); toast(); });
     $("set-wa-draft-mode").addEventListener("change", function () { draftDirty = true; showDraftTemplate(); });
     $("set-wa-draft-template").addEventListener("input", function () { draftDirty = true; this.setCustomValidity(""); });
-    $("set-alerts-switch").addEventListener("click", function () { save({ alerts_on: !P.alerts_on }); });
     var sigT = 0;
     ["set-sign-name", "set-sign-ren", "set-sign-extra"].forEach(function (id) {
       $(id).addEventListener("input", function () { updatePreview(); clearTimeout(sigT); sigT = setTimeout(function () { save({ wa_signature: signFromInputs() }); }, 900); });
@@ -274,7 +260,7 @@
     if (!sb || !email) return;
     var profileEmail = email, initialAppearanceRevision = appearanceRevision, initialDraftRevision = draftRevision;
     try {
-      sb.from("profiles").select("locale,alerts_on,alerts_freq,wa_signature,wa_draft_mode,wa_draft_template,sort,font,appearance").eq("email", email).maybeSingle().then(function (r) {
+      sb.from("profiles").select("locale,wa_signature,wa_draft_mode,wa_draft_template,sort,font,appearance").eq("email", email).maybeSingle().then(function (r) {
         if (r && r.data && email === profileEmail) {
           if (appearanceRevision !== initialAppearanceRevision) r.data.appearance = P.appearance;
           if (draftRevision !== initialDraftRevision) {
