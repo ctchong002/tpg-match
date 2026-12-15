@@ -279,7 +279,7 @@ function card(x,i,s){
   if(pp.length)h+='<div class="small pp">💬 '+esc(pp.join("；"))+'</div>';
   if(first){
     var f=first.entry,fAg=D.agents[f[0]];
-    h+='<div class="agent"><div class="ag-row main"><div class="ag-top"><div class="ag">'+agLink(first,label,x.portalId)+' <span class="small">'+(f===x.ag[0]?"First posted ":"Posted ")+dstr(f[1])+'</span></div></div>';
+    h+='<div class="agent"><div class="ag-row main"><div class="ag-top"><div class="ag">'+agLink(first,label,x.portalId)+' <span class="small">'+"Latest post "+dstr(f[1])+'</span></div></div>';
     h+=(window.TPGAgentOrig?TPGAgentOrig.button(x.portalId,fAg[1],fAg[0]):"");
     h+='</div></div>';
   }
@@ -374,11 +374,12 @@ if(window.TPGAgentOrig)TPGAgentOrig.bind($("list"));
 load();typeChips(state().cat);run();
 })();
 </script>
-<script src="../assets/i18n.js?v=wa-drafts-20261210"></script>
+<script src="../assets/i18n.js?v=latest-post-20261215"></script>
 <script src="../agent-orig.js?v=fav-pwa-20261207"></script>
 <script src="../wa-app.js?v=wa-drafts-20261210"></script>
 <script src="../embed.js?v=team-contacts-20261209" data-cat="industry"></script>
-<script src="../assets/frame-settings.js?v=listing-details-20261211"></script>
+<script src="../listing-merge.js?v=merge-20261215"></script>
+<script src="../assets/frame-settings.js?v=latest-post-20261215"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
 </body>
 </html>

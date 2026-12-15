@@ -56,6 +56,12 @@
       var contact = { entry: entry, name: name, phone: memberPhone || phone, member: !!memberPhone };
       (contact.member ? team : others).push(contact);
     });
+    // CT 15 Dec 2026: team members first, then within each group by the agent's latest post (entry[1]), newest first.
+    // Industry entry[1] = YYMMDD of the agent's latest post; residential entry[1] = day number. Entries without a date keep their order.
+    var latest = function (c) { var e = c.entry, d = Array.isArray(e) ? e[1] : (e && typeof e === "object" ? e[1] : null); return d == null || d === "" ? null : d; };
+    var byLatest = function (a, b) { var x = latest(a), y = latest(b); if (x == null || y == null) return 0; return x < y ? 1 : x > y ? -1 : 0; };
+    team = team.map(function (c, i) { return [c, i]; }).sort(function (a, b) { return byLatest(a[0], b[0]) || a[1] - b[1]; }).map(function (p) { return p[0]; });
+    others = others.map(function (c, i) { return [c, i]; }).sort(function (a, b) { return byLatest(a[0], b[0]) || a[1] - b[1]; }).map(function (p) { return p[0]; });
     return team.concat(others);
   };
 

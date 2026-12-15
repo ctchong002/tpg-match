@@ -237,7 +237,7 @@
       el.textContent = transPrice(el.textContent);
     });
     document.querySelectorAll(".ag .small").forEach(function (el) {
-      el.textContent = el.textContent.replace(/First posted|首发/g, t("firstPosted"));
+      el.textContent = el.textContent.replace(/Latest post|最近发布/g, t("latestPost")).replace(/First posted|首发/g, t("firstPosted"));
     });
     document.querySelectorAll(".listing-latest").forEach(function (el) {
       el.textContent = el.textContent.replace(/Latest|最近/g, lang === "zh" ? "最近" : "Latest");
