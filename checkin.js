@@ -38,13 +38,18 @@
       [t("attendanceRate"), summary.percent == null ? "—" : summary.percent + "%"]
     ];
     var heading = element("h3", t("myAttendance"));
+    var absence = element("p", (loc() === "zh-MY" ? "本年度缺席 " : "Annual absences ") + summary.missed + "/10", "item");
+    var limit = Number(summary.missed);
+    if (limit >= 8) absence.append(" · " + (loc() === "zh-MY"
+      ? (limit > 10 ? "超出上限" : limit === 10 ? "已达上限" : "接近上限")
+      : (limit > 10 ? "Above limit" : limit === 10 ? "Limit reached" : "Approaching limit")));
     var grid = element("dl", null, "attendance-metrics");
     metrics.forEach(function (metric) {
       var card = element("div", null, "item");
       card.append(element("dt", metric[0]), element("dd", metric[1]));
       grid.appendChild(card);
     });
-    panel.append(heading, grid, element("p",
+    panel.append(heading, absence, grid, element("p",
       t("attendanceNote"), "muted"));
 
     panel.appendChild(element("h3", t("recentMeetings")));
@@ -55,8 +60,11 @@
     var history = element("ul", null, "attendance-history");
     data.history.forEach(function (row) {
       var item = element("li", null, "item");
-      var state = row.checked_in_at ? t("attended") + " · " + dateTime.format(new Date(row.checked_in_at))
-        : Date.parse(row.closes_at) <= Date.now() ? t("absent") : t("checkinOpen");
+      var labels = {present:t("attended"),late:t("late"),absent:t("absent"),
+        excused:loc() === "zh-MY" ? "请假" : "Excused",
+        review:loc() === "zh-MY" ? "待核对" : "Pending review",open:t("checkinOpen")};
+      var state = (labels[row.final_status] || t("checkinOpen")) +
+        (row.checked_in_at ? " · " + dateTime.format(new Date(row.checked_in_at)) : "");
       item.append(element("strong", row.title), element("div",
         dateOnly.format(new Date(row.meeting_day + "T00:00:00+08:00")) + " · " + state, "muted"));
       history.appendChild(item);
@@ -226,29 +234,181 @@
     return canvas;
   }
 
-  function downloadReport(report) {
-    var rows = [
-      [t("reportMeetingDate"), report.day], [t("expectedAccounts"), report.expected],
-      [t("late"), report.late], [t("absent"), report.absent], [t("totalRmReview"), report.total_rm], [],
-      [t("colName"), t("colAccount"), t("colStatus"), t("colCheckinTime"), t("colAmount")]
-    ];
-    report.exceptions.forEach(function (row) {
-      rows.push([row.name, row.email, row.status,
-        row.checked_in_at ? checkinTime.format(new Date(row.checked_in_at)) : "", row.fine]);
-    });
-    var csv = rows.map(function (row) {
-      return row.map(function (value) {
-        var field = String(value);
-        if (typeof value === "string" && (/^\s*[=+@-]/.test(field) || /^[\t\r\n]/.test(field))) field = "'" + field;
-        return '"' + field.replaceAll('"', '""') + '"';
-      }).join(",");
-    }).join("\r\n");
-    var url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
-    var link = element("a");
-    link.href = url;
-    link.download = "TPG-Check-in-" + report.day + ".csv";
-    link.click();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  function attendanceReview(host, current) {
+    var chinese = loc() === "zh-MY";
+    var label = function (zh, en) { return chinese ? zh : en; };
+    var statuses = { present: label("出席", "Present"), late: label("迟到", "Late"),
+      absent: label("缺席", "Absent"), excused: label("请假", "Excused") };
+    var feedback = element("p", "", "msg");
+    feedback.setAttribute("role", "status");
+    var reports = element("div"), calendar = element("div");
+    var selectedDay = null, filter = "exceptions", busy = false;
+    host.append(element("h3", label("出勤核对", "Attendance review")), feedback, reports, calendar);
+
+    async function call(method, fields) {
+      var response = await TPG.sb.rpc("manage_attendance", Object.assign({p_action: method}, fields));
+      if (response.error) throw response.error;
+      return response.data;
+    }
+    async function perform(task) {
+      if (busy || current !== version) return;
+      busy = true;
+      feedback.textContent = "";
+      try { await task(); }
+      catch (error) { feedback.textContent = error.message || t("attendanceLoadFail"); }
+      finally { busy = false; }
+    }
+    async function copy(value) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(value);
+          feedback.textContent = label("已复制", "Copied");
+          return;
+        } catch (_) {}
+      }
+      var area = element("textarea");
+      area.readOnly = true;
+      area.rows = 6;
+      area.value = value;
+      feedback.replaceChildren(element("span", label("长按选中的内容来复制", "Copy the selected text")), area);
+      area.focus();
+      area.select();
+    }
+    function statusText(status) { return statuses[status] || status; }
+    function rowsFor(report) {
+      return report.rows.filter(function (row) {
+        return filter === "all" || (filter === "exceptions" ? row.status !== "present" : row.status === filter);
+      });
+    }
+    function spreadsheet(report) {
+      var header = [label("日期","Date"),label("姓名","Name"),label("状态","Status"),
+        label("签到时间","Check-in"),label("待核对 RM","RM to review"),label("本年度缺席","Annual absences")];
+      var rows = rowsFor(report).map(function (row) {
+        return [report.day,row.name,statusText(row.status),row.at ? checkinTime.format(new Date(row.at)) : "",row.fine,row.annual];
+      });
+      return [header].concat(rows);
+    }
+    function sheetCell(value) {
+      var field = String(value).replace(/[\t\r\n]/g," ");
+      return typeof value === "string" && /^\s*[=+@-]/.test(field) ? "'" + field : field;
+    }
+    function renderCalendar(cancelled) {
+      var holiday = element("input");
+      holiday.type = "date";
+      holiday.min = "2027-01-01";
+      holiday.setAttribute("aria-label",label("停会日期","Cancelled meeting date"));
+      var reason = element("input");
+      reason.placeholder = label("停会原因","Cancellation reason");
+      reason.setAttribute("aria-label",reason.placeholder);
+      calendar.replaceChildren(element("h3",label("停会日期","Meeting cancellations")),holiday,reason,
+        action(label("标为停会","Cancel meeting"),function () {
+          perform(async function () {
+            if (!holiday.value || !reason.value.trim()) throw Error(label("请选择日期并填写原因","Enter a date and a reason"));
+            if (!window.confirm(label("确认这天停会？","Cancel the meeting on " + holiday.value + "?"))) return;
+            await call("cancel",{p_day:holiday.value,p_note:reason.value});
+            if (selectedDay === holiday.value) selectedDay = null;
+            await refresh();
+          });
+        }));
+      var today = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kuala_Lumpur",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+      cancelled.forEach(function (item) {
+        var line = element("p",item.day + " · " + (item.reason || ""));
+        if (item.day >= today) line.append(" ",action(label("恢复会议","Restore meeting"),function () {
+          perform(async function () { await call("restore",{p_day:item.day}); await refresh(); });
+        }));
+        calendar.appendChild(line);
+      });
+    }
+    function renderReport(data) {
+      reports.replaceChildren();
+      if (!data.report) {
+        reports.appendChild(element("p",label("会议结束后，名单会在这里显示。","The list will appear after the meeting closes."),"muted"));
+        return;
+      }
+      var report = data.report;
+      var dateSelect = element("select");
+      dateSelect.setAttribute("aria-label",label("会议日期","Meeting date"));
+      data.dates.forEach(function (day) { dateSelect.appendChild(new Option(day,day)); });
+      dateSelect.value = report.day;
+      dateSelect.onchange = function () {
+        perform(async function () { selectedDay = dateSelect.value; await refresh(); });
+      };
+      var counts = function (status) { return report.rows.filter(function (row) { return row.status === status; }).length; };
+      reports.append(dateSelect,element("p",[
+        report.confirmed ? label("已确认","Confirmed") : label("待核对","Pending review"),
+        statusText("late") + " " + counts("late"),statusText("absent") + " " + counts("absent"),
+        statusText("excused") + " " + counts("excused"),"RM " + report.rows.reduce(function (sum,row) { return sum+row.fine; },0)
+      ].join(" · ")));
+      var statusFilter = element("select");
+      statusFilter.setAttribute("aria-label",label("状态筛选","Status filter"));
+      statusFilter.append(new Option(label("异常名单","Exceptions"),"exceptions"),new Option(label("全部成员","All members"),"all"));
+      Object.keys(statuses).forEach(function (status) { statusFilter.appendChild(new Option(statusText(status),status)); });
+      statusFilter.value = filter;
+      statusFilter.onchange = function () { filter = statusFilter.value; renderReport(data); };
+      reports.appendChild(statusFilter);
+      ["late","absent"].forEach(function (status) {
+        reports.appendChild(action(label("复制"+statusText(status)+"名单","Copy "+statusText(status)+" list"),function () {
+          var selected = report.rows.filter(function (row) { return row.status === status; });
+          copy([report.day + " · " + statusText(status)].concat(selected.map(function (row) {
+            return row.name + (status === "absent" ? " · " + row.annual + "/10" :
+              row.at ? " · " + checkinTime.format(new Date(row.at)) : "");
+          })).join("\n"));
+        }));
+      });
+      reports.append(action(label("复制到 Excel","Copy for Excel"),function () {
+        copy(spreadsheet(report).map(function (row) { return row.map(sheetCell).join("\t"); }).join("\n"));
+      }),action(t("downloadCsv"),function () {
+        var csv = spreadsheet(report).map(function (row) {
+          return row.map(function (cell) { return '"' + sheetCell(cell).replaceAll('"','""') + '"'; }).join(",");
+        }).join("\r\n");
+        var file = element("a");
+        file.href = URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+        file.download = "TPG-Attendance-" + report.day + ".csv";
+        file.click();
+        setTimeout(function () { URL.revokeObjectURL(file.href); },1000);
+      }));
+      var list = element("ul",null,"attendance-history");
+      rowsFor(report).forEach(function (row) {
+        var line = element("li",null,"item");
+        line.append(element("strong",row.name),element("div",statusText(row.status) +
+          (row.at ? " · " + checkinTime.format(new Date(row.at)) : "") +
+          " · RM " + row.fine + " · " + label("年度缺席","Annual absences") + " " + row.annual + "/10","muted"));
+        if (row.note) line.appendChild(element("div",row.note,"muted"));
+        if (!report.confirmed) {
+          var edit = element("details"), status = element("select"), note = element("input");
+          Object.keys(statuses).forEach(function (key) { status.appendChild(new Option(statusText(key),key)); });
+          status.value = row.status;
+          status.setAttribute("aria-label",label("更正状态","Corrected status"));
+          note.placeholder = label("更正原因","Reason for correction");
+          note.setAttribute("aria-label",note.placeholder);
+          edit.append(element("summary",label("更正","Adjust")),status,note,action(label("保存","Save"),function () {
+            perform(async function () {
+              await call("adjust",{p_day:report.day,p_email:row.email,p_status:status.value,p_note:note.value});
+              selectedDay = report.day;
+              await refresh();
+            });
+          }));
+          line.appendChild(edit);
+        }
+        list.appendChild(line);
+      });
+      reports.appendChild(list);
+      if (!report.confirmed) reports.appendChild(action(label("确认并通知缺席成员","Confirm and notify absent members"),function () {
+        perform(async function () {
+          if (!window.confirm(label("确认名单并向缺席成员发送站内信？","Confirm this report and notify absent members in the app?"))) return;
+          await call("confirm",{p_day:report.day});
+          selectedDay = report.day;
+          await refresh();
+        });
+      }));
+    }
+    async function refresh() {
+      var data = await call("read",{p_day:selectedDay});
+      if (current !== version) return;
+      renderReport(data);
+      renderCalendar(data.cancelled);
+    }
+    perform(refresh);
   }
 
   function showAdmin(current) {
@@ -259,54 +419,11 @@
     file.download = "TPG-Tuesday-Check-in-QR.png";
     file.href = qr.toDataURL("image/png");
     door.append(element("summary", t("permanentDoorQr")), qr, file);
-    host.append(door, element("h3", t("tuesdayReport")));
-    var content = element("div");
-    var feedback = element("p", "", "msg");
-    feedback.setAttribute("role", "status");
-    host.append(feedback, content);
+    host.appendChild(door);
     panel.appendChild(host);
 
-    async function showReport(day) {
-      feedback.textContent = t("loading");
-      try {
-        var response = await TPG.sb.rpc("weekly_checkin_report", { p_day: day });
-        if (current !== version) return;
-        if (response.error) throw response.error;
-        var data = response.data;
-        var report = data.report;
-        content.replaceChildren();
-        feedback.textContent = "";
-        if (!report) {
-          content.appendChild(element("p", t("reportAfter"), "muted"));
-          return;
-        }
-        var label = element("label", t("meetingDateLbl") + " ");
-        var dates = element("select");
-        data.dates.forEach(function (day) {
-          var option = element("option", dateOnly.format(new Date(day + "T00:00:00+08:00")));
-          option.value = day;
-          dates.appendChild(option);
-        });
-        dates.value = report.day;
-        dates.addEventListener("change", function () {
-          dates.disabled = true;
-          showReport(dates.value).finally(function () { dates.disabled = false; });
-        });
-        label.appendChild(dates);
-        content.append(label, element("p", report.expected + " expected accounts · " +
-          report.late + " late · " + report.absent + " absent · RM " + report.total_rm + " to review"));
-        var list = element("ul", null, "attendance-history");
-        report.exceptions.forEach(function (row) {
-          var time = row.checked_in_at ? " · " + checkinTime.format(new Date(row.checked_in_at)) : "";
-          list.appendChild(element("li", row.name + " · " + row.status + time + " · RM " + row.fine));
-        });
-        content.append(list, action(t("downloadCsv"), function () { downloadReport(report); }));
-      } catch (_) {
-        if (current === version) feedback.textContent = t("attendanceLoadFail");
-      }
-    }
     host.appendChild(action(t("refreshAttendance"), load));
-    showReport(null);
+    attendanceReview(host, current);
   }
 
   async function submitScannedCode(current, feedback) {
