@@ -5,6 +5,7 @@
   function t(key, vars) { return window.TPG_I18N ? TPG_I18N.tx(key, vars) : key; }
   function msg(text, ok) { var e = $("req-msg"); e.textContent = text || ""; e.className = "msg" + (ok ? " ok" : ""); }
   function errText(e) { return (e && (e.message || e.msg)) || String(e); }
+  function tr(zh,en) { return window.TPGSettings && TPGSettings.lang() === "zh" ? zh : en; }
   var AC = 43560;
   function fmt(v) { return Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
   function money(v) { if (v == null) return ""; v = +v; return v >= 1e6 ? "RM" + fmt(Math.round(v / 1e4) / 100) + "mil" : v >= 1e4 ? "RM" + fmt(Math.round(v / 100) / 10) + "k" : "RM" + fmt(v); }
@@ -125,6 +126,7 @@
     }
     h += "<div class='fine-note'>" + esc(t("fineHint")) + "</div>";
     $("r-fine").innerHTML = h;
+    if(st.finder && st.cat === "industry") { var first=$("r-fine").querySelector(".fine-row"); if(first) first.hidden=true; }
   }
   function renderSug() {
     var o = opts[st.cat]; if (!o) return;
@@ -168,6 +170,8 @@
   function landVal(id) { var v = num(id); return v == null ? null : $("r-lunit").value === "acre" ? Math.round(v * AC) : v; }
   function resetForm() {
     $("f-req").reset(); st.types = []; st.typesTop = null; st.areas = []; st.zon = []; st.fur = []; st.lot = []; st.fine = []; st.storeys = []; st.lmc = false; st.res = ""; st.editing = null;
+    st.finder=false; $("r-note").parentNode.hidden=false;
+    if(window.TPGFinderDemand)TPGFinderDemand.clearExtras();
     $("req-save").textContent = t("save"); $("req-cancel").hidden = true; $("new-req-title").textContent = t("newReq"); renderForm();
   }
   $("req-cancel").addEventListener("click", function () { resetForm(); msg(""); });
@@ -190,6 +194,9 @@
       power_min: ind ? num("r-amp") : null, ceiling_min_m: ind ? num("r-ceil") : null, ceiling_min_ft: null, floor_load_min: ind ? num("r-fl") : null,
       zonings: st.top === "ind" ? st.zon.slice() : [], tenure: (ind ? $("r-ten-i").value : $("r-ten-r").value) || null,
       bedrooms_min: !ind && $("r-bed").value !== "" ? +$("r-bed").value : null, furnishings: (!ind && st.kind === "WTR") ? st.fur.slice() : [], lot_types: ind ? [] : st.lot.slice() };
+    if(st.editing && privateNotes[st.editing]) row.client_note=null;
+    try { if(st.finder && window.TPGFinderDemand)TPGFinderDemand.applyExtras(reqs.filter(function(q){return q.id===st.editing;})[0],row); }
+    catch(e) { return msg(errText(e)); }
     if ([row.price_min, row.price_max, row.built_up_min, row.built_up_max, row.land_min, row.land_max].some(function (v) { return v != null && (isNaN(v) || v < 0); })) return msg(t("invalidNumber"));
     if ((row.price_min != null && row.price_max != null && row.price_min > row.price_max) || (row.built_up_min != null && row.built_up_max != null && row.built_up_min > row.built_up_max) || (row.land_min != null && row.land_max != null && row.land_min > row.land_max)) return msg(t("minGtMax"));
     msg(t("saving"), true);
@@ -201,7 +208,7 @@
   });
 
   // ---------- my requirements ----------
-  var reqs = [], matchCount = {};
+  var reqs = [], matchCount = {}, privateNotes = {};
   function crit(q) {
     var rent = q.kind === "WTR", top = topOf(q), ty = q.property_types || [];
     var tl = top === "com" && ty.length === 2 && ty.indexOf("Commercial") >= 0 && ty.indexOf("Business Takeover") >= 0 ? TOPL("com") : ty.map(function (x) { return TYP(x); }).join(" / ");
@@ -226,24 +233,45 @@
       return sb.from("requirements").select("*").eq("owner_id", uid).eq("source", "portal").order("created_at", { ascending: false });
     }).then(function (r) {
       if (r.error) { $("reqs").innerHTML = "<p class='msg'>" + esc(errText(r.error)) + "</p>"; return; }
-      reqs = r.data;
+      reqs = r.data; privateNotes={};
+      return sb.rpc("get_finder_private_notes",{p_ids:reqs.map(function(q){return q.id;})}).then(function(notes){
+        if(!notes.error)(notes.data||[]).forEach(function(n){privateNotes[n.requirement_id]=n;});
+        else if(reqs.some(function(q){return q.criteria&&q.criteria.finder_snapshot;}))msg(tr("私人备注暂时未能读取，请刷新。","Private notes could not be loaded. Please refresh."));
+        return r;
+      });
+    }).then(function(r){
+      if(!r||r.error)return;
       if (!reqs.length) { $("reqs").innerHTML = "<p class='empty-note'>" + esc(t("noReqsYet")) + "</p>"; return; }
       $("reqs").innerHTML = reqs.map(function (q) {
         var dl = Math.ceil((new Date(q.expires_at) - Date.now()) / 864e5), off = q.status !== "active" || dl <= 0;
         var badge = q.status === "active" && dl > 0 ? t("daysLeft", { n: dl }) : q.status === "paused" ? t("paused") : t("expired");
-        return "<div class='item req'><div class='t'><span class='tag'>" + esc(q.kind) + "</span><span class='tag'>" + esc(TOPL(topOf(q))) + "</span>" + esc(q.title || t("untitled")) +
+        var note=privateNotes[q.id],finder=q.criteria&&q.criteria.finder_snapshot,extra="";
+        if(finder){
+          if(finder.q)extra+=" · Search: "+finder.q;
+          if(finder.kw)extra+=" · Keywords: "+finder.kw;
+          if(finder.max_amp!=null)extra+=" · Power ≤ "+finder.max_amp+"A";
+          if(finder.types&&finder.types.length)extra+=" · Finder types: "+finder.types.join(" / ");
+          if(finder.groups&&finder.groups.length)extra+=" · Source groups: "+finder.groups.join(" / ");
+          if(finder.furnishing&&q.kind!=="WTR")extra+=" · Furnishing: "+FUR(finder.furnishing);
+        }
+        return "<div class='item req' data-requirement-id='"+q.id+"'><div class='t'><span class='tag'>" + esc(q.kind) + "</span><span class='tag'>" + esc(TOPL(topOf(q))) + "</span>" + esc(q.title || t("untitled")) +
           " <span class='tag " + (off ? "off" : dl <= 5 ? "warn" : "") + "'>" + esc(badge) + "</span>" + (matchCount[q.id] ? " <span class='tag'>✨ " + esc(t("nMatches", { n: matchCount[q.id] })) + "</span>" : "") + "</div>" +
-          "<div class='crit'>" + esc(crit(q)) + "</div>" + (q.client_note ? "<div><small>📝 " + esc(q.client_note) + "</small></div>" : "") +
-          "<div class='acts'><button class='btn sm' data-renew='" + q.id + "'>" + esc(t("renew30")) + "</button><button class='btn sm grey' data-edit='" + q.id + "'>" + esc(t("edit")) + "</button><button class='btn sm red' data-del='" + q.id + "'>" + esc(t("delete")) + "</button></div></div>";
+          "<div class='crit'>" + esc(crit(q)+extra) + "</div>" + (q.client_note ? "<div><small>📝 " + esc(q.client_note) + "</small></div>" : "") +
+          (note?"<div class='finder-private'><small>🔒 "+esc(tr("仅自己可见","Only you"))+" · "+esc(note.client_ref||tr("未填写客户代号","No client reference"))+"</small>"+(note.private_note?"<div style='white-space:pre-wrap'>"+esc(note.private_note)+"</div>":"")+"</div>":"")+
+          "<div class='acts'><button class='btn sm' data-renew='" + q.id + "'>" + esc(t("renew30")) + "</button><button class='btn sm grey' data-edit='" + q.id + "'>" + esc(t("edit")) + "</button>"+(note?"<button class='btn sm grey' data-private-note='"+q.id+"'>🔒 "+esc(tr("客户／备注","Client / note"))+"</button>":"")+"<button class='btn sm red' data-del='" + q.id + "'>" + esc(t("delete")) + "</button></div></div>";
       }).join("");
+      var focus=sessionStorage.getItem("tpg-finder-demand-focus"),el=focus&&$("reqs").querySelector('[data-requirement-id="'+focus.replace(/[^a-f0-9-]/gi,"")+'"]');
+      if(el){sessionStorage.removeItem("tpg-finder-demand-focus");el.classList.add("fd-saved-focus");el.scrollIntoView({behavior:"smooth",block:"center"});}
     });
   }
   $("reqs").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
+    if(b.dataset.privateNote && window.TPGFinderDemand && privateNotes[b.dataset.privateNote])TPGFinderDemand.editNote(privateNotes[b.dataset.privateNote]);
     if (b.dataset.del && confirm(t("confirmDelReq"))) sb.from("requirements").delete().eq("id", b.dataset.del).then(loadReqs);
     if (b.dataset.renew) sb.from("requirements").update({ status: "active", expires_at: new Date(Date.now() + 30 * 864e5).toISOString() }).eq("id", b.dataset.renew).then(function (r) { if (r.error) alert(errText(r.error)); loadReqs(); });
     if (b.dataset.edit) {
       var q = reqs.filter(function (x) { return x.id === b.dataset.edit; })[0]; if (!q) return;
+      st.finder=!!(q.criteria&&q.criteria.finder_snapshot);
       st.kind = q.kind; st.cat = q.category; st.top = topOf(q); st.types = q.property_types.slice(); st.typesTop = st.top; st.areas = q.areas.slice();
       st.res = st.top === "res" ? (q.property_types[0] || "") : ""; st.fine = (q.fine_types || []).slice(); st.storeys = (q.storeys || []).map(Number); st.lmc = q.lmc === true;
       if (st.top === "com" && !st.fine.length && q.property_types.length === 1 && q.property_types[0] === "Business Takeover") st.fine = ["takeover"];   // legacy Takeover-only requirement
@@ -252,8 +280,10 @@
       set("r-title", q.title); set("r-pmin", q.price_min); set("r-pmax", q.price_max); set("r-bmin", q.built_up_min); set("r-bmax", q.built_up_max);
       $("r-lunit").value = "sf"; set("r-lmin", q.land_min); set("r-lmax", q.land_max); set("r-amp", q.power_min); set("r-ceil", q.ceiling_min_m != null ? q.ceiling_min_m : (q.ceiling_min_ft != null ? Math.round(q.ceiling_min_ft * 0.3048 * 10) / 10 : null)); set("r-fl", q.floor_load_min);
       set("r-ten-i", q.tenure); set("r-ten-r", q.tenure); set("r-bed", q.bedrooms_min); set("r-note", q.client_note);
+      $("r-note").parentNode.hidden=!!privateNotes[q.id]||st.finder;
       $("req-save").textContent = t("update"); $("req-cancel").hidden = false; $("new-req-title").textContent = t("editReq");
       $("new-req-box").open = true; renderForm(); $("new-req-box").scrollIntoView({ behavior: "smooth" });
+      if(window.TPGFinderDemand)TPGFinderDemand.editExtras(q);
     }
   });
 
@@ -389,7 +419,7 @@
   var formReady = false;
   TPG.loadMatches = function () {
     if (!formReady) { formReady = true; renderForm(); }
-    loadMatchList().then(loadReqs, loadReqs);
+    return loadMatchList().then(loadReqs, loadReqs);
   };
   document.addEventListener("tpg-langchange", function () {
     if (!formReady) return;

@@ -243,5 +243,5 @@
   $("demand-match-mode").addEventListener("click", function () { mailEntry = false; show("match"); });
   $("demand-demand-mode").addEventListener("click", function () { show("demand"); });
   document.addEventListener("tpg-langchange", function () { updatePriceLabel(); renderUnit(); render(); });
-  window.TPGDemand = { enter: enter, bindAdminSwitch: bindAdminSwitch };
+  window.TPGDemand = { enter: enter, bindAdminSwitch: bindAdminSwitch, showDemand: function(){mailEntry=true;show("demand");} };
 })();
