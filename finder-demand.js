@@ -53,10 +53,11 @@
   function close(){if(saving)return;if(modal){modal.remove();modal=null;}if(previousFocus&&previousFocus.focus)previousFocus.focus();active=null;}
   function brief(row){
     var typeNames={D:"Detached",S:"Semi-D",C:"Cluster",T:"Terrace",W:"Warehouse",F:"Factory",L:"Land",P:"Shoplot",K:"Commercial Building",E:"Office",H:"Hostel",B:"Business Takeover",O:"Open Shed",X:"Data Centre"};
-    var typeText=row.snapshot.types.filter(function(t){return t!=="lmc";}).map(function(t){return row.category==="industry"?(typeNames[t]||t):t;}).join(" / ");
+    var resNames={terrace:"Terrace",cluster:"Cluster",semi:"Semi-D",bung:"Bungalow",apt:"Apartment",townhouse:"Townhouse"};
+    var typeText=row.snapshot.types.filter(function(t){return t!=="lmc";}).map(function(t){return (row.category==="industry"?typeNames:resNames)[t]||t;}).join(" / ");
     var bits=[row.kind+" · "+row.property_types.join(" / ")+(typeText?" · "+typeText:""),row.areas.join(" / ")];
-    function range(a,b,u){return a==null&&b==null?null:(a==null?"≤ "+b:b==null?"≥ "+a:a+" - "+b)+(u||"");}
-    [["预算 / Budget",row.price_min,row.price_max," RM"],["建坪 / Built-up",row.built_up_min,row.built_up_max," sqft"],["土地 / Land",row.land_min,row.land_max," sqft"]].forEach(function(p){var v=range(p[1],p[2],p[3]);if(v)bits.push(p[0]+": "+v);});
+    function range(a,b,u){function f(v){var n=Number(v).toLocaleString("en-US",{maximumFractionDigits:2});return u===" RM"?"RM "+n:n+(u||"");}return a==null&&b==null?null:a==null?"≤ "+f(b):b==null?"≥ "+f(a):f(a)+" - "+f(b);}
+    [[tr("预算","Budget"),row.price_min,row.price_max," RM"],[tr("建坪","Built-up"),row.built_up_min,row.built_up_max," sqft"],[tr("土地","Land"),row.land_min,row.land_max," sqft"]].forEach(function(p){var v=range(p[1],p[2],p[3]);if(v)bits.push(p[0]+": "+v);});
     if(row.power_min!=null||row.snapshot.max_amp!=null)bits.push("Power: "+range(row.power_min,row.snapshot.max_amp," A"));
     if(row.ceiling_min_m!=null)bits.push("Ceiling ≥ "+row.ceiling_min_m+" m");if(row.floor_load_min!=null)bits.push("Loading ≥ "+row.floor_load_min+" kN/m²");
     if(row.tenure)bits.push(row.tenure);if(row.zonings.length)bits.push("Industry class: "+row.zonings.join(" / "));
@@ -112,6 +113,10 @@
     var box=node("fieldset");box.id="finder-demand-extra";box.className="full";box.appendChild(node("legend",tr("从 Finder 带入的条件","Filters from Finder")));
     function input(label,key,value){var l=node("label",label),e=node("input");e.dataset.finderKey=key;e.value=value==null?"":value;e.maxLength=500;e.style.width="100%";l.appendChild(e);box.appendChild(l);return e;}
     input("Search","q",snap.q);input("Keywords","kw",snap.kw);
+    if(q.category==="residential"&&q.kind==="WTB"){
+      var fl=node("label",tr("Finder 装修条件","Finder furnishing filter")),fs=node("select");fs.dataset.finderFurnishing="1";
+      [["",tr("不限","Any")],["F",tr("全家具","Fully furnished")],["P",tr("部分家具","Partly furnished")],["B",tr("空屋","Bare")]].forEach(function(x){var o=node("option",x[1]);o.value=x[0];fs.appendChild(o);});fs.value=snap.furnishing||"";fl.appendChild(fs);box.appendChild(fl);
+    }
     if(q.category==="industry"){
       var amp=input(tr("最高电力（A，留空不限）","Max power (A, blank for any)"),"max_amp",snap.max_amp);amp.type="number";amp.min="0";
       var labels={D:"Detached",S:"Semi-D",C:"Cluster",T:"Terrace",W:"Warehouse",F:"Factory",L:"Land",P:"Shoplot",K:"Commercial Building",E:"Office",H:"Hostel",B:"Business Takeover",O:"Open Shed",X:"Data Centre"};
@@ -152,7 +157,8 @@
     // A new phrase deliberately uses the normal word search until Finder chooses a phrase again.
     if(s.q!==old.q)s.q_phrase="";
     if(row.category==="residential"){
-      s.furnishing=row.kind==="WTR"?(row.furnishings[0]||""):(q.kind==="WTR"?"":s.furnishing||"");
+      var furnishing=extrasForm&&extrasForm.querySelector("[data-finder-furnishing]");
+      s.furnishing=row.kind==="WTR"?(row.furnishings[0]||""):(furnishing?furnishing.value:q.kind==="WTR"?"":s.furnishing||"");
       s.family=row.property_types[0]==="Landed"?"ld":"hr";
     }
     if(s.max_amp!=null&&row.power_min!=null&&s.max_amp<row.power_min)throw new Error(tr("电力范围无效","Invalid power range"));

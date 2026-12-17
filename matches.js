@@ -250,7 +250,7 @@
           if(finder.q)extra+=" · Search: "+finder.q;
           if(finder.kw)extra+=" · Keywords: "+finder.kw;
           if(finder.max_amp!=null)extra+=" · Power ≤ "+finder.max_amp+"A";
-          if(finder.types&&finder.types.length)extra+=" · Finder types: "+finder.types.join(" / ");
+          if(finder.types&&finder.types.length)extra+=" · Finder types: "+finder.types.map(function(c){return ({D:"Detached",S:"Semi-D",C:"Cluster",T:"Terrace",W:"Warehouse",F:"Factory",L:"Land",P:"Shoplot",K:"Commercial Building",E:"Office",H:"Hostel",B:"Business Takeover",O:"Open Shed",X:"Data Centre",semi:"Semi-D",bung:"Bungalow",apt:"Apartment",lmc:"Low Medium Cost"})[c]||c;}).join(" / ");
           if(finder.groups&&finder.groups.length)extra+=" · Source groups: "+finder.groups.join(" / ");
           if(finder.furnishing&&q.kind!=="WTR")extra+=" · Furnishing: "+FUR(finder.furnishing);
         }
