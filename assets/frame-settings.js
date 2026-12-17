@@ -167,6 +167,11 @@
       var m;
       if ((m = p.match(/^(\d+(?:\.\d+)?)(?:-storey|\s*层楼)$/))) return t("nStorey", { n: m[1] });
       if ((m = p.match(/^Level\s+(.+)$/))) return t("nLevel", { n: m[1] });
+      // CT 17 Dec 2026: apartment floor band shown as 高层 / 中层 / 低层 (penthouse 顶楼) in Chinese; display only, no filter.
+      if ((m = p.match(/^(high|mid|low|penthouse)(?: floor)?$/i)) || (m = p.match(/^(高层|中层|低层|顶楼)$/))) {
+        var band = { high: "floorHigh", mid: "floorMid", low: "floorLow", penthouse: "floorPenthouse", "高层": "floorHigh", "中层": "floorMid", "低层": "floorLow", "顶楼": "floorPenthouse" }[m[1].toLowerCase()];
+        return t(band);
+      }
       if ((m = p.match(/^(.+) floor$/))) return t("nFloor", { n: m[1] });
       if ((m = p.match(/^(\d+) bath$/))) return t("nBath", { n: m[1] });
       if (p === "Studio") return t("studio");
