@@ -191,9 +191,19 @@
     }
     var dl = el("dl", null, "featured-specs featured-credit-specs");
     function row(cn, en, v) { dl.append(el("dt", L(cn, en)), el("dd", v)); }
-    row("本月剩余", "Left this month", c.remaining + " / 1");
+    var unl = c.unlimited === true;
+    row("本月剩余", "Left this month", unl ? L("无限 credit（试用）", "Unlimited credit (trial)") : c.remaining + " / 1");
     row("重置", "Resets", zh() ? dateLabel(c.next_reset) + "重置" : dateLabel(c.next_reset));
-    if (c.used && c.listing) {
+    if (unl && Array.isArray(c.items) && c.items.length) {
+      c.items.forEach(function (it, i) {
+        if (!it.listing) return;
+        var li0 = it.listing;
+        row("已打的货 " + (i + 1), "Featured listing " + (i + 1), codes(li0).join(" / ") + " · " + heading(li0) + " · " + priceText(li0));
+        row("推荐理由", "Why it's a good deal", it.reason);
+        row("看过 / 点 WhatsApp", "Views / WhatsApp clicks", L(it.views + " 人 / " + it.wa_clicks + " 人", it.views + " / " + it.wa_clicks));
+        if (!it.live) row("状态", "Status", L("已下架（货已售出、隐藏或过期）", "Removed (sold, hidden or expired)"));
+      });
+    } else if (c.used && c.listing) {
       var li = c.listing;
       row("已打的货", "Featured listing", codes(li).join(" / ") + " · " + heading(li) + " · " + priceText(li));
       row("推荐理由", "Why it's a good deal", c.reason);
@@ -204,9 +214,10 @@
         : L("已下架（货已售出、隐藏或过期），credit 不退", "Removed (sold, hidden or expired); the credit is not refunded"));
     }
     box.appendChild(dl);
-    if (!c.used) {
+    if (unl || !c.used) {
       if (!state.picking) {
-        box.appendChild(btn("＋ " + L("选择我的最好货", "Choose my best listing"), "btn", function () {
+        var again = unl && Array.isArray(c.items) && c.items.length;
+        box.appendChild(btn("＋ " + (again ? L("再选一个货打出", "Feature another listing") : L("选择我的最好货", "Choose my best listing")), "btn", function () {
           state.picking = true; state.note = ""; rerender();
           if (!state.choices) sb.rpc("featured_my_listings").then(function (r) {
             state.choices = r.error ? [] : (r.data || []);
@@ -219,7 +230,10 @@
       }
     }
     if (state.note) box.appendChild(el("p", state.note, "msg"));
-    box.appendChild(el("p", L("每月 1 个 credit，每月 1 号重置，没用的不会累积。只能打自己名下、还在架的 listing；打出后直接上架，当月展示。",
+    box.appendChild(el("p", unl
+      ? L("试用期间：你的 admin 账号有无限 credit，可以打多个不同的货；同一个货同一个月只能打一次。只能打自己名下、还在架的 listing；打出后直接上架，当月展示。",
+          "Trial: your admin account has unlimited credit and can feature several different listings; the same listing can be featured only once a month. You can only feature your own live listing; it goes live straight away for the month.")
+      : L("每月 1 个 credit，每月 1 号重置，没用的不会累积。只能打自己名下、还在架的 listing；打出后直接上架，当月展示。",
       "1 credit per month, reset on the 1st; unused credits don't carry over. You can only feature your own live listing; it goes live straight away for the month."), "muted featured-rules"));
     return box;
   }
@@ -235,10 +249,12 @@
     var search = el("input"); search.type = "search";
     search.placeholder = L("搜索编号、地区或类型", "Search code, area or type");
     var sel = el("select"); sel.size = 6;
+    var done = (state.credit && Array.isArray(state.credit.featured_listing_ids)) ? state.credit.featured_listing_ids.map(String) : [];
     function fill() {
       var q = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       sel.replaceChildren();
       state.choices.forEach(function (c) {
+        if (done.indexOf(String(c.listing_id)) >= 0) return;
         var label = codes(c).join(" / ") + " · " + heading(c) + " · " + priceText(c);
         if (q.every(function (w) { return label.toLowerCase().includes(w); })) {
           var o = new Option(label, String(c.listing_id));
@@ -256,19 +272,22 @@
     reasonLabel.append(reason, count);
     var preview = el("p", "", "muted");
     sel.addEventListener("change", function () { preview.textContent = ""; });
-    var confirm = btn(L("确认打出（用掉本月 credit）", "Confirm (uses this month's credit)"), "btn", async function () {
+    var unlP = !!(state.credit && state.credit.unlimited === true);
+    var confirm = btn(unlP ? L("确认打出", "Confirm") : L("确认打出（用掉本月 credit）", "Confirm (uses this month's credit)"), "btn", async function () {
       var id = sel.value, text = reason.value.trim();
       if (!id) { state.note = L("请先选一个 listing。", "Please choose a listing."); rerender(); return; }
       if (!text || Array.from(text).length > 60) { state.note = L("请写 1–60 字的推荐理由。", "Please write a reason of 1–60 characters."); rerender(); return; }
       var chosen = state.choices.find(function (c) { return String(c.listing_id) === id; });
-      if (!window.confirm(L("确定把 " + codes(chosen).join(" / ") + " 打成本月 Featured？每月只有 1 个 credit，打出后不能更换，下架也不退。",
+      if (!window.confirm(unlP ? L("确定把 " + codes(chosen).join(" / ") + " 打成本月 Featured？", "Feature " + codes(chosen).join(" / ") + " this month?")
+        : L("确定把 " + codes(chosen).join(" / ") + " 打成本月 Featured？每月只有 1 个 credit，打出后不能更换，下架也不退。",
         "Feature " + codes(chosen).join(" / ") + " this month? You have only 1 credit per month; it can't be changed and isn't refunded."))) return;
       confirm.disabled = true;
       var r = await sb.rpc("featured_use", { p_listing_id: Number(id), p_reason: text });
       confirm.disabled = false;
       if (r.error) {
         var m = String(r.error.message || "");
-        state.note = /already used|duplicate/i.test(m) ? L("本月的 credit 已经用了。", "This month's credit is already used.")
+        state.note = /already featured/i.test(m) ? L("这个 listing 本月已经打过了。", "This listing is already featured this month.")
+          : /already used|duplicate/i.test(m) ? L("本月的 credit 已经用了。", "This month's credit is already used.")
           : /not yours/i.test(m) ? L("这个 listing 不是你的，或已经不在架。", "This listing isn't yours or is no longer live.")
           : L("打出失败，请稍后再试。", "Could not feature this listing. Please try again.");
         var mc = await sb.rpc("featured_my_credit"); if (!mc.error) state.credit = mc.data;
