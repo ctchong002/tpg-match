@@ -152,6 +152,7 @@
     clearPosters();
     results.replaceChildren();
     if (section === "trips") return renderTrips();
+    if (section === "stock" && TPG.featured) TPG.featured.render(results, render);
     if (section === "minutes") {
       results.appendChild(button(tripText("2027 Incentive Trips", "2027 旅游奖励"), function () {
         $("meeting-tabs").querySelector("[data-section=trips]").click();
@@ -388,6 +389,8 @@
     makeForm();
     $("meeting-editor").hidden = !staff();
     message("");
+    if (section === "stock" && TPG.featured) await TPG.featured.load();
+    if (current !== generation) return;
     render();
   }
 
@@ -422,6 +425,7 @@
     ++generation;
     ++listingSearch;
     TPG.checkin.clear();
+    if (TPG.featured) TPG.featured.clear();
     rows = [];
     minutes = [];
     clearPosters();

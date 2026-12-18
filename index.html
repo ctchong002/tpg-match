@@ -55,6 +55,40 @@
 .meeting-trip-grid .meeting-poster { width:100%; aspect-ratio:3/4; object-fit:contain; }
 @media (max-width:480px) { .meeting-trip-table { font-size:.82rem; } .meeting-trip-grid .meeting-entry { padding:8px; } }
 </style>
+<style id="featured-credit-css">
+.featured-wrap { margin: 4px 0 14px; }
+.featured-head h3 { margin: 0 0 6px; }
+.featured-cats { margin: 2px 0 10px; }
+.featured-strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; }
+.featured-card { flex: 0 0 290px; max-width: 86vw; scroll-snap-align: start; margin: 0 !important; display: flex; flex-direction: column; gap: 6px; border-color: var(--gold) !important; }
+.featured-card > * { margin: 0; }
+.featured-tag { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #111; background: var(--gold); }
+.featured-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; }
+.featured-title { font-size: 1rem; }
+.featured-price { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.featured-price strong { font-size: 1.05rem; }
+.featured-specs { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 2px 0; font-size: .9rem; }
+.featured-specs dt { color: var(--muted); }
+.featured-specs dd { margin: 0; overflow-wrap: anywhere; }
+.featured-reason { border-left: 3px solid var(--gold); padding: 2px 0 2px 10px; margin: 2px 0; }
+.featured-reason p { margin: 0 0 2px; }
+.featured-reason footer { font-size: .82rem; }
+.featured-who { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.featured-avatar { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--line2); color: var(--gold); font-weight: 700; font-size: 13px; }
+.featured-agent { font-weight: 600; }
+.featured-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.featured-actions .btn { margin-top: 4px; }
+.featured-orig { background: transparent; color: var(--gold); border: 1px solid var(--line); }
+.featured-wa { text-decoration: none; display: inline-block; }
+.featured-stats { font-size: .82rem; }
+.featured-credit { margin-top: 10px; }
+.featured-credit-specs { font-size: .92rem; }
+.featured-rules { font-size: .82rem; margin-top: 8px; }
+.featured-picker { display: grid; gap: 8px; margin-top: 8px; }
+.featured-picker input, .featured-picker select, .featured-picker textarea { width: 100%; box-sizing: border-box; }
+.featured-reason-label { display: grid; gap: 4px; }
+@media (max-width: 480px) { .featured-card { flex-basis: 82vw; } }
+</style>
 </head>
 <body>
 <div id="boot" class="center">
@@ -354,7 +388,8 @@
 <script src="announcements.js?v=fav-pwa-20261207"></script>
 <script src="meeting-qr.js?v=fav-pwa-20261207"></script>
 <script src="checkin.js?v=fav-pwa-20261207"></script>
-<script src="meeting.js?v=incentive-trips-20261208"></script>
+<script src="meeting.js?v=featured-credit-20261218"></script>
+<script src="featured.js?v=featured-credit-20261218"></script>
 <script src="wa-app.js?v=wa-drafts-20261210"></script>
 <script src="assets/i18n.js?v=floor-band-20261217"></script>
 <script src="settings.js?v=inbox-only-20261211"></script>
