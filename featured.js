@@ -95,9 +95,23 @@
   function det(f) { return f.details && typeof f.details === "object" ? f.details : null; }
   function cardHeading(f) { var d = det(f); return d && d.title ? d.title : heading(f); }
   function dealLabel(dl) { return dl === "rent" ? L("出租", "For Rent") : dl === "sale" ? L("出售", "For Sale") : dl === "both" ? L("出租/出售", "For Rent/Sale") : ""; }
+  // Display only (CT 19 Dec): 1300000 -> 1,300,000. Only plain runs of 4+ digits are grouped;
+  // numbers already written with commas, decimals' fraction handled, RM prefix / 月 / month suffix kept.
+  function fmtPrice(v) {
+    var s = String(v == null ? "" : v);
+    return s.replace(/\d[\d,]*(?:\.\d+)?/g, function (m, off, all) {
+      var before = off > 0 ? all.charAt(off - 1) : "";
+      var after = all.charAt(off + m.length);
+      if (/[\d,.]/.test(before) || before === "-" || before === "+" || /[\d,]/.test(after) || (after === "." && /\d/.test(all.charAt(off + m.length + 1)))) return m;
+      var parts = m.split("."), ip = parts[0];
+      if (ip.indexOf(",") >= 0 || ip.length < 4) return m;
+      return ip.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (parts.length > 1 ? "." + parts[1] : "");
+    });
+  }
   function cardPrices(f) {
     var d = det(f);
-    if (f.manual) return [["", (d && d.price) || ""]];
+    if (f.manual) return [["", fmtPrice((d && d.price) || "")]];
+    if (d && d.price) return [[dealLabel(d.deal), fmtPrice(d.price)]];
     if (d && (d.price || d.deal)) return [[dealLabel(d.deal), d.price || L("价钱请看原文", "Price: see original post")]];
     return prices(f);
   }
@@ -138,28 +152,37 @@
   // Industry D S C T W F O X -> 工厂, Commercial P K E H + takeover B -> 店面, Land L -> 土地, residential -> 住宅.
   var SHOP = ["shoplot", "commercial building", "office", "hostel", "business takeover"];
   function catOf(c) {
-    if (c.fc_category) return c.fc_category;
+    if (c.fc_category) return CAT_ALIAS[c.fc_category] || c.fc_category;
     if (c.category === "residential") return "residential";
     var p = String(c.ptype || "").toLowerCase();
     if (p === "land") return "land";
     if (SHOP.indexOf(p) >= 0) return "shop";
     return "factory";
   }
-  var CATS = [["all", "全部", "All"], ["shop", "店面", "Shops"], ["land", "土地", "Land"], ["residential", "住宅", "Residential"], ["factory", "工厂", "Factory"]];
+  // Display names (CT 19 Dec): stored keys stay shop/factory; shown as Commercial / Industry.
+  var CATS = [["all", "全部", "All"], ["shop", "Commercial", "Commercial"], ["land", "土地", "Land"], ["residential", "住宅", "Residential"], ["factory", "Industry", "Industry"]];
+  var CAT_ALIAS = { commercial: "shop", industry: "factory" };
 
   function catLabel(k) {
     var c = CATS.find(function (x) { return x[0] === k; });
     return c ? L(c[1], c[2]) : "";
   }
 
+  function statusBanner(st) {
+    var b = el("div", null, "featured-banner featured-banner-" + st);
+    b.appendChild(el("span", st === "sold" ? "SOLD" : "ON HOLD"));
+    if (zh()) b.appendChild(el("small", st === "sold" ? "已售出" : "暂停"));
+    b.setAttribute("role", "img");
+    b.setAttribute("aria-label", st === "sold" ? "SOLD" : "ON HOLD");
+    return b;
+  }
+
   function card(f) {
     var a = el("article", null, "item featured-card");
     var tagRow = el("div", null, "featured-tags");
     tagRow.appendChild(el("span", "⭐ Featured · " + monthName(f.month), "featured-tag"));
-    if (f.status === "sold" || f.status === "onhold") {
-      tagRow.appendChild(el("span", f.status === "sold" ? "SOLD · " + L("已售出", "Sold") : "ONHOLD · " + L("暂停", "On hold"), "featured-stamp featured-stamp-" + f.status));
-      a.classList.add("featured-card-" + f.status);
-    }
+    var inactive = f.status === "sold" || f.status === "onhold";
+    if (inactive) a.classList.add("featured-card-" + f.status);
     if (f.manual && f.fc_category) tagRow.appendChild(el("span", catLabel(f.fc_category), "featured-cat-label"));
     a.appendChild(tagRow);
     var photo = f.photo_path ? null : photoFor(f);
@@ -167,8 +190,13 @@
       var img = el("img", null, "featured-photo");
       if (f.photo_path) loadPhoto(img, f.photo_path); else img.src = photo;
       img.alt = cardHeading(f); img.loading = "lazy";
-      a.appendChild(img);
+      if (inactive) {
+        var pw = el("div", null, "featured-photo-wrap");
+        pw.append(img, statusBanner(f.status));
+        a.appendChild(pw);
+      } else a.appendChild(img);
     }
+    if (inactive && !(f.photo_path || photo)) { var ib = statusBanner(f.status); ib.classList.add("featured-banner-inline"); a.appendChild(ib); }
     a.appendChild(el("h4", cardHeading(f), "t featured-title"));
     cardPrices(f).forEach(function (p) {
       var row = el("p", null, "featured-price");
@@ -214,7 +242,7 @@
     if (state.credit && state.credit.staff === true && !isMine(f.id) && state.rerender) {
       var sadm = el("div", null, "featured-actions featured-staff");
       sadm.appendChild(el("span", "admin:", "muted"));
-      [["sold", "Sold"], ["onhold", "Onhold"], ["available", L("可售 / 可租", "Available")]].forEach(function (o) {
+      [["sold", "Mark As Sold"], ["onhold", "Mark As Hold"], ["available", L("可售 / 可租", "Available")]].forEach(function (o) {
         if ((f.marked_status || "available") === o[0]) return;
         sadm.appendChild(btn(o[1], "btn sm", async function () {
           var r = await sb.rpc("featured_set_status", { p_id: f.id, p_status: o[0] });
@@ -230,6 +258,7 @@
     return a;
   }
 
+  function isInactive(f) { return f.status === "sold" || f.status === "onhold"; }
   function shuffle(list) {
     var a = list.slice();
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -242,6 +271,7 @@
     lb.append(el("span", labelText, "muted"), input);
     return lb;
   }
+  var SPEC_MAX = 150;
   function draft() {
     if (!state.draft) state.draft = { title: "", spec: "", price: "", cat: "", file: null, preview: null };
     return state.draft;
@@ -253,14 +283,24 @@
     var title = el("input"); title.maxLength = 80; title.value = d.title;
     title.placeholder = L("例如 Bandar Seri Alam 独立工厂", "e.g. Detached factory in Bandar Seri Alam");
     title.addEventListener("input", function () { d.title = title.value; });
-    var spec = el("textarea"); spec.maxLength = 600; spec.rows = 4; spec.value = d.spec;
+    var spec = el("textarea"); spec.maxLength = SPEC_MAX; spec.rows = 4; spec.value = d.spec;
     spec.placeholder = L("例如\n土地：10,000 sqft\n建坪：8,000 sqft\n电力：100 Amp", "e.g.\nLand: 10,000 sqft\nBuilt-up: 8,000 sqft\nPower: 100 Amp");
-    spec.addEventListener("input", function () { d.spec = spec.value; });
+    var specCount = el("span", "", "muted featured-spec-count");
+    function updCount() {
+      var n = Array.from(spec.value).length;
+      specCount.textContent = n + " / " + SPEC_MAX + (n >= SPEC_MAX ? L("（已到上限）", " (limit reached)") : "");
+      specCount.classList.toggle("featured-spec-full", n >= SPEC_MAX);
+    }
+    spec.addEventListener("input", function () {
+      if (Array.from(spec.value).length > SPEC_MAX) spec.value = Array.from(spec.value).slice(0, SPEC_MAX).join("");
+      d.spec = spec.value; updCount();
+    });
+    updCount();
     var price = el("input"); price.maxLength = 80; price.value = d.price;
     price.placeholder = L("例如 RM13,000,000 或 RM46,000 / 月", "e.g. RM13,000,000 or RM46,000 / month");
     price.addEventListener("input", function () { d.price = price.value; });
     box.append(field(L("Title 标题（最多 80 字）", "Title (max 80 characters)"), title),
-      field(L("Specification 规格 / 资料", "Specification"), spec),
+      field(L("Specification 规格 / 资料（最多 150 个字）", "Specification (max 150 characters)"), spec), specCount,
       field(L("价钱", "Price"), price));
     var cats = el("div", null, "featured-cat-pick");
     cats.setAttribute("role", "radiogroup");
@@ -308,8 +348,9 @@
     var t = d.title.trim(), s = d.spec.trim(), p = d.price.trim();
     if (!t) { localNote(wrap, L("请填写 Title 标题。", "Please enter a title.")); return; }
     if (!s) { localNote(wrap, L("请填写 Specification。", "Please enter the specification.")); return; }
+    if (Array.from(s).length > SPEC_MAX) { localNote(wrap, L("Specification 最多 150 个字，请缩短。", "Specification can be at most 150 characters. Please shorten it.")); return; }
     if (!p) { localNote(wrap, L("请填写价钱。", "Please enter the price.")); return; }
-    if (!d.cat) { localNote(wrap, L("请选择领域：店面、土地、住宅或工厂。", "Please choose a category: Shops, Land, Residential or Factory.")); return; }
+    if (!d.cat) { localNote(wrap, L("请选择领域：Commercial、土地、住宅或 Industry。", "Please choose a category: Commercial, Land, Residential or Industry.")); return; }
     if (!d.file) { localNote(wrap, L("请上传 1 张照片。", "Please upload 1 photo.")); return; }
     var unl = !!(state.credit && state.credit.unlimited === true);
     var msg = L("请 Double Check：上架后就不能更改这个 FC Listing 的内容（Title、Specification、价钱、领域、照片）。确定要上载吗？",
@@ -379,7 +420,7 @@
       : L("操作失败，请稍后再试。", "Something went wrong. Please try again.");
   }
   function statusLabel(s) {
-    return s === "sold" ? L("已售出 SOLD", "SOLD") : s === "onhold" ? L("暂停 ONHOLD", "ON HOLD") : L("展示中", "Showing");
+    return s === "sold" ? L("已售出 SOLD", "SOLD") : s === "onhold" ? L("暂停 ON HOLD", "ON HOLD") : L("展示中", "Showing");
   }
 
   function myItems() {
@@ -426,7 +467,7 @@
       if (it.this_month === false) t.appendChild(el("span", " · " + monthName(it.month), "muted"));
       cardBox.appendChild(t);
       var info = el("p", null, "muted");
-      info.textContent = (d && d.price ? d.price + " · " : "") + (!it.manual && it.reason ? L("推荐理由：", "Reason: ") + it.reason + " · " : "")
+      info.textContent = (d && d.price ? fmtPrice(d.price) + " · " : "") + (!it.manual && it.reason ? L("推荐理由：", "Reason: ") + it.reason + " · " : "")
         + L(it.views + " 人看过 / " + it.wa_clicks + " 人点 WhatsApp", it.views + " views / " + it.wa_clicks + " WhatsApp clicks");
       cardBox.appendChild(info);
       var acts = el("div", null, "featured-actions");
@@ -437,15 +478,15 @@
           if (r.error) { state.note = errText(r.error.message); }
           else {
             state.credit = r.data;
-            state.note = s === "sold" ? L("已标记 Sold，卡片会继续显示并标上 SOLD。", "Marked Sold. The card stays visible with a SOLD label.")
-              : s === "onhold" ? L("已标记 Onhold，卡片会继续显示并标上 ONHOLD。", "Marked On hold. The card stays visible with an ON HOLD label.")
+            state.note = s === "sold" ? L("已标记为 Sold，卡片会继续显示并标上 SOLD。", "Marked As Sold. The card stays visible with a SOLD label.")
+              : s === "onhold" ? L("已标记 Hold，卡片会继续显示并标上 ON HOLD。", "Marked On hold. The card stays visible with an ON HOLD label.")
               : L("已改回可售 / 可租。", "Marked available again.");
           }
           await refreshList(); rerender();
         };
       }
-      if (st !== "sold") acts.appendChild(btn(L("标记 Sold", "Mark Sold"), "btn sm featured-st-sold", setSt("sold", L("确定标记为 Sold？卡片会保留并显示 SOLD。", "Mark as Sold? The card stays and shows SOLD."))));
-      if (st !== "onhold") acts.appendChild(btn(L("标记 Onhold", "Mark Onhold"), "btn sm featured-st-hold", setSt("onhold", null)));
+      if (st !== "sold") acts.appendChild(btn(L("标记为 Sold", "Mark As Sold"), "btn sm featured-st-sold", setSt("sold", L("确定标记为 Sold？卡片会保留并显示 SOLD。", "Mark As Sold? The card stays and shows SOLD."))));
+      if (st !== "onhold") acts.appendChild(btn(L("标记为 Hold", "Mark As Hold"), "btn sm featured-st-hold", setSt("onhold", null)));
       if ((it.marked_status || "available") !== "available") acts.appendChild(btn(L("改回可售 / 可租", "Mark available"), "btn sm", setSt("available", null)));
       cardBox.appendChild(acts);
       box.appendChild(cardBox);
@@ -463,10 +504,10 @@
     }
     if (state.note) box.appendChild(el("p", state.note, "msg"));
     box.appendChild(el("p", unl
-      ? L("试用期间：你的 admin 账号有无限 credit，可以上载多个 FC Listing。填写 Title、Specification、价钱，选择领域，上传 1 张照片。上架后内容不能更改。卖出或暂停时，按「标记 Sold」或「标记 Onhold」，卡片会保留并显示状态。",
-          "Trial: your admin account has unlimited credit and can upload several FC listings. Fill in the title, specification and price, choose a category and upload 1 photo. Once published, the content cannot be changed. When it is sold or on hold, tap Mark Sold or Mark Onhold; the card stays with that label.")
-      : L("每月 1 个 credit，每月 1 号重置，没用的不会累积。填写 Title、Specification、价钱，选择领域，上传 1 张照片。上架后内容不能更改。卖出或暂停时，按「标记 Sold」或「标记 Onhold」，卡片会保留并显示状态。",
-      "1 credit per month, reset on the 1st; unused credits don't carry over. Fill in the title, specification and price, choose a category and upload 1 photo. Once published, the content cannot be changed. When it is sold or on hold, tap Mark Sold or Mark Onhold; the card stays with that label."), "muted featured-rules"));
+      ? L("试用期间：你的 admin 账号有无限 credit，可以上载多个 FC Listing。填写 Title、Specification、价钱，选择领域，上传 1 张照片。上架后内容不能更改。卖出或暂停时，按「标记为 Sold」或「标记为 Hold」，卡片会保留并显示状态。",
+          "Trial: your admin account has unlimited credit and can upload several FC listings. Fill in the title, specification and price, choose a category and upload 1 photo. Once published, the content cannot be changed. When it is sold or on hold, tap Mark As Sold or Mark As Hold; the card stays with that label.")
+      : L("每月 1 个 credit，每月 1 号重置，没用的不会累积。填写 Title、Specification、价钱，选择领域，上传 1 张照片。上架后内容不能更改。卖出或暂停时，按「标记为 Sold」或「标记为 Hold」，卡片会保留并显示状态。",
+      "1 credit per month, reset on the 1st; unused credits don't carry over. Fill in the title, specification and price, choose a category and upload 1 photo. Once published, the content cannot be changed. When it is sold or on hold, tap Mark As Sold or Mark As Hold; the card stays with that label."), "muted featured-rules"));
     return box;
   }
   async function rpcRetry(name) {
@@ -497,7 +538,9 @@
       wrap.appendChild(head);
       if (!state.order) state.order = shuffle(state.list || []);
       var byId = new Map((state.list || []).map(function (f) { return [f.id, f]; }));
-      var ordered = state.order.map(function (f) { return byId.get(f.id); }).filter(Boolean);
+      var shuffled = state.order.map(function (f) { return byId.get(f.id); }).filter(Boolean);
+      // Active cards first (random order); Sold / On Hold cards always at the bottom.
+      var ordered = shuffled.filter(function (f) { return !isInactive(f); }).concat(shuffled.filter(isInactive));
       var nav = el("div", null, "tabs-top tabs-types featured-cats");
       nav.setAttribute("role", "tablist");
       nav.setAttribute("aria-label", L("Featured 分类", "Featured categories"));
