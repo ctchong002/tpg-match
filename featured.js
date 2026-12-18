@@ -1,7 +1,7 @@
 /* Featured Credit — Meeting Hub > Solid Good Deal (2026-12-18). Data via public.featured_* RPCs. */
 (function () {
   var TPG = window.TPG, sb = TPG.sb;
-  var state = { list: null, credit: null, error: false, picking: false, choices: null, busy: false, note: "", order: null, cat: "all", listError: false, creditError: false };
+  var state = { editing: null, list: null, credit: null, error: false, picking: false, choices: null, busy: false, note: "", order: null, cat: "all", listError: false, creditError: false };
   var seen = new Set();
 
   function zh() {
@@ -91,6 +91,29 @@
     }
     return s.slice(0, 3);
   }
+  // Agent-written details (CT 18 Dec): use them when present, otherwise the library values.
+  function det(f) { return f.details && typeof f.details === "object" ? f.details : null; }
+  function cardHeading(f) { var d = det(f); return d && d.title ? d.title : heading(f); }
+  function dealLabel(dl) { return dl === "rent" ? L("出租", "For Rent") : dl === "sale" ? L("出售", "For Sale") : dl === "both" ? L("出租/出售", "For Rent/Sale") : ""; }
+  function cardPrices(f) {
+    var d = det(f);
+    if (d && (d.price || d.deal)) return [[dealLabel(d.deal), d.price || L("价钱请看原文", "Price: see original post")]];
+    return prices(f);
+  }
+  function cardSpecs(f) {
+    var d = det(f);
+    if (d && Array.isArray(d.specs) && d.specs.length) return d.specs.filter(function (s) { return s && s.value; }).map(function (s) { return [s.label || "", s.value]; });
+    return specs(f);
+  }
+  var photoUrls = {};
+  function loadPhoto(img, path) {
+    if (photoUrls[path]) { img.src = photoUrls[path]; return; }
+    sb.storage.from("featured-photos").createSignedUrl(path, 3600).then(function (r) {
+      if (r.error || !r.data || !r.data.signedUrl) { img.remove(); return; }
+      photoUrls[path] = r.data.signedUrl; img.src = r.data.signedUrl;
+    }, function () { img.remove(); });
+  }
+
   function photoFor(c) {
     var map = { L00790: "featured-photos/L00790.jpg", L02430: "featured-photos/L02430.jpg", L08984: "featured-photos/L08984.jpg" };
     var hit = codes(c).map(function (k) { return map[k]; }).filter(Boolean)[0];
@@ -124,21 +147,28 @@
 
   function card(f) {
     var a = el("article", null, "item featured-card");
-    a.appendChild(el("span", "⭐ Featured · " + monthName(f.month), "featured-tag"));
-    var photo = photoFor(f);
-    if (photo) {
+    var tagRow = el("div", null, "featured-tags");
+    tagRow.appendChild(el("span", "⭐ Featured · " + monthName(f.month), "featured-tag"));
+    if (f.status === "sold" || f.status === "onhold") {
+      tagRow.appendChild(el("span", f.status === "sold" ? "SOLD · " + L("已售出", "Sold") : "ONHOLD · " + L("暂停", "On hold"), "featured-stamp featured-stamp-" + f.status));
+      a.classList.add("featured-card-" + f.status);
+    }
+    a.appendChild(tagRow);
+    var photo = f.photo_path ? null : photoFor(f);
+    if (f.photo_path || photo) {
       var img = el("img", null, "featured-photo");
-      img.src = photo; img.alt = heading(f); img.loading = "lazy";
+      if (f.photo_path) loadPhoto(img, f.photo_path); else img.src = photo;
+      img.alt = cardHeading(f); img.loading = "lazy";
       a.appendChild(img);
     }
-    a.appendChild(el("h4", heading(f), "t featured-title"));
-    prices(f).forEach(function (p) {
+    a.appendChild(el("h4", cardHeading(f), "t featured-title"));
+    cardPrices(f).forEach(function (p) {
       var row = el("p", null, "featured-price");
       if (p[0]) row.appendChild(el("span", p[0], "muted"));
       row.appendChild(el("strong", p[1]));
       a.appendChild(row);
     });
-    var sp = specs(f);
+    var sp = cardSpecs(f);
     if (sp.length) {
       var dl = el("dl", null, "featured-specs");
       sp.forEach(function (s) { dl.append(el("dt", s[0]), el("dd", s[1])); });
@@ -165,6 +195,20 @@
     }
     actions.appendChild(btn(L("看原文", "Original Post"), "btn sm featured-orig", function () { openOriginal(f); }));
     a.appendChild(actions);
+    if (state.credit && state.credit.staff === true && !isMine(f.id) && state.rerender) {
+      var sadm = el("div", null, "featured-actions featured-staff");
+      sadm.appendChild(el("span", "admin:", "muted"));
+      [["sold", "Sold"], ["onhold", "Onhold"], ["available", L("可售 / 可租", "Available")]].forEach(function (o) {
+        if ((f.marked_status || "available") === o[0]) return;
+        sadm.appendChild(btn(o[1], "btn sm", async function () {
+          var r = await sb.rpc("featured_set_status", { p_id: f.id, p_status: o[0] });
+          state.note = r.error ? errText(r.error.message) : L("状态已更新。", "Status updated.");
+          if (!r.error) state.credit = r.data;
+          await refreshList(); state.rerender();
+        }));
+      });
+      a.appendChild(sadm);
+    }
     a.appendChild(el("p", "👁 " + L(f.views + " 人看过", f.views + (f.views === 1 ? " view" : " views")) + " · 💬 "
       + L(f.wa_clicks + " 人点 WhatsApp", f.wa_clicks + " WhatsApp " + (f.wa_clicks === 1 ? "click" : "clicks")), "muted featured-stats"));
     return a;
@@ -175,6 +219,148 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+
+  // ---------- details form (prefilled from the library listing, agent may edit) ----------
+  var SPEC_MAX = 6;
+  function libDeal(c) {
+    var sale = Number(c.price_sale) > 0, rent = Number(c.price_rent) > 0;
+    if (c.deal === "both" || (sale && rent)) return "both";
+    if (c.deal === "rent" || (!sale && rent)) return "rent";
+    if (c.deal === "sale" || sale) return "sale";
+    return "";
+  }
+  function libPrice(c) {
+    return prices(c).filter(function (p) { return p[0]; }).map(function (p) { return p[1]; }).join(" · ");
+  }
+  function prefill(c, d, reason) {
+    var sp = d && Array.isArray(d.specs) ? d.specs.map(function (s) { return { label: s.label || "", value: s.value || "" }; })
+      : specs(c).map(function (s) { return { label: s[0], value: String(s[1]) }; });
+    while (sp.length < 3) sp.push({ label: "", value: "" });
+    return {
+      title: d && d.title ? d.title : heading(c),
+      deal: d && d.deal != null && d.deal !== "" ? d.deal : (d ? "" : libDeal(c)),
+      price: d && d.price ? d.price : (d ? "" : libPrice(c)),
+      specs: sp.slice(0, SPEC_MAX), reason: reason || ""
+    };
+  }
+  function field(labelText, input) {
+    var lb = el("label", null, "featured-field");
+    lb.append(el("span", labelText, "muted"), input);
+    return lb;
+  }
+  function detailsForm(draft) {
+    var box = el("div", null, "featured-details");
+    box.appendChild(el("p", L("卡片资料（已从库里带出，可以自己修改）", "Card details (filled from the listing; you can edit them)"), "featured-details-head"));
+    var title = el("input"); title.maxLength = 80; title.value = draft.title;
+    var deal = el("select");
+    [["", L("— 不显示 —", "— none —")], ["rent", L("出租", "For Rent")], ["sale", L("出售", "For Sale")], ["both", L("出租/出售", "For Rent/Sale")]].forEach(function (o) {
+      deal.add(new Option(o[1], o[0]));
+    });
+    deal.value = draft.deal || "";
+    var price = el("input"); price.maxLength = 80; price.value = draft.price;
+    price.placeholder = L("例如 RM13,000,000 或 RM46,000 / 月", "e.g. RM13,000,000 or RM46,000 / month");
+    box.append(field(L("标题（地区 · 类型，最多 80 字）", "Title (area · type, max 80 characters)"), title),
+      field(L("出租 / 出售", "Rent / Sale"), deal), field(L("价钱（最多 80 字）", "Price (max 80 characters)"), price));
+    var specsBox = el("div", null, "featured-spec-edit");
+    var rows = [];
+    function addRow(s) {
+      var r = el("div", null, "featured-spec-row");
+      var lb = el("input"); lb.maxLength = 20; lb.value = s.label; lb.placeholder = L("项目，例如 土地", "Label, e.g. Land");
+      var vl = el("input"); vl.maxLength = 40; vl.value = s.value; vl.placeholder = L("内容，例如 10,000 sqft", "Value, e.g. 10,000 sqft");
+      r.append(lb, vl); specsBox.appendChild(r); rows.push([lb, vl]);
+    }
+    draft.specs.forEach(addRow);
+    var addBtn = btn("＋ " + L("加一项资料", "Add a detail"), "btn sm", function () {
+      if (rows.length < SPEC_MAX) addRow({ label: "", value: "" });
+      addBtn.hidden = rows.length >= SPEC_MAX;
+    });
+    addBtn.hidden = rows.length >= SPEC_MAX;
+    box.append(el("span", L("重点资料（最多 6 项）", "Key details (max 6)"), "muted"), specsBox, addBtn);
+    var photo = el("input"); photo.type = "file"; photo.accept = "image/jpeg,image/png,image/webp";
+    var prev = el("img", null, "featured-photo-preview"); prev.hidden = true;
+    var photoNote = el("span", "", "muted");
+    photo.addEventListener("change", function () {
+      var f = photo.files && photo.files[0];
+      photoNote.textContent = "";
+      if (!f) { prev.hidden = true; return; }
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { photoNote.textContent = L("只接受 JPG、PNG、WebP 照片。", "Only JPG, PNG or WebP photos."); photo.value = ""; prev.hidden = true; return; }
+      prev.src = URL.createObjectURL(f); prev.hidden = false;
+    });
+    box.append(field(L("照片（1 张，可选）", "Photo (1, optional)"), photo), prev, photoNote);
+    var reason = el("textarea"); reason.maxLength = 60; reason.rows = 2; reason.value = draft.reason;
+    var count = el("span", Array.from(reason.value).length + " / 60", "muted");
+    reason.addEventListener("input", function () { count.textContent = Array.from(reason.value).length + " / 60"; });
+    var rl = field(L("为什么是好货（最多 60 字）", "Why it's a good deal (max 60 characters)"), reason);
+    rl.appendChild(count);
+    box.appendChild(rl);
+    return {
+      node: box,
+      file: function () { return photo.files && photo.files[0] ? photo.files[0] : null; },
+      reason: function () { return reason.value.trim(); },
+      details: function () {
+        return {
+          title: title.value.trim(), deal: deal.value, price: price.value.trim(),
+          specs: rows.map(function (r) { return { label: r[0].value.trim(), value: r[1].value.trim() }; }).filter(function (s) { return s.value; })
+        };
+      }
+    };
+  }
+
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var max = 1600, w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error("blob")); }, "image/jpeg", 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
+      img.src = url;
+    });
+  }
+  // Upload 1 photo for a featured listing and attach it. Returns true on success. Never deletes older photos.
+  async function uploadPhoto(fid, file) {
+    try {
+      var blob = await compressImage(file);
+      if (blob.size > 3 * 1024 * 1024) return false;
+      var path = fid + "/" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + ".jpg";
+      var up = await sb.storage.from("featured-photos").upload(path, blob, { contentType: "image/jpeg", upsert: false });
+      if (up.error) { console.warn("featured photo upload", up.error.message || up.error); return false; }
+      var set = await sb.rpc("featured_set_photo", { p_id: fid, p_path: path });
+      if (set.error) { console.warn("featured_set_photo", set.error.message || set.error); return false; }
+      if (set.data) state.credit = set.data;
+      return true;
+    } catch (e) { console.warn("featured photo", e); return false; }
+  }
+  async function refreshList() {
+    var lr = await sb.rpc("featured_list"); if (!lr.error) { state.list = lr.data || []; state.order = null; }
+  }
+  function localNote(wrap, text) {
+    var n = wrap.querySelector(".featured-local-note");
+    if (!n) { n = el("p", "", "msg featured-local-note"); wrap.appendChild(n); }
+    n.textContent = text;
+  }
+  function errText(m) {
+    m = String(m || "");
+    return /already featured/i.test(m) ? L("这个 listing 本月已经打过了。", "This listing is already featured this month.")
+      : /already used|duplicate/i.test(m) ? L("本月的 credit 已经用了。", "This month's credit is already used.")
+      : /not yours/i.test(m) ? L("这个 listing 不是你的，或已经不在架。", "This listing isn't yours or is no longer live.")
+      : /too long|reason must/i.test(m) ? L("有资料超过字数限制，请缩短。", "Some details are too long. Please shorten them.")
+      : L("操作失败，请稍后再试。", "Something went wrong. Please try again.");
+  }
+  function statusLabel(s) {
+    return s === "sold" ? L("已售出 SOLD", "SOLD") : s === "onhold" ? L("暂停 ONHOLD", "ON HOLD") : L("展示中", "Showing");
+  }
+
+  function myItems() {
+    var c = state.credit;
+    return c && Array.isArray(c.items) ? c.items : [];
+  }
+  function isMine(fid) { return myItems().some(function (it) { return it.featured_id === fid; }); }
 
   function creditPanel(rerender) {
     var box = el("section", null, "item featured-credit");
@@ -194,31 +380,54 @@
     var unl = c.unlimited === true;
     row("本月剩余", "Left this month", unl ? L("无限 credit（试用）", "Unlimited credit (trial)") : c.remaining + " / 1");
     row("重置", "Resets", zh() ? dateLabel(c.next_reset) + "重置" : dateLabel(c.next_reset));
-    if (unl && Array.isArray(c.items) && c.items.length) {
-      c.items.forEach(function (it, i) {
-        if (!it.listing) return;
-        var li0 = it.listing;
-        row("已打的货 " + (i + 1), "Featured listing " + (i + 1), codes(li0).join(" / ") + " · " + heading(li0) + " · " + priceText(li0));
-        row("推荐理由", "Why it's a good deal", it.reason);
-        row("看过 / 点 WhatsApp", "Views / WhatsApp clicks", L(it.views + " 人 / " + it.wa_clicks + " 人", it.views + " / " + it.wa_clicks));
-        if (!it.live) row("状态", "Status", L("已下架（货已售出、隐藏或过期）", "Removed (sold, hidden or expired)"));
-      });
-    } else if (c.used && c.listing) {
-      var li = c.listing;
-      row("已打的货", "Featured listing", codes(li).join(" / ") + " · " + heading(li) + " · " + priceText(li));
-      row("推荐理由", "Why it's a good deal", c.reason);
-      row("本月看过", "Views this month", L(c.views + " 人", String(c.views)));
-      row("本月点 WhatsApp", "WhatsApp clicks", L(c.wa_clicks + " 人", String(c.wa_clicks)));
-      row("状态", "Status", c.live
-        ? L("展示中，" + dateLabel(c.month_end) + "自动下架", "Showing, removed automatically on " + dateLabel(c.month_end))
-        : L("已下架（货已售出、隐藏或过期），credit 不退", "Removed (sold, hidden or expired); the credit is not refunded"));
-    }
     box.appendChild(dl);
+
+    var items = myItems().filter(function (it) { return it.listing; });
+    items.forEach(function (it, i) {
+      var li = it.listing, d = it.details;
+      var cardBox = el("div", null, "featured-mine");
+      var t = el("p", null, "featured-mine-title");
+      t.append(el("strong", (items.length > 1 ? (i + 1) + ". " : "") + codes(li).join(" / ") + " · " + (d && d.title ? d.title : heading(li))));
+      var st = it.status || "available";
+      t.appendChild(el("span", statusLabel(st), "featured-status featured-status-" + st));
+      if (it.this_month === false) t.appendChild(el("span", " · " + monthName(it.month), "muted"));
+      cardBox.appendChild(t);
+      var info = el("p", null, "muted");
+      info.textContent = L("推荐理由：", "Reason: ") + it.reason + " · " + L(it.views + " 人看过 / " + it.wa_clicks + " 人点 WhatsApp", it.views + " views / " + it.wa_clicks + " WhatsApp clicks")
+        + (it.photo_path ? " · " + L("已有照片", "Photo added") : "");
+      cardBox.appendChild(info);
+      if (state.editing === it.featured_id) {
+        cardBox.appendChild(editForm(it, rerender));
+      } else {
+        var acts = el("div", null, "featured-actions");
+        acts.appendChild(btn(L("修改资料 / 照片", "Edit details / photo"), "btn sm", function () { state.editing = it.featured_id; state.note = ""; rerender(); }));
+        function setSt(s, ask) {
+          return async function () {
+            if (ask && !window.confirm(ask)) return;
+            var r = await sb.rpc("featured_set_status", { p_id: it.featured_id, p_status: s });
+            if (r.error) { state.note = errText(r.error.message); }
+            else {
+              state.credit = r.data;
+              state.note = s === "sold" ? L("已标记 Sold，卡片会继续显示并标上 SOLD。", "Marked Sold. The card stays visible with a SOLD label.")
+                : s === "onhold" ? L("已标记 Onhold，卡片会继续显示并标上 ONHOLD。", "Marked On hold. The card stays visible with an ON HOLD label.")
+                : L("已改回可售 / 可租。", "Marked available again.");
+            }
+            await refreshList(); rerender();
+          };
+        }
+        if (st !== "sold") acts.appendChild(btn(L("标记 Sold", "Mark Sold"), "btn sm featured-st-sold", setSt("sold", L("确定标记为 Sold？卡片会保留并显示 SOLD。", "Mark as Sold? The card stays and shows SOLD."))));
+        if (st !== "onhold") acts.appendChild(btn(L("标记 Onhold", "Mark Onhold"), "btn sm featured-st-hold", setSt("onhold", null)));
+        if ((it.marked_status || "available") !== "available") acts.appendChild(btn(L("改回可售 / 可租", "Mark available"), "btn sm", setSt("available", null)));
+        cardBox.appendChild(acts);
+      }
+      box.appendChild(cardBox);
+    });
+
     if (unl || !c.used) {
       if (!state.picking) {
-        var again = unl && Array.isArray(c.items) && c.items.length;
+        var again = items.some(function (it) { return it.this_month !== false; });
         box.appendChild(btn("＋ " + (again ? L("再选一个货打出", "Feature another listing") : L("选择我的最好货", "Choose my best listing")), "btn", function () {
-          state.picking = true; state.note = ""; rerender();
+          state.picking = true; state.editing = null; state.note = ""; rerender();
           if (!state.choices) sb.rpc("featured_my_listings").then(function (r) {
             state.choices = r.error ? [] : (r.data || []);
             if (r.error) state.note = L("无法读取你的 listing。", "Could not load your listings.");
@@ -231,11 +440,36 @@
     }
     if (state.note) box.appendChild(el("p", state.note, "msg"));
     box.appendChild(el("p", unl
-      ? L("试用期间：你的 admin 账号有无限 credit，可以打多个不同的货；同一个货同一个月只能打一次。只能打自己名下、还在架的 listing；打出后直接上架，当月展示。",
-          "Trial: your admin account has unlimited credit and can feature several different listings; the same listing can be featured only once a month. You can only feature your own live listing; it goes live straight away for the month.")
-      : L("每月 1 个 credit，每月 1 号重置，没用的不会累积。只能打自己名下、还在架的 listing；打出后直接上架，当月展示。",
-      "1 credit per month, reset on the 1st; unused credits don't carry over. You can only feature your own live listing; it goes live straight away for the month."), "muted featured-rules"));
+      ? L("试用期间：你的 admin 账号有无限 credit，可以打多个不同的货；同一个货同一个月只能打一次。只能打自己名下、还在架的 listing；打出后直接上架，当月展示。卖出或暂停时，按「标记 Sold」或「标记 Onhold」，卡片会保留并显示状态。",
+          "Trial: your admin account has unlimited credit and can feature several different listings; the same listing can be featured only once a month. You can only feature your own live listing; it goes live straight away for the month. When it is sold or on hold, tap Mark Sold or Mark Onhold; the card stays with that label.")
+      : L("每月 1 个 credit，每月 1 号重置，没用的不会累积。只能打自己名下、还在架的 listing；打出后直接上架，当月展示。卖出或暂停时，按「标记 Sold」或「标记 Onhold」，卡片会保留并显示状态。",
+      "1 credit per month, reset on the 1st; unused credits don't carry over. You can only feature your own live listing; it goes live straight away for the month. When it is sold or on hold, tap Mark Sold or Mark Onhold; the card stays with that label."), "muted featured-rules"));
     return box;
+  }
+
+  function editForm(it, rerender) {
+    var wrap = el("div", null, "featured-picker");
+    var form = detailsForm(prefill(it.listing, it.details, it.reason));
+    wrap.appendChild(form.node);
+    if (it.photo_path) wrap.appendChild(el("p", L("已有照片；选新照片会换成新的，旧照片保留。", "A photo is already added; choosing a new one replaces it on the card, and the old photo is kept."), "muted"));
+    var save = btn(L("保存", "Save"), "btn", async function () {
+      var text = form.reason();
+      if (!text || Array.from(text).length > 60) { state.note = L("请写 1–60 字的推荐理由。", "Please write a reason of 1–60 characters."); rerender(); return; }
+      save.disabled = true;
+      var r = await sb.rpc("featured_update_details", { p_id: it.featured_id, p_reason: text, p_details: form.details() });
+      if (r.error) { save.disabled = false; state.note = errText(r.error.message); rerender(); return; }
+      state.credit = r.data;
+      var f = form.file(), ok = true;
+      if (f) ok = await uploadPhoto(it.featured_id, f);
+      save.disabled = false;
+      state.editing = null;
+      state.note = ok ? L("已保存。", "Saved.") : L("资料已保存，但照片上传失败，可以再按「修改资料 / 照片」重试。", "Details saved, but the photo upload failed. Use Edit details / photo to try again.");
+      await refreshList(); rerender();
+    });
+    var cancel = btn(L("取消", "Cancel"), "btn sm", function () { state.editing = null; state.note = ""; rerender(); });
+    var tools = el("div", null, "featured-actions"); tools.append(save, cancel);
+    wrap.appendChild(tools);
+    return wrap;
   }
 
   function picker(rerender) {
@@ -256,49 +490,57 @@
       state.choices.forEach(function (c) {
         if (done.indexOf(String(c.listing_id)) >= 0) return;
         var label = codes(c).join(" / ") + " · " + heading(c) + " · " + priceText(c);
-        if (q.every(function (w) { return label.toLowerCase().includes(w); })) {
-          var o = new Option(label, String(c.listing_id));
-          sel.add(o);
-        }
+        if (q.every(function (w) { return label.toLowerCase().includes(w); })) sel.add(new Option(label, String(c.listing_id)));
       });
       if (sel.options.length) sel.selectedIndex = 0;
     }
-    search.addEventListener("input", fill);
+    search.addEventListener("input", function () { fill(); showForm(); });
     fill();
-    var reasonLabel = el("label", L("为什么是好货（最多 60 字）", "Why it's a good deal (max 60 characters)"), "featured-reason-label");
-    var reason = el("textarea"); reason.maxLength = 60; reason.rows = 2;
-    var count = el("span", "0 / 60", "muted");
-    reason.addEventListener("input", function () { count.textContent = Array.from(reason.value).length + " / 60"; });
-    reasonLabel.append(reason, count);
-    var preview = el("p", "", "muted");
-    sel.addEventListener("change", function () { preview.textContent = ""; });
+    var formHost = el("div");
+    var form = null, formFor = null;
+    function chosenNow() { return state.choices.find(function (c) { return String(c.listing_id) === sel.value; }); }
+    function showForm() {
+      var ch = chosenNow();
+      formHost.replaceChildren();
+      if (!ch) { form = null; formFor = null; formHost.appendChild(el("p", L("请先选一个 listing。", "Please choose a listing."), "muted")); return; }
+      formFor = String(ch.listing_id);
+      form = detailsForm(prefill(ch, null, ""));
+      formHost.appendChild(el("p", L("编号 ", "Code ") + codes(ch).join(" / "), "muted"));
+      formHost.appendChild(form.node);
+    }
+    sel.addEventListener("change", showForm);
+    showForm();
     var unlP = !!(state.credit && state.credit.unlimited === true);
     var confirm = btn(unlP ? L("确认打出", "Confirm") : L("确认打出（用掉本月 credit）", "Confirm (uses this month's credit)"), "btn", async function () {
-      var id = sel.value, text = reason.value.trim();
-      if (!id) { state.note = L("请先选一个 listing。", "Please choose a listing."); rerender(); return; }
-      if (!text || Array.from(text).length > 60) { state.note = L("请写 1–60 字的推荐理由。", "Please write a reason of 1–60 characters."); rerender(); return; }
-      var chosen = state.choices.find(function (c) { return String(c.listing_id) === id; });
+      var id = sel.value;
+      if (!id || !form || formFor !== id) { localNote(wrap, L("请先选一个 listing。", "Please choose a listing.")); return; }
+      var text = form.reason();
+      if (!text || Array.from(text).length > 60) { localNote(wrap, L("请写 1–60 字的推荐理由。", "Please write a reason of 1–60 characters.")); return; }
+      var chosen = chosenNow();
+      var details = form.details(), file = form.file();
       if (!window.confirm(unlP ? L("确定把 " + codes(chosen).join(" / ") + " 打成本月 Featured？", "Feature " + codes(chosen).join(" / ") + " this month?")
         : L("确定把 " + codes(chosen).join(" / ") + " 打成本月 Featured？每月只有 1 个 credit，打出后不能更换，下架也不退。",
         "Feature " + codes(chosen).join(" / ") + " this month? You have only 1 credit per month; it can't be changed and isn't refunded."))) return;
       confirm.disabled = true;
-      var r = await sb.rpc("featured_use", { p_listing_id: Number(id), p_reason: text });
-      confirm.disabled = false;
+      var r = await sb.rpc("featured_use_details", { p_listing_id: Number(id), p_reason: text, p_details: details });
       if (r.error) {
-        var m = String(r.error.message || "");
-        state.note = /already featured/i.test(m) ? L("这个 listing 本月已经打过了。", "This listing is already featured this month.")
-          : /already used|duplicate/i.test(m) ? L("本月的 credit 已经用了。", "This month's credit is already used.")
-          : /not yours/i.test(m) ? L("这个 listing 不是你的，或已经不在架。", "This listing isn't yours or is no longer live.")
-          : L("打出失败，请稍后再试。", "Could not feature this listing. Please try again.");
+        confirm.disabled = false;
+        state.note = errText(r.error.message);
         var mc = await sb.rpc("featured_my_credit"); if (!mc.error) state.credit = mc.data;
         rerender(); return;
       }
-      state.credit = r.data; state.picking = false; state.note = L("已打出，现在展示在 Solid Good Deal。", "Featured. It is now showing in Solid Good Deal.");
-      var lr = await sb.rpc("featured_list"); if (!lr.error) { state.list = lr.data || []; state.order = null; }
+      state.credit = r.data;
+      var ok = true;
+      if (file && r.data && r.data.new_featured_id) ok = await uploadPhoto(r.data.new_featured_id, file);
+      confirm.disabled = false;
+      state.picking = false;
+      state.note = L("已打出，现在展示在 Solid Good Deal。", "Featured. It is now showing in Solid Good Deal.")
+        + (ok ? "" : L(" 照片上传失败，可以按「修改资料 / 照片」再上传。", " The photo upload failed; use Edit details / photo to upload it again."));
+      await refreshList();
       rerender();
     });
     var cancel = btn(L("取消", "Cancel"), "btn sm", function () { state.picking = false; state.note = ""; rerender(); });
-    wrap.append(search, sel, reasonLabel);
+    wrap.append(search, sel, formHost);
     var tools = el("div", null, "featured-actions"); tools.append(confirm, cancel);
     wrap.appendChild(tools);
     return wrap;
@@ -324,6 +566,7 @@
     },
     clear: function () { state.list = null; state.credit = null; state.choices = null; state.picking = false; state.note = ""; state.order = null; seen.clear(); },
     render: function (container, rerender) {
+      state.rerender = rerender;
       if (state.list === null && !state.error) return;
       var wrap = el("div", null, "featured-wrap");
       var head = el("div", null, "featured-head");

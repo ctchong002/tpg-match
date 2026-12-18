@@ -86,6 +86,23 @@
 .featured-rules { font-size: .82rem; margin-top: 8px; }
 .featured-picker { display: grid; gap: 8px; margin-top: 8px; }
 .featured-picker input, .featured-picker select, .featured-picker textarea { width: 100%; box-sizing: border-box; }
+.featured-tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.featured-stamp { font-size: 12px; font-weight: 800; letter-spacing: .04em; padding: 2px 9px; border-radius: 6px; color: #fff; }
+.featured-stamp-sold { background: #c62828; }
+.featured-stamp-onhold { background: #b26a00; }
+.featured-card-sold .featured-photo, .featured-card-onhold .featured-photo { filter: saturate(.55); }
+.featured-details { display: grid; gap: 8px; }
+.featured-details-head { margin: 4px 0 0; font-weight: 600; }
+.featured-field { display: grid; gap: 3px; font-size: .9rem; }
+.featured-spec-edit { display: grid; gap: 6px; }
+.featured-spec-row { display: grid; grid-template-columns: minmax(90px, 35%) 1fr; gap: 6px; }
+.featured-photo-preview { width: 100%; max-width: 260px; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; }
+.featured-mine { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; display: grid; gap: 4px; }
+.featured-mine p { margin: 0; }
+.featured-mine-title { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.featured-status { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); }
+.featured-status-sold { background: #c62828; color: #fff; border-color: #c62828; }
+.featured-status-onhold { background: #b26a00; color: #fff; border-color: #b26a00; }
 .featured-reason-label { display: grid; gap: 4px; }
 @media (max-width: 480px) { .featured-card { flex-basis: 82vw; } }
 </style>
@@ -389,7 +406,7 @@
 <script src="meeting-qr.js?v=fav-pwa-20261207"></script>
 <script src="checkin.js?v=fav-pwa-20261207"></script>
 <script src="meeting.js?v=featured-credit-20261218"></script>
-<script src="featured.js?v=featured-unlimited-20261218"></script>
+<script src="featured.js?v=featured-details-20261218"></script>
 <script src="wa-app.js?v=wa-drafts-20261210"></script>
 <script src="assets/i18n.js?v=floor-band-20261217"></script>
 <script src="settings.js?v=inbox-only-20261211"></script>
