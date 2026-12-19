@@ -280,6 +280,7 @@
     return lb;
   }
   var SPEC_MAX = 150;
+  var TITLE_MAX = 50;
   function draft() {
     if (!state.draft) state.draft = { title: "", spec: "", deal: "", price: "", cat: "", file: null, preview: null };
     return state.draft;
@@ -288,9 +289,19 @@
     var d = draft();
     var wrap = el("div", null, "featured-picker");
     var box = el("div", null, "featured-details");
-    var title = el("input"); title.maxLength = 80; title.value = d.title;
+    var title = el("input"); title.maxLength = TITLE_MAX; title.value = d.title;
     title.placeholder = L("例如 Bandar Seri Alam 独立工厂", "e.g. Detached factory in Bandar Seri Alam");
-    title.addEventListener("input", function () { d.title = title.value; });
+    var titleCount = el("span", "", "muted featured-spec-count");
+    function updTitleCount() {
+      var n = Array.from(title.value).length;
+      titleCount.textContent = n + " / " + TITLE_MAX + (n >= TITLE_MAX ? L("（已到上限）", " (limit reached)") : "");
+      titleCount.classList.toggle("featured-spec-full", n >= TITLE_MAX);
+    }
+    title.addEventListener("input", function () {
+      if (Array.from(title.value).length > TITLE_MAX) title.value = Array.from(title.value).slice(0, TITLE_MAX).join("");
+      d.title = title.value; updTitleCount();
+    });
+    updTitleCount();
     var spec = el("textarea"); spec.maxLength = SPEC_MAX; spec.rows = 4; spec.value = d.spec;
     spec.placeholder = L("例如\n土地：10,000 sqft\n建坪：8,000 sqft\n电力：100 Amp", "e.g.\nLand: 10,000 sqft\nBuilt-up: 8,000 sqft\nPower: 100 Amp");
     var specCount = el("span", "", "muted featured-spec-count");
@@ -307,7 +318,7 @@
     var price = el("input"); price.maxLength = 80; price.value = d.price;
     price.placeholder = L("例如 RM13,000,000 或 RM46,000 / 月", "e.g. RM13,000,000 or RM46,000 / month");
     price.addEventListener("input", function () { d.price = price.value; });
-    box.append(field(L("Title 标题（最多 80 字）", "Title (max 80 characters)"), title),
+    box.append(field(L("Title 标题（最多 50 字）", "Title (max 50 characters)"), title), titleCount,
       field(L("Specification 规格 / 资料（最多 150 个字）", "Specification (max 150 characters)"), spec), specCount);
     var deals = el("div", null, "featured-cat-pick featured-deal-pick");
     deals.setAttribute("role", "radiogroup");
@@ -370,6 +381,7 @@
     var d = draft();
     var t = d.title.trim(), s = d.spec.trim(), p = d.price.trim();
     if (!t) { localNote(wrap, L("请填写 Title 标题。", "Please enter a title.")); return; }
+    if (Array.from(t).length > TITLE_MAX) { localNote(wrap, L("Title 最多 50 字，请缩短。", "Title can be at most 50 characters. Please shorten it.")); return; }
     if (!s) { localNote(wrap, L("请填写 Specification。", "Please enter the specification.")); return; }
     if (Array.from(s).length > SPEC_MAX) { localNote(wrap, L("Specification 最多 150 个字，请缩短。", "Specification can be at most 150 characters. Please shorten it.")); return; }
     if (d.deal !== "sale" && d.deal !== "rent") { localNote(wrap, L("请选择交易类型：For Sale 或 For Rent。", "Please choose the transaction type: For Sale or For Rent.")); return; }
