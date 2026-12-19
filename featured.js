@@ -108,9 +108,17 @@
       return ip.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (parts.length > 1 ? "." + parts[1] : "");
     });
   }
+  // Display only (CT 19 Dec): add "RM " in front unless the price already contains RM (any case). Stored text unchanged.
+  function withRM(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (!s || /rm/i.test(s)) return s;
+    return "RM " + s;
+  }
+  // Transaction type chosen at upload (CT 19 Dec). English labels in both languages. Missing (older upload) -> no label.
+  function fcDealLabel(dl) { return dl === "sale" ? "For Sale" : dl === "rent" ? "For Rent" : ""; }
   function cardPrices(f) {
     var d = det(f);
-    if (f.manual) return [["", fmtPrice((d && d.price) || "")]];
+    if (f.manual) return [[fcDealLabel(d && d.deal), withRM(fmtPrice((d && d.price) || ""))]];
     if (d && d.price) return [[dealLabel(d.deal), fmtPrice(d.price)]];
     if (d && (d.price || d.deal)) return [[dealLabel(d.deal), d.price || L("价钱请看原文", "Price: see original post")]];
     return prices(f);
@@ -200,7 +208,7 @@
     a.appendChild(el("h4", cardHeading(f), "t featured-title"));
     cardPrices(f).forEach(function (p) {
       var row = el("p", null, "featured-price");
-      if (p[0]) row.appendChild(el("span", p[0], "muted"));
+      if (p[0]) row.appendChild(el("span", f.manual ? p[0] + " ·" : p[0], f.manual ? "featured-deal" : "muted"));
       row.appendChild(el("strong", p[1]));
       a.appendChild(row);
     });
@@ -273,7 +281,7 @@
   }
   var SPEC_MAX = 150;
   function draft() {
-    if (!state.draft) state.draft = { title: "", spec: "", price: "", cat: "", file: null, preview: null };
+    if (!state.draft) state.draft = { title: "", spec: "", deal: "", price: "", cat: "", file: null, preview: null };
     return state.draft;
   }
   function uploadForm(rerender) {
@@ -300,7 +308,22 @@
     price.placeholder = L("例如 RM13,000,000 或 RM46,000 / 月", "e.g. RM13,000,000 or RM46,000 / month");
     price.addEventListener("input", function () { d.price = price.value; });
     box.append(field(L("Title 标题（最多 80 字）", "Title (max 80 characters)"), title),
-      field(L("Specification 规格 / 资料（最多 150 个字）", "Specification (max 150 characters)"), spec), specCount,
+      field(L("Specification 规格 / 资料（最多 150 个字）", "Specification (max 150 characters)"), spec), specCount);
+    var deals = el("div", null, "featured-cat-pick featured-deal-pick");
+    deals.setAttribute("role", "radiogroup");
+    deals.setAttribute("aria-label", L("交易类型", "Transaction type"));
+    [["sale", "For Sale"], ["rent", "For Rent"]].forEach(function (o) {
+      var b = el("button", o[1], d.deal === o[0] ? "on" : "");
+      b.type = "button"; b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", d.deal === o[0] ? "true" : "false");
+      b.addEventListener("click", function () {
+        d.deal = o[0];
+        Array.prototype.forEach.call(deals.children, function (x) { x.classList.remove("on"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("on"); b.setAttribute("aria-checked", "true");
+      });
+      deals.appendChild(b);
+    });
+    box.append(el("span", L("交易类型（必选一个）", "Transaction type (required, choose one)"), "muted"), deals,
       field(L("价钱", "Price"), price));
     var cats = el("div", null, "featured-cat-pick");
     cats.setAttribute("role", "radiogroup");
@@ -349,12 +372,14 @@
     if (!t) { localNote(wrap, L("请填写 Title 标题。", "Please enter a title.")); return; }
     if (!s) { localNote(wrap, L("请填写 Specification。", "Please enter the specification.")); return; }
     if (Array.from(s).length > SPEC_MAX) { localNote(wrap, L("Specification 最多 150 个字，请缩短。", "Specification can be at most 150 characters. Please shorten it.")); return; }
+    if (d.deal !== "sale" && d.deal !== "rent") { localNote(wrap, L("请选择交易类型：For Sale 或 For Rent。", "Please choose the transaction type: For Sale or For Rent.")); return; }
     if (!p) { localNote(wrap, L("请填写价钱。", "Please enter the price.")); return; }
     if (!d.cat) { localNote(wrap, L("请选择领域：Commercial、土地、住宅或 Industry。", "Please choose a category: Commercial, Land, Residential or Industry.")); return; }
     if (!d.file) { localNote(wrap, L("请上传 1 张照片。", "Please upload 1 photo.")); return; }
     var unl = !!(state.credit && state.credit.unlimited === true);
-    var msg = L("请 Double Check：上架后就不能更改这个 FC Listing 的内容（Title、Specification、价钱、领域、照片）。确定要上载吗？",
-      "Please double-check: once published, this FC listing's content (title, specification, price, category, photo) cannot be changed. Upload now?")
+    var dl = fcDealLabel(d.deal);
+    var msg = L("请 Double Check：\n交易类型：" + dl + "\n价钱：" + withRM(fmtPrice(p)) + "\n\n上架后就不能更改这个 FC Listing 的内容（Title、Specification、交易类型、价钱、领域、照片）。确定要上载吗？",
+      "Please double-check:\nTransaction type: " + dl + "\nPrice: " + withRM(fmtPrice(p)) + "\n\nOnce published, this FC listing's content (title, specification, transaction type, price, category, photo) cannot be changed. Upload now?")
       + (unl ? "" : L("\n\n上载会用掉本月的 1 个 credit。", "\n\nUploading uses this month's 1 credit."));
     if (!window.confirm(msg)) return;
     publish.disabled = true;
@@ -368,7 +393,7 @@
       var path = "featured-staging/" + uid + "/" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + ".jpg";
       var up = await sb.storage.from("featured-photos").upload(path, blob, { contentType: "image/jpeg", upsert: false });
       if (up.error) throw new Error("photo upload failed: " + (up.error.message || ""));
-      var r = await sb.rpc("featured_publish", { p_title: t, p_spec: s, p_price: p, p_category: d.cat, p_photo_path: path });
+      var r = await sb.rpc("featured_publish", { p_title: t, p_spec: s, p_price: p, p_category: d.cat, p_photo_path: path, p_deal: d.deal });
       if (r.error) throw r.error;
       state.credit = r.data;
       state.picking = false; state.draft = null;
@@ -413,6 +438,7 @@
     m = String(m || "");
     return /already used|duplicate/i.test(m) ? L("本月的 credit 已经用了。", "This month's credit is already used.")
       : /cannot be changed/i.test(m) ? L("上架后不能更改内容。", "Published content cannot be changed.")
+      : /transaction type is required/i.test(m) ? L("请选择交易类型：For Sale 或 For Rent。", "Please choose the transaction type: For Sale or For Rent.")
       : /category is required/i.test(m) ? L("请选择领域。", "Please choose a category.")
       : /photo is required/i.test(m) ? L("请上传 1 张照片。", "Please upload 1 photo.")
       : /required/i.test(m) ? L("请填好 Title、Specification 和价钱。", "Please fill in the title, specification and price.")
@@ -467,7 +493,7 @@
       if (it.this_month === false) t.appendChild(el("span", " · " + monthName(it.month), "muted"));
       cardBox.appendChild(t);
       var info = el("p", null, "muted");
-      info.textContent = (d && d.price ? fmtPrice(d.price) + " · " : "") + (!it.manual && it.reason ? L("推荐理由：", "Reason: ") + it.reason + " · " : "")
+      info.textContent = (d && fcDealLabel(d.deal) ? fcDealLabel(d.deal) + " · " : "") + (d && d.price ? (it.manual ? withRM(fmtPrice(d.price)) : fmtPrice(d.price)) + " · " : "") + (!it.manual && it.reason ? L("推荐理由：", "Reason: ") + it.reason + " · " : "")
         + L(it.views + " 人看过 / " + it.wa_clicks + " 人点 WhatsApp", it.views + " views / " + it.wa_clicks + " WhatsApp clicks");
       cardBox.appendChild(info);
       var acts = el("div", null, "featured-actions");
