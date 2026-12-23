@@ -302,6 +302,7 @@
   }
   function previewHtml(l, kind, inSub) {
     var price = kind === "WTR" ? (l.price_rent ? t("rentLbl") + " " + moneyShort(l.price_rent) + "/mo" : "") : (l.price_sale ? t("saleLbl") + " " + moneyShort(l.price_sale) : "");
+    if (!price && l.takeover_fee) price = t("takeoverFee") + " " + moneyShort(l.takeover_fee) + (l.shop_rent ? " · Shop Rent " + moneyShort(l.shop_rent) + "/mo" : "");   // TA-9: business takeover fee instead of a blank price
     if (!price && (l.deal === "both" || (kind === "WTR" ? l.price_sale : l.price_rent))) price = kind === "WTR" ? t("rentSeeOrig") : t("saleSeeOrig");   // CT 8/12: never show the other side's price
     if (!price) price = l.price_sale ? t("saleLbl") + " " + moneyShort(l.price_sale) : (l.price_rent ? t("rentLbl") + " " + moneyShort(l.price_rent) + "/mo" : "");
     var what = inSub ? [l.built_up ? t("buLbl") + " " + Number(l.built_up).toLocaleString("en-US") + " sf" : (l.land ? t("landAreaLbl") + " " + Number(l.land).toLocaleString("en-US") + " sf" : (l.bedrooms != null ? (l.bedrooms === 0 ? t("studio") : t("bedN", { n: l.bedrooms })) : "")), tc(l.location || "")].filter(Boolean).join(" · ") || l.src_id || ""

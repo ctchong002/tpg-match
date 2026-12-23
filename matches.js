@@ -334,6 +334,7 @@
   }
   function cardHtml(m, open) {
     var l = m.listing || {}, pr = m.req_kind === "WTR" ? (l.price_rent ? "Rent " + money(l.price_rent) + "/mo" : "") : (l.price_sale ? "Sale " + money(l.price_sale) : "");
+    if (!pr && l.takeover_fee) pr = "Takeover Fee " + money(l.takeover_fee) + (l.shop_rent ? " · Shop Rent " + money(l.shop_rent) + "/mo" : "");   // TA-9: business takeover fee instead of a blank price
     if (!pr && (l.deal === "both" || (m.req_kind === "WTR" ? l.price_sale : l.price_rent))) pr = m.req_kind === "WTR" ? "Rent price: see original" : "Sale price: see original";   // CT 8/12: never show the other side's price
     var contacts = TPG.listingContacts(l.contacts && l.contacts.length ? l.contacts : [[l.agent_name, l.agent_phone]]);
     var others = contacts.slice(1);

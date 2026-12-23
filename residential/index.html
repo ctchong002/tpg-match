@@ -105,8 +105,8 @@
 var D=window.RES,L=D.L,$=function(i){return document.getElementById(i)},tmr,shown=0,res=[];
 var BASE=Date.UTC(2026,0,1);
 function dstr(d){var x=new Date(BASE+d*864e5);return x.getUTCDate()+"/"+(x.getUTCMonth()+1)+"/"+String(x.getUTCFullYear()).slice(2)}
-var TY=D.types,APT={0:1,1:1,2:1,3:1,4:1,5:1,6:1},HR={0:1,1:1,2:1,3:1,4:1,5:1,6:1,11:1},LD={7:1,8:1,9:1,10:1,12:1};
-var TZH={"condo":"Condo","serviced apartment":"Serviced Apt","apartment":"Apartment","flat":"Flat","penthouse":"Penthouse","duplex/loft":"Duplex/Loft","highrise (unspecified)":"Highrise","terrace":"Terrace","cluster":"Cluster","semi-D":"Semi-D","bungalow":"Bungalow","townhouse":"Townhouse","residential land":"Residential Land","room":"Room","":"Residential"};
+var TY=D.types,APT={0:1,1:1,2:1,3:1,4:1,5:1,6:1},HR={0:1,1:1,2:1,3:1,4:1,5:1,6:1,11:1},LD={7:1,8:1,9:1,10:1,12:1,15:1};
+var TZH={"condo":"Condo","serviced apartment":"Serviced Apt","apartment":"Apartment","flat":"Flat","penthouse":"Penthouse","duplex/loft":"Duplex/Loft","highrise (unspecified)":"Highrise","terrace":"Terrace","cluster":"Cluster","semi-D":"Semi-D","bungalow":"Bungalow","townhouse":"Townhouse","residential land":"Residential Land","room":"Room","":"Residential","landed (unspecified)":"Landed"};
 var AC={};L.forEach(function(r){(r[27]&&r[27].length?r[27]:[r[17]]).forEach(function(i){AC[i]=(AC[i]||0)+1})});
 var areaList=D.areas.map(function(a,i){return {i:i,a:a,n:AC[i]||0}}).filter(function(x){return x.n>=5}).sort(function(a,b){return b.n-a.n});
 areaList.forEach(function(x){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.v=String(x.i);b.textContent=x.a+" "+x.n;$("areas").appendChild(b)});
@@ -284,7 +284,7 @@ function card(r,idx){
   if(r[11])typ.push({F:"Fully Furnished",P:"Partly Furnished",B:"Bare"}[r[11]]);
   if(r[12])typ.push(r[12]==="FH"?"Freehold":"Leasehold");
   if(r[13])typ.push({N:"Non-Bumi",B:"Bumi",M:"Bumi"}[r[13]]);
-  var pr=[];if(r[14]&&CURSR!=="R")pr.push(fmtP(r[14])+(r[16]?" (RM"+r[16]+" psf)":""));if(r[15]&&CURSR!=="S")pr.push("Rent RM"+r[15].toLocaleString()+"/mo");
+  var pr=[];if(r[14]&&CURSR!=="R")pr.push(fmtP(r[14])+(r[16]?" (RM"+r[16]+" psf)":""));if(r[15]&&CURSR!=="S")pr.push("Rent RM"+r[15].toLocaleString()+"/mo");if(!pr.length&&r[16])pr.push("RM"+r[16]+" psf");
   var kind={S:"Sale",R:"Rent",B:"Rent & Sale"}[r[1]];
   var original=[r[19],r[20],r[21]];
   var contacts=window.parent.TPG.listingContacts([original].concat(r[22]),function(a){return D.agents[a[0]];});
