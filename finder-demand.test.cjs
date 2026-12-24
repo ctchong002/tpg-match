@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {normalise,snapshot}=require('./finder-demand.js');
+const {normalise,snapshot,splitAreas}=require('./finder-demand.js');
 let n=0;function test(name,fn){fn();n++;console.log('ok',name);}
 const industry={library:'industry',sr:'s',cat:'I',areas:['Kempas','Senai'],types:['C','S'],groups:['TPG'],minP:'',maxP:'5000000',minBu:'10000',maxBu:'20000',minLd:'',maxLd:'',minAmp:'250',maxAmp:'',minCeil:'9',minFl:'15',ind:['M'],ten:'F',q:'Kempas',kw:'sprinkler'};
 test('industrial conditions, multiple types and areas',()=>{const r=normalise(industry);assert.equal(r.kind,'WTB');assert.deepEqual(r.fine_types,['cluster','semi-d']);assert.deepEqual(r.areas,['Kempas','Senai']);assert.equal(r.built_up_min,10000);assert.equal(r.price_max,5000000);assert.equal(r.power_min,250);assert.equal(r.snapshot.max_amp,null);assert.equal(r.ceiling_min_m,9);assert.equal(r.floor_load_min,15);assert.equal(r.tenure,'freehold');assert.deepEqual(r.zonings,['M']);assert.equal(r.snapshot.q,'Kempas');assert.equal(r.snapshot.kw,'sprinkler');assert.deepEqual(r.snapshot.groups,['TPG']);});
@@ -21,4 +21,9 @@ function doc(data,values,selected){
 test('capture industrial DOM uses current controls and phrases',()=>{const d=doc({FDATA:{areas:[['Kempas','Kempas']],L:[{s:'taman impian emas factory'}]}},{q:'Impian Emas',maxP:'4000000',minBu:'10000'},{sr:['s'],cat:['I'],areas:['Kempas'],types:['C','S'],groups:['JB'],inds:['M']});const r=snapshot(d,'industry');assert.equal(r.q_phrase,'impian emas');assert.deepEqual(r.types,['C','S']);assert.equal(r.maxP,'4000000');assert.deepEqual(r.areaOptions,['Kempas']);});
 test('capture residential resolves indexed areas and groups',()=>{const d=doc({RES:{areas:['Kempas','Austin'],groups:['TPG','JB']}},{bumin:'1500',landmin:'1200'},{sr:['R'],cat:['ld'],areas:['1'],groups:['0'],beds:['2','4'],'chips-ld':['terrace','lmc']});const r=snapshot(d,'residential');assert.deepEqual(r.areas,['Austin']);assert.deepEqual(r.groups,['TPG']);assert.equal(r.bedrooms,4);assert.equal(r.lmc,true);assert.equal(r.minBu,'1500');assert.equal(r.minLd,'1200');});
 test('single listing ID is not silently saved as a demand',()=>{const d=doc({FDATA:{areas:[],L:[]}},{q:'L00007'},{sr:['s'],cat:['I']});assert.throws(()=>snapshot(d,'industry'),/单一货源编号/);});
+test('multiple areas split on comma / slash / semicolon / ideographic comma, never on spaces',()=>{
+  for(const v of ['Cemerlang , Ulu Tiram','Cemerlang, Ulu Tiram','Cemerlang / Ulu Tiram','Cemerlang，Ulu Tiram','Cemerlang、Ulu Tiram','Cemerlang; Ulu Tiram','Cemerlang\nUlu Tiram'])assert.deepEqual(splitAreas(v),['Cemerlang','Ulu Tiram'],v);
+  assert.deepEqual(splitAreas('Cemerlang Ulu Tiram'),['Cemerlang Ulu Tiram']);
+  assert.deepEqual(splitAreas(' , / ; '),[]);
+});
 console.log(n+' Finder capture tests passed');

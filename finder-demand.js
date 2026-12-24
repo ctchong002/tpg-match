@@ -42,7 +42,10 @@
     s.areaOptions=res?data.areas.slice():Array.from(new Set(data.areas.map(function(a){return a[1]||a[0];}))).filter(Boolean);
     return s;
   }
-  var api={normalise:normalise,snapshot:snapshot};
+  // Multiple areas (CT 24 Dec): comma , ， 、 / ／ ; ； | or a new line separates areas; spaces never do ("Ulu Tiram" is one area).
+  var AREA_SEP=/[\n\r,，、;；\/／|｜]/;
+  function splitAreas(text){return String(text==null?"":text).split(AREA_SEP).map(function(x){return x.replace(/\s+/g," ").trim();}).filter(Boolean);}
+  var api={normalise:normalise,snapshot:snapshot,splitAreas:splitAreas};
   if(typeof module!=="undefined"&&module.exports){module.exports=api;return;}
   root.TPGFinderDemand=api;
   var TPG=root.TPG, sb=TPG&&TPG.sb;if(!TPG||!sb)return;
@@ -83,7 +86,7 @@
     if(!editing){
       if(!snapshotData.sr){sr=node("select");[["","请选择 / Choose"],["s","WTB · 购买 / Buy"],["r","WTR · 租用 / Rent"]].forEach(function(x){var o=node("option",x[1]);o.value=x[0];sr.appendChild(o);});sr.required=true;field(tr("买租（Finder 未选择）","Deal type (not selected in Finder)"),sr);}
       if(snapshotData.library==="residential"&&!snapshotData.family){family=node("select");[["","请选择 / Choose"],["ld","Landed"],["hr","Highrise"]].forEach(function(x){var o=node("option",x[1]);o.value=x[0];family.appendChild(o);});family.required=true;field(tr("住宅类别","Residential group"),family);}
-      if(!snapshotData.areas.length){area=node("input");area.required=true;area.placeholder=tr("输入地区，可用 / 分隔多个地区","Area names, separated by /");area.value=(snapshotData.areaOptions||[]).filter(function(a){return a.toLowerCase()===snapshotData.q.toLowerCase();}).join(" / ");field(tr("确认需求地区（Finder 未选择地区）","Confirm areas (none selected in Finder)"),area);}
+      if(!snapshotData.areas.length){area=node("input");area.placeholder=tr("输入地区，例如 Ulu Tiram","Type an area, e.g. Ulu Tiram");area.id="fd-area-input";area.autocomplete="off";area.setAttribute("autocapitalize","words");area.setAttribute("enterkeyhint","done");area.value=(snapshotData.areaOptions||[]).filter(function(a){return a.toLowerCase()===snapshotData.q.toLowerCase();}).join(" / ");field(tr("确认需求地区（Finder 未选择地区）","Confirm areas (none selected in Finder)"),area);}
       form.appendChild(summary);
     }
     var client=field(tr("客户名字／代号（选填，仅自己可见）","Client name / reference (optional, private)"),node("input"));client.maxLength=120;client.autocomplete="off";client.value=editing?editing.client_ref:"";
@@ -91,7 +94,42 @@
     var status=node("p",null,"fd-status");status.setAttribute("role","status");form.appendChild(status);
     form.appendChild(node("p",tr("有符合条件的新货源时，沿用现有提醒设置通知你。有效期30天，可在 Demand 续期。","New matching listings use your existing alert settings. Valid for 30 days; renew it in Demand."),"fd-hint"));
     var acts=node("div",null,"fd-actions"),cancel=node("button",tr("取消","Cancel")),save=node("button",editing?tr("保存私人备注","Save private note"):tr("保存并追踪","Save and track"),"fd-primary");cancel.type="button";cancel.addEventListener("click",close);save.type="submit";acts.append(cancel,save);form.appendChild(acts);shade.appendChild(form);document.body.appendChild(shade);
-    function payload(){return normalise(snapshotData,{sr:sr?sr.value:snapshotData.sr,family:family?family.value:snapshotData.family,areas:area?area.value.split(/\s*[/,，;；]\s*/).filter(Boolean):snapshotData.areas});}
+    // Multi-area chips: finished areas become removable chips; whatever is still typed in the box counts too.
+    var picked=[],chips=null,sug=null,addBtn=null,composing=false;
+    function hasArea(a){return picked.some(function(x){return x.toLowerCase()===a.toLowerCase();});}
+    function addAreas(list){list.forEach(function(a){if(!hasArea(a))picked.push(a);});}
+    function areasNow(){var all=picked.slice();splitAreas(area.value).forEach(function(a){if(!all.some(function(x){return x.toLowerCase()===a.toLowerCase();}))all.push(a);});return all;}
+    function commitTyped(){if(!area)return;addAreas(splitAreas(area.value));area.value="";renderAreas();}
+    function renderAreas(){
+      if(!chips)return;
+      chips.textContent="";
+      picked.forEach(function(a,i){var c=node("span",null,"fd-chip");c.appendChild(node("span",a));var x=node("button","×","fd-chip-x");x.type="button";x.setAttribute("aria-label",tr("移除 ","Remove ")+a);x.dataset.i=String(i);c.appendChild(x);chips.appendChild(c);});
+      chips.hidden=!picked.length;
+      addBtn.hidden=!splitAreas(area.value).length;
+      var typed=area.value.trim().toLowerCase(),opts=(snapshotData.areaOptions||[]).filter(function(a){return a&&a!=="?";});
+      var list=opts.filter(function(a){return !hasArea(a)&&(!typed||a.toLowerCase().indexOf(typed)>=0);});
+      sug.textContent="";
+      list.slice(0,30).forEach(function(a){var b=node("button","+ "+a,"fd-sug");b.type="button";b.dataset.v=a;sug.appendChild(b);});
+      sug.hidden=!list.length;
+    }
+    if(area){
+      var label=area.parentNode;
+      chips=node("div",null,"fd-chips");sug=node("div",null,"fd-sugs");addBtn=node("button",tr("＋ 加入地区","+ Add area"),"fd-add");addBtn.type="button";
+      var hint=node("div",tr("可加多个地区：输入后按逗号或点「＋ 加入地区」，或直接点下面的地区。最后一个输入的地区不用按逗号，保存时也会算进去。","Add several areas: type one, then press comma or tap “+ Add area”, or tap an area below. The last area you typed is saved even without a comma."),"fd-area-hint");
+      label.parentNode.insertBefore(chips,label);label.appendChild(addBtn);label.parentNode.insertBefore(hint,label.nextSibling);hint.parentNode.insertBefore(sug,hint.nextSibling);
+      addAreas(splitAreas(area.value));area.value="";
+      area.addEventListener("compositionstart",function(){composing=true;});
+      area.addEventListener("compositionend",function(){composing=false;absorb();});
+      function absorb(){if(composing)return;if(/^\s/.test(area.value))area.value=area.value.replace(/^\s+/,"");var v=area.value;if(AREA_SEP.test(v)){var ends=new RegExp(AREA_SEP.source+"\\s*$").test(v),parts=splitAreas(v);if(!ends){area.value=(parts.pop()||"").replace(/^\s+/,"");}else area.value="";addAreas(parts);}renderAreas();}
+      area.addEventListener("input",absorb);
+      area.addEventListener("keydown",function(e){if(e.key!=="Enter"||composing||e.isComposing)return;e.preventDefault();commitTyped();});
+      addBtn.addEventListener("click",function(){commitTyped();area.focus();});
+      chips.addEventListener("click",function(e){var b=e.target.closest("button.fd-chip-x");if(!b)return;picked.splice(+b.dataset.i,1);renderAreas();redraw();});
+      sug.addEventListener("pointerdown",function(e){e.preventDefault();});
+      sug.addEventListener("click",function(e){var b=e.target.closest("button.fd-sug");if(!b)return;commitTyped();addAreas([b.dataset.v]);renderAreas();redraw();});
+      renderAreas();
+    }
+    function payload(){return normalise(snapshotData,{sr:sr?sr.value:snapshotData.sr,family:family?family.value:snapshotData.family,areas:area?areasNow():snapshotData.areas});}
     function redraw(){if(editing)return;try{summary.textContent=brief(payload());status.textContent="";}catch(e){summary.textContent=e.message;}}
     [sr,area,family].filter(Boolean).forEach(function(e){e.addEventListener("input",redraw);});redraw();
     shade.addEventListener("click",function(e){if(e.target===shade)close();});
@@ -172,5 +210,5 @@
   }
   ["industry","residential"].forEach(function(lib){var f=document.getElementById("fr-"+lib);if(!f)return;f.addEventListener("load",function(){mount(f,lib);});mount(f,lib);});
   document.addEventListener("tpg-langchange",function(){["industry","residential"].forEach(function(lib){try{var b=document.getElementById("fr-"+lib).contentDocument.getElementById("save-finder-demand");if(b)b.textContent=tr("保存为 Demand","Save as Demand");}catch(e){}});});
-  var css=node("style");css.textContent=".fd-shade{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}.fd-dialog{box-sizing:border-box;width:min(600px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line,#705639);border-radius:16px;background:var(--card,#16130f);color:var(--ink,#f4ede3);padding:22px;font:16px/1.45 system-ui}.fd-dialog h2{margin:0 0 12px}.fd-dialog label{display:block;margin:14px 0;font-size:14px}.fd-dialog input,.fd-dialog select,.fd-dialog textarea{box-sizing:border-box;width:100%;margin-top:6px;padding:10px;font:16px system-ui;color:inherit;background:var(--input,#12100c);border:1px solid var(--line,#705639);border-radius:8px}.fd-hint{font-size:14px;color:var(--muted,#c4b8a4);margin:10px 0}.fd-summary{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui;padding:12px;border:1px solid var(--line,#705639);border-radius:8px}.fd-status{font-size:14px;color:var(--danger,#ff9a90)}.fd-actions{display:flex;gap:10px;justify-content:flex-end}.fd-actions button{padding:11px 15px;border-radius:9px;border:1px solid var(--line,#705639);background:var(--input,#12100c);color:inherit;font:600 15px system-ui;cursor:pointer}.fd-actions .fd-primary{background:var(--gold,#E2B57E);color:#111}.fd-actions button:disabled{opacity:.6;cursor:wait}.fd-saved-focus{outline:2px solid var(--gold,#E2B57E)}";document.head.appendChild(css);
+  var css=node("style");css.textContent=".fd-shade{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}.fd-dialog{box-sizing:border-box;width:min(600px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line,#705639);border-radius:16px;background:var(--card,#16130f);color:var(--ink,#f4ede3);padding:22px;font:16px/1.45 system-ui}.fd-dialog h2{margin:0 0 12px}.fd-dialog label{display:block;margin:14px 0;font-size:14px}.fd-dialog input,.fd-dialog select,.fd-dialog textarea{box-sizing:border-box;width:100%;margin-top:6px;padding:10px;font:16px system-ui;color:inherit;background:var(--input,#12100c);border:1px solid var(--line,#705639);border-radius:8px}.fd-hint{font-size:14px;color:var(--muted,#c4b8a4);margin:10px 0}.fd-summary{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui;padding:12px;border:1px solid var(--line,#705639);border-radius:8px}.fd-status{font-size:14px;color:var(--danger,#ff9a90)}.fd-actions{display:flex;gap:10px;justify-content:flex-end}.fd-actions button{padding:11px 15px;border-radius:9px;border:1px solid var(--line,#705639);background:var(--input,#12100c);color:inherit;font:600 15px system-ui;cursor:pointer}.fd-actions .fd-primary{background:var(--gold,#E2B57E);color:#111}.fd-actions button:disabled{opacity:.6;cursor:wait}.fd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.fd-chips[hidden],.fd-sugs[hidden],.fd-add[hidden]{display:none}.fd-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 11px;border-radius:999px;background:var(--gold,#E2B57E);color:#111;font:600 14px/1.3 system-ui;max-width:100%}.fd-chip span{overflow-wrap:anywhere}.fd-chip .fd-chip-x{border:0;background:transparent;color:#111;font:700 18px/1 system-ui;padding:2px 6px;cursor:pointer}.fd-dialog label .fd-add{display:inline-block;width:auto;margin:8px 0 0;padding:7px 12px;border-radius:8px;border:1px solid var(--gold,#E2B57E);background:transparent;color:var(--gold,#E2B57E);font:600 14px system-ui;cursor:pointer}.fd-area-hint{font-size:13px;color:var(--muted,#c4b8a4);margin:6px 0 4px}.fd-sugs{display:flex;flex-wrap:wrap;gap:6px;max-height:132px;overflow:auto;margin:4px 0 8px;-webkit-overflow-scrolling:touch}.fd-sugs .fd-sug{padding:7px 11px;border-radius:999px;border:1px solid var(--line,#705639);background:var(--input,#12100c);color:inherit;font:14px/1.3 system-ui;cursor:pointer;touch-action:manipulation}.fd-saved-focus{outline:2px solid var(--gold,#E2B57E)}";document.head.appendChild(css);
 })(typeof window!=="undefined"?window:this);
