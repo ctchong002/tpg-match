@@ -27,6 +27,15 @@
     var m = Number(ym.slice(5, 7));
     return zh() ? m + "月" : new Intl.DateTimeFormat("en-MY", { month: "long", timeZone: "UTC" }).format(new Date(ym + "-01T00:00:00Z"));
   }
+  // Expiry date in Malaysia time, e.g. "18 Jan 2027" (CT 24 Dec: 30 days after upload). "" when missing/invalid.
+  function expiryDate(ts) {
+    if (!ts) return "";
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }).format(d);
+    } catch (_) { return ""; }
+  }
   function dateLabel(d) {
     if (!d) return "";
     var p = String(d).slice(0, 10).split("-");
@@ -188,7 +197,8 @@
   function card(f) {
     var a = el("article", null, "item featured-card");
     var tagRow = el("div", null, "featured-tags");
-    tagRow.appendChild(el("span", "⭐ Featured · " + monthName(f.month), "featured-tag"));
+    var exp = expiryDate(f.expires_at);
+    tagRow.appendChild(el("span", "⭐ Featured · " + monthName(f.month) + (exp ? " · " + L("有效至 ", "Valid until ") + exp : ""), "featured-tag"));
     var inactive = f.status === "sold" || f.status === "onhold";
     if (inactive) a.classList.add("featured-card-" + f.status);
     if (f.manual && f.fc_category) tagRow.appendChild(el("span", catLabel(f.fc_category), "featured-cat-label"));
@@ -516,14 +526,14 @@
           if (r.error) { state.note = errText(r.error.message); }
           else {
             state.credit = r.data;
-            state.note = s === "sold" ? L("已标记为 Sold，卡片会继续显示并标上 SOLD。", "Marked As Sold. The card stays visible with a SOLD label.")
-              : s === "onhold" ? L("已标记 Hold，卡片会继续显示并标上 ON HOLD。", "Marked On hold. The card stays visible with an ON HOLD label.")
+            state.note = s === "sold" ? L("已标记为 Sold，卡片会标上 SOLD，并继续显示至上载后 30 天。", "Marked As Sold. The card shows a SOLD label and stays visible until 30 days after upload.")
+              : s === "onhold" ? L("已标记 Hold，卡片会标上 ON HOLD，并继续显示至上载后 30 天。", "Marked On hold. The card shows an ON HOLD label and stays visible until 30 days after upload.")
               : L("已改回可售 / 可租。", "Marked available again.");
           }
           await refreshList(); rerender();
         };
       }
-      if (st !== "sold") acts.appendChild(btn(L("标记为 Sold", "Mark As Sold"), "btn sm featured-st-sold", setSt("sold", L("确定标记为 Sold？卡片会保留并显示 SOLD。", "Mark As Sold? The card stays and shows SOLD."))));
+      if (st !== "sold") acts.appendChild(btn(L("标记为 Sold", "Mark As Sold"), "btn sm featured-st-sold", setSt("sold", L("确定标记为 Sold？卡片会显示 SOLD，并保留至上载后 30 天。", "Mark As Sold? The card shows SOLD and stays until 30 days after upload."))));
       if (st !== "onhold") acts.appendChild(btn(L("标记为 Hold", "Mark As Hold"), "btn sm featured-st-hold", setSt("onhold", null)));
       if ((it.marked_status || "available") !== "available") acts.appendChild(btn(L("改回可售 / 可租", "Mark available"), "btn sm", setSt("available", null)));
       cardBox.appendChild(acts);
@@ -542,10 +552,10 @@
     }
     if (state.note) box.appendChild(el("p", state.note, "msg"));
     box.appendChild(el("p", unl
-      ? L("试用期间：你的 admin 账号有无限 credit，可以上载多个 FC Listing。填写 Title、Specification、价钱，选择领域，上传 1 张照片。上架后内容不能更改。卖出或暂停时，按「标记为 Sold」或「标记为 Hold」，卡片会保留并显示状态。",
-          "Trial: your admin account has unlimited credit and can upload several FC listings. Fill in the title, specification and price, choose a category and upload 1 photo. Once published, the content cannot be changed. When it is sold or on hold, tap Mark As Sold or Mark As Hold; the card stays with that label.")
-      : L("每月 1 个 credit，每月 1 号重置，没用的不会累积。填写 Title、Specification、价钱，选择领域，上传 1 张照片。上架后内容不能更改。卖出或暂停时，按「标记为 Sold」或「标记为 Hold」，卡片会保留并显示状态。",
-      "1 credit per month, reset on the 1st; unused credits don't carry over. Fill in the title, specification and price, choose a category and upload 1 photo. Once published, the content cannot be changed. When it is sold or on hold, tap Mark As Sold or Mark As Hold; the card stays with that label."), "muted featured-rules"));
+      ? L("试用期间：你的 admin 账号有无限 credit，可以上载多个 FC Listing。填写 Title、Specification、价钱，选择领域，上传 1 张照片。上架后内容不能更改。卖出或暂停时，按「标记为 Sold」或「标记为 Hold」，卡片会保留并显示状态。每个 Solid Good Deal 从上载起有效 30 天。",
+          "Trial: your admin account has unlimited credit and can upload several FC listings. Fill in the title, specification and price, choose a category and upload 1 photo. Once published, the content cannot be changed. When it is sold or on hold, tap Mark As Sold or Mark As Hold; the card stays with that label. Each Solid Good Deal is valid for 30 days after upload.")
+      : L("每月 1 个 credit，每月 1 号重置，没用的不会累积。填写 Title、Specification、价钱，选择领域，上传 1 张照片。上架后内容不能更改。卖出或暂停时，按「标记为 Sold」或「标记为 Hold」，卡片会保留并显示状态。每个 Solid Good Deal 从上载起有效 30 天。",
+      "1 credit per month, reset on the 1st; unused credits don't carry over. Fill in the title, specification and price, choose a category and upload 1 photo. Once published, the content cannot be changed. When it is sold or on hold, tap Mark As Sold or Mark As Hold; the card stays with that label. Each Solid Good Deal is valid for 30 days after upload."), "muted featured-rules"));
     return box;
   }
   async function rpcRetry(name) {
