@@ -126,7 +126,7 @@
   function openTab(t, listingId, checkinToken, notifIds, sr, reqId, sub) {
     var TYPE_TABS = { industry: "I", commercial: "C", land: "L" };
     if (t === "takeover") { t = "commercial"; sr = "t"; }
-    if (["industry", "commercial", "land", "residential", "projects", "matches", "meeting", "announcements", "agents"].indexOf(t) < 0
+    if (["industry", "commercial", "land", "residential", "projects", "matches", "meeting", "announcements", "agents", "tools"].indexOf(t) < 0
         || (t === "agents" && $("tab-agents").hidden)
         || (t === "announcements" && $("tab-announce").hidden)) t = "industry";
     [].forEach.call($("tabs").querySelectorAll("button[data-tab]"), function (b) { b.classList.toggle("on", b.dataset.tab === t); });
@@ -139,7 +139,7 @@
       var frame = $("fr-" + c);
       frame.hidden = c !== listingPane;
       if (c === listingPane) {
-        var q = ["v=listing-details-20261211"];
+        var q = [c === "industry" ? "v=tools-20261229" : "v=listing-details-20261211"];
         // A deep-linked listing may be any industry-library type; don't lock the category.
         if (typeCat && !listingId) q.push("cat=" + typeCat);
         if (sr === "t" && !listingId) q.push("sr=t");
@@ -165,6 +165,7 @@
     if (t === "agents") loadAgents();
     if (t === "announcements" && TPG.loadAnnouncements) TPG.loadAnnouncements();
     var extra = listingId ? "?listing=" + listingId : notifIds ? "?n=" + notifIds + (reqId ? "&r=" + reqId : "") + (sub ? "&g=" + encodeURIComponent(sub) : "") : (sr === "t" ? "?sr=t" : "");
+    if (window.TPGTools) TPGTools.sync(t);
     history.replaceState(null, "", "#" + t + extra);
   }
   TPG.openMeetingListing = openTab;
