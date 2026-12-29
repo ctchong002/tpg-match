@@ -96,6 +96,8 @@
   function renderPage() {
     btn.setAttribute("aria-label", T("工具", "Tools"));
     btn.setAttribute("title", T("工具", "Tools"));
+    var toolLabel = btn.querySelector(".tpg-tools-label");
+    if (toolLabel) toolLabel.textContent = T("工具", "Tools");
     page.innerHTML = '<div class="tpg-tools-wrap"><h2>' + T("工具", "Tools") + '</h2>'
       + '<p class="tpg-tool-sub">' + T("帮客户快速估算租厂和买厂的费用。", "Quickly estimate rental and purchase costs for your clients.") + '</p>'
       + '<div class="tpg-tool-grid">'
