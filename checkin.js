@@ -2,6 +2,7 @@
   var TPG = window.TPG;
   var panel = document.getElementById("meeting-checkin");
   var token = null, version = 0, refreshTimer, notice = "";
+  var testMode = false, noticeIsResult = false;
   var activeScanner = null, decoderPromise;
   var tokenPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
   function t(key, vars) { return window.TPG_I18N ? TPG_I18N.tx(key, vars) : key; }
@@ -393,6 +394,30 @@
         list.appendChild(line);
       });
       reports.appendChild(list);
+      if (!report.confirmed && Array.isArray(data.addable) && data.addable.length) {
+        var addBox = element("details", null, "item");
+        var who = element("select"), addStatus = element("select"), addNote = element("input");
+        who.appendChild(new Option(label("选择成员","Choose a member"), ""));
+        data.addable.forEach(function (member) {
+          who.appendChild(new Option(member.name, member.email));
+        });
+        who.setAttribute("aria-label", label("加入名单的成员","Member to add"));
+        Object.keys(statuses).forEach(function (key) { addStatus.appendChild(new Option(statusText(key), key)); });
+        addStatus.value = "present";
+        addStatus.setAttribute("aria-label", label("更正状态","Corrected status"));
+        addNote.placeholder = label("更正原因","Reason for correction");
+        addNote.setAttribute("aria-label", addNote.placeholder);
+        addBox.append(element("summary", label("加入未在名单上的成员","Add a member missing from the roster")),
+          who, addStatus, addNote, action(label("加入并保存","Add and save"), function () {
+            perform(async function () {
+              if (!who.value || !addNote.value.trim()) throw Error(label("请选择成员并填写原因","Choose a member and enter a reason"));
+              await call("adjust", {p_day: report.day, p_email: who.value, p_status: addStatus.value, p_note: addNote.value});
+              selectedDay = report.day;
+              await refresh();
+            });
+          }));
+        reports.appendChild(addBox);
+      }
       if (!report.confirmed) reports.appendChild(action(label("确认并通知缺席成员","Confirm and notify absent members"),function () {
         perform(async function () {
           if (!window.confirm(label("确认名单并向缺席成员发送站内信？","Confirm this report and notify absent members in the app?"))) return;
@@ -411,6 +436,38 @@
     perform(refresh);
   }
 
+  function testModeLabel() {
+    return element("p", t("checkinTestMode"), "item checkin-test-mode");
+  }
+
+  function showTestCheckins(current) {
+    var host = element("section", null, "item attendance-host checkin-test-list");
+    var feedback = element("p", "", "msg");
+    feedback.setAttribute("role", "status");
+    host.append(element("h3", t("testCheckinList")), feedback);
+    panel.appendChild(host);
+    TPG.sb.rpc("admin_test_checkins").then(function (response) {
+      if (current !== version) return;
+      if (response.error) throw response.error;
+      var rows = (response.data && response.data.rows) || [];
+      if (!rows.length) {
+        host.appendChild(element("p", t("noTestCheckins"), "muted"));
+        return;
+      }
+      var list = element("ul", null, "attendance-history");
+      rows.forEach(function (row) {
+        var item = element("li", null, "item");
+        var when = dateTime.format(new Date(row.at)) + " " + checkinTime.format(new Date(row.at));
+        item.append(element("strong", row.name || ""), element("div", when + " · " +
+          (row.first_of_day ? t("firstCheckinOfDay") : t("repeatCheckinOfDay")), "muted"));
+        list.appendChild(item);
+      });
+      host.appendChild(list);
+    }).catch(function () {
+      if (current === version) feedback.textContent = t("attendanceLoadFail");
+    });
+  }
+
   function showAdmin(current) {
     var host = element("section", null, "item attendance-host");
     var door = element("details");
@@ -423,7 +480,9 @@
     panel.appendChild(host);
 
     host.appendChild(action(t("refreshAttendance"), load));
+    if (testMode) host.appendChild(testModeLabel());
     attendanceReview(host, current);
+    showTestCheckins(current);
   }
 
   async function submitScannedCode(current, feedback) {
@@ -437,6 +496,8 @@
       if (response.error) throw response.error;
       token = null;
       var result = response.data;
+      noticeIsResult = true;
+      if (result && result.test_mode) testMode = true;
       if (result.status === "checked_in" || result.status === "already_checked_in") {
         var firstScan = new Date(result.at);
         var greeting = result.late ? t("youAreLate") : t("welcomeMeeting");
@@ -444,6 +505,7 @@
       } else {
         notice = result.status === "closed" ? t("checkinClosed") : t("checkinUnavail");
       }
+      if (result && result.test_mode) notice = notice + " · " + t("checkinTestMode");
     } catch (_) {
       if (current !== version) return;
       token = null;
@@ -460,6 +522,8 @@
     var feedback = element("p", notice, "msg");
     feedback.setAttribute("role", "status");
     panel.appendChild(feedback);
+    var testBanner = element("div");
+    panel.appendChild(testBanner);
     var scanButton = showScanner();
     scanButton.disabled = Boolean(token);
     await submitScannedCode(current, feedback);
@@ -469,6 +533,12 @@
       var response = await TPG.sb.rpc("my_meeting_attendance");
       if (current !== version) return;
       if (response.error) throw response.error;
+      testMode = Boolean(response.data && response.data.test_mode);
+      if (testMode && noticeIsResult && notice && notice.indexOf(t("checkinTestMode")) < 0) {
+        notice = notice + " · " + t("checkinTestMode");
+        feedback.textContent = notice;
+      }
+      if (testMode) testBanner.appendChild(testModeLabel());
       showSummary(response.data);
       if (TPG.access && ["owner", "admin"].includes(TPG.access.role)) showAdmin(current);
       var expires = response.data.host_session?.closes_at || response.data.history[0]?.closes_at;
@@ -501,6 +571,7 @@
       stopScanner();
       token = null;
       notice = "";
+      noticeIsResult = false;
       panel.replaceChildren();
     }
   };

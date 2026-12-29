@@ -211,3 +211,5 @@ body.is-admin .tabs-apps button .lab-short{display:inline}
 .coming-zh{margin:0 0 16px;font-size:16px;font-weight:650;color:var(--ink)}
 .coming-hair{width:48%;height:1px;margin:0 auto 16px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
 .coming-card .muted{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+
+.checkin-test-mode { margin: 10px 0; font-weight: 700; }
