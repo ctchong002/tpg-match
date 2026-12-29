@@ -50,3 +50,11 @@ html.theme-light .tpg-cost-btn{color:#755018;border-color:#93662b}
 }
 
 html.tpg-glass.theme-light #tpg-cost-dialog a{color:#755018}
+
+.tpg-share:not(:empty){margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}
+.tpg-share-actions{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+#tpg-cost-dialog .tpg-share-actions label{margin:0;min-width:110px;flex:0 1 130px}
+#tpg-cost-dialog .tpg-share-actions select{margin-top:2px;min-height:40px;padding:7px 10px}
+.tpg-share-wa{background:#E2B57E;color:#1A140C;border:1px solid #E2B57E;border-radius:10px;padding:9px 15px;min-height:40px;font:650 14px/1.2 var(--ui);cursor:pointer}
+#tpg-cost-dialog .tpg-share-actions button{min-height:40px}
+@media(max-width:480px){#tpg-cost-dialog .tpg-share-actions button{flex:1}}

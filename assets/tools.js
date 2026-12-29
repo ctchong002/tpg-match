@@ -109,7 +109,7 @@
     return '<label>' + label + '<input type="number" inputmode="decimal" data-f="' + key + '" min="0" step="any" value="' + esc(value) + '" ' + (attrs || "") + '></label>';
   }
   function defaults(mode, x) {
-    if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 3, adv: 1, sec: 3, util: 1, copies: 0 };
+    if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false };
     return { price: x && x.sale ? x.sale : "", buyer: "local", consent: "1", loan: "1", ltv: 70, rate: 4.5, tenure: 20 };
   }
   function readValues() {
@@ -123,6 +123,88 @@
   function option(value, label, current) {
     return '<option value="' + value + '"' + (value === current ? " selected" : "") + '>' + label + '</option>';
   }
+  function cents(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function defaultSecurity(years) { return Number(years) >= 3 ? 3 : 2; }
+
+  // Same tenancy legal-fee ranges as https://ctchong-industrial.com/tools/rental-calculator/
+  function rentalLegalFee(monthly, years) {
+    var lo, hi;
+    if (years > 3) {
+      lo = hi = monthly <= 10000 ? Math.max(1000, monthly * 0.6) : monthly * 0.3;
+      if (monthly > 10000) hi = monthly * 0.5;
+    } else {
+      lo = hi = monthly <= 10000 ? Math.max(500, monthly * 0.3) : monthly * 0.15;
+      if (monthly > 10000) hi = monthly * 0.25;
+    }
+    lo = cents(lo); hi = cents(hi);
+    return { lo: lo, hi: hi, sstLo: cents(lo * 0.08), sstHi: cents(hi * 0.08) };
+  }
+
+  var currentRent = null;
+  function shareText() {
+    if (!state || state.mode !== "rent" || !currentRent) return "";
+    var d = currentRent, v = state.v.rent;
+    var english = (state.shareLang || (zh(document) ? "zh" : "en")) === "en";
+    function L(z, e) { return english ? e : z; }
+    var lines = ["*" + L("租厂费用明细", "Rental Cost Breakdown") + "*"];
+    if (state.x && state.x.id) lines.push(L("盘源编号：", "Listing: ") + state.x.id);
+    lines.push(L("月租：", "Monthly rent: ") + money(Number(v.rent)));
+    lines.push(L("租期：", "Lease term: ") + Number(v.years) + L(" 年", Number(v.years) === 1 ? " year" : " years"));
+    lines.push("");
+    d.items.forEach(function (it) {
+      lines.push("• " + L(it.z, it.e) + L("：", ": ") + range(it.a, it.b));
+    });
+    lines.push("");
+    lines.push("*" + L("总计：", "Total: ") + range(d.total, d.total2) + "*");
+    lines.push("");
+    lines.push(L("印花税按 2025 年新规则（估算）。以上费用为估算，仅供参考，实际金额以律师楼、LHDN 及双方确认为准。",
+                 "Stamp duty under the new 2025 rules (estimate). All amounts are estimates for reference only; actual amounts are subject to confirmation by the solicitor, LHDN and both parties."));
+    return lines.join("\n");
+  }
+  function renderShare() {
+    var box = dialog.querySelector(".tpg-share");
+    if (!box) return;
+    if (!currentRent || !state || state.mode !== "rent") { box.innerHTML = ""; return; }
+    var lang = state.shareLang || (zh(document) ? "zh" : "en");
+    box.innerHTML = '<div class="tpg-share-actions"><label>' + T("分享语言", "Message language")
+      + '<select data-share-lang>' + option("zh", "中文", lang) + option("en", "English", lang) + '</select></label>'
+      + '<button type="button" class="tpg-share-wa" data-whatsapp>' + T("生成 WhatsApp", "Generate WhatsApp") + '</button>'
+      + '<button type="button" class="tpg-secondary" data-copy-cost>' + T("复制明细", "Copy Breakdown") + '</button></div>'
+      + '<p class="tpg-tool-note" data-copy-status role="status" hidden></p>';
+  }
+  function copyShare() {
+    var text = shareText();
+    if (!text) return;
+    var status = dialog.querySelector("[data-copy-status]");
+    function done(ok) {
+      if (!status || !status.isConnected) return;
+      status.hidden = false;
+      status.textContent = ok ? T("已复制费用明细。", "Breakdown copied.") : T("无法自动复制，请手动复制下面的文字。", "Could not copy automatically. Copy the text below.");
+      if (!ok) {
+        var existing = dialog.querySelector("[data-copy-fallback]");
+        if (!existing) {
+          existing = document.createElement("textarea");
+          existing.setAttribute("data-copy-fallback", "");
+          existing.readOnly = true; existing.rows = 12;
+          dialog.querySelector(".tpg-share").appendChild(existing);
+        }
+        existing.value = text; existing.focus(); existing.select();
+      }
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";
+      dialog.appendChild(ta);
+      var ok = false;
+      try { ta.select(); ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    else fallback();
+  }
+
   function renderDialog() {
     if (!state) return;
     var x = state.x, m = state.mode, v = state.v[m];
@@ -145,7 +227,7 @@
         + field("sec", T("租赁押金（月数）", "Security deposit (months)"), v.sec)
         + field("util", T("水电押金（月数）", "Utility deposit (months)"), v.util)
         + field("copies", T("额外盖章副本（份）", "Additional stamped copies"), v.copies, 'max="100" step="1"')
-        + '</div>';
+        + '</div>' + '<p class="tpg-tool-note">' + T("默认租赁押金：1 至 2 年 2 个月，3 年或以上 3 个月。所有项目均可按实际调整。", "Default security deposit: 2 months for 1–2 years, 3 months for 3 years or longer. All fields can be adjusted.") + '</p>';
     } else {
       h += '<div class="tpg-fields">' + field("price", T("售价（RM）", "Sale price (RM)"), v.price)
         + '<label>' + T("买家身份", "Buyer") + '<select data-f="buyer">'
@@ -163,7 +245,8 @@
     }
     h += '<div class="tpg-result" aria-live="polite"></div>';
     if (m === "rent") {
-      h += '<p class="tpg-tool-note">' + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。不再有 RM2,400 豁免，正本最低 RM10。每份额外副本 RM10。默认只算正本。", "For every RM250 or part of annual rent: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. The RM2,400 exemption no longer applies. Minimum duty on the original is RM10. Each additional copy is RM10. Only the original is included by default.")
+      h += '<div class="tpg-share"></div>'
+        + '<p class="tpg-tool-note">' + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。不再有 RM2,400 豁免，正本最低 RM10。每份额外副本 RM10。默认只算正本。", "For every RM250 or part of annual rent: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. The RM2,400 exemption no longer applies. Minimum duty on the original is RM10. Each additional copy is RM10. Only the original is included by default.")
         + ' <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" target="_blank" rel="noopener noreferrer">LHDN</a> · <a href="https://www.easylaw.com.my/tenancy2025" target="_blank" rel="noopener noreferrer">EasyLaw ↗</a></p>'
         + '<p class="tpg-tool-note">' + T("律师费按《2023 年律师酬金令》估算，另加 8% 服务税。押金由双方协商。假设月租不变。", "Legal fees are estimated under SRO 2023, plus 8% service tax. Deposits are negotiable. Monthly rent is assumed to stay the same.") + '</p>';
     } else {
@@ -177,6 +260,9 @@
   function update() {
     if (!state) return;
     readValues();
+    currentRent = null;
+    var shareBox = dialog.querySelector(".tpg-share");
+    if (shareBox) shareBox.innerHTML = "";
     var m = state.mode, v = state.v[m], out = dialog.querySelector(".tpg-result");
     var rows = [], total = 0, total2 = 0;
     function add(label, a, b) {
@@ -186,7 +272,7 @@
     }
     function show(extra) {
       out.innerHTML = '<table><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join("")
-        + '<tr class="tpg-total"><th scope="row">' + T("预计初期总现金", "Estimated initial cash") + '</th><td>' + range(total, total2) + '</td></tr></tbody></table>' + (extra || "");
+        + '<tr class="tpg-total"><th scope="row">' + (m === "rent" ? T("总计", "Total") : T("预计初期总现金", "Estimated initial cash")) + '</th><td>' + range(total, total2) + '</td></tr></tbody></table>' + (extra || "");
     }
     var primary = m === "rent" ? v.rent : v.price;
     if (primary === "" || Number(primary) === 0) {
@@ -207,23 +293,28 @@
     }
     if (m === "rent") {
       var monthly = Number(v.rent), years = Number(v.years), stamp = rentStamp(monthly, years), copies = Number(v.copies);
-      add(T("预付租金", "Advance rent"), monthly * Number(v.adv));
-      add(T("租赁押金", "Security deposit"), monthly * Number(v.sec));
-      add(T("水电押金", "Utility deposit"), monthly * Number(v.util));
-      add(T("印花税按 2025 年新规则（估算）", "Stamp duty under the new 2025 rules (estimate)"), stamp);
-      if (copies) add(T("副本印花税", "Stamp duty on additional copies") + " (" + copies + ")", copies * 10);
-      var lo, hi;
-      if (years <= 3) {
-        lo = monthly <= 10000 ? Math.max(500, monthly * .3) : monthly * .15;
-        hi = monthly <= 10000 ? lo : monthly * .25;
-      } else {
-        lo = monthly <= 10000 ? Math.max(1000, monthly * .6) : monthly * .3;
-        hi = monthly <= 10000 ? lo : monthly * .5;
+      var items = [];
+      function rentAdd(z, e, a, b) {
+        a = cents(a); b = b == null ? a : cents(b);
+        items.push({ z: z, e: e, a: a, b: b });
+        add(T(z, e), a, b);
       }
-      add(T("估算律师费", "Estimated legal fee"), lo, hi);
-      add(T("律师费服务税（8%）", "Service tax on legal fee (8%)"), lo * .08, hi * .08);
+      rentAdd("预付租金（" + Number(v.adv) + " 个月）", "Advance rent (" + Number(v.adv) + " months)", monthly * Number(v.adv));
+      rentAdd("租赁押金（" + Number(v.sec) + " 个月）", "Security deposit (" + Number(v.sec) + " months)", monthly * Number(v.sec));
+      rentAdd("水电押金（" + Number(v.util) + " 个月）", "Utility deposit (" + Number(v.util) + " months)", monthly * Number(v.util));
+      rentAdd("印花税按 2025 年新规则（估算）", "Stamp duty under the new 2025 rules (estimate)", stamp);
+      if (copies) rentAdd("副本印花税（" + copies + " 份）", "Stamp duty on additional copies (" + copies + ")", copies * 10);
+      rentAdd("印花税手续费", "Stamp duty processing fee", 20);
+      var legal = rentalLegalFee(monthly, years);
+      rentAdd("租约律师费", "Tenancy agreement legal fee", legal.lo, legal.hi);
+      rentAdd("律师费服务税（8%）", "Service tax on legal fee (8%)", legal.sstLo, legal.sstHi);
+      var commission = cents(monthly * 0.5);
+      rentAdd("经纪人佣金（半个月租金）", "Agent commission (half month's rent)", commission);
+      rentAdd("经纪人佣金服务税（8%）", "Service tax on agent commission (8%)", commission * 0.08);
       var rate = years <= 1 ? 1 : years <= 3 ? 3 : years <= 5 ? 5 : 7;
+      currentRent = { items: items, total: cents(total), total2: cents(total2) };
       show('<p class="tpg-tool-note">' + T("年租金 ", "Annual rent ") + money(monthly * 12) + " → " + units(monthly * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (stamp !== units(monthly * 12, 250) * rate ? T("，按最低 RM10 计算", ", minimum RM10 applied") : "") + '</p>');
+      renderShare();
     } else {
       var p = Number(v.price), hasLoan = v.loan === "1";
       var loan = hasLoan ? p * Number(v.ltv) / 100 : 0;
@@ -272,18 +363,48 @@
       return;
     }
     if (e.target.closest("[data-close]")) { close(); return; }
+    if (e.target.closest("[data-whatsapp]")) {
+      update();
+      var text = shareText();
+      if (text) window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+      return;
+    }
+    if (e.target.closest("[data-copy-cost]")) { update(); copyShare(); return; }
     var mode = e.target.closest("button[data-mode]");
     if (mode && state) { readValues(); state.mode = mode.getAttribute("data-mode"); renderDialog(); }
   });
-  dialog.addEventListener("input", function () {
-    update();
+  function onEdit(e) {
     if (!state) return;
+    var el = e.target;
+    if (el.hasAttribute("data-share-lang")) {
+      state.shareLang = el.value === "en" ? "en" : "zh";
+      renderShare();
+      var select = dialog.querySelector("[data-share-lang]");
+      if (select) select.focus();
+      return;
+    }
+    if (!el.hasAttribute("data-f")) return;
+    if (state.mode === "rent") {
+      var rv = state.v.rent;
+      if (el.getAttribute("data-f") === "sec") rv.secManual = true;
+      if (el.getAttribute("data-f") === "years" && !rv.secManual && Number(el.value) > 0) {
+        rv.sec = defaultSecurity(el.value);
+        dialog.querySelector('[data-f="sec"]').value = rv.sec;
+      }
+      // Changing the deposit on blur must not destroy the button being clicked.
+      if (e.type === "change") return;
+    }
+    update();
     var v = state.v[state.mode];
     var loan = dialog.querySelector("[data-loan]"), consent = dialog.querySelector("[data-consent]");
     if (loan) loan.hidden = v.loan !== "1";
     if (consent) consent.hidden = v.buyer !== "foreign";
+  }
+  dialog.addEventListener("input", onEdit);
+  dialog.addEventListener("change", function (e) {
+    if (e.target.hasAttribute("data-share-lang")) onEdit(e);
+    else if (e.target.tagName === "SELECT" || e.target.type === "checkbox") onEdit(e);
   });
-  dialog.addEventListener("change", update);
 
   btn.addEventListener("click", function () {
     if (!document.getElementById("inbox-panel").hidden) document.getElementById("inbox-close").click();
@@ -304,7 +425,7 @@
 
   window.TPGTools = {
     open: open,
-    calc: calc,
+    calc: { rentStamp: rentStamp, transferStamp: transferStamp, legalFee: legalFee, rentalLegalFee: rentalLegalFee },
     sync: function (tab) {
       var on = tab === "tools";
       page.hidden = !on;
