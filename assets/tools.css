@@ -58,3 +58,19 @@ html.tpg-glass.theme-light #tpg-cost-dialog a{color:#755018}
 .tpg-share-wa{background:#E2B57E;color:#1A140C;border:1px solid #E2B57E;border-radius:10px;padding:9px 15px;min-height:40px;font:650 14px/1.2 var(--ui);cursor:pointer}
 #tpg-cost-dialog .tpg-share-actions button{min-height:40px}
 @media(max-width:480px){#tpg-cost-dialog .tpg-share-actions button{flex:1}}
+
+.tpg-disb{margin-top:8px}
+.tpg-reset-disb{margin-top:6px;padding:6px 0;border:0;background:transparent;color:var(--g-champagne,#E2B57E);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+html.theme-light .tpg-reset-disb{color:#755018}
+.tpg-cost-pdf{margin-top:18px;padding-top:14px;border-top:1px solid var(--line2)}
+.tpg-cost-pdf>button{width:100%}
+.tpg-cost-pdf>button:disabled{opacity:.5;cursor:default}
+.tpg-cost-pdf details{margin-top:10px;color:var(--muted);font-size:13px}
+.tpg-cost-pdf summary{cursor:pointer;padding:6px 0}
+.tpg-sources p{margin:0 0 8px;overflow-wrap:anywhere}
+.tpg-result .tpg-error{margin:12px 0 0}
+@media(max-width:480px){
+ #tpg-cost-dialog .tpg-fields>label:has(select[data-f="buyer"]),
+ #tpg-cost-dialog .tpg-fields>label[data-buyer-property],
+ #tpg-cost-dialog .tpg-fields:has(select[data-f="buyer"])>label{grid-column:1/-1}
+}
