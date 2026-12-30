@@ -39,3 +39,14 @@ html.tpg-glass.theme-light .tpg-ai-form textarea{background:#fff;color:#2a2118}
   .tpg-cost-wrap { padding-left: 62px !important; }
   body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Draggable AI button; idle transparency lets the text behind it show through. */
+#tpg-ai-safe{position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#tpg-ai-fab{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab;opacity:.6;transition:opacity .15s ease,left .18s ease,top .18s ease}
+#tpg-ai-fab img{-webkit-user-drag:none;pointer-events:none}
+#tpg-ai-fab:hover{opacity:1}
+#tpg-ai-fab:focus-visible,#tpg-ai-fab.dragging,#tpg-ai-fab.open{opacity:1}
+#tpg-ai-fab.dragging{cursor:grabbing;transition:opacity .15s ease}
+#tpg-ai-fab:focus-visible{outline:3px solid #E2B57E;outline-offset:3px}
+@media(max-width:600px){.tpg-cost-wrap{padding-right:62px}}
+@media(prefers-reduced-motion:reduce){#tpg-ai-fab,#tpg-ai-fab.dragging{transition:none}}
