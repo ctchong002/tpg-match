@@ -305,9 +305,9 @@
   function agent(){
     var a={};
     if(window.TPGMoreTools&&window.TPGMoreTools.agent)a=window.TPGMoreTools.agent();
-    else{var me=(window.TPG&&window.TPG.access)||{};a={name:me.full_name||"",phone:me.phone||"",ren:me.ren||me.ren_no||""};}
+    else{var me=(window.TPG&&window.TPG.access)||{};a={name:me.full_name||"",phone:me.phone||"",ren:me.ren||""};}
     var card=st&&st.card||{};
-    return {name:String(card.name!=null?card.name:a.name||""),phone:String(card.phone!=null?card.phone:a.phone||""),ren:String(card.ren!=null?card.ren:a.ren||"")};
+    return {name:String(card.name!=null?card.name:a.name||""),phone:String(card.phone!=null?card.phone:a.phone||""),ren:String(a.ren||"")};
   }
   function input(f){
     var value=st.v[f.k], attrs=' data-fin="'+f.k+'"';
@@ -346,7 +346,7 @@
       +'<details data-fin-cardbox'+(openCard?' open':'')+'><summary>'+T("PDF 上的本人名片","Your contact card on the PDF")+'</summary><div class="tpg-fields tpg-three">'
       +'<label>'+T("姓名","Name")+'<input data-fin-agent="name" maxlength="80" value="'+esc(a.name)+'"></label>'
       +'<label>'+T("电话","Phone")+'<input data-fin-agent="phone" maxlength="30" value="'+esc(a.phone)+'"></label>'
-      +'<label>REN<input data-fin-agent="ren" maxlength="40" value="'+esc(a.ren)+'"></label></div></details>'
+      +'<label>REN<input data-fin-agent="ren" readonly maxlength="40" value="'+esc(a.ren)+'"></label></div></details>'
       +'<p class="tpg-tool-note" data-fin-pdf-status role="status">'+T("生成中文 PDF。","Creates a Chinese PDF.")+'</p></div>';
     var scroll=dialog.scrollTop;
     dialog.innerHTML=h;
