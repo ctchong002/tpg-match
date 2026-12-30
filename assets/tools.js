@@ -129,7 +129,7 @@
   var PROPERTY = { industrial: ["工业", "Industrial"], commercial: ["商业", "Commercial"], residential: ["住宅", "Residential"] };
 
   function defaults(mode, x) {
-    if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false, manualLegal: "", legalSst: "1", reinstatement: "" };
+    if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false, manualLegal: "", legalSst: "1", reinstatement: 0 };
     var price = x && x.sale ? x.sale : "";
     return { price: price, buyer: "local", property: x && ["industrial", "commercial", "residential"].indexOf(x.property) >= 0 ? x.property : "industrial", loan: "1", ltv: 90, rate: 4.2, tenure: x && x.property === "residential" ? 35 : 25, tenureManual: false, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: 1000 };
   }
@@ -371,7 +371,7 @@
         + field("manualLegal", T("租约律师费 / 合同费（RM，选填）", "Tenancy agreement legal fee (RM, optional)"), v.manualLegal, 'placeholder="' + esc(T("由经纪人填写", "Enter amount")) + '"')
         + '<div data-legal-sst' + (String(v.manualLegal).trim() === "" ? " hidden" : "") + '>' + check("legalSst", T("律师费另加 8% SST", "Add 8% SST to legal fee"), v.legalSst) + '</div>'
         + '<div class="tpg-reinstatement">' + field("reinstatement", T("Reinstatement deposit 复原押金（选填）", "Reinstatement deposit (RM, optional)"), v.reinstatement, 'placeholder="输入金额 / Enter amount"') + '</div>'
-        + '<p class="tpg-tool-note">' + T("以上两项留空则不计入总计。复原押金不加 SST。", "Leave either field blank to exclude it from the total. No SST applies to the reinstatement deposit.")
+        + '<p class="tpg-tool-note">' + T("律师费留空则不计入总计。复原押金大于 0 时才计入总计，不加 SST。", "Leave the legal fee blank to exclude it from the total. The reinstatement deposit is included only when above 0, with no SST.")
         + ' <button type="button" class="tpg-reset-disb" data-open-legal-article>' + T("查看知识库：租约律师费说明", "Knowledge Base: tenancy legal fees") + '</button></p></div>'
         + '<p class="tpg-tool-note">' + T("默认租赁押金：1 至 2 年 2 个月，3 年或以上 3 个月。所有项目均可按实际调整。", "Default security deposit: 2 months for 1–2 years, 3 months for 3 years or longer. All fields can be adjusted.") + '</p>';
     } else {
@@ -510,7 +510,7 @@
         rentAdd("租约律师费 / 合同费", "Tenancy agreement legal fee", legal);
         if (v.legalSst === "1") rentAdd("律师费服务税（8%）", "Service tax on legal fee (8%)", legal * .08);
       }
-      if (String(v.reinstatement == null ? "" : v.reinstatement).trim() !== "") {
+      if (cents(Number(v.reinstatement)) > 0) {
         rentAdd("复原押金", "Reinstatement deposit", Number(v.reinstatement));
       }
       var commission = cents(monthly * 0.5);
