@@ -104,7 +104,7 @@
       + '<div class="tpg-tool-grid">'
       + '<button type="button" class="tpg-tool-card" data-tool="rent">' + icon("rent") + '<span><strong>' + T("出租产业计算", "Property Rental Calculator") + '</strong><small>' + T("预付租金、押金、印花税和律师费", "Advance rent, deposits, stamp duty and legal fees") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年新规则", "Stamp duty under the new 2025 rules") + '</small></span></button>'
       + '<button type="button" class="tpg-tool-card" data-tool="buy">' + icon("buy") + '<span><strong>' + T("产业买卖计算", "Property Purchase Calculator") + '</strong><small>' + T("首付、产权过户印花税、律师费和贷款", "Down payment, transfer stamp duty, legal fees and loan") + '</small></span></button>'
-      + '<button type="button" class="tpg-tool-card" data-tool="tenancy">' + icon("tenancy") + '<span><strong>租约计算器</strong><small>' + T("租约印花税、手续费和额外副本费用", "Tenancy stamp duty, processing fee and additional copies") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年规则", "Stamp duty under the 2025 rules") + '</small></span></button>'
+      + '<button type="button" class="tpg-tool-card" data-tool="tenancy">' + icon("tenancy") + '<span><strong>' + T("租约计算器", "Tenancy Agreement Calculator") + '</strong><small>' + T("租约印花税、手续费和额外副本费用", "Tenancy stamp duty, processing fee and additional copies") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年规则", "Stamp duty under the 2025 rules") + '</small></span></button>'
       + '</div><p class="tpg-tool-sub">' + T("工业盘源卡片上的「计算费用」会自动带入该盘源的价格。", "Use Calculate Costs on an Industry listing to fill in that listing’s price.") + '</p></div>';
   }
 
