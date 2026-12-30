@@ -1,0 +1,56 @@
+name: Site check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Mondays 04:17 Malaysia time (Sundays 20:17 UTC)
+    - cron: "17 20 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-check-${github.event_name}-${github.ref}
+  cancel-in-progress: true
+
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Check JavaScript syntax
+        run: python3 .github/scripts/site_check.py js
+
+      - name: Check internal links and assets
+        run: python3 .github/scripts/site_check.py internal
+
+      - name: Validate HTML (non-blocking)
+        continue-on-error: true
+        run: |
+          dir="$RUNNER_TEMP/html-validator"
+          mkdir -p "$dir"
+          if ! npm install --prefix "$dir" --ignore-scripts --no-audit --no-fund --no-save --silent html-validate@11.30.0 > "$dir/install.log" 2>&1; then
+            echo "WARNING: Could not install the HTML validator."
+            exit 0
+          fi
+          HTML_VALIDATE_DIR="$dir" node .github/scripts/html_check.cjs 2>/dev/null
+
+      - name: Check external links (weekly, non-blocking)
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 .github/scripts/site_check.py external
