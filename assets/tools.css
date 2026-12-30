@@ -74,3 +74,18 @@ html.theme-light .tpg-reset-disb{color:#755018}
  #tpg-cost-dialog .tpg-fields>label[data-buyer-property],
  #tpg-cost-dialog .tpg-fields:has(select[data-f="buyer"])>label{grid-column:1/-1}
 }
+
+.tpg-tenancy-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.tpg-tenancy-row>span{color:var(--muted)}
+#tpg-cost-dialog .tpg-tenancy-row label{margin:0}
+#tpg-cost-dialog .tpg-tenancy-row input,#tpg-cost-dialog .tpg-tenancy-row select{box-sizing:border-box;margin:0;min-height:44px;text-align:right;font-size:16px}
+.tpg-tenancy-row output{text-align:right;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.tpg-tenancy-total>span,.tpg-tenancy-total output{color:var(--g-champagne,#E2B57E);font-weight:700;font-size:18px}
+.tpg-tenancy-calc{width:100%;margin-top:14px}
+@media(max-width:480px){.tpg-tenancy-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:14px}.tpg-tenancy-total>span,.tpg-tenancy-total output{font-size:16px}}
+#tpg-cost-dialog:has(.tpg-tenancy) .tpg-share-actions button{white-space:nowrap;padding-left:8px;padding-right:8px}
+#tpg-cost-dialog:has(.tpg-tenancy) h2{text-transform:none;letter-spacing:normal}
+@media(max-width:480px){
+ #tpg-cost-dialog:has(.tpg-tenancy) .tpg-share-actions button[data-whatsapp]{flex:1.6}
+ #tpg-cost-dialog .tpg-tenancy-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+}
