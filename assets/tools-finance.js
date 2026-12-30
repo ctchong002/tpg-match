@@ -33,7 +33,7 @@
   }
   function dsrTier(net) { return net < 5000 ? 50 : net <= 10000 ? 70 : 80; }
   function dsrCalc(o) {
-    var income = o.basis === "gross" ? v(o,"gross") : v(o,"net");
+    var income = v(o,"net");
     var max = Math.max(0, c(income * v(o,"target") / 100 - v(o,"commit")));
     var loan = Math.floor(principal(max, v(o,"rate"), v(o,"tenure")));
     var price = v(o,"price");
@@ -149,23 +149,20 @@
         H("贷款（选填）","Loan (optional)"),
         C("loan","加入贷款计算","Include a loan"),
         N("ltv","贷款比例（%）","Loan margin (%)",70,{show:loan,required:true,max:100}),
-        N("rate","贷款年利率（%）","Annual interest rate (%)",4.5,{show:loan,required:true,max:100}),
+        N("rate","贷款年利率（%）","Annual interest rate (%)",4.2,{show:loan,required:true,max:100}),
         N("tenure","贷款年限（年）","Loan term (years)",30,{show:loan,required:true,positive:true,max:100}),
         N("upfront","其他初期自付费用（RM，选填）","Other upfront cash costs (RM, optional)","",{show:loan}),
       ];}
     },
     dsr:{
       z:"贷款能力 DSR",e:"Loan Eligibility (DSR)",
-      dz:"按收入和现有供款，估算最高贷款额和贷款比例",de:"Estimate loan amount and margin from income and commitments",
+      dz:"按每月净收入和现有供款，估算最高贷款额和贷款比例",de:"Estimate loan amount and margin from net monthly income and commitments",
       path:'<path d="M3 21h18M5 10h14M12 3l9 5H3zM7 10v8m5-8v8m5-8v8"/>',
       fields:function(){return [
-        N("gross","每月总收入（RM）","Gross monthly income (RM)","",{required:true,positive:true}),
-        N("net","每月净收入（RM）","Net monthly income (RM)","",{required:true,positive:true}),
-        S("basis","用哪一种收入计算","Income used for calculation",[
-          ["net","每月净收入","Net monthly income"],["gross","每月总收入","Gross monthly income"]],"net"),
+        N("net","每月净收入（RM）","Net monthly income (RM)","",{required:true,positive:true,wide:true}),
         N("commit","现有每月供款及债务（RM）","Existing monthly commitments (RM)",0,{required:true,wide:true}),
         N("target","目标 DSR（%）","Target DSR (%)","",{required:true,positive:true,max:100}),
-        N("rate","贷款年利率（%）","Annual interest rate (%)",4.5,{required:true,max:100}),
+        N("rate","贷款年利率（%）","Annual interest rate (%)",4.2,{required:true,max:100}),
         N("tenure","贷款年限（年）","Loan term (years)",30,{required:true,positive:true,max:100}),
         N("price","产业价格（RM，选填）","Property price (RM, optional)","",{positive:true})
       ];}
@@ -220,7 +217,6 @@
         return {text:T("「"+f.z+"」的数值不正确。","Invalid value: "+f.e+".")};
       }
     }
-    if(st.mode==="dsr" && Number(o.net)>Number(o.gross))return {text:T("每月净收入不能高于每月总收入。","Net monthly income cannot exceed gross monthly income.")};
     if(st.mode==="rpgt"){
       if(o.sellDate<o.buyDate)return {text:T("出售日期不能早于买入日期。","Disposal date cannot be before the acquisition date.")};
       if(o.sellDate<"2022-01-01")return {text:T("此计算器只适用于 2022 年 1 月 1 日或之后的出售。较早的交易需律师/税务确认。","This calculator supports disposals from 1 January 2022. For earlier disposals, confirm with a lawyer or tax adviser.")};
@@ -233,8 +229,8 @@
     return o;
   }
   function yearsText(n,en){return n==null?"–":n.toFixed(2)+(en?" years":" 年");}
-  var DSR_Z="默认 DSR 按每月净收入自动设定：少于 RM5,000 为 50%；RM5,000 至 RM10,000（含）为 70%；超过 RM10,000 为 80%。可手动修改，最终以银行决定为准。";
-  var DSR_E="Default DSR is set automatically from net monthly income: below RM5,000, 50%; RM5,000 to RM10,000 inclusive, 70%; above RM10,000, 80%. You can edit it. The bank makes the final decision.";
+  var DSR_Z="本计算只使用每月净收入，DSR＝每月债务÷每月净收入。默认 DSR 按每月净收入自动设定：少于 RM5,000 为 50%；RM5,000 至 RM10,000（含）为 70%；超过 RM10,000 为 80%。可手动修改，最终以银行决定为准。";
+  var DSR_E="This calculation uses net monthly income only. DSR = monthly debt ÷ net monthly income. Default DSR is set automatically from net monthly income: below RM5,000, 50%; RM5,000 to RM10,000 inclusive, 70%; above RM10,000, 80%. You can edit it. The bank makes the final decision.";
   function dsrInfo(en){
     var o=st.v, net=o.net===""||o.net==null?NaN:Number(o.net);
     var has=isFinite(net)&&net>0;
@@ -281,14 +277,14 @@
       note("未计算租金所得税、产业升值和出售费用。","Rental income tax, appreciation and selling costs are excluded.",false);
     } else if(st.mode==="dsr"){
       var d=dsrCalc(o);
-      I("计算用的收入","Income used",L(o.basis==="gross"?"每月总收入 ":"每月净收入 ",o.basis==="gross"?"Gross monthly income ":"Net monthly income ")+money(d.income));
+      I("每月净收入","Net monthly income",money(d.income));
       I("目标 DSR","Target DSR",num(v(o,"target"))+"% "+(st.dsrManual?L("（手动）","(manual)"):L("（按净收入自动）","(automatic, based on net income)")));
       info.push(dsrInfo(en));
       I("现有每月供款及债务","Existing monthly commitments",money(v(o,"commit")));
       I("利率及年限","Interest rate and term",num(v(o,"rate"))+"%"+" · "+num(v(o,"tenure"))+L(" 年"," years"));
       R("估算最高每月供款","Estimated maximum monthly instalment",money(d.max),true);
       R("估算最高贷款额","Estimated maximum loan",money(d.loan),true);
-      R("现有债务 DSR","Current DSR",pct(v(o,"commit")/d.income*100));
+      R("现有债务 DSR（净收入）","Current DSR (net income)",pct(v(o,"commit")/d.income*100));
       if(d.price>0){
         I("产业价格","Property price",money(d.price));
         R("估算贷款比例","Estimated loan margin",pct(d.margin),true);
@@ -296,7 +292,6 @@
         R("最少首付","Minimum down payment",money(d.down),true);
         var pay=d.newPayment;
         R("按上述贷款计算的每月供款","Monthly instalment for this loan",money(pay));
-        R("新贷款后的 DSR（总收入）","DSR after new loan (gross income)",pct((v(o,"commit")+pay)/v(o,"gross")*100));
         R("新贷款后的 DSR（净收入）","DSR after new loan (net income)",pct((v(o,"commit")+pay)/v(o,"net")*100));
         if(d.margin>100)note("按还款能力算出的贷款额高于产业价格，贷款比例显示为实际比值；首付以 0 计算。实际贷款比例仍受银行上限限制。",
           "Affordability exceeds the property price. The margin shown is the calculated ratio; down payment is shown as zero. The bank's maximum margin still applies.",true);
@@ -304,8 +299,8 @@
       if(d.max===0)note("现有债务已达到或超过目标 DSR，按此设置没有额外还款空间。","Existing commitments meet or exceed the target DSR, leaving no capacity for a new instalment.",true);
       note("估算。"+DSR_Z,
         "Estimate only. "+DSR_E,true);
-      note("最高每月供款＝收入×目标 DSR－现有每月债务。贷款比例＝最高贷款额÷产业价格。首付未包括印花税、律师费等费用。",
-        "Maximum monthly instalment = income × target DSR − existing monthly commitments. Loan margin = maximum loan ÷ property price. Down payment excludes stamp duty, legal fees and other costs.",false);
+      note("最高每月供款＝每月净收入×目标 DSR－现有每月债务。贷款比例＝最高贷款额÷产业价格。首付未包括印花税、律师费等费用。",
+        "Maximum monthly instalment = net monthly income × target DSR − existing monthly commitments. Loan margin = maximum loan ÷ property price. Down payment excludes stamp duty, legal fees and other costs.",false);
     } else {
       var r=rpgtCalc(o), cat=CATS.filter(function(x){return x[0]===o.category;})[0];
       I("卖方身份","Seller",L(cat[1],cat[2]));
@@ -419,7 +414,6 @@
       var tier=dialog.querySelector("[data-fin-dsr-tier]");
       if(tier){
         var detail=dsrInfo(!zh());
-        if(o.basis==="gross")detail+=T("（贷款额目前按总收入计算）"," (loan currently calculated from gross income)");
         tier.textContent=detail;
       }
       var auto=dialog.querySelector("[data-fin-dsr-auto]");
