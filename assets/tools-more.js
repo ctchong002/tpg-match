@@ -109,13 +109,55 @@
     if(notes[1]) notes[1].remove();
   }
 
+  // my_access returns only the name. Read this signed-in agent's phone from existing tables.
+  var contactEmail="",contactPhone="",contactRequest=null,contactLoaded=false;
+  function loadAgentContact() {
+    var a=TPG.access || {}, email=String(a.email || "");
+    if(window.TPG_TEST || !email || !TPG.sb || a.phone) return Promise.resolve();
+    if(contactEmail!==email){contactEmail=email;contactPhone="";contactRequest=null;contactLoaded=false;}
+    if(contactRequest) return contactRequest;
+    if(contactLoaded) return Promise.resolve();
+    function query(table) {
+      try {
+        return Promise.resolve(TPG.sb.from(table).select("phone").eq("email",email).maybeSingle()).then(function(r){
+          if(r && r.error) throw r.error;
+          return String((r && r.data && r.data.phone) || "").trim();
+        });
+      } catch(e) { return Promise.reject(e); }
+    }
+    var failed=false;
+    var req=query("allowlist").catch(function(){failed=true;return "";}).then(function(phone){
+      if(phone)return phone;
+      return query("profiles").catch(function(){failed=true;return "";});
+    }).then(function(phone){
+      if(contactEmail!==email || !TPG.access || String(TPG.access.email || "")!==email)return;
+      contactPhone=phone;
+      contactLoaded=!!phone || !failed;
+      contactRequest=null;
+      if(phone){
+        if(cardEdits.phone==null)[].forEach.call(page.querySelectorAll('[data-agent="phone"]'),function(el){el.value=phone;});
+        document.dispatchEvent(new CustomEvent("tpg-agent-contact"));
+      }
+    });
+    contactRequest=req;
+    return Promise.race([req,new Promise(function(resolve){setTimeout(resolve,5000);})]);
+  }
+  function signatureRen(sig) {
+    // The agent's saved signature stores name, REN and optional extra text.
+    for(var i=0;i<sig.length;i++){
+      var m=String(sig[i]).match(/\b(?:REN|PEA|PE)\s*[:#.-]?\s*\d{3,}\b/i);
+      if(m)return m[0];
+    }
+    return String(sig[1] || "");
+  }
+
   function agentInfo() {
     var a=TPG.access || {}, sig=[];
     try { sig=String((window.TPGSettings && TPGSettings.get().wa_signature) || "").split("\n"); } catch(e) {}
     return {
       name:cardEdits.name != null ? cardEdits.name : String(a.full_name || sig[0] || ""),
-      phone:cardEdits.phone != null ? cardEdits.phone : String(a.phone || ""),
-      ren:cardEdits.ren != null ? cardEdits.ren : String(a.ren || a.ren_no || sig[1] || "")
+      phone:cardEdits.phone != null ? cardEdits.phone : String(a.phone || (contactEmail && contactEmail===String(a.email || "") ? contactPhone : "") || ""),
+      ren:cardEdits.ren != null ? cardEdits.ren : String(a.ren || a.ren_no || signatureRen(sig) || "")
     };
   }
 
@@ -186,6 +228,7 @@
   }
   function view(kind) {
     if(!TPG.access || document.getElementById("app").hidden) return;
+    loadAgentContact();
     current=kind;
     currentArticle="";
     if(window.TPGFav) TPGFav.close();
@@ -261,9 +304,9 @@
         var chosen=selected.map(function(k){return find(list,k);}).filter(Boolean);
         if(chosen.length<2||chosen.length>3)return;
         var status=w.querySelector("[data-pdf-status]");
-        if(pr){printPDF(chosen);return;}
+        if(pr){loadAgentContact().then(function(){printPDF(chosen);});return;}
         dl.disabled=true;status.textContent=T("正在生成 PDF…","Creating PDF…");
-        downloadPDF(chosen).then(function(){status.textContent=T("PDF 已下载。","PDF downloaded.");}).catch(function(){status.textContent=T("PDF 下载失败，请使用「打印 / 另存 PDF」。","PDF download failed. Use Print / Save as PDF.");}).then(function(){dl.disabled=false;});
+        loadAgentContact().then(function(){return downloadPDF(chosen);}).then(function(){status.textContent=T("PDF 已下载。","PDF downloaded.");}).catch(function(){status.textContent=T("PDF 下载失败，请使用「打印 / 另存 PDF」。","PDF download failed. Use Print / Save as PDF.");}).then(function(){dl.disabled=false;});
       };
     }).catch(failure);
   }
@@ -465,6 +508,7 @@
 
   window.TPGMoreTools={
     view:view,
+    loadContact:loadAgentContact,
     article:articleHtml,
     agent:agentInfo,
     sync:function(tab){

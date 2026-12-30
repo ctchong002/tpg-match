@@ -592,8 +592,10 @@
     session.pdfBusy = true; button.disabled = true;
     status.textContent = T("正在生成 PDF…", "Creating PDF…");
     var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    Promise.all([loadCostPdf(), fontsReady]).then(function () {
+    var contactReady = window.TPGMoreTools && window.TPGMoreTools.loadContact ? window.TPGMoreTools.loadContact() : Promise.resolve();
+    Promise.all([loadCostPdf(), fontsReady, contactReady]).then(function () {
       if (state !== session) return;
+      a = costAgent();
       var c = document.createElement("canvas"); c.width = 1240; c.height = 1754;
       var ctx = c.getContext("2d"), left = 70, width = 1100;
       var font = '"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
@@ -729,7 +731,12 @@
     state = { mode: mode, x: x || null, v: { rent: defaults("rent", x), buy: defaults("buy", x), tenancy: { rent: x && x.rent ? x.rent : "1000", term: "1", copies: "1" } } };
     renderDialog();
     if (!dialog.open) dialog.showModal();
+    if (window.TPGMoreTools && window.TPGMoreTools.loadContact) window.TPGMoreTools.loadContact();
   }
+  document.addEventListener("tpg-agent-contact", function () {
+    var input = dialog.querySelector('[data-cost-agent="phone"]');
+    if (input && state && (!state.card || state.card.phone == null)) input.value = costAgent().phone;
+  });
   function close() {
     if (dialog.open) dialog.close();
     state = null;
@@ -830,6 +837,7 @@
     sync: function (tab) {
       var on = tab === "tools";
       page.hidden = !on;
+      if (on && window.TPGMoreTools && window.TPGMoreTools.loadContact) window.TPGMoreTools.loadContact();
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       if (dialog.open) close();
     }
