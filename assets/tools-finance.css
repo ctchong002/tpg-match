@@ -1,0 +1,28 @@
+#tpg-finance-dialog{box-sizing:border-box;width:min(720px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:18px;overflow:auto;position:fixed;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:15px/1.45 var(--ui);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#tpg-finance-dialog::backdrop{background:rgba(0,0,0,.65)}
+#tpg-finance-dialog h2{margin:0;font-size:18px;overflow-wrap:anywhere;text-transform:none;letter-spacing:normal}
+#tpg-finance-dialog a{color:var(--g-champagne,#E2B57E)}
+html.theme-light #tpg-finance-dialog a{color:#755018}
+#tpg-finance-dialog label{min-width:0;color:var(--muted)}
+#tpg-finance-dialog input,#tpg-finance-dialog select{width:100%;min-width:0;box-sizing:border-box}
+#tpg-finance-dialog .tpg-check{display:flex;align-items:center;gap:8px;color:var(--ink)}
+#tpg-finance-dialog .tpg-check input{width:auto;margin:0;accent-color:#C9A06A;flex:none}
+#tpg-finance-dialog [hidden]{display:none!important}
+#tpg-finance-dialog .tpg-fin-wide{grid-column:1/-1}
+#tpg-finance-dialog .tpg-fin-label{display:block}
+#tpg-finance-dialog .tpg-fin-label small,#tpg-finance-dialog .tpg-fin-en{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.35;margin-top:2px}
+#tpg-finance-dialog h3.tpg-fin-wide{margin-bottom:2px}
+.tpg-fin-share{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}
+#tpg-finance-dialog .tpg-share-actions label{margin:0;min-width:110px;flex:0 1 130px}
+#tpg-finance-dialog .tpg-share-actions select{margin-top:2px;min-height:40px;padding:7px 10px}
+#tpg-finance-dialog .tpg-share-actions button{min-height:40px}
+#tpg-finance-dialog button:disabled{opacity:.5;cursor:default}
+#tpg-finance-dialog .tpg-result th{width:auto}
+#tpg-finance-dialog .tpg-fin-rates th,#tpg-finance-dialog .tpg-fin-rates td{font-size:12px;text-align:center;padding:7px 3px}
+#tpg-finance-dialog .tpg-fin-rates th:first-child{width:auto;text-align:left}
+.tpg-fin-details{margin-top:12px;color:var(--muted);font-size:13px}
+.tpg-fin-details summary{cursor:pointer;padding:6px 0}
+@media(max-width:760px){#tpg-finance-dialog{padding:14px}}
+#tpg-finance-dialog [data-fin-result] td{white-space:nowrap;width:1%}
+.tpg-fin-dsr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+#tpg-finance-dialog .tpg-fin-dsr button{min-height:32px;padding:4px 10px;font-size:12px}
