@@ -1156,7 +1156,7 @@
     });
     doc.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-html");
-      if (key) el.innerHTML = t(lang, key);
+      if (key) el.textContent = t(lang, key);
     });
     doc.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-placeholder");

@@ -323,8 +323,10 @@ function render(more){var el=$("list");if(!more){el.innerHTML="";shown=0}
   var b=$("more");b.hidden=shown>=res.length;b.textContent="Show More"+(shown<res.length?" ("+(res.length-shown)+")":"");
 }
 var rawLoading=null;
-function loadRaw(cb){if(window.RAW)return cb();if(rawLoading){rawLoading.push(cb);return}rawLoading=[cb];var s=document.createElement("script");s.src="raw.js?v="+encodeURIComponent(D.meta.updated);
-  s.onload=function(){rawLoading.forEach(function(f){f()})};document.head.appendChild(s)}
+function loadRaw(cb){if(window.RAW)return cb();if(rawLoading){rawLoading.push(cb);return}rawLoading=[cb];
+  // The portal supplies the original posts from Supabase as window.RAW (embed.js). There is no raw.js file here (listing data is never in the repo),
+  // so if RAW is missing, continue with no original text instead of requesting a file that does not exist.
+  setTimeout(function(){if(!window.RAW)window.RAW=[];var q=rawLoading||[];rawLoading=null;q.forEach(function(f){f()})},0)}
 var IDX={};L.forEach(function(r,i){IDX[r[0]]=i});
 function fallbackCopy(t){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
   document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,t.length)}catch(x){}var ok=false;try{ok=document.execCommand("copy")}catch(x){}document.body.removeChild(ta);return ok}
