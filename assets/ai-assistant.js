@@ -14,7 +14,7 @@
   }
   var S = {
     zh: { title: "AI 助手", sub: "测试版 · 只根据门户知识库、计算器规则和工厂网站资料回答", ph: "输入问题，例如：租约印花税怎么算？", send: "发送", open: "打开 AI 助手", close: "关闭", clear: "清除",
-      hello: "你好！我可以回答印花税、律师费、柔佛外资费用、DSR、RPGT、工厂网站常见问题和门户用法。资料以外的问题，我会说「我不确定，请问 CT / 律师」。",
+      hello: "你好！我可以回答印花税、律师费、柔佛外资费用、DSR、RPGT、工厂网站常见问题和门户用法。资料以外的问题，我会说「我不确定，请问 CT / 律师」。佣金问题请直接问 CT。",
       thinking: "正在回答…", err: "AI 助手暂时无法使用，请稍后再试。", src: "参考：", left: "今天还可问 ", chips: ["月租 RM5,000 租 2 年，印花税多少？", "怎么保存 Demand？", "轻工业和中型工业有什么分别？"] },
     en: { title: "AI Assistant", sub: "Test version · answers only from the portal knowledge base, calculator rules and factory website", ph: "Ask a question, e.g. How is tenancy stamp duty calculated?", send: "Send", open: "Open AI assistant", close: "Close", clear: "Clear",
       hello: "Hi! I can answer about stamp duty, legal fees, Johor foreign-buyer fees, DSR, RPGT, factory website FAQs and how to use the portal. If something is not covered, I will say so.",
@@ -122,7 +122,7 @@
       if (!res.ok || !d.answer) { addMsg("bot error", d.message || t("err")); return; }
       var meta = sourceLine(d.topics);
       if (typeof d.remaining === "number") meta += (meta ? " · " : "") + t("left") + d.remaining;
-      addMsg("bot", d.answer, meta);
+      addMsg("bot", String(d.answer).replace(/\*\*/g, ""), meta);
       history.push({ role: "user", content: q });
       history.push({ role: "assistant", content: String(d.answer).slice(0, 600) });
     }).catch(function (e) {
