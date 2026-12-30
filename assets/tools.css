@@ -33,7 +33,11 @@
 .tpg-monthly{color:var(--ink);font-weight:650;font-size:14px;margin:12px 0 0}
 .tpg-error{color:var(--danger);font-size:13px}
 .tpg-cost-wrap{margin:10px 0}
-.tpg-cost-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border:1px solid var(--gold,#E2B57E);border-radius:10px;background:rgba(226,181,126,.12);color:#E2B57E;font:650 13px/1.2 var(--ui,inherit);cursor:pointer}
+.tpg-cost-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;min-height:28px;margin:0;padding:3px 11px;border:1px solid var(--gold,#E2B57E);border-radius:999px;background:rgba(226,181,126,.12);color:#E2B57E;font:600 13px/1.3 var(--ui,inherit);white-space:nowrap;cursor:pointer}
+.price-row.tpg-cost-price{align-items:center}
+.price-row.tpg-cost-price>.amt{order:0;min-width:0;overflow-wrap:anywhere}
+.price-row.tpg-cost-price>.tpg-cost-btn{order:1;margin-left:auto;flex:none;align-self:center}
+.price-row.tpg-cost-price>.psf,.price-row.tpg-cost-price>.per{order:2;flex:0 0 100%;margin-left:0;text-align:left}
 html.theme-light .tpg-cost-btn{color:#755018;border-color:#93662b}
 .tpg-cost-btn:hover{background:rgba(226,181,126,.24)}
 @media(max-width:760px){

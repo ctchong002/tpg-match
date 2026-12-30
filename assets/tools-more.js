@@ -105,7 +105,7 @@
     g3.innerHTML=card("knowledge",T("知识库","Knowledge Base"),T("查看租约律师费和印花税说明等参考资料。","Reference articles on tenancy legal fees, stamp duty and more."));
     g2.after(h3,g3);
     var notes=wrap.querySelectorAll(":scope > p.tpg-tool-sub");
-    if(notes[0]) notes[0].textContent=T("常用工具集中在这里。工业盘源卡片上也可以直接计算费用。","All common tools are here. You can also calculate costs directly from Industry listing cards.");
+    if(notes[0]) notes[0].textContent=T("常用工具集中在这里。盘源卡片上也可以直接计算费用。","All common tools are here. You can also calculate costs directly from listing cards.");
     if(notes[1]) notes[1].remove();
   }
 

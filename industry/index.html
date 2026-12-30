@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="../assets/glass-portal.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="../assets/settings.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="/assets/ai-assistant.css?v=portal-ai-drag-hello-full-20261230">
-<link rel="stylesheet" href="/assets/tools.css?v=remove-calculate-20261230">
+<link rel="stylesheet" href="/assets/tools.css?v=tools-layout-90-20261230">
 </head>
 <body>
 <header>
@@ -277,12 +277,14 @@ function card(x,i,s){
   if(pm){amt=pm[1];extra=[pm[2].replace(/^\s*/,""),extra].filter(Boolean).join(" · ")}
   amt=amt.replace(/psf/g," psf").replace(/  +/g," ");
   extra=extra.replace(/psf/g," psf").replace(/  +/g," ");
-  h+='<div class="price-row"><span class="amt">'+esc(amt)+'</span>'+(extra?'<span class="psf">'+esc(extra)+'</span>':'')+'</div>';
-  if((x.cat||CAT[x.t]||"I")==="I"){
+  var costButton='';
+  var costCat=x.cat||CAT[x.t]||"I";
+  if(costCat==="I"||costCat==="C"||costCat==="L"){
     var calcRent=inRent(x)&&Number(x.rent)>0?Number(x.rent):0,calcSale=inSale(x)&&Number(x.sale)>0?Number(x.sale):0;
     var calcMode=tab==="s"?"buy":tab==="r"?"rent":calcRent?"rent":calcSale?"buy":"rent";
-    h+='<div class="tpg-cost-wrap"><button type="button" class="tpg-cost-btn" data-id="'+esc(x.id||"")+'" data-area="'+esc(place)+'" data-rent="'+esc(calcRent)+'" data-sale="'+esc(calcSale)+'" data-mode="'+calcMode+'" data-floor="'+(x.rent&&(x.rf||x.rent_floor==="ground")?"1":"0")+'" data-varies="'+(x.pp?"1":"0")+'">'+(window.parent.document.documentElement.lang.indexOf("zh")===0?"计算费用":"Calculate Costs")+'</button></div>';
+    costButton='<button type="button" class="tpg-cost-btn" data-id="'+esc(x.id||"")+'" data-area="'+esc(place)+'" data-rent="'+esc(calcRent)+'" data-sale="'+esc(calcSale)+'" data-mode="'+calcMode+'" data-property="'+(costCat=="C"?"commercial":"industrial")+'" data-floor="'+(x.rent&&(x.rf||x.rent_floor==="ground")?"1":"0")+'" data-varies="'+(x.pp?"1":"0")+'">'+(window.parent.document.documentElement.lang.indexOf("zh")===0?"计算费用":"Calculate Costs")+'</button>';
   }
+  h+='<div class="price-row'+(costButton?" tpg-cost-price":"")+'"><span class="amt">'+esc(amt)+'</span>'+(extra?'<span class="psf">'+esc(extra)+'</span>':'')+costButton+'</div>';
   if(pp.length)h+='<div class="small pp">💬 '+esc(pp.join("；"))+'</div>';
   if(first){
     var f=first.entry,fAg=D.agents[f[0]];
@@ -388,6 +390,6 @@ load();typeChips(state().cat);run();
 <script src="../listing-merge.js?v=merge-20261215"></script>
 <script src="../assets/frame-settings.js?v=latest-post-20261215"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
-<script src="/assets/tools.js?v=remove-calculate-20261230"></script>
+<script src="/assets/tools.js?v=tools-layout-90-20261230"></script>
 </body>
 </html>

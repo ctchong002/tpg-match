@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/glass.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="../assets/glass-portal.css?v=fav-pwa-20261207">
 <link rel="stylesheet" href="../assets/settings.css?v=fav-pwa-20261207">
+<link rel="stylesheet" href="/assets/tools.css?v=tools-layout-90-20261230">
 <link rel="stylesheet" href="/assets/ai-assistant.css?v=portal-ai-drag-hello-full-20261230">
 </head>
 <body>
@@ -301,7 +302,11 @@ function card(r,idx){
   if(r[6])h+="<li>"+ico("land")+" <b>"+r[6].toLocaleString()+"</b>&nbsp;sf Land Area</li>";
   if(r[8]>=0)h+="<li>"+ico("bed")+" <b>"+esc(r[8]===0&&!r[9]?"Studio":String(r[9]||r[8]))+"</b>&nbsp;"+(r[8]===0&&!r[9]?"":" bed")+(r[10]?" · "+r[10]+" bath":"")+"</li>";
   h+="</ul>";
-  h+="<div class='price-row'><span class='amt'>"+(pr[0]||"Price n/a")+"</span>"+(pr[1]?"<span class='per'>"+pr[1]+"</span>":"")+"</div>";
+  var calcRent=CURSR!=="S"&&Number(r[15])>0?Number(r[15]):0,calcSale=CURSR!=="R"&&Number(r[14])>0?Number(r[14]):0;
+  var calcMode=CURSR==="S"?"buy":CURSR==="R"?"rent":calcRent?"rent":calcSale?"buy":"rent";
+  var attr=function(v){return esc(v==null?"":v).replace(/'/g,"&#39;");};
+  var parentLang=window.parent.document.documentElement.lang||"";
+  h+="<div class='price-row tpg-cost-price'><span class='amt'>"+(pr[0]||"Price n/a")+"</span>"+(pr[1]?"<span class='per'>"+pr[1]+"</span>":"")+'<button type="button" class="tpg-cost-btn" data-id="'+attr(r[0])+'" data-area="'+attr(title)+'" data-rent="'+attr(calcRent)+'" data-sale="'+attr(calcSale)+'" data-mode="'+calcMode+'" data-floor="0" data-varies="0" data-property="residential">'+(parentLang.indexOf("zh")===0?"计算费用":"Calculate Costs")+'</button>'+"</div>";
   if(r[26])h+="<div class='small'>Tenanted · Rent RM"+r[26].toLocaleString()+"/mo <small>(indicative rent on a sale listing)</small></div>";
   if(r[17]>=0||(r[27]&&r[27].length))h+="<div class='small'>📍 "+esc(tagNames(r).join(" · "))+"</div>";
   if(first){
@@ -412,5 +417,6 @@ load();showChips();run();
 <script src="../embed.js?v=team-contacts-20261209" data-cat="residential"></script>
 <script src="../assets/frame-settings.js?v=floor-band-20261217"></script>
 <script src="../assets/fav-frame.js?v=fav-pwa-20261207"></script>
+<script src="/assets/tools.js?v=tools-layout-90-20261230"></script>
 </body>
 </html>

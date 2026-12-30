@@ -4,7 +4,7 @@
   var frame = document.querySelector("script[data-cat]");
   var parentTools = null;
   if (frame) {
-    if (frame.getAttribute("data-cat") !== "industry") return;
+    if (["industry", "residential"].indexOf(frame.getAttribute("data-cat")) < 0) return;
     try { parentTools = window.parent !== window ? window.parent.TPGTools : null; } catch (e) {}
   }
   function zh(doc) {
@@ -55,7 +55,8 @@
         rent: positive(b.getAttribute("data-rent")),
         sale: positive(b.getAttribute("data-sale")),
         floor: b.getAttribute("data-floor") === "1",
-        varies: b.getAttribute("data-varies") === "1"
+        varies: b.getAttribute("data-varies") === "1",
+        property: b.getAttribute("data-property") || ""
       });
     }, true);
     window.addEventListener("message", function (e) {
@@ -104,8 +105,8 @@
       + '<div class="tpg-tool-grid">'
       + '<button type="button" class="tpg-tool-card" data-tool="rent">' + icon("rent") + '<span><strong>' + T("出租产业计算", "Property Rental Calculator") + '</strong><small>' + T("预付租金、押金、印花税和佣金", "Advance rent, deposits, stamp duty and commission") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年新规则", "Stamp duty under the new 2025 rules") + '</small></span></button>'
       + '<button type="button" class="tpg-tool-card" data-tool="buy">' + icon("buy") + '<span><strong>' + T("产业买卖计算", "Property Purchase Calculator") + '</strong><small>' + T("首付、产权过户印花税、律师费和贷款", "Down payment, transfer stamp duty, legal fees and loan") + '</small></span></button>'
-      + '<button type="button" class="tpg-tool-card" data-tool="tenancy">' + icon("tenancy") + '<span><strong>' + T("租约计算器", "Tenancy Agreement Calculator") + '</strong><small>' + T("租约印花税、手续费和额外副本费用", "Tenancy stamp duty, processing fee and additional copies") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年规则", "Stamp duty under the 2025 rules") + '</small></span></button>'
-      + '</div><p class="tpg-tool-sub">' + T("工业盘源卡片上的「计算费用」会自动带入该盘源的价格。", "Use Calculate Costs on an Industry listing to fill in that listing’s price.") + '</p></div>';
+      + '<button type="button" class="tpg-tool-card" data-tool="tenancy">' + icon("tenancy") + '<span><strong>' + T("租约印花税计算", "Tenancy Stamp Duty Calculator") + '</strong><small>' + T("租约印花税、手续费和额外副本费用", "Tenancy stamp duty, processing fee and additional copies") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年规则", "Stamp duty under the 2025 rules") + '</small></span></button>'
+      + '</div><p class="tpg-tool-sub">' + T("盘源卡片上的「计算费用」会自动带入该盘源的价格。", "Use Calculate Costs on a listing card to fill in that listing’s price.") + '</p></div>';
   }
 
   function field(key, label, value, attrs) {
@@ -131,7 +132,7 @@
   function defaults(mode, x) {
     if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false, manualLegal: "", legalSst: "1" };
     var price = x && x.sale ? x.sale : "";
-    return { price: price, buyer: "local", property: "industrial", loan: "1", ltv: 70, rate: 4.2, tenure: 20, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: 1000 };
+    return { price: price, buyer: "local", property: x && ["industrial", "commercial", "residential"].indexOf(x.property) >= 0 ? x.property : "industrial", loan: "1", ltv: 90, rate: 4.2, tenure: 20, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: 1000 };
   }
   function readValues() {
     [].forEach.call(dialog.querySelectorAll("[data-f]"), function (el) {
@@ -252,7 +253,7 @@
     var english = (state.shareLang || (zh(document) ? "zh" : "en")) === "en";
     function L(z, e) { return english ? e : z; }
     var v = state.v.tenancy, term = TENANCY_TERMS[v.term];
-    var out = ["*" + L("租约印花税明细", "Tenancy Stamp Duty Breakdown") + "*",
+    var out = ["*" + L("租约印花税计算", "Tenancy Stamp Duty Calculator") + "*",
       L("月租：", "Monthly rental: ") + money(d.rent),
       L("租期：", "Tenancy period: ") + L(term[0], term[1]),
       L("年租金：", "Yearly rental: ") + money(d.yearly), ""];
@@ -266,7 +267,7 @@
     function output(key, z, e, extra) {
       return '<div class="tpg-tenancy-row ' + (extra || "") + '"><span id="tpg-tenancy-' + key + '-label">' + esc(T(z + " " + e, e)) + '</span><output data-tenancy="' + key + '" aria-labelledby="tpg-tenancy-' + key + '-label"></output></div>';
     }
-    dialog.innerHTML = '<div class="tpg-dialog-head"><h2 id="tpg-cost-title">' + T("租约计算器", "Tenancy Agreement Calculator") + '</h2>'
+    dialog.innerHTML = '<div class="tpg-dialog-head"><h2 id="tpg-cost-title">' + T("租约印花税计算", "Tenancy Stamp Duty Calculator") + '</h2>'
       + '<button type="button" class="tpg-secondary" data-close>' + T("关闭", "Close") + '</button></div>'
       + '<p class="tpg-tool-accent tpg-rule">' + T("租约印花税 · 2025 年规则", "Tenancy stamp duty · 2025 rules") + '</p>'
       + '<div class="tpg-result tpg-tenancy">'
@@ -622,7 +623,7 @@
       ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
       ctx.fillStyle = "#29231b"; ctx.fillRect(0, 0, c.width, 190);
       ctx.fillStyle = "#c9a06a"; ctx.fillRect(0, 190, c.width, 8);
-      var title = report.mode === "tenancy" ? "租约印花税明细" : report.mode === "rent" ? "出租产业费用明细" : "产业买卖费用明细";
+      var title = report.mode === "tenancy" ? "租约印花税计算" : report.mode === "rent" ? "出租产业费用明细" : "产业买卖费用明细";
       lines("The Pillars Group", 28, 40, "#e2b57e", true);
       lines(title + "（参考）", 91, 44, "#fff", true);
       var date = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());

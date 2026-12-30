@@ -148,7 +148,7 @@
         N("other","其他每年费用（RM）","Other annual costs (RM)"),
         H("贷款（选填）","Loan (optional)"),
         C("loan","加入贷款计算","Include a loan"),
-        N("ltv","贷款比例（%）","Loan margin (%)",70,{show:loan,required:true,max:100}),
+        N("ltv","贷款比例（%）","Loan margin (%)",90,{show:loan,required:true,max:100}),
         N("rate","贷款年利率（%）","Annual interest rate (%)",4.2,{show:loan,required:true,max:100}),
         N("tenure","贷款年限（年）","Loan term (years)",30,{show:loan,required:true,positive:true,max:100}),
         N("upfront","其他初期自付费用（RM，选填）","Other upfront cash costs (RM, optional)","",{show:loan}),
