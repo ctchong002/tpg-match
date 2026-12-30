@@ -15,21 +15,7 @@
   }
   function yieldCalc(o) {
     var price = v(o,"price"), annual = v(o,"rent") * 12;
-    var vacancy = annual * v(o,"vacancy") / 12;
-    var costs = v(o,"assessment") + v(o,"quit") + v(o,"maintenance") + v(o,"insurance") + v(o,"other");
-    var noi = annual - vacancy - costs;
-    var loan = o.loan ? price * v(o,"ltv") / 100 : 0;
-    var monthly = o.loan ? c(instalment(loan, v(o,"rate"), v(o,"tenure"))) : 0;
-    var cash = price - loan + v(o,"upfront");
-    var flow = noi - monthly * 12;
-    return {
-      annual: annual, vacancy: vacancy, costs: costs, noi: noi,
-      gross: annual / price * 100, net: noi / price * 100,
-      multiple: annual > 0 ? price / annual : null,
-      payback: noi > 0 ? price / noi : null,
-      loan: loan, monthly: monthly, cash: cash, flow: flow,
-      coc: o.loan && cash > 0 ? flow / cash * 100 : null
-    };
+    return { annual: annual, gross: annual / price * 100 };
   }
   function dsrTier(net) { return net < 5000 ? 50 : net <= 10000 ? 70 : 80; }
   function dsrCalc(o) {
@@ -130,28 +116,14 @@
   function C(k,z,e,o){return Object.assign({k:k,z:z,e:e,d:false,type:"checkbox",wide:true},o||{});}
   function D(k,z,e,d){return {k:k,z:z,e:e,d:d||"",type:"date",required:true,wide:false};}
   function H(z,e,show){return {type:"heading",z:z,e:e,show:show};}
-  function loan(o){return !!o.loan;}
   var TOOLS = {
     yield:{
       z:"回酬率计算",e:"Rental Yield Calculator",
-      dz:"毛回酬、净回酬、回本年数和贷款后的现金回报",de:"Gross and net yield, payback and cash-on-cash return",
+      dz:"全年租金和毛回酬率",de:"Annual rent and gross yield",
       path:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
       fields:function(){return [
         N("price","产业价格（RM）","Property price (RM)","",{required:true,positive:true}),
         N("rent","月租（RM）","Monthly rent (RM)","",{required:true,positive:true}),
-        H("每年费用（选填）","Yearly costs (optional)"),
-        N("assessment","每年门牌税（RM）","Annual assessment (RM)"),
-        N("quit","每年地税（RM）","Annual quit rent (RM)"),
-        N("maintenance","每年管理维修费（RM）","Annual maintenance (RM)"),
-        N("insurance","每年保险费（RM）","Annual insurance (RM)"),
-        N("vacancy","每年空置月数","Vacant months per year","",{max:12}),
-        N("other","其他每年费用（RM）","Other annual costs (RM)"),
-        H("贷款（选填）","Loan (optional)"),
-        C("loan","加入贷款计算","Include a loan"),
-        N("ltv","贷款比例（%）","Loan margin (%)",90,{show:loan,required:true,max:100}),
-        N("rate","贷款年利率（%）","Annual interest rate (%)",4.2,{show:loan,required:true,max:100}),
-        N("tenure","贷款年限（年）","Loan term (years)",25,{show:loan,required:true,positive:true,max:100}),
-        N("upfront","其他初期自付费用（RM，选填）","Other upfront cash costs (RM, optional)","",{show:loan}),
       ];}
     },
     dsr:{
@@ -228,7 +200,6 @@
     st.fields.forEach(function(f){if(f.k&&!visible(f,o))o[f.k]=f.type==="checkbox"?false:"";});
     return o;
   }
-  function yearsText(n,en){return n==null?"–":n.toFixed(2)+(en?" years":" 年");}
   var DSR_Z="本计算只使用每月净收入，DSR＝每月债务÷每月净收入。默认 DSR 按每月净收入自动设定：少于 RM5,000 为 50%；RM5,000 至 RM10,000（含）为 70%；超过 RM10,000 为 80%。可手动修改，最终以银行决定为准。";
   var DSR_E="This calculation uses net monthly income only. DSR = monthly debt ÷ net monthly income. Default DSR is set automatically from net monthly income: below RM5,000, 50%; RM5,000 to RM10,000 inclusive, 70%; above RM10,000, 80%. You can edit it. The bank makes the final decision.";
   function dsrInfo(en){
@@ -256,25 +227,8 @@
       I("产业价格","Property price",money(v(o,"price")));
       I("月租","Monthly rent",money(v(o,"rent")));
       R("全年租金","Annual gross rent",money(y.annual));
-      R("空置损失","Vacancy loss",money(y.vacancy),false,y.vacancy>0);
-      R("每年费用合计","Total yearly costs",money(y.costs));
-      R("每年净租金收入","Annual net rental income",money(y.noi));
+      R("每年净租金收入","Annual net rental income",money(y.annual));
       R("毛回酬率","Gross yield",pct(y.gross),true);
-      R("净回酬率","Net yield",pct(y.net),true);
-      R("售价相当于几年租金","Price per year of rent",yearsText(y.multiple,en));
-      R("回本年数（扣除费用后）","Payback period (net)",yearsText(y.payback,en),true);
-      if(o.loan){
-        R("贷款金额","Loan amount",money(y.loan));
-        R("每月供款","Monthly instalment",money(y.monthly),true);
-        R("自付现金","Cash invested",money(y.cash));
-        R("贷款后每年现金流","Annual cash flow after loan",money(y.flow));
-        R("现金回报率","Cash-on-cash return",y.coc==null?"–":pct(y.coc),true);
-      }
-      note("估算。毛回酬率＝全年租金÷产业价格；净回酬率＝扣除空置和每年费用后的租金÷产业价格。回本年数按产业价格÷每年净租金收入，不含贷款。",
-        "Estimate. Gross yield = annual rent ÷ property price. Net yield = rent after vacancy and yearly costs ÷ property price. Payback = property price ÷ annual net rental income, before loan payments.",true);
-      if(o.loan)note("现金回报率＝贷款后每年现金流÷自付现金。自付现金＝首付＋其他初期自付费用。",
-        "Cash-on-cash return = annual cash flow after loan payments ÷ cash invested. Cash invested = down payment + other upfront cash costs.",true);
-      note("未计算租金所得税、产业升值和出售费用。","Rental income tax, appreciation and selling costs are excluded.",false);
     } else if(st.mode==="dsr"){
       var d=dsrCalc(o);
       I("每月净收入","Net monthly income",money(d.income));
@@ -373,8 +327,9 @@
     var openCard=!!dialog.querySelector("[data-fin-cardbox][open]");
     var openRates=!!dialog.querySelector("[data-fin-rates][open]");
     var h='<div class="tpg-dialog-head"><h2 id="tpg-finance-title">'+esc(T(t.z,t.e))+(zh()?'<small class="tpg-fin-en">'+esc(t.e)+'</small>':'')+'</h2><button type="button" class="tpg-secondary" data-fin-close aria-label="'+T("关闭","Close")+'">'+T("关闭","Close")+'</button></div>';
-    h+='<p class="tpg-tool-note">'+T("估算，仅供参考。","Estimate for reference only.")+'</p><div class="tpg-fields">';
-    h+=input({k:"listing",z:"盘源编号（选填）",e:"Listing code (optional)",type:"text",wide:true});
+    if(st.mode!=="yield")h+='<p class="tpg-tool-note">'+T("估算，仅供参考。","Estimate for reference only.")+'</p>';
+    h+='<div class="tpg-fields">';
+    if(st.mode!=="yield")h+=input({k:"listing",z:"盘源编号（选填）",e:"Listing code (optional)",type:"text",wide:true});
     h+=st.fields.map(input).join("")+'</div>';
     if(st.mode==="dsr")h+='<div class="tpg-fin-dsr"><span data-fin-dsr-tier aria-live="polite"></span><button type="button" class="tpg-secondary" data-fin-dsr-auto hidden>'+T("按收入自动","Auto by income")+'</button></div><p class="tpg-tool-note">'+T(DSR_Z,DSR_E)+'</p>';
     h+='<div class="tpg-result" aria-live="polite" data-fin-result></div><div data-fin-notes></div>';
@@ -618,7 +573,7 @@
   function open(mode){
     if(!TOOLS[mode]||app.hidden)return;
     previous=document.activeElement;
-    var fields=TOOLS[mode].fields(),values={listing:""};
+    var fields=TOOLS[mode].fields(),values=mode==="yield"?{}:{listing:""};
     fields.forEach(function(f,i){if(f.type==="heading")f.k="_h"+i;else values[f.k]=f.d;});
     st={mode:mode,fields:fields,v:values,lang:zh()?"zh":"en",card:{}};
     dialog.innerHTML="";render();dialog.scrollTop=0;
