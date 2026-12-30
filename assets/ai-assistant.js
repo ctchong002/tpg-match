@@ -125,9 +125,9 @@
       addMsg("bot", d.answer, meta);
       history.push({ role: "user", content: q });
       history.push({ role: "assistant", content: String(d.answer).slice(0, 600) });
-    }).catch(function () {
+    }).catch(function (e) {
       pending.remove();
-      addMsg("bot error", t("err"));
+      addMsg("bot error", t("err") + " [" + (e && e.message) + "]");
     }).then(function () { busy = false; });
   }
 
