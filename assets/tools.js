@@ -154,13 +154,13 @@
     else {
       var me = (window.TPG && window.TPG.access) || {}, sig = [];
       try { sig = String((window.TPGSettings && TPGSettings.get().wa_signature) || "").split("\n"); } catch (e) {}
-      a = { name: String(me.full_name || sig[0] || ""), phone: String(me.phone || ""), ren: String(me.ren || me.ren_no || sig[1] || "") };
+      a = { name: String(me.full_name || sig[0] || ""), phone: String(me.phone || ""), ren: String(me.ren || "") };
     }
     var card = (state && state.card) || {};
     return {
       name: card.name != null ? card.name : String(a.name || ""),
       phone: card.phone != null ? card.phone : String(a.phone || ""),
-      ren: card.ren != null ? card.ren : String(a.ren || "")
+      ren: String(a.ren || "")
     };
   }
 
@@ -182,6 +182,8 @@
     lines.push("");
     lines.push(L("印花税按 2025 年新规则。其他费用为估算，仅供参考，实际金额以律师楼、LHDN 及双方确认为准。",
                  "Stamp duty under the new 2025 rules. Other amounts are estimates for reference only; actual amounts are subject to confirmation by the solicitor, LHDN and both parties."));
+    var a = costAgent(), contact = [a.name, a.phone, a.ren].filter(Boolean).join(" · ");
+    if (contact) lines.push("", contact);
     return lines.join("\n");
   }
   function renderShare() {
@@ -258,6 +260,8 @@
     d.items.forEach(function (it) { out.push("• " + L(it[0], it[1]) + L("：", ": ") + money(it[2])); });
     out.push("", "*" + L("总计：", "Grand total: ") + money(d.total) + "*", "",
       L("本计算仅供参考，准确金额须由律师准备。", "This calculation is for reference only. The accurate figures must be prepared by a lawyer."));
+    var a = costAgent(), contact = [a.name, a.phone, a.ren].filter(Boolean).join(" · ");
+    if (contact) out.push("", contact);
     return out.join("\n");
   }
   function renderTenancy() {
@@ -289,7 +293,7 @@
       + '<details><summary>' + T("PDF 上的本人名片", "Your contact card on the PDF") + '</summary><div class="tpg-fields tpg-three">'
       + '<label>' + T("姓名", "Name") + '<input data-cost-agent="name" maxlength="80" value="' + esc(a.name) + '"></label>'
       + '<label>' + T("电话", "Phone") + '<input data-cost-agent="phone" maxlength="30" value="' + esc(a.phone) + '"></label>'
-      + '<label>REN<input data-cost-agent="ren" maxlength="40" value="' + esc(a.ren) + '"></label></div></details>'
+      + '<label>REN<input data-cost-agent="ren" readonly maxlength="40" value="' + esc(a.ren) + '"></label></div></details>'
       + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page Chinese PDF.") + '</p></div>'
       + '<details class="tpg-tool-note"><summary>' + T("印花税计算规则", "Stamp duty rules") + '</summary>'
       + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。正本最低 RM10。", "For every RM250 or part of yearly rental: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. Minimum duty on the original is RM10.")
@@ -404,7 +408,7 @@
       + '<details><summary>' + T("PDF 上的本人名片", "Your contact card on the PDF") + '</summary><div class="tpg-fields tpg-three">'
       + '<label>' + T("姓名", "Name") + '<input data-cost-agent="name" maxlength="80" value="' + esc(costAgent().name) + '"></label>'
       + '<label>' + T("电话", "Phone") + '<input data-cost-agent="phone" maxlength="30" value="' + esc(costAgent().phone) + '"></label>'
-      + '<label>REN<input data-cost-agent="ren" maxlength="40" value="' + esc(costAgent().ren) + '"></label></div></details>'
+      + '<label>REN<input data-cost-agent="ren" readonly maxlength="40" value="' + esc(costAgent().ren) + '"></label></div></details>'
       + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page Chinese PDF.") + '</p></div>';
     if (m === "rent") {
       h += '<div class="tpg-share"></div>'
