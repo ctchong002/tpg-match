@@ -142,22 +142,13 @@
     contactRequest=req;
     return Promise.race([req,new Promise(function(resolve){setTimeout(resolve,5000);})]);
   }
-  function signatureRen(sig) {
-    // The agent's saved signature stores name, REN and optional extra text.
-    for(var i=0;i<sig.length;i++){
-      var m=String(sig[i]).match(/\b(?:REN|PEA|PE)\s*[:#.-]?\s*\d{3,}\b/i);
-      if(m)return m[0];
-    }
-    return String(sig[1] || "");
-  }
-
   function agentInfo() {
     var a=TPG.access || {}, sig=[];
     try { sig=String((window.TPGSettings && TPGSettings.get().wa_signature) || "").split("\n"); } catch(e) {}
     return {
       name:cardEdits.name != null ? cardEdits.name : String(a.full_name || sig[0] || ""),
       phone:cardEdits.phone != null ? cardEdits.phone : String(a.phone || (contactEmail && contactEmail===String(a.email || "") ? contactPhone : "") || ""),
-      ren:cardEdits.ren != null ? cardEdits.ren : String(a.ren || a.ren_no || signatureRen(sig) || "")
+      ren:String(a.ren || "")
     };
   }
 
@@ -284,7 +275,7 @@
             +'<h3 class="tpg-section-title">'+T("PDF 上的本人名片","Your contact card on the PDF")+'</h3><div class="tpg-fields tpg-three">'
             +'<label>'+T("姓名","Name")+'<input data-agent="name" maxlength="80" value="'+esc(a.name)+'"></label>'
             +'<label>'+T("电话","Phone")+'<input data-agent="phone" maxlength="30" value="'+esc(a.phone)+'"></label>'
-            +'<label>REN<input data-agent="ren" maxlength="40" value="'+esc(a.ren)+'"></label></div>'
+            +'<label>REN<input data-agent="ren" readonly maxlength="40" value="'+esc(a.ren)+'"></label></div>'
             +'<div class="tpg-more-actions"><button type="button" class="tpg-share-wa" data-pdf>'+T("下载客户 PDF","Download Client PDF")+'</button><button type="button" class="tpg-secondary" data-print>'+T("打印 / 另存 PDF","Print / Save as PDF")+'</button></div>'
             +'<p class="tpg-tool-note" data-pdf-status role="status">'+T("PDF 只印上面这位经纪人的名片，不包含其他经纪人的资料或内部备注。","The PDF uses only the contact card above and excludes other agents’ details and internal notes.")+'</p>':'');
       }
