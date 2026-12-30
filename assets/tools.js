@@ -284,7 +284,6 @@
       + output("copyCost", "副本印花税", "Additional Copy Duty")
       + output("total", "总计", "Grand Total", "tpg-tenancy-total")
       + '<p class="tpg-error" data-tenancy-error role="alert" hidden></p></div>'
-      + '<button type="button" class="tpg-share-wa tpg-tenancy-calc" data-tenancy-calc>' + T("计算", "Calculate") + '</button>'
       + '<p class="tpg-tool-note">' + T("总计 = 印花税 + RM20 手续费 + 额外副本 × RM10。不包括律师费、押金、预付租金和经纪佣金；完整出租产业费用请用「出租产业计算」。", "Grand total = stamp duty + RM20 processing fee + additional copies × RM10. Excludes legal fees, deposits, advance rent and agent commission; use Property Rental Calculator for full rental costs.") + '</p>'
       + '<div class="tpg-share"></div>'
       + '<div class="tpg-cost-pdf"><button type="button" class="tpg-share-wa" data-cost-pdf disabled>' + T("生成 PDF", "Generate PDF") + '</button>'
@@ -764,7 +763,6 @@
     }
     if (e.target.closest("[data-copy-cost]")) { update(); copyShare(); return; }
     if (e.target.closest("[data-cost-pdf]")) { costPdf(); return; }
-    if (e.target.closest("[data-tenancy-calc]")) { update(); return; }
     if (e.target.closest("[data-reset-disb]") && state && state.mode === "buy") {
       readValues();
       state.v.buy.spaDisbManual = false;
