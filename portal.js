@@ -17,8 +17,15 @@
   TPG.checkAccess = function () {
     return sb.rpc("my_access").then(function (r) {
       if (r.error) throw r.error;
-      TPG.access = (r.data && r.data[0]) || null;
-      return TPG.access;
+      var access = (r.data && r.data[0]) || null;
+      if (!access || access.status !== "active") { TPG.access = access; return access; }
+      // Official REN is maintained by admins; never infer it from a user signature.
+      return sb.from("allowlist").select("phone,ren").eq("email", access.email).maybeSingle().then(function (row) {
+        access.ren = !row.error && row.data ? (row.data.ren || "") : "";
+        if (!row.error && row.data && row.data.phone) access.phone = row.data.phone;
+        TPG.access = access;
+        return access;
+      }).catch(function () { access.ren = ""; TPG.access = access; return access; });
     });
   };
 
