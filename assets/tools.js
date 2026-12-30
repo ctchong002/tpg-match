@@ -89,6 +89,7 @@
   var icons = {
     rent: '<path d="M5 3h14v18H5zM8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/>',
     buy: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',
+    tenancy: '<path d="M6 2h9l4 4v16H6zM9 10h7M9 14h7M9 18h4"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>'
   };
   function icon(k) { return '<svg class="tpg-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[k] + '</svg>'; }
@@ -99,11 +100,11 @@
     var toolLabel = btn.querySelector(".tpg-tools-label");
     if (toolLabel) toolLabel.textContent = T("工具", "Tools");
     page.innerHTML = '<div class="tpg-tools-wrap"><h2>' + T("工具", "Tools") + '</h2>'
-      + '<p class="tpg-tool-sub">' + T("帮客户快速估算租厂和买厂的费用。", "Quickly estimate rental and purchase costs for your clients.") + '</p>'
+      + '<p class="tpg-tool-sub">' + T("帮客户快速估算出租和买卖产业的费用。", "Quickly estimate property rental and purchase costs for your clients.") + '</p>'
       + '<div class="tpg-tool-grid">'
-      + '<button type="button" class="tpg-tool-card" data-tool="rent">' + icon("rent") + '<span><strong>' + T("租厂费用计算", "Rental Cost Calculator") + '</strong><small>' + T("预付租金、押金、印花税和律师费", "Advance rent, deposits, stamp duty and legal fees") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年新规则", "Stamp duty under the new 2025 rules") + '</small></span></button>'
-      + '<button type="button" class="tpg-tool-card" data-tool="buy">' + icon("buy") + '<span><strong>' + T("买厂费用计算", "Purchase Cost Calculator") + '</strong><small>' + T("首付、产权过户印花税、律师费和贷款", "Down payment, transfer stamp duty, legal fees and loan") + '</small></span></button>'
-      + '<a class="tpg-tool-card" href="https://www.easylaw.com.my/tenancy2025" target="_blank" rel="noopener noreferrer">' + icon("ext") + '<span><strong>EasyLaw · ' + T("2025 租约印花税计算器", "Tenancy Stamp Duty Calculator 2025") + '</strong><small>' + T("外部网站，在新标签页打开 ↗", "External website, opens in a new tab ↗") + '</small></span></a>'
+      + '<button type="button" class="tpg-tool-card" data-tool="rent">' + icon("rent") + '<span><strong>' + T("出租产业计算", "Property Rental Calculator") + '</strong><small>' + T("预付租金、押金、印花税和律师费", "Advance rent, deposits, stamp duty and legal fees") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年新规则", "Stamp duty under the new 2025 rules") + '</small></span></button>'
+      + '<button type="button" class="tpg-tool-card" data-tool="buy">' + icon("buy") + '<span><strong>' + T("产业买卖计算", "Property Purchase Calculator") + '</strong><small>' + T("首付、产权过户印花税、律师费和贷款", "Down payment, transfer stamp duty, legal fees and loan") + '</small></span></button>'
+      + '<button type="button" class="tpg-tool-card" data-tool="tenancy">' + icon("tenancy") + '<span><strong>租约计算器</strong><small>' + T("租约印花税、手续费和额外副本费用", "Tenancy stamp duty, processing fee and additional copies") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年规则", "Stamp duty under the 2025 rules") + '</small></span></button>'
       + '</div><p class="tpg-tool-sub">' + T("工业盘源卡片上的「计算费用」会自动带入该盘源的价格。", "Use Calculate Costs on an Industry listing to fill in that listing’s price.") + '</p></div>';
   }
 
@@ -178,11 +179,12 @@
   }
 
   function shareText() {
+    if (state && state.mode === "tenancy") return tenancyText();
     if (!state || state.mode !== "rent" || !currentRent) return "";
     var d = currentRent, v = state.v.rent;
     var english = (state.shareLang || (zh(document) ? "zh" : "en")) === "en";
     function L(z, e) { return english ? e : z; }
-    var lines = ["*" + L("租厂费用明细", "Rental Cost Breakdown") + "*"];
+    var lines = ["*" + L("出租产业费用明细", "Property Rental Cost Breakdown") + "*"];
     if (state.x && state.x.id) lines.push(L("盘源编号：", "Listing: ") + state.x.id);
     lines.push(L("月租：", "Monthly rent: ") + money(Number(v.rent)));
     lines.push(L("租期：", "Lease term: ") + Number(v.years) + L(" 年", Number(v.years) === 1 ? " year" : " years"));
@@ -200,12 +202,12 @@
   function renderShare() {
     var box = dialog.querySelector(".tpg-share");
     if (!box) return;
-    if (!currentRent || !state || state.mode !== "rent") { box.innerHTML = ""; return; }
+    if (!state || !((state.mode === "rent" && currentRent) || (state.mode === "tenancy" && currentTenancy))) { box.innerHTML = ""; return; }
     var lang = state.shareLang || (zh(document) ? "zh" : "en");
     box.innerHTML = '<div class="tpg-share-actions"><label>' + T("分享语言", "Message language")
       + '<select data-share-lang>' + option("zh", "中文", lang) + option("en", "English", lang) + '</select></label>'
       + '<button type="button" class="tpg-share-wa" data-whatsapp>' + T("生成 WhatsApp", "Generate WhatsApp") + '</button>'
-      + '<button type="button" class="tpg-secondary" data-copy-cost>' + T("复制明细", "Copy Breakdown") + '</button></div>'
+      + '<button type="button" class="tpg-secondary" data-copy-cost>' + (state.mode === "tenancy" ? T("复制", "Copy") : T("复制明细", "Copy Breakdown")) + '</button></div>'
       + '<p class="tpg-tool-note" data-copy-status role="status" hidden></p>';
   }
   function copyShare() {
@@ -241,10 +243,127 @@
     else fallback();
   }
 
+  var TENANCY_TERMS = {
+    "1": ["1 年或以下", "1 Year and below"],
+    "3": ["2 至 3 年", "2 to 3 Years"],
+    "5": ["4 至 5 年", "4 to 5 Years"],
+    "7": ["5 年以上", "Above 5 Years"]
+  };
+  function tenancyTerm(v) {
+    var t = v.term;
+    return t === "1" ? 1 : t === "3" ? 3 : t === "5" ? 5 : 6;
+  }
+  function tenancyNumber(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, "");
+    if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return NaN;
+    return Number(s);
+  }
+  var currentTenancy = null;
+  function tenancyText() {
+    if (!currentTenancy) return "";
+    var d = currentTenancy;
+    var english = (state.shareLang || (zh(document) ? "zh" : "en")) === "en";
+    function L(z, e) { return english ? e : z; }
+    var v = state.v.tenancy, term = TENANCY_TERMS[v.term];
+    var out = ["*" + L("租约印花税明细", "Tenancy Stamp Duty Breakdown") + "*",
+      L("月租：", "Monthly rental: ") + money(d.rent),
+      L("租期：", "Tenancy period: ") + L(term[0], term[1]),
+      L("年租金：", "Yearly rental: ") + money(d.yearly), ""];
+    d.items.forEach(function (it) { out.push("• " + L(it[0], it[1]) + L("：", ": ") + money(it[2])); });
+    out.push("", "*" + L("总计：", "Grand total: ") + money(d.total) + "*", "",
+      L("本计算仅供参考，准确金额须由律师准备。", "This calculation is for reference only. The accurate figures must be prepared by a lawyer."));
+    return out.join("\n");
+  }
+  function renderTenancy() {
+    var v = state.v.tenancy, a = costAgent();
+    function output(key, z, e, extra) {
+      return '<div class="tpg-tenancy-row ' + (extra || "") + '"><span id="tpg-tenancy-' + key + '-label">' + esc(T(z + " " + e, e)) + '</span><output data-tenancy="' + key + '" aria-labelledby="tpg-tenancy-' + key + '-label"></output></div>';
+    }
+    dialog.innerHTML = '<div class="tpg-dialog-head"><h2 id="tpg-cost-title">' + T("租约计算器", "Tenancy Agreement Calculator") + '</h2>'
+      + '<button type="button" class="tpg-secondary" data-close>' + T("关闭", "Close") + '</button></div>'
+      + '<p class="tpg-tool-accent tpg-rule">' + T("租约印花税 · 2025 年规则", "Tenancy stamp duty · 2025 rules") + '</p>'
+      + '<div class="tpg-result tpg-tenancy">'
+      + '<div class="tpg-tenancy-row"><label for="tpg-tenancy-rent">' + T("月租 Monthly Rental (RM)", "Monthly Rental (RM)") + '</label>'
+      + '<input id="tpg-tenancy-rent" type="text" inputmode="decimal" autocomplete="off" data-f="rent" value="' + esc(v.rent) + '"></div>'
+      + '<div class="tpg-tenancy-row"><label for="tpg-tenancy-term">' + T("租期 Tenancy Period", "Tenancy Period") + '</label>'
+      + '<select id="tpg-tenancy-term" data-f="term">' + Object.keys(TENANCY_TERMS).map(function (k) {
+          return option(k, T(TENANCY_TERMS[k][0], TENANCY_TERMS[k][1]), v.term);
+        }).join("") + '</select></div>'
+      + output("yearly", "年租金", "Yearly Rental")
+      + output("stamp", "应付印花税", "Stamp Duty Payable")
+      + output("processing", "手续费", "Processing Fee")
+      + '<div class="tpg-tenancy-row"><label for="tpg-tenancy-copies">' + T("额外副本 Additional Copy（份）", "Additional Copy") + '</label>'
+      + '<input id="tpg-tenancy-copies" type="number" inputmode="numeric" min="0" step="1" data-f="copies" value="' + esc(v.copies) + '"></div>'
+      + output("copyCost", "副本印花税", "Additional Copy Duty")
+      + output("total", "总计", "Grand Total", "tpg-tenancy-total")
+      + '<p class="tpg-error" data-tenancy-error role="alert" hidden></p></div>'
+      + '<button type="button" class="tpg-share-wa tpg-tenancy-calc" data-tenancy-calc>' + T("计算", "Calculate") + '</button>'
+      + '<p class="tpg-tool-note">' + T("总计 = 印花税 + RM20 手续费 + 额外副本 × RM10。不包括律师费、押金、预付租金和经纪佣金；完整出租产业费用请用「出租产业计算」。", "Grand total = stamp duty + RM20 processing fee + additional copies × RM10. Excludes legal fees, deposits, advance rent and agent commission; use Property Rental Calculator for full rental costs.") + '</p>'
+      + '<div class="tpg-share"></div>'
+      + '<div class="tpg-cost-pdf"><button type="button" class="tpg-share-wa" data-cost-pdf disabled>' + T("生成 PDF", "Generate PDF") + '</button>'
+      + '<details><summary>' + T("PDF 上的本人名片", "Your contact card on the PDF") + '</summary><div class="tpg-fields tpg-three">'
+      + '<label>' + T("姓名", "Name") + '<input data-cost-agent="name" maxlength="80" value="' + esc(a.name) + '"></label>'
+      + '<label>' + T("电话", "Phone") + '<input data-cost-agent="phone" maxlength="30" value="' + esc(a.phone) + '"></label>'
+      + '<label>REN<input data-cost-agent="ren" maxlength="40" value="' + esc(a.ren) + '"></label></div></details>'
+      + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page Chinese PDF.") + '</p></div>'
+      + '<details class="tpg-tool-note"><summary>' + T("印花税计算规则", "Stamp duty rules") + '</summary>'
+      + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。正本最低 RM10。", "For every RM250 or part of yearly rental: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. Minimum duty on the original is RM10.")
+      + ' <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" target="_blank" rel="noopener noreferrer">LHDN</a></details>'
+      + '<p class="tpg-tool-note">' + T("本计算仅供参考，准确金额须由律师准备。", "This calculation is for reference only. The accurate figures must be prepared by a lawyer.") + '</p>';
+    update();
+  }
+  function updateTenancy() {
+    var v = state.v.tenancy;
+    var rent = tenancyNumber(v.rent), copies = tenancyNumber(v.copies);
+    var valid = isFinite(rent) && rent > 0 && rent <= 100000000 && !!TENANCY_TERMS[v.term]
+      && isFinite(copies) && copies >= 0 && copies <= 100000 && Math.floor(copies) === copies;
+    var err = dialog.querySelector("[data-tenancy-error]");
+    var pdfButton = dialog.querySelector("[data-cost-pdf]");
+    function put(k, val) { dialog.querySelector('[data-tenancy="' + k + '"]').textContent = val; }
+    var shareBox = dialog.querySelector(".tpg-share");
+    if (!valid) {
+      ["yearly","stamp","processing","copyCost","total"].forEach(function (k) { put(k, "–"); });
+      err.hidden = false;
+      err.textContent = T("请输入大于 0 的月租，以及 0 或以上的整数副本数量。", "Enter a monthly rental above 0 and a whole number of additional copies (0 or more).");
+      pdfButton.disabled = true;
+      shareBox.innerHTML = "";
+      return;
+    }
+    err.hidden = true;
+    var years = tenancyTerm(v), stamp = rentStamp(rent, years), rate = Number(v.term);
+    var copyCost = copies * 10, processing = 20, total = stamp + processing + copyCost;
+    currentTenancy = {
+      rent: rent, yearly: cents(rent * 12), stamp: stamp, total: total,
+      items: [
+        ["应付印花税（2025 年规则）", "Stamp Duty Payable (2025 rules)", stamp],
+        ["手续费", "Processing Fee", processing],
+        ["副本印花税（" + copies + " 份 × RM10）", "Additional Copy Duty (" + copies + " × RM10)", copyCost]
+      ]
+    };
+    put("yearly", money(rent * 12)); put("stamp", money(stamp)); put("processing", money(processing));
+    put("copyCost", money(copyCost)); put("total", money(total));
+    var minimum = stamp !== units(rent * 12, 250) * rate;
+    currentReport = {
+      mode: "tenancy",
+      rows: currentTenancy.items.map(function (it) { return [it[0], money(it[2])]; }),
+      total: money(total),
+      info: [
+        "月租：" + money(rent) + "    租期：" + TENANCY_TERMS[v.term][0],
+        "年租金 " + money(rent * 12) + " → " + units(rent * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (minimum ? "，按最低 RM10 计算" : "")
+      ],
+      notes: ["不包括律师费、押金、预付租金和经纪佣金。"]
+    };
+    pdfButton.disabled = !!state.pdfBusy;
+    // Keep existing share controls in place so a blur/change event cannot remove a button mid-click.
+    if (!shareBox.firstChild) renderShare();
+  }
+
   function renderDialog() {
     if (!state) return;
+    if (state.mode === "tenancy") { renderTenancy(); return; }
     var x = state.x, m = state.mode, v = state.v[m];
-    var h = '<div class="tpg-dialog-head"><h2 id="tpg-cost-title">' + (m === "rent" ? T("租厂费用计算", "Rental Cost Calculator") : T("买厂费用计算", "Purchase Cost Calculator")) + (x && x.id ? " · " + esc(x.id) : "") + '</h2>'
+    var h = '<div class="tpg-dialog-head"><h2 id="tpg-cost-title">' + (m === "rent" ? T("出租产业计算", "Property Rental Calculator") : T("产业买卖计算", "Property Purchase Calculator")) + (x && x.id ? " · " + esc(x.id) : "") + '</h2>'
       + '<button type="button" class="tpg-secondary" data-close>' + T("关闭", "Close") + '</button></div>';
     if (x) {
       h += '<p class="tpg-tool-sub">' + esc(x.area) + '</p>';
@@ -272,7 +391,7 @@
         + option("foreign", T("外国人（个人或公司）", "Foreigner (individual or company)"), v.buyer)
         + '</select></label></div><div class="tpg-fields">'
         + '<label data-buyer-property ' + (isForeignInterest(v.buyer) ? "" : "hidden") + '>' + T("柔佛产业类别", "Johor property category") + '<select data-f="property">'
-        + option("industrial", T("工业（工厂、仓库、工业地）", "Industrial (factory, warehouse, industrial land)"), v.property)
+        + option("industrial", T("工业产业", "Industrial property"), v.property)
         + option("commercial", T("商业", "Commercial"), v.property)
         + option("residential", T("住宅", "Residential"), v.property)
         + '</select></label></div>'
@@ -299,7 +418,7 @@
     if (m === "rent") {
       h += '<div class="tpg-share"></div>'
         + '<p class="tpg-tool-note">' + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。不再有 RM2,400 豁免，正本最低 RM10。每份额外副本 RM10。默认只算正本。", "For every RM250 or part of annual rent: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. The RM2,400 exemption no longer applies. Minimum duty on the original is RM10. Each additional copy is RM10. Only the original is included by default.")
-        + ' <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" target="_blank" rel="noopener noreferrer">LHDN</a> · <a href="https://www.easylaw.com.my/tenancy2025" target="_blank" rel="noopener noreferrer">EasyLaw ↗</a></p>'
+        + ' <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" target="_blank" rel="noopener noreferrer">LHDN</a></p>'
         + '<p class="tpg-tool-note">' + T("律师费按《2023 年律师酬金令》估算，另加 8% 服务税。押金由双方协商。假设月租不变。", "Legal fees are estimated under SRO 2023, plus 8% service tax. Deposits are negotiable. Monthly rent is assumed to stay the same.") + '</p>';
     } else {
       h += '<div class="tpg-tool-note tpg-sources">'
@@ -322,6 +441,8 @@
     readValues();
     currentRent = null;
     currentReport = null;
+    currentTenancy = null;
+    if (state.mode === "tenancy") { updateTenancy(); return; }
     var pdfButton = dialog.querySelector("[data-cost-pdf]");
     if (pdfButton) pdfButton.disabled = true;
     if (state.mode === "buy" && !state.v.buy.spaDisbManual) {
@@ -499,7 +620,7 @@
       ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
       ctx.fillStyle = "#29231b"; ctx.fillRect(0, 0, c.width, 190);
       ctx.fillStyle = "#c9a06a"; ctx.fillRect(0, 190, c.width, 8);
-      var title = report.mode === "rent" ? "租厂费用明细" : "买厂费用明细";
+      var title = report.mode === "tenancy" ? "租约印花税明细" : report.mode === "rent" ? "出租产业费用明细" : "产业买卖费用明细";
       lines("The Pillars Group", 28, 40, "#e2b57e", true);
       lines(title + "（参考）", 91, 44, "#fff", true);
       var date = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -520,7 +641,7 @@
       var tableLimit = cardTop - 35 - noteLines.length * 29;
       var amountWidth = 330;
       function layout(size) {
-        var data = report.rows.concat([[report.mode === "rent" ? "总计" : "预计初期总现金", report.total]]);
+        var data = report.rows.concat([[report.mode === "rent" || report.mode === "tenancy" ? "总计" : "预计初期总现金", report.total]]);
         return data.map(function (r, i) {
           var last = i === report.rows.length;
           ctx.font = (last ? "700 " : "400 ") + size + "px " + font;
@@ -564,7 +685,7 @@
 
       var pdf = new window.jspdf.jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
       pdf.addImage(c.toDataURL("image/jpeg", .92), "JPEG", 0, 0, 210, 297);
-      pdf.save("TPG-" + (report.mode === "rent" ? "rental" : "purchase") + "-cost" + (id ? "-" + id.replace(/[^A-Za-z0-9_-]/g, "") : "") + ".pdf");
+      pdf.save("TPG-" + (report.mode === "tenancy" ? "tenancy" : report.mode === "rent" ? "rental" : "purchase") + "-cost" + (id ? "-" + id.replace(/[^A-Za-z0-9_-]/g, "") : "") + ".pdf");
       return true;
     }).then(function (ok) {
       if (ok && status && status.isConnected) status.textContent = T("PDF 已下载。", "PDF downloaded.");
@@ -581,9 +702,9 @@
   }
 
   function open(mode, x) {
-    mode = mode === "buy" ? "buy" : "rent";
+    mode = mode === "buy" || mode === "tenancy" ? mode : "rent";
     returnFocus = document.activeElement;
-    state = { mode: mode, x: x || null, v: { rent: defaults("rent", x), buy: defaults("buy", x) } };
+    state = { mode: mode, x: x || null, v: { rent: defaults("rent", x), buy: defaults("buy", x), tenancy: { rent: x && x.rent ? x.rent : "1000", term: "1", copies: "1" } } };
     renderDialog();
     if (!dialog.open) dialog.showModal();
   }
@@ -609,6 +730,7 @@
     }
     if (e.target.closest("[data-copy-cost]")) { update(); copyShare(); return; }
     if (e.target.closest("[data-cost-pdf]")) { costPdf(); return; }
+    if (e.target.closest("[data-tenancy-calc]")) { update(); return; }
     if (e.target.closest("[data-reset-disb]") && state && state.mode === "buy") {
       readValues();
       state.v.buy.spaDisbManual = false;
