@@ -86,7 +86,7 @@
     var seen = {}, out = [];
     topics.forEach(function (x) {
       var s = typeof x === "string" ? x : (x.source || "");
-      s = s.replace(/^工厂网站 /, "").replace(/^门户/, "门户");
+      s = s.replace(/^工厂网站 /, "");
       if (s && !seen[s]) { seen[s] = 1; out.push(s); }
     });
     return out.length ? t("src") + out.slice(0, 3).join(" · ") : "";
