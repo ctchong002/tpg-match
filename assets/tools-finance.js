@@ -150,7 +150,7 @@
         C("loan","加入贷款计算","Include a loan"),
         N("ltv","贷款比例（%）","Loan margin (%)",90,{show:loan,required:true,max:100}),
         N("rate","贷款年利率（%）","Annual interest rate (%)",4.2,{show:loan,required:true,max:100}),
-        N("tenure","贷款年限（年）","Loan term (years)",30,{show:loan,required:true,positive:true,max:100}),
+        N("tenure","贷款年限（年）","Loan term (years)",25,{show:loan,required:true,positive:true,max:100}),
         N("upfront","其他初期自付费用（RM，选填）","Other upfront cash costs (RM, optional)","",{show:loan}),
       ];}
     },
@@ -163,7 +163,7 @@
         N("commit","现有每月供款及债务（RM）","Existing monthly commitments (RM)",0,{required:true,wide:true}),
         N("target","目标 DSR（%）","Target DSR (%)","",{required:true,positive:true,max:100}),
         N("rate","贷款年利率（%）","Annual interest rate (%)",4.2,{required:true,max:100}),
-        N("tenure","贷款年限（年）","Loan term (years)",30,{required:true,positive:true,max:100}),
+        N("tenure","贷款年限（年）","Loan term (years)",25,{required:true,positive:true,max:100}),
         N("price","产业价格（RM，选填）","Property price (RM, optional)","",{positive:true})
       ];}
     },

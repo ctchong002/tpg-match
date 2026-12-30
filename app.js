@@ -139,7 +139,7 @@
       var frame = $("fr-" + c);
       frame.hidden = c !== listingPane;
       if (c === listingPane) {
-        var q = [c === "industry" ? "v=tools-layout-90-20261230" : "v=tools-layout-90-20261230"];
+        var q = ["v=loan-term-20261230"];
         // A deep-linked listing may be any industry-library type; don't lock the category.
         if (typeCat && !listingId) q.push("cat=" + typeCat);
         if (sr === "t" && !listingId) q.push("sr=t");

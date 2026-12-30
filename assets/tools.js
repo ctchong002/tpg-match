@@ -132,7 +132,7 @@
   function defaults(mode, x) {
     if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false, manualLegal: "", legalSst: "1" };
     var price = x && x.sale ? x.sale : "";
-    return { price: price, buyer: "local", property: x && ["industrial", "commercial", "residential"].indexOf(x.property) >= 0 ? x.property : "industrial", loan: "1", ltv: 90, rate: 4.2, tenure: 20, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: 1000 };
+    return { price: price, buyer: "local", property: x && ["industrial", "commercial", "residential"].indexOf(x.property) >= 0 ? x.property : "industrial", loan: "1", ltv: 90, rate: 4.2, tenure: x && x.property === "residential" ? 35 : 25, tenureManual: false, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: 1000 };
   }
   function readValues() {
     [].forEach.call(dialog.querySelectorAll("[data-f]"), function (el) {
@@ -791,6 +791,12 @@
       return;
     }
     if (!el.hasAttribute("data-f")) return;
+    if (state.mode === "buy" && el.getAttribute("data-f") === "tenure") state.v.buy.tenureManual = true;
+    if (state.mode === "buy" && el.getAttribute("data-f") === "property" && !state.v.buy.tenureManual) {
+      var nextTerm = el.value === "residential" ? 35 : 25;
+      state.v.buy.tenure = nextTerm;
+      dialog.querySelector('[data-f="tenure"]').value = nextTerm;
+    }
     if (state.mode === "buy" && el.getAttribute("data-f") === "spaDisb" && e.type === "input") state.v.buy.spaDisbManual = true;
     if (state.mode === "rent") {
       var rv = state.v.rent;
