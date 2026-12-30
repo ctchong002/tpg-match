@@ -131,7 +131,7 @@
   function defaults(mode, x) {
     if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false, manualLegal: "", legalSst: "1" };
     var price = x && x.sale ? x.sale : "";
-    return { price: price, buyer: "local", property: "industrial", loan: "1", ltv: 70, rate: 4.5, tenure: 20, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: 1000 };
+    return { price: price, buyer: "local", property: "industrial", loan: "1", ltv: 70, rate: 4.2, tenure: 20, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: 1000 };
   }
   function readValues() {
     [].forEach.call(dialog.querySelectorAll("[data-f]"), function (el) {
