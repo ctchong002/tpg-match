@@ -89,3 +89,12 @@ html.theme-light .tpg-reset-disb{color:#755018}
  #tpg-cost-dialog:has(.tpg-tenancy) .tpg-share-actions button[data-whatsapp]{flex:1.6}
  #tpg-cost-dialog .tpg-tenancy-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 }
+
+.tpg-manual-legal{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px}
+#tpg-cost-dialog .tpg-manual-legal>label:first-child{display:block;margin:0 0 8px}
+#tpg-cost-dialog .tpg-manual-legal>label:first-child input{box-sizing:border-box;display:block;margin-top:6px;min-height:42px}
+.tpg-manual-legal [hidden]{display:none}
+#tpg-cost-dialog .tpg-manual-legal .tpg-check{margin:10px 0 0}
+.tpg-article-layer{position:absolute;inset:0;z-index:5;overflow:auto;padding:18px;background:#1b1b1b;background:var(--card);border-radius:16px}
+#tpg-cost-dialog{position:fixed}
+@media(max-width:760px){.tpg-article-layer{padding:12px}}
