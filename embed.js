@@ -4,7 +4,7 @@
   document.documentElement.classList.add("in-portal");
   if (document.body) document.body.classList.add("in-portal");
   var P = null; try { P = window.parent !== window && window.parent.TPG ? window.parent.TPG : null; } catch (e) {}
-  if (!P) { location.replace("../#" + cat); return; }
+  if (!P) { location.replace("../#" + (cat === "industry" ? "industry" : "residential")); return; }
   var cover = document.getElementById("cover");
   var searchBox = document.getElementById("q");
   var status = document.createElement("div");

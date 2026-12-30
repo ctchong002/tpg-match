@@ -363,7 +363,7 @@
     box.append(el("span", L("领域（选一个）", "Category (choose one)"), "muted"), cats);
     var photo = el("input"); photo.type = "file"; photo.accept = "image/jpeg,image/png,image/webp";
     var prev = el("img", null, "featured-photo-preview"); prev.hidden = !d.preview;
-    if (d.preview) prev.src = d.preview;
+    if (d.preview && /^blob:/.test(d.preview)) prev.src = d.preview;
     var photoNote = el("span", d.file ? d.file.name : "", "muted");
     photo.addEventListener("change", function () {
       var f = photo.files && photo.files[0];
@@ -374,7 +374,7 @@
       }
       d.file = f;
       if (d.preview) URL.revokeObjectURL(d.preview);
-      d.preview = URL.createObjectURL(f); prev.src = d.preview; prev.hidden = false;
+      d.preview = URL.createObjectURL(f); if (/^blob:/.test(d.preview)) prev.src = d.preview; prev.hidden = false;
       photoNote.textContent = f.name;
     });
     box.append(field(L("照片（1 张）", "Photo (1)"), photo), prev, photoNote);
