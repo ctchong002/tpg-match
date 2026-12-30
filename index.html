@@ -120,6 +120,8 @@
 .featured-spec-full { color: #e57373; font-weight: 700; }
 .featured-cat-pick button.on { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
 </style>
+<link rel="stylesheet" href="/assets/tools.css?v=portal-tools-20261230">
+<link rel="stylesheet" href="/assets/tools-more.css?v=portal-tools-20261230">
 </head>
 <body>
 <div id="boot" class="center">
@@ -193,6 +195,12 @@
       <button type="button" class="inbox-btn fav-hbtn" id="fav-btn" hidden aria-label="My Favorites" data-i18n-aria="favTitle" aria-expanded="false" aria-controls="fav-panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3.3l2.55 5.35 5.85.78-4.3 4.07 1.08 5.8L12 16.4l-5.18 2.9 1.08-5.8-4.3-4.07 5.85-.78z"/></svg>
       </button>
+      <button type="button" class="inbox-btn tools-btn" id="tools-btn" aria-label="工具" title="工具" aria-controls="pane-tools" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="7" width="18" height="13" rx="2"/>
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>
+        </svg>
+      <span class="tpg-tools-label" aria-hidden="true">工具</span></button>
       <button type="button" class="inbox-btn" id="inbox-btn" aria-label="Inbox" aria-expanded="false" aria-controls="inbox-panel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 6.5h16A1.5 1.5 0 0 1 21.5 8v9A1.5 1.5 0 0 1 20 18.5H4A1.5 1.5 0 0 1 2.5 17V8A1.5 1.5 0 0 1 4 6.5Z"/>
@@ -257,6 +265,7 @@
   <iframe id="fr-industry" class="pane" title="Industry" data-i18n-aria="tabIndustry"></iframe>
   <iframe id="fr-residential" class="pane" title="Residential" hidden data-i18n-aria="tabResidential"></iframe>
 
+  <div id="pane-tools" class="pane scroll tpg-tools" hidden></div>
   <div id="pane-projects" class="pane scroll" hidden>
     <div class="coming-wrap">
       <div class="coming-card">
@@ -424,8 +433,11 @@
 <script src="wa-app.js?v=wa-drafts-20261210"></script>
 <script src="assets/i18n.js?v=checkin-ta56-20261229"></script>
 <script src="settings.js?v=inbox-only-20261211"></script>
-<script src="favorites.js?v=fav-pwa-20261207"></script>
-<script src="app.js?v=ta9-takeover-20261223"></script>
+<script src="favorites.js?v=portal-tools-20261230"></script>
+<script src="app.js?v=portal-tools-20261230"></script>
+<script src="/assets/tools.js?v=portal-tools-20261230"></script>
+<script src="/assets/tool-pins.js?v=portal-tools-20261230"></script>
+<script src="/assets/tools-more.js?v=portal-tools-20261230"></script>
 <script src="finder-demand.js?v=multi-area-20261224"></script>
 </body>
 </html>

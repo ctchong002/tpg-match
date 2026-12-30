@@ -162,5 +162,5 @@
   window.addEventListener("resize", function () { if (panelOpen) place(); });
   document.addEventListener("tpg-langchange", function () { syncAll(); });
 
-  window.TPGFav = { bind: bind, has: has, toggle: toggle, btnHtml: btnHtml, sync: syncAll, snapFrom: snapFrom, open: open, close: close, count: function () { return favs.size; }, disabled: function () { return disabled; } };
+  window.TPGFav = { list: items, bind: bind, has: has, toggle: toggle, btnHtml: btnHtml, sync: syncAll, snapFrom: snapFrom, open: open, close: close, count: function () { return favs.size; }, disabled: function () { return disabled; } };
 })();
