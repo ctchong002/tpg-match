@@ -10,7 +10,6 @@
 .tpg-ai-head img{border-radius:50%;border:1px solid #E2B57E}
 .tpg-ai-head div{flex:1;min-width:0;display:flex;flex-direction:column}
 .tpg-ai-head strong{color:#E2B57E;font-size:15px}
-.tpg-ai-head small{color:#b9ad9c;font-size:11px;line-height:1.3}
 .tpg-ai-head button{background:none;border:0;color:#E2B57E;cursor:pointer;font:inherit}
 .tpg-ai-clear{font-size:12px!important;text-decoration:underline;padding:4px}
 .tpg-ai-close{font-size:24px!important;line-height:1;padding:2px 6px}
@@ -21,8 +20,6 @@
 .tpg-ai-pending{opacity:.7;font-style:italic}
 .tpg-ai-error{border-color:#c9705a}
 .tpg-ai-meta{margin-top:6px;font-size:11px;color:#a99c89;white-space:normal;word-break:break-all}
-.tpg-ai-chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;border-top:1px solid rgba(226,181,126,.15)}
-.tpg-ai-chips button{flex:0 0 auto;background:transparent;border:1px solid rgba(226,181,126,.45);color:#E8DCC8;border-radius:999px;padding:5px 10px;font:12px/1.2 inherit;cursor:pointer}
 .tpg-ai-form{display:flex;gap:8px;align-items:flex-end;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(226,181,126,.2)}
 .tpg-ai-form textarea{flex:1;resize:none;min-height:40px;max-height:96px;border-radius:10px;border:1px solid rgba(226,181,126,.35);background:#0b0907;color:#F4EDE3;padding:9px 10px;font:16px/1.35 inherit}
 .tpg-ai-form button{min-height:40px;border-radius:10px;border:1px solid #E2B57E;background:#E2B57E;color:#1A140C;font-weight:650;padding:0 14px;cursor:pointer}
@@ -37,7 +34,6 @@ html.tpg-glass.theme-light .tpg-ai-form textarea{background:#fff;color:#2a2118}
 /* Keep the bottom-left AI button from covering the listing "计算费用" control on phones. */
 @media (max-width: 600px) {
   .tpg-cost-wrap { padding-left: 62px !important; }
-  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* Draggable AI button; idle transparency lets the text behind it show through. */
