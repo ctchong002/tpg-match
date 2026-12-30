@@ -398,6 +398,7 @@
 
   window.TPGMoreTools={
     view:view,
+    agent:agentInfo,
     sync:function(tab){
       var on=tab==="tools-more";
       page.hidden=!on;
