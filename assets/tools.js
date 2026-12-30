@@ -102,7 +102,7 @@
     page.innerHTML = '<div class="tpg-tools-wrap"><h2>' + T("工具", "Tools") + '</h2>'
       + '<p class="tpg-tool-sub">' + T("帮客户快速估算出租和买卖产业的费用。", "Quickly estimate property rental and purchase costs for your clients.") + '</p>'
       + '<div class="tpg-tool-grid">'
-      + '<button type="button" class="tpg-tool-card" data-tool="rent">' + icon("rent") + '<span><strong>' + T("出租产业计算", "Property Rental Calculator") + '</strong><small>' + T("预付租金、押金、印花税和律师费", "Advance rent, deposits, stamp duty and legal fees") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年新规则", "Stamp duty under the new 2025 rules") + '</small></span></button>'
+      + '<button type="button" class="tpg-tool-card" data-tool="rent">' + icon("rent") + '<span><strong>' + T("出租产业计算", "Property Rental Calculator") + '</strong><small>' + T("预付租金、押金、印花税和佣金", "Advance rent, deposits, stamp duty and commission") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年新规则", "Stamp duty under the new 2025 rules") + '</small></span></button>'
       + '<button type="button" class="tpg-tool-card" data-tool="buy">' + icon("buy") + '<span><strong>' + T("产业买卖计算", "Property Purchase Calculator") + '</strong><small>' + T("首付、产权过户印花税、律师费和贷款", "Down payment, transfer stamp duty, legal fees and loan") + '</small></span></button>'
       + '<button type="button" class="tpg-tool-card" data-tool="tenancy">' + icon("tenancy") + '<span><strong>' + T("租约计算器", "Tenancy Agreement Calculator") + '</strong><small>' + T("租约印花税、手续费和额外副本费用", "Tenancy stamp duty, processing fee and additional copies") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年规则", "Stamp duty under the 2025 rules") + '</small></span></button>'
       + '</div><p class="tpg-tool-sub">' + T("工业盘源卡片上的「计算费用」会自动带入该盘源的价格。", "Use Calculate Costs on an Industry listing to fill in that listing’s price.") + '</p></div>';
@@ -129,7 +129,7 @@
   var PROPERTY = { industrial: ["工业", "Industrial"], commercial: ["商业", "Commercial"], residential: ["住宅", "Residential"] };
 
   function defaults(mode, x) {
-    if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false };
+    if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false, manualLegal: "", legalSst: "1" };
     var price = x && x.sale ? x.sale : "";
     return { price: price, buyer: "local", property: "industrial", loan: "1", ltv: 70, rate: 4.5, tenure: 20, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: 1000 };
   }
@@ -146,20 +146,6 @@
   }
   function cents(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
   function defaultSecurity(years) { return Number(years) >= 3 ? 3 : 2; }
-
-  // Same tenancy legal-fee ranges as https://ctchong-industrial.com/tools/rental-calculator/
-  function rentalLegalFee(monthly, years) {
-    var lo, hi;
-    if (years > 3) {
-      lo = hi = monthly <= 10000 ? Math.max(1000, monthly * 0.6) : monthly * 0.3;
-      if (monthly > 10000) hi = monthly * 0.5;
-    } else {
-      lo = hi = monthly <= 10000 ? Math.max(500, monthly * 0.3) : monthly * 0.15;
-      if (monthly > 10000) hi = monthly * 0.25;
-    }
-    lo = cents(lo); hi = cents(hi);
-    return { lo: lo, hi: hi, sstLo: cents(lo * 0.08), sstHi: cents(hi * 0.08) };
-  }
 
   var currentRent = null, currentReport = null, pdfLoading = null;
   function costAgent() {
@@ -382,7 +368,13 @@
         + field("sec", T("租赁押金（月数）", "Security deposit (months)"), v.sec)
         + field("util", T("水电押金（月数）", "Utility deposit (months)"), v.util)
         + field("copies", T("额外盖章副本（份）", "Additional stamped copies"), v.copies, 'max="100" step="1"')
-        + '</div>' + '<p class="tpg-tool-note">' + T("默认租赁押金：1 至 2 年 2 个月，3 年或以上 3 个月。所有项目均可按实际调整。", "Default security deposit: 2 months for 1–2 years, 3 months for 3 years or longer. All fields can be adjusted.") + '</p>';
+        + '</div>'
+        + '<div class="tpg-manual-legal">'
+        + field("manualLegal", T("租约律师费 / 合同费（RM，选填）", "Tenancy agreement legal fee (RM, optional)"), v.manualLegal, 'placeholder="' + esc(T("由经纪人填写", "Enter amount")) + '"')
+        + '<div data-legal-sst' + (String(v.manualLegal).trim() === "" ? " hidden" : "") + '>' + check("legalSst", T("律师费另加 8% SST", "Add 8% SST to legal fee"), v.legalSst) + '</div>'
+        + '<p class="tpg-tool-note">' + T("留空则不计入总计。", "Leave blank to exclude this fee from the total.")
+        + ' <button type="button" class="tpg-reset-disb" data-open-legal-article>' + T("查看知识库：租约律师费说明", "Knowledge Base: tenancy legal fees") + '</button></p></div>'
+        + '<p class="tpg-tool-note">' + T("默认租赁押金：1 至 2 年 2 个月，3 年或以上 3 个月。所有项目均可按实际调整。", "Default security deposit: 2 months for 1–2 years, 3 months for 3 years or longer. All fields can be adjusted.") + '</p>';
     } else {
       h += '<div class="tpg-fields">' + field("price", T("售价（RM）", "Sale price (RM)"), v.price)
         + '<label>' + T("买家身份", "Buyer") + '<select data-f="buyer">'
@@ -419,7 +411,7 @@
       h += '<div class="tpg-share"></div>'
         + '<p class="tpg-tool-note">' + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。不再有 RM2,400 豁免，正本最低 RM10。每份额外副本 RM10。默认只算正本。", "For every RM250 or part of annual rent: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. The RM2,400 exemption no longer applies. Minimum duty on the original is RM10. Each additional copy is RM10. Only the original is included by default.")
         + ' <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" target="_blank" rel="noopener noreferrer">LHDN</a></p>'
-        + '<p class="tpg-tool-note">' + T("律师费按《2023 年律师酬金令》估算，另加 8% 服务税。押金由双方协商。假设月租不变。", "Legal fees are estimated under SRO 2023, plus 8% service tax. Deposits are negotiable. Monthly rent is assumed to stay the same.") + '</p>';
+        + '<p class="tpg-tool-note">' + T("租约律师费由经纪人按律师报价填写。押金由双方协商。假设月租不变。", "The agent enters the tenancy legal fee quoted by the solicitor. Deposits are negotiable. Monthly rent is assumed to stay the same.") + '</p>';
     } else {
       h += '<div class="tpg-tool-note tpg-sources">'
         + '<p>' + T("过户印花税：马来西亚公民和永久居民按 1% 至 4% 分级计算；外国人个人和外国公司购买非住宅为 4%，2026 年 1 月 1 日起购买住宅为 8%。贷款印花税均为 0.5%。", "Transfer stamp duty: Malaysian citizens and permanent residents pay tiered rates of 1% to 4%. Foreign individuals and foreign companies pay 4% for non-residential property and 8% for residential property from 1 January 2026. Loan stamp duty is 0.5% for all.") + '</p>'
@@ -445,6 +437,8 @@
     if (state.mode === "tenancy") { updateTenancy(); return; }
     var pdfButton = dialog.querySelector("[data-cost-pdf]");
     if (pdfButton) pdfButton.disabled = true;
+    var legalBox = dialog.querySelector("[data-legal-sst]");
+    if (legalBox && state.mode === "rent") legalBox.hidden = String(state.v.rent.manualLegal).trim() === "";
     if (state.mode === "buy" && !state.v.buy.spaDisbManual) {
       var bv = state.v.buy;
       bv.spaDisb = defaultSpaDisb(positive(bv.price), bv.buyer);
@@ -476,6 +470,11 @@
       var n = Number(v[k]);
       return v[k] === "" || !isFinite(n) || n < 0;
     });
+    if (m === "rent") {
+      var legalInput = dialog.querySelector('[data-f="manualLegal"]');
+      var manual = String(v.manualLegal == null ? "" : v.manualLegal).trim();
+      if ((legalInput && legalInput.validity && legalInput.validity.badInput) || (manual !== "" && (!isFinite(Number(manual)) || Number(manual) < 0))) invalid = true;
+    }
     if (m === "rent" && (Number(v.years) <= 0 || Number(v.years) > 100 || Number(v.copies) > 100 || Math.floor(Number(v.copies)) !== Number(v.copies))) invalid = true;
     if (m === "buy" && v.loan === "1" && (Number(v.ltv) > 100 || Number(v.rate) > 100 || Number(v.tenure) <= 0 || Number(v.tenure) > 100)) invalid = true;
     if (invalid) {
@@ -504,9 +503,11 @@
       rentAdd("印花税按 2025 年新规则", "Stamp duty under the new 2025 rules", stamp);
       if (copies) rentAdd("副本印花税（" + copies + " 份）", "Stamp duty on additional copies (" + copies + ")", copies * 10);
       rentAdd("印花税手续费", "Stamp duty processing fee", 20);
-      var legal = rentalLegalFee(monthly, years);
-      rentAdd("租约律师费", "Tenancy agreement legal fee", legal.lo, legal.hi);
-      rentAdd("律师费服务税（8%）", "Service tax on legal fee (8%)", legal.sstLo, legal.sstHi);
+      if (String(v.manualLegal).trim() !== "") {
+        var legal = cents(Number(v.manualLegal));
+        rentAdd("租约律师费 / 合同费", "Tenancy agreement legal fee", legal);
+        if (v.legalSst === "1") rentAdd("律师费服务税（8%）", "Service tax on legal fee (8%)", legal * .08);
+      }
       var commission = cents(monthly * 0.5);
       rentAdd("经纪人佣金（半个月租金）", "Agent commission (half month's rent)", commission);
       rentAdd("经纪人佣金服务税（8%）", "Service tax on agent commission (8%)", commission * 0.08);
@@ -701,6 +702,27 @@
     });
   }
 
+  function showArticleDialog() {
+    var layer = dialog.querySelector("[data-article-layer]");
+    if (layer) return;
+    layer = document.createElement("div");
+    layer.setAttribute("data-article-layer", "");
+    layer.className = "tpg-article-layer";
+    layer.innerHTML = '<div class="tpg-dialog-head"><h2>' + T("知识库", "Knowledge Base") + '</h2><button type="button" class="tpg-secondary" data-close-article>' + T("返回计算器", "Back to Calculator") + '</button></div>'
+      + window.TPGMoreTools.article("tenancy-legal-fees");
+    dialog.appendChild(layer);
+    dialog.scrollTop = 0;
+    layer.querySelector("[data-close-article]").focus();
+  }
+  dialog.addEventListener("click", function (e) {
+    var back = e.target.closest("[data-close-article]");
+    if (back) {
+      back.closest("[data-article-layer]").remove();
+      var link = dialog.querySelector("[data-open-legal-article]");
+      if (link) { link.focus(); link.scrollIntoView({block:"center"}); }
+    }
+  });
+
   function open(mode, x) {
     mode = mode === "buy" || mode === "tenancy" ? mode : "rent";
     returnFocus = document.activeElement;
@@ -722,6 +744,11 @@
       return;
     }
     if (e.target.closest("[data-close]")) { close(); return; }
+    if (e.target.closest("[data-open-legal-article]")) {
+      // Keep the entered values so the agent can return to this calculation.
+      if (window.TPGMoreTools && window.TPGMoreTools.article) showArticleDialog();
+      return;
+    }
     if (e.target.closest("[data-whatsapp]")) {
       update();
       var text = shareText();
@@ -799,7 +826,7 @@
 
   window.TPGTools = {
     open: open,
-    calc: { rentStamp: rentStamp, transferStamp: transferStamp, legalFee: legalFee, rentalLegalFee: rentalLegalFee },
+    calc: { rentStamp: rentStamp, transferStamp: transferStamp, legalFee: legalFee },
     sync: function (tab) {
       var on = tab === "tools";
       page.hidden = !on;

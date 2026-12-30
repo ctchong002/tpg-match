@@ -82,7 +82,8 @@
     var paths={
       compare:'<path d="M4 4h7v16H4zM13 4h7v16h-7zM6 8h3m6 0h3M6 12h3m6 0h3"/>',
       chart:'<path d="M4 20V10m5 10V4m5 16v-7m5 7V7M2 20h20"/>',
-      map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>'
+      map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
+      knowledge:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7M8 11h7"/>'
     };
     function card(k,title,desc){
       return '<button type="button" class="tpg-tool-card" data-extra="'+k+'"><svg class="tpg-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[k]+'</svg><span><strong>'+title+'</strong><small>'+desc+'</small></span></button>';
@@ -99,6 +100,10 @@
     g2.innerHTML=card("chart",T("地区每平方尺叫价","Area Asking Prices per sq ft"),T("工厂租金、工厂售价和地皮售价的中位数。叫价，非成交价。","Median factory rents, factory sale prices and land sale prices. Asking prices, not transactions."))
       +card("map",T("柔佛地图","Johor Map"),T("点地区查看盘源编号，并可直接计算费用。","Select an area to see listing codes and calculate costs."));
     h2.after(g2);
+    var h3=document.createElement("h3"); h3.className="tpg-section-title"; h3.textContent=T("团队资料","Team Resources");
+    var g3=document.createElement("div"); g3.className="tpg-tool-grid tpg-grid-two";
+    g3.innerHTML=card("knowledge",T("知识库","Knowledge Base"),T("查看租约律师费和印花税说明等参考资料。","Reference articles on tenancy legal fees, stamp duty and more."));
+    g2.after(h3,g3);
     var notes=wrap.querySelectorAll(":scope > p.tpg-tool-sub");
     if(notes[0]) notes[0].textContent=T("常用工具集中在这里。工业盘源卡片上也可以直接计算费用。","All common tools are here. You can also calculate costs directly from Industry listing cards.");
     if(notes[1]) notes[1].remove();
@@ -114,6 +119,61 @@
     };
   }
 
+  // Knowledge base: add another article to this list to publish it.
+  // Each section has a Chinese heading and a list of Chinese paragraphs.
+  var KNOWLEDGE_ARTICLES = [
+    {
+      id: "tenancy-legal-fees",
+      title: "租约律师费怎么算（SRO 2023）",
+      titleEn: "How Tenancy Agreement Legal Fees Are Calculated (SRO 2023)",
+      summary: "租约和长约的律师费参考，以及 2025 年起的租约印花税。",
+      summaryEn: "Legal fee reference for tenancies and leases, and tenancy stamp duty from 2025.",
+      english: "Tenancy legal fees depend on the solicitor's quote. Enter the quoted fee in the Property Rental Calculator yourself; the calculator calculates stamp duty automatically.",
+      intro: "依据《2023 年律师收费令》(Solicitors' Remuneration Order 2023) 第二附表，2023 年 7 月 15 日起生效。",
+      sections: [
+        { heading: "律师费", items: [
+          ["租约 Tenancy", "月租 RM10,000 或以下，收月租的 30%，最低 RM500；月租超过 RM10,000，收月租的 15% 至 25%，由律师决定。"],
+          ["长约 Lease", "月租 RM10,000 或以下，收月租的 60%，最低 RM1,000；月租超过 RM10,000，收月租的 30% 至 50%。"],
+          ["", "以上另加 8% SST，不含杂费；租约律师费不可打折。"],
+          ["", "实际收费以律师报价为准，所以计算器里律师费留空，由经纪人填写。"]
+        ] },
+        { heading: "印花税（2025 年起）", items: [
+          ["", "全年租金每 RM250 或不足 RM250 计一份；1 年或以下 RM1，超过 1 至 3 年 RM3，超过 3 至 5 年 RM5，超过 5 年 RM7；最低 RM10；另加副本每份 RM10。"]
+        ] }
+      ],
+      sources: [
+        { label: "Richard Wee Chambers: The Solicitors' Remuneration Order 2023", url: "https://www.richardweechambers.com/the-solicitors-remuneration-order-2023/" },
+        { label: "Finance Act 2024 (Act 862)", url: "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2592589_BI/Act%20862%20-FINANCE%20ACT%202024.pdf" }
+      ]
+    }
+  ];
+  var currentArticle = "";
+  function articleHtml(id) {
+    var a=KNOWLEDGE_ARTICLES.filter(function(x){return x.id===id;})[0];
+    if(!a) return "";
+    return '<article class="tpg-kb-article" lang="zh-Hans"><h3>'+esc(a.title)+'</h3>'
+      +(a.english?'<p class="tpg-kb-en" lang="en">'+esc(a.english)+'</p>':'')
+      +(a.intro?'<p>'+esc(a.intro)+'</p>':'')
+      +a.sections.map(function(sec){
+        return '<h4>'+esc(sec.heading)+'</h4><ul>'+sec.items.map(function(it){
+          return '<li>'+(it[0]?'<strong>'+esc(it[0])+'</strong>：':'')+esc(it[1])+'</li>';
+        }).join("")+'</ul>';
+      }).join("")
+      +'<h4>来源 / Sources</h4><ul>'+a.sources.map(function(src){
+        return '<li><a href="'+esc(src.url)+'" target="_blank" rel="noopener noreferrer">'+esc(src.label)+'</a></li>';
+      }).join("")+'</ul></article>';
+  }
+  function renderKnowledge() {
+    if(currentArticle && articleHtml(currentArticle)) {
+      shell(T("知识库","Knowledge Base"),'<div class="tpg-kb-nav"><button type="button" class="tpg-secondary" data-kb-list>← '+T("全部文章","All articles")+'</button></div>'+articleHtml(currentArticle));
+      return;
+    }
+    shell(T("知识库","Knowledge Base"),'<p class="tpg-tool-sub">'+T("团队常用的产业知识参考。","Reference articles for the team.")+'</p><div class="tpg-kb-list">'
+      +KNOWLEDGE_ARTICLES.map(function(a){
+        return '<button type="button" class="tpg-tool-card" data-kb-article="'+esc(a.id)+'"><span><strong>'+esc(T(a.title,a.titleEn||a.title))+'</strong><small>'+esc(T(a.summary,a.summaryEn||a.summary))+'</small></span></button>';
+      }).join("")+'</div>');
+  }
+
   function shell(title,body) {
     if(map) destroyMap();
     page.innerHTML='<div class="tpg-tools-wrap"><div class="tpg-more-head"><button type="button" class="tpg-secondary" data-back>← '+T("返回工具","Back to Tools")+'</button><h2>'+title+'</h2></div>'+body+'</div>';
@@ -127,12 +187,14 @@
   function view(kind) {
     if(!TPG.access || document.getElementById("app").hidden) return;
     current=kind;
+    currentArticle="";
     if(window.TPGFav) TPGFav.close();
     document.getElementById("inbox-close").click();
     TPG.openMeetingListing("tools-more");
   }
   function render() {
     var ticket=++generation;
+    if(current==="knowledge") return renderKnowledge();
     if(current==="compare") return renderCompare(ticket);
     if(current==="chart") return renderChart(ticket);
     if(current==="map") return renderMap(ticket);
@@ -392,12 +454,18 @@
   labelFav();
 
   home.addEventListener("click",function(e){var b=e.target.closest("[data-extra]");if(b)view(b.getAttribute("data-extra"));});
-  page.addEventListener("click",function(e){if(e.target.closest("[data-back]"))TPG.openMeetingListing("tools");});
+  page.addEventListener("click",function(e){
+    if(e.target.closest("[data-back]")){TPG.openMeetingListing("tools");return;}
+    var ar=e.target.closest("[data-kb-article]");
+    if(ar){currentArticle=ar.getAttribute("data-kb-article");renderKnowledge();page.scrollTop=0;return;}
+    if(e.target.closest("[data-kb-list]")){currentArticle="";renderKnowledge();page.scrollTop=0;}
+  });
   document.addEventListener("tpg-langchange",function(){decorateHome();labelFav();if(!page.hidden)render();});
   decorateHome();labelFav();
 
   window.TPGMoreTools={
     view:view,
+    article:articleHtml,
     agent:agentInfo,
     sync:function(tab){
       var on=tab==="tools-more";
