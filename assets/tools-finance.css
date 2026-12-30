@@ -24,3 +24,5 @@ html.theme-light #tpg-finance-dialog a{color:#755018}
 .tpg-fin-details summary{cursor:pointer;padding:6px 0}
 @media(max-width:760px){#tpg-finance-dialog{padding:14px}}
 #tpg-finance-dialog [data-fin-result] td{white-space:nowrap;width:1%}
+.tpg-fin-dsr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+#tpg-finance-dialog .tpg-fin-dsr button{min-height:32px;padding:4px 10px;font-size:12px}

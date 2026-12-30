@@ -31,6 +31,7 @@
       coc: o.loan && cash > 0 ? flow / cash * 100 : null
     };
   }
+  function dsrTier(net) { return net < 5000 ? 50 : net <= 10000 ? 70 : 80; }
   function dsrCalc(o) {
     var income = o.basis === "gross" ? v(o,"gross") : v(o,"net");
     var max = Math.max(0, c(income * v(o,"target") / 100 - v(o,"commit")));
@@ -163,7 +164,7 @@
         S("basis","用哪一种收入计算","Income used for calculation",[
           ["net","每月净收入","Net monthly income"],["gross","每月总收入","Gross monthly income"]],"net"),
         N("commit","现有每月供款及债务（RM）","Existing monthly commitments (RM)",0,{required:true,wide:true}),
-        N("target","目标 DSR（%）","Target DSR (%)",70,{required:true,positive:true,max:100}),
+        N("target","目标 DSR（%）","Target DSR (%)","",{required:true,positive:true,max:100}),
         N("rate","贷款年利率（%）","Annual interest rate (%)",4.5,{required:true,max:100}),
         N("tenure","贷款年限（年）","Loan term (years)",30,{required:true,positive:true,max:100}),
         N("price","产业价格（RM，选填）","Property price (RM, optional)","",{positive:true})
@@ -232,6 +233,21 @@
     return o;
   }
   function yearsText(n,en){return n==null?"–":n.toFixed(2)+(en?" years":" 年");}
+  var DSR_Z="默认 DSR 按每月净收入自动设定：少于 RM5,000 为 50%；RM5,000 至 RM10,000（含）为 70%；超过 RM10,000 为 80%。可手动修改，最终以银行决定为准。";
+  var DSR_E="Default DSR is set automatically from net monthly income: below RM5,000, 50%; RM5,000 to RM10,000 inclusive, 70%; above RM10,000, 80%. You can edit it. The bank makes the final decision.";
+  function dsrInfo(en){
+    var o=st.v, net=o.net===""||o.net==null?NaN:Number(o.net);
+    var has=isFinite(net)&&net>0;
+    var amount=has?"RM"+Number(net).toLocaleString("en-MY",{maximumFractionDigits:2}):"";
+    var manual=o.target===""||o.target==null?"":o.target;
+    if(st.dsrManual){
+      if(!has)return en?"Manual DSR: "+(manual===""?"–":manual+"%"):"手动 DSR："+(manual===""?"–":manual+"%");
+      return en?"Net income "+amount+" → Manual DSR "+(manual===""?"–":manual+"%")+" (automatic tier: "+dsrTier(net)+"%)":
+        "净收入 "+amount+" → 手动 DSR "+(manual===""?"–":manual+"%")+"（按收入自动为 "+dsrTier(net)+"%）";
+    }
+    if(!has)return en?"Enter net monthly income to set DSR automatically.":"填写每月净收入后会自动设定 DSR。";
+    return en?"Net income "+amount+" → DSR "+dsrTier(net)+"%":"净收入 "+amount+" → DSR "+dsrTier(net)+"%";
+  }
   function report(st,en){
     var o=activeValues(st), info=[], rows=[], notes=[], pdfNotes=[];
     function L(z,e){return en?e:z;}
@@ -266,7 +282,8 @@
     } else if(st.mode==="dsr"){
       var d=dsrCalc(o);
       I("计算用的收入","Income used",L(o.basis==="gross"?"每月总收入 ":"每月净收入 ",o.basis==="gross"?"Gross monthly income ":"Net monthly income ")+money(d.income));
-      I("目标 DSR","Target DSR",num(v(o,"target"))+"%");
+      I("目标 DSR","Target DSR",num(v(o,"target"))+"% "+(st.dsrManual?L("（手动）","(manual)"):L("（按净收入自动）","(automatic, based on net income)")));
+      info.push(dsrInfo(en));
       I("现有每月供款及债务","Existing monthly commitments",money(v(o,"commit")));
       I("利率及年限","Interest rate and term",num(v(o,"rate"))+"%"+" · "+num(v(o,"tenure"))+L(" 年"," years"));
       R("估算最高每月供款","Estimated maximum monthly instalment",money(d.max),true);
@@ -285,8 +302,8 @@
           "Affordability exceeds the property price. The margin shown is the calculated ratio; down payment is shown as zero. The bank's maximum margin still applies.",true);
       }
       if(d.max===0)note("现有债务已达到或超过目标 DSR，按此设置没有额外还款空间。","Existing commitments meet or exceed the target DSR, leaving no capacity for a new instalment.",true);
-      note("估算。最终批准、额度和条件由银行决定。各银行通常采用 40% 至 70% 的 DSR，视收入和银行而定。",
-        "Estimate only. Final approval, loan amount and terms are decided by the bank. Banks generally use a DSR of 40% to 70%, depending on income and the bank.",true);
+      note("估算。"+DSR_Z,
+        "Estimate only. "+DSR_E,true);
       note("最高每月供款＝收入×目标 DSR－现有每月债务。贷款比例＝最高贷款额÷产业价格。首付未包括印花税、律师费等费用。",
         "Maximum monthly instalment = income × target DSR − existing monthly commitments. Loan margin = maximum loan ÷ property price. Down payment excludes stamp duty, legal fees and other costs.",false);
     } else {
@@ -352,7 +369,7 @@
     if(f.type==="select")control='<select'+attrs+'>'+f.list.map(function(x){return '<option value="'+esc(x[0])+'"'+(x[0]===value?' selected':'')+'>'+esc(T(x[1],x[2]))+'</option>';}).join("")+'</select>';
     else if(f.type==="date")control='<input type="date"'+attrs+' value="'+esc(value)+'">';
     else if(f.type==="text")control='<input type="text" maxlength="30"'+attrs+' value="'+esc(value)+'">';
-    else control='<input type="number" inputmode="decimal" min="0"'+(f.max!=null?' max="'+f.max+'"':'')+' step="any"'+attrs+' value="'+esc(value)+'">';
+    else control='<input type="number" inputmode="decimal" min="0"'+(st.mode==="dsr"&&f.k==="target"?' placeholder="'+T("自动","Auto")+'"':'')+(f.max!=null?' max="'+f.max+'"':'')+' step="any"'+attrs+' value="'+esc(value)+'">';
     return '<label class="'+(f.wide?'tpg-fin-wide':'')+'" data-fin-wrap="'+f.k+'">'+label(f.z,f.e)+control+'</label>';
   }
   function render(){
@@ -364,7 +381,7 @@
     h+='<p class="tpg-tool-note">'+T("估算，仅供参考。","Estimate for reference only.")+'</p><div class="tpg-fields">';
     h+=input({k:"listing",z:"盘源编号（选填）",e:"Listing code (optional)",type:"text",wide:true});
     h+=st.fields.map(input).join("")+'</div>';
-    if(st.mode==="dsr")h+='<p class="tpg-tool-note">'+T("银行通常采用 40% 至 70% 的 DSR，视收入和银行而定，可自行修改。","Banks generally use a DSR of 40% to 70%, depending on income and the bank. You can edit this.")+'</p>';
+    if(st.mode==="dsr")h+='<div class="tpg-fin-dsr"><span data-fin-dsr-tier aria-live="polite"></span><button type="button" class="tpg-secondary" data-fin-dsr-auto hidden>'+T("按收入自动","Auto by income")+'</button></div><p class="tpg-tool-note">'+T(DSR_Z,DSR_E)+'</p>';
     h+='<div class="tpg-result" aria-live="polite" data-fin-result></div><div data-fin-notes></div>';
     if(st.mode==="rpgt"){
       h+='<details class="tpg-fin-details" data-fin-rates'+(openRates?' open':'')+'><summary>'+T("查看 RPGT 税率表","View RPGT rates")+'</summary><div class="tpg-result"><table class="tpg-fin-rates"><thead><tr><th>'+T("持有期","Period")+'</th><th>'+T("公民 / PR","Citizens / PR")+'</th><th>'+T("马来西亚公司","Malaysian companies")+'</th><th>'+T("外国人 / 外国公司","Foreigners / foreign companies")+'</th></tr></thead><tbody>'
@@ -392,6 +409,22 @@
   function update(){
     if(!st)return;
     var o=st.v;
+    if(st.mode==="dsr"){
+      if(!st.dsrManual){
+        var net=Number(o.net);
+        o.target=o.net!==""&&o.net!=null&&isFinite(net)&&net>0?String(dsrTier(net)):"";
+        var target=dialog.querySelector('[data-fin="target"]');
+        if(target&&target.value!==o.target)target.value=o.target;
+      }
+      var tier=dialog.querySelector("[data-fin-dsr-tier]");
+      if(tier){
+        var detail=dsrInfo(!zh());
+        if(o.basis==="gross")detail+=T("（贷款额目前按总收入计算）"," (loan currently calculated from gross income)");
+        tier.textContent=detail;
+      }
+      var auto=dialog.querySelector("[data-fin-dsr-auto]");
+      if(auto)auto.hidden=!st.dsrManual;
+    }
     st.fields.forEach(function(f){
       var w=dialog.querySelector('[data-fin-wrap="'+f.k+'"]');
       if(w)w.hidden=!visible(f,o);
@@ -594,7 +627,9 @@
     if(el.hasAttribute("data-fin-agent")){st.card[el.getAttribute("data-fin-agent")]=el.value;return;}
     if(el.hasAttribute("data-fin-lang")){st.lang=el.value==="en"?"en":"zh";return;}
     if(!el.hasAttribute("data-fin"))return;
-    st.v[el.getAttribute("data-fin")]=el.type==="checkbox"?el.checked:el.value;
+    var key=el.getAttribute("data-fin");
+    st.v[key]=el.type==="checkbox"?el.checked:el.value;
+    if(st.mode==="dsr"&&key==="target")st.dsrManual=true;
     // Avoid rebuilding the share/status area on blur; use change only for selects and checkboxes.
     update();
   }
@@ -605,6 +640,7 @@
     var t=e.target;
     if(t===dialog){var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();return;}
     if(t.closest("[data-fin-close]")){close();return;}
+    if(t.closest("[data-fin-dsr-auto]")){if(st&&st.mode==="dsr"){st.dsrManual=false;update();}return;}
     if(t.closest("[data-fin-wa]")){var text=share();if(text)window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");return;}
     if(t.closest("[data-fin-copy]")){copy();return;}
     if(t.closest("[data-fin-pdf]"))pdf();
