@@ -37,6 +37,6 @@ html.tpg-glass.theme-light .tpg-ai-form textarea{background:#fff;color:#2a2118}
 
 /* Keep the bottom-left AI button from covering the listing "计算费用" control on phones. */
 @media (max-width: 600px) {
-  .tpg-cost-wrap { padding-left: 56px; }
+  .tpg-cost-wrap { padding-left: 62px !important; }
   body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 }
