@@ -2,7 +2,7 @@
    Talks to the separate Worker tpg-portal-ai. Sends the Supabase session token; the demo site sends demo:true instead. */
 (function () {
   "use strict";
-  var API = "https://tpg-portal-ai.ctchong-industrial.workers.dev/api/ask";
+  var API = "/api/ask"; // same-origin proxy on the test Worker -> tpg-portal-ai
   var app = document.getElementById("app");
   if (!app || document.getElementById("tpg-ai-fab")) return;
 
@@ -140,7 +140,7 @@
       history.push({ role: "assistant", content: String(d.answer).slice(0, 600) });
     }).catch(function (e) {
       pending.remove();
-      addMsg("bot error", t("err") + " [" + (e && e.message) + "]");
+      addMsg("bot error", t("err"));
     }).then(function () { busy = false; });
   }
 
