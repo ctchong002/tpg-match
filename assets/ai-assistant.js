@@ -113,7 +113,20 @@
     (demo ? Promise.resolve(null) : token()).then(function (tok) {
       var headers = { "Content-Type": "application/json" };
       if (tok && !demo) headers.Authorization = "Bearer " + tok;
-      return fetch(API, { method: "POST", headers: headers, body: JSON.stringify({ question: q, history: history.slice(-4), lang: lang(), demo: demo }) });
+      return new Promise(function (resolve, reject) {
+        var x = new XMLHttpRequest();
+        x.open("POST", API, true);
+        x.timeout = 45000;
+        Object.keys(headers).forEach(function (k) { x.setRequestHeader(k, headers[k]); });
+        x.onload = function () {
+          var d;
+          try { d = JSON.parse(x.responseText); } catch (e) { d = {}; }
+          resolve({ ok: x.status >= 200 && x.status < 300, json: function () { return Promise.resolve(d); } });
+        };
+        x.onerror = function () { reject(new Error("network")); };
+        x.ontimeout = function () { reject(new Error("timeout")); };
+        x.send(JSON.stringify({ question: q, history: history.slice(-4), lang: lang(), demo: demo }));
+      });
     }).then(function (r) {
       return r.json().then(function (d) { return { ok: r.ok, d: d }; });
     }).then(function (res) {
