@@ -292,7 +292,6 @@
       note("装修只包括能提升或维持产业价值、且出售时仍反映其价值的支出，须保留单据。贷款利息不可扣除。",
         "Renovation covers expenditure that enhances or preserves the property's value and is reflected at disposal. Keep receipts. Loan interest is not deductible.",false);
     }
-    if(o.listing)info.unshift(L("盘源编号：","Listing: ")+o.listing);
     return {title:title,info:info,rows:rows,notes:notes,pdfNotes:pdfNotes};
   }
 
@@ -317,7 +316,6 @@
     var control;
     if(f.type==="select")control='<select'+attrs+'>'+f.list.map(function(x){return '<option value="'+esc(x[0])+'"'+(x[0]===value?' selected':'')+'>'+esc(T(x[1],x[2]))+'</option>';}).join("")+'</select>';
     else if(f.type==="date")control='<input type="date"'+attrs+' value="'+esc(value)+'">';
-    else if(f.type==="text")control='<input type="text" maxlength="30"'+attrs+' value="'+esc(value)+'">';
     else control='<input type="number" inputmode="decimal" min="0"'+(st.mode==="dsr"&&f.k==="target"?' placeholder="'+T("自动","Auto")+'"':'')+(f.max!=null?' max="'+f.max+'"':'')+' step="any"'+attrs+' value="'+esc(value)+'">';
     return '<label class="'+(f.wide?'tpg-fin-wide':'')+'" data-fin-wrap="'+f.k+'">'+label(f.z,f.e)+control+'</label>';
   }
@@ -329,7 +327,6 @@
     var h='<div class="tpg-dialog-head"><h2 id="tpg-finance-title">'+esc(T(t.z,t.e))+(zh()?'<small class="tpg-fin-en">'+esc(t.e)+'</small>':'')+'</h2><button type="button" class="tpg-secondary" data-fin-close aria-label="'+T("关闭","Close")+'">'+T("关闭","Close")+'</button></div>';
     if(st.mode!=="yield")h+='<p class="tpg-tool-note">'+T("估算，仅供参考。","Estimate for reference only.")+'</p>';
     h+='<div class="tpg-fields">';
-    if(st.mode!=="yield")h+=input({k:"listing",z:"盘源编号（选填）",e:"Listing code (optional)",type:"text",wide:true});
     h+=st.fields.map(input).join("")+'</div>';
     if(st.mode==="dsr")h+='<div class="tpg-fin-dsr"><span data-fin-dsr-tier aria-live="polite"></span><button type="button" class="tpg-secondary" data-fin-dsr-auto hidden>'+T("按收入自动","Auto by income")+'</button></div><p class="tpg-tool-note">'+T(DSR_Z,DSR_E)+'</p>';
     h+='<div class="tpg-result" aria-live="polite" data-fin-result></div><div data-fin-notes></div>';
@@ -552,8 +549,7 @@
         if(i)doc.addPage("a4","p");
         doc.addImage(p.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
       });
-      var id=String(session.v.listing||"").replace(/[^A-Za-z0-9_-]/g,"");
-      doc.save("TPG-"+mode+(id?"-"+id:"")+".pdf");
+      doc.save("TPG-"+mode+".pdf");
       if(st===session)setStatus(T("PDF 已下载。","PDF downloaded."));
     }).catch(function(err){
       console.error("TPG finance PDF:",err);
@@ -573,7 +569,7 @@
   function open(mode){
     if(!TOOLS[mode]||app.hidden)return;
     previous=document.activeElement;
-    var fields=TOOLS[mode].fields(),values=mode==="yield"?{}:{listing:""};
+    var fields=TOOLS[mode].fields(),values={};
     fields.forEach(function(f,i){if(f.type==="heading")f.k="_h"+i;else values[f.k]=f.d;});
     st={mode:mode,fields:fields,v:values,lang:zh()?"zh":"en",card:{}};
     dialog.innerHTML="";render();dialog.scrollTop=0;

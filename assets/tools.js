@@ -50,7 +50,6 @@
       e.preventDefault(); e.stopPropagation();
       if (!parentTools) return;
       parentTools.open(b.getAttribute("data-mode") || "rent", {
-        id: b.getAttribute("data-id") || "",
         area: b.getAttribute("data-area") || "",
         rent: positive(b.getAttribute("data-rent")),
         sale: positive(b.getAttribute("data-sale")),
@@ -172,7 +171,6 @@
     var english = (state.shareLang || (zh(document) ? "zh" : "en")) === "en";
     function L(z, e) { return english ? e : z; }
     var lines = ["*" + L("出租产业费用明细", "Property Rental Cost Breakdown") + "*"];
-    if (state.x && state.x.id) lines.push(L("盘源编号：", "Listing: ") + state.x.id);
     lines.push(L("月租：", "Monthly rent: ") + money(Number(v.rent)));
     lines.push(L("租期：", "Lease term: ") + Number(v.years) + L(" 年", Number(v.years) === 1 ? " year" : " years"));
     lines.push("");
@@ -349,7 +347,7 @@
     if (!state) return;
     if (state.mode === "tenancy") { renderTenancy(); return; }
     var x = state.x, m = state.mode, v = state.v[m];
-    var h = '<div class="tpg-dialog-head"><h2 id="tpg-cost-title">' + (m === "rent" ? T("出租产业计算", "Property Rental Calculator") : T("产业买卖计算", "Property Purchase Calculator")) + (x && x.id ? " · " + esc(x.id) : "") + '</h2>'
+    var h = '<div class="tpg-dialog-head"><h2 id="tpg-cost-title">' + (m === "rent" ? T("出租产业计算", "Property Rental Calculator") : T("产业买卖计算", "Property Purchase Calculator")) + '</h2>'
       + '<button type="button" class="tpg-secondary" data-close>' + T("关闭", "Close") + '</button></div>';
     if (x) {
       h += '<p class="tpg-tool-sub">' + esc(x.area) + '</p>';
@@ -585,7 +583,6 @@
     update();
     if (!currentReport || !state || state.pdfBusy) return;
     var session = state, report = currentReport, a = costAgent();
-    var id = state.x && state.x.id ? String(state.x.id) : "";
     var area = state.x && state.x.area ? String(state.x.area) : "";
     var status = dialog.querySelector("[data-cost-pdf-status]");
     var button = dialog.querySelector("[data-cost-pdf]");
@@ -631,7 +628,7 @@
       ctx.fillText(date, left + width, 65); ctx.textAlign = "left";
 
       var y = 222;
-      if (id) y = lines("盘源编号：" + id + (area ? "    地区：" + area.slice(0, 80) : ""), y, 25, "#222", true);
+      if (area) y = lines("地区：" + area.slice(0, 80), y, 25, "#222", true);
       report.info.forEach(function (t) { y = lines(t, y, 23, "#444", false); });
       y += 18;
 
@@ -688,7 +685,7 @@
 
       var pdf = new window.jspdf.jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
       pdf.addImage(c.toDataURL("image/jpeg", .92), "JPEG", 0, 0, 210, 297);
-      pdf.save("TPG-" + (report.mode === "tenancy" ? "tenancy" : report.mode === "rent" ? "rental" : "purchase") + "-cost" + (id ? "-" + id.replace(/[^A-Za-z0-9_-]/g, "") : "") + ".pdf");
+      pdf.save("TPG-" + (report.mode === "tenancy" ? "tenancy" : report.mode === "rent" ? "rental" : "purchase") + "-cost.pdf");
       return true;
     }).then(function (ok) {
       if (ok && status && status.isConnected) status.textContent = T("PDF 已下载。", "PDF downloaded.");

@@ -72,7 +72,7 @@
     return p.join(" · ") || T("未注明价格","Price not stated");
   }
   function find(list,key) { for (var i=0;i<list.length;i++) if(list[i].key===key) return list[i]; return null; }
-  function calcData(x) { return {id:x.id,area:x.area,rent:x.rent,sale:x.sale}; }
+  function calcData(x) { return {area:x.area,rent:x.rent,sale:x.sale}; }
   function destroyMap() { if(map){map.remove();map=null;} }
 
   // Group the tools hub into two clear sections.
