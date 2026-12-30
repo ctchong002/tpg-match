@@ -2,7 +2,7 @@
    Calls the Cloudflare Worker tpg-portal-ai with the logged-in agent's Supabase session token. Login is always required. */
 (function () {
   "use strict";
-  var API = "https://tpg-portal-ai.ctchong-industrial.workers.dev/api/ask";
+  var API = "/api/ask"; // same-origin proxy on the test Worker -> tpg-portal-ai
   var app = document.getElementById("app");
   if (!app || document.getElementById("tpg-ai-fab")) return;
 
@@ -106,9 +106,8 @@
     busy = true;
     addMsg("user", q);
     var pending = addMsg("bot pending", t("thinking"));
-    token().then(function (tok) {
-      if (!tok) { var e = new Error("login"); e.login = true; throw e; }
-      return fetch(API, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok }, body: JSON.stringify({ question: q, history: history.slice(-4), lang: lang() }) });
+    Promise.resolve().then(function () {
+      return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history: history.slice(-4), lang: lang(), demo: true }) });
     }).then(function (r) {
       return r.json().then(function (d) { return { ok: r.ok, d: d }; });
     }).then(function (res) {
@@ -148,6 +147,12 @@
     function inset(k) { return cs ? (parseFloat(cs["padding" + k]) || 0) : 0; }
     var W = document.documentElement.clientWidth || window.innerWidth;
     var H = document.documentElement.clientHeight || window.innerHeight;
+    var bannerEl = document.getElementById("tpg-test-banner");
+    var bannerExtra = 0;
+    if (bannerEl && !bannerEl.hidden) {
+      var br = bannerEl.getBoundingClientRect();
+      if (br.height) bannerExtra = Math.max(0, window.innerHeight - br.top) + 8;
+    }
     var mobile = window.innerWidth <= 600;
     var safe = { top: inset("Top"), right: inset("Right"), bottom: inset("Bottom"), left: inset("Left") };
     var size = mobile ? 48 : 52;
@@ -155,7 +160,7 @@
     return {
       W: W, H: H, mobile: mobile, safe: safe, size: size,
       minX: side + safe.left, maxX: W - size - side - safe.right,
-      minY: 12 + safe.top, maxY: H - size - 14 - safe.bottom
+      minY: 12 + safe.top, maxY: H - size - 14 - safe.bottom - bannerExtra, bannerExtra: bannerExtra
     };
   }
   function setBox(el, x, y) {
@@ -171,7 +176,7 @@
     if (panel.hidden || !savedPos || !curPos) return;
     var g = geometry(), m = g.mobile ? 8 : 12, gap = 10;
     var left = m + g.safe.left, right = g.W - m - g.safe.right;
-    var top = m + g.safe.top, bottom = g.H - m - g.safe.bottom;
+    var top = m + g.safe.top, bottom = g.H - m - g.safe.bottom - g.bannerExtra;
     var w = Math.min(g.mobile ? Infinity : 380, right - left);
     var desired = Math.min(g.mobile ? Math.min(g.H * 0.72, g.H - 150) : 600, bottom - top);
     desired = Math.max(0, desired);
@@ -258,6 +263,7 @@
   fab.addEventListener("contextmenu", function (e) { if (drag) e.preventDefault(); });
 
   function placeFab() {
+    document.documentElement.style.setProperty("--tpg-ai-extra", geometry().bannerExtra + "px");
     fab.hidden = app.hidden;
     if (app.hidden && !panel.hidden) closePanel();
     renderPosition();
@@ -313,6 +319,8 @@
   document.body.appendChild(fab);
   document.body.appendChild(panel);
   new MutationObserver(placeFab).observe(app, { attributes: true, attributeFilter: ["hidden"] });
+  new MutationObserver(function () { placeFab(); }).observe(document.body, { childList: true });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#tpg-test-banner")) setTimeout(placeFab, 0); }, true);
   window.addEventListener("resize", placeFab);
   window.addEventListener("orientationchange", function () { placeFab(); setTimeout(placeFab, 250); });
   window.addEventListener("storage", function (e) {

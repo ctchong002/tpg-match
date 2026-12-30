@@ -50,3 +50,8 @@ html.tpg-glass.theme-light .tpg-ai-form textarea{background:#fff;color:#2a2118}
 #tpg-ai-fab:focus-visible{outline:3px solid #E2B57E;outline-offset:3px}
 @media(max-width:600px){.tpg-cost-wrap{padding-right:62px}}
 @media(prefers-reduced-motion:reduce){#tpg-ai-fab,#tpg-ai-fab.dragging{transition:none}}
+
+/* Test site only: stay above the test banner in the default position. */
+#tpg-ai-fab{bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--tpg-ai-extra,0px))}
+#tpg-ai-panel{bottom:calc(76px + env(safe-area-inset-bottom,0px) + var(--tpg-ai-extra,0px))}
+@media(max-width:600px){#tpg-ai-panel{bottom:calc(72px + env(safe-area-inset-bottom,0px) + var(--tpg-ai-extra,0px))}}
