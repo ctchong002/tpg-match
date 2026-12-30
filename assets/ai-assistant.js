@@ -14,7 +14,7 @@
   }
   var S = {
     zh: { title: "AI 助手", sub: "只根据门户知识库、计算器规则和工厂网站资料回答", ph: "输入问题，例如：租约印花税怎么算？", send: "发送", open: "打开 AI 助手", close: "关闭", clear: "清除",
-      hello: "你好！我可以回答印花税、律师费、柔佛外资费用、DSR、RPGT、工厂网站常见问题和门户用法。资料以外的问题，我会说「我不确定，请问 CT / 律师」。佣金问题请直接问 CT。",
+      hello: "你好！我可以回答印花税、律师费、柔佛外资费用、DSR、RPGT、工厂网站常见问题和门户用法。资料以外的问题，我会说「我不确定，请问 CT / 律师」。佣金问题：「关于这一块，你可以直接询问中介。」",
       thinking: "正在回答…", login: "请先登录门户。", err: "AI 助手暂时无法使用，请稍后再试。", src: "参考：", left: "今天还可问 ", chips: ["月租 RM5,000 租 2 年，印花税多少？", "怎么保存 Demand？", "轻工业和中型工业有什么分别？"] },
     en: { title: "AI Assistant", sub: "Answers only from the portal knowledge base, calculator rules and factory website", ph: "Ask a question, e.g. How is tenancy stamp duty calculated?", send: "Send", open: "Open AI assistant", close: "Close", clear: "Clear",
       hello: "Hi! I can answer about stamp duty, legal fees, Johor foreign-buyer fees, DSR, RPGT, factory website FAQs and how to use the portal. If something is not covered, I will say so.",
@@ -116,7 +116,7 @@
       var d = res.d || {};
       if (!res.ok || !d.answer) { addMsg("bot error", d.message || t("err")); return; }
       // No source references on "not sure" answers or refusals.
-      var noSrc = /^(refused|no_match|empty|commission_refused)$/.test(d.mode || "") || /^\s*(我不确定|I'm not sure|Saya tidak pasti|佣金相关|I can't answer questions about commission|Saya tidak boleh menjawab soalan tentang komisen)/.test(String(d.answer));
+      var noSrc = /^(refused|no_match|empty|commission_refused)$/.test(d.mode || "") || /^\s*(我不确定|I'm not sure|Saya tidak pasti|关于这一块，你可以直接询问中介|For this, you can ask the agent directly|Untuk perkara ini, anda boleh terus bertanya kepada ejen|佣金相关|I can't answer questions about commission|Saya tidak boleh menjawab soalan tentang komisen)/.test(String(d.answer));
       var meta = noSrc ? "" : sourceLine(d.topics);
       if (typeof d.remaining === "number") meta += (meta ? " · " : "") + t("left") + d.remaining;
       addMsg("bot", String(d.answer).replace(/\*\*/g, ""), meta);
