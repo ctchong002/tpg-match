@@ -2,7 +2,7 @@
    Calls the Cloudflare Worker tpg-portal-ai with the logged-in agent's Supabase session token. Login is always required. */
 (function () {
   "use strict";
-  var API = "https://tpg-portal-ai.ctchong-industrial.workers.dev/api/ask";
+  var API = "https://tpg-portal-ai.tpg-pillars.workers.dev/api/ask";
   var app = document.getElementById("app");
   if (!app || document.getElementById("tpg-ai-fab")) return;
 
