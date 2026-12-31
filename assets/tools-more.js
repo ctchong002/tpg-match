@@ -156,6 +156,150 @@
   // Each section has a Chinese heading and a list of Chinese paragraphs.
   var KNOWLEDGE_ARTICLES = [
     {
+      "id": "property-loan-summary",
+      "title": "马来西亚产业贷款成数与年限（简表）",
+      "titleEn": "Malaysia Property Loan Margins and Tenures (Summary)",
+      "summary": "个人、公司、外国人和永久居民购买住宅及非住宅产业的贷款参考。",
+      "summaryEn": "Loan reference for individuals, companies, foreigners and permanent residents buying residential or non-residential property.",
+      "english": "Reference only. The bank makes the final decision on the loan margin, tenure and conditions.",
+      "intro": "贷款成数指贷款占产业计算价值的比例。",
+      "table": {
+        "headers": [
+          "买家 Buyer",
+          "产业 Property",
+          "最高贷款成数 Max margin",
+          "最长年限 Max tenure",
+          "贷款结束年龄 Age cap",
+          "备注 Notes"
+        ],
+        "rows": [
+          [
+            "个人 Individual",
+            "住宅 Residential",
+            "第1、2笔一般最高90%；第3笔起最高70%",
+            "35年，或到70岁，以先到者为准",
+            "70岁",
+            "第3笔起70%及最长35年为国家银行规定；90%及70岁为银行惯例"
+          ],
+          [
+            "公司 Company",
+            "住宅 Residential",
+            "60%",
+            "一般较短，视银行而定",
+            "视银行而定",
+            "国家银行（BNM）规定；通常需要董事担保"
+          ],
+          [
+            "个人 Individual",
+            "非住宅 Non-residential（工厂、仓库、店面）",
+            "85%",
+            "25年",
+            "视银行而定",
+            "一般银行做法，各银行可能不同"
+          ],
+          [
+            "公司 Company",
+            "非住宅 Non-residential（工厂、仓库、店面）",
+            "85%",
+            "25年",
+            "视银行而定",
+            "一般银行做法；通常需要董事担保"
+          ],
+          [
+            "外国人／永久居民 Foreigner / PR",
+            "住宅／非住宅 Residential / Non-residential",
+            "视银行而定",
+            "视银行而定",
+            "视银行而定",
+            "银行惯例，各银行不同"
+          ]
+        ]
+      },
+      "tableNote": "以上仅供参考，实际贷款成数、年限及条件以银行最终批准为准。",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "个人买住宅，最多可以贷多少、贷多少年？",
+              "个人第一笔和第二笔住宅贷款一般最高90%，第三笔起最高70%。最长贷款年限为35年，或到70岁，以先到者为准。"
+            ],
+            [
+              "第三笔房贷是怎样计算的？",
+              "按借款人名下尚未还清的住宅贷款计算，包括联名房贷和伊斯兰住宅融资。如果已有两笔未还清的房贷，按国家银行规定，新房贷最高70%。"
+            ],
+            [
+              "公司买住宅可以贷多少、贷几年？",
+              "公司购买住宅，贷款最高为60%，这是国家银行（BNM）的规定，第一笔住宅贷款就适用。贷款年限一般较短，视银行而定，通常需要董事担保。"
+            ],
+            [
+              "个人买工厂、仓库或店面，可以贷多少、贷几年？",
+              "个人购买工厂、仓库或店面等非住宅产业，一般最高贷款85%，最长25年。这是一般银行做法。"
+            ],
+            [
+              "公司买工厂、仓库或店面，可以贷多少、贷几年？",
+              "公司购买工厂、仓库或店面等非住宅产业，一般最高贷款85%，最长25年，通常需要董事担保。这是一般银行做法。"
+            ],
+            [
+              "外国人和永久居民可以贷多少、贷几年？",
+              "外国人和永久居民（PR）购买住宅或非住宅产业，贷款成数和年限都视银行而定。"
+            ],
+            [
+              "贷款成数是按什么价格计算的？",
+              "按扣除发展商折扣和回扣后的净价计算。银行通常取购价和银行估价中较低的一个作为计算基础。"
+            ],
+            [
+              "DSR 怎么算？贷款最长可以多少年？",
+              "DSR＝每月全部债务还款（包括新贷款）÷每月净收入。门户计算器的估算默认值：月净收入低于RM5,000为50%，RM5,000至RM10,000为70%，高于RM10,000为80%；各银行标准不同。个人住宅贷款最长35年，或到70岁，以先到者为准。个人或公司购买工厂、仓库、店面，一般最长25年。公司购买住宅，年限一般较短，视银行而定。"
+            ],
+            [
+              "产业计算器默认用多少贷款年限？",
+              "产业买卖计算器的贷款年限默认：非住宅（工厂、仓库、店面）25年，住宅35年，可以自行修改。贷款能力 DSR 计算器默认25年，住宅可改为35年。这些只是计算用的默认值。"
+            ],
+            [
+              "什么是贷款锁定期？",
+              "如果在锁定期内提前全部还清贷款、转贷或卖房，银行可能收取提前结清费。锁定期和费用视银行及贷款产品而定，请查看银行批准信。"
+            ],
+            [
+              "MRTA 和 MLTA 有什么区别？",
+              "MRTA 的保障额随时间递减，MLTA 的保障额固定，保费通常较高。银行一般将这两种房贷人寿保障列为自愿，抵押产业本身则通常需要购买火险或屋主保险。"
+            ],
+            [
+              "伊斯兰贷款和传统贷款有什么区别？",
+              "传统贷款收取利息；伊斯兰融资符合伊斯兰教法，银行通过符合教法的合约赚取利润。两种住宅贷款都适用国家银行的贷款成数规定。"
+            ],
+            [
+              "公司贷款需要董事担保吗？",
+              "通常需要。公司购买住宅或非住宅产业时，银行通常会要求董事提供个人担保；具体要求视银行而定。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，实际贷款成数、年限及条件以银行最终批准为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bank Negara Malaysia: LTV for third housing loan (2010)",
+          "url": "https://www.bnm.gov.my/-/measures-in-promoting-a-stable-and-sustainable-property-market-and-sound-financial-and-debt-management-of-households"
+        },
+        {
+          "label": "Bank Negara Malaysia: Financial Stability Report 2011 (non-individual LTV)",
+          "url": "https://www.bnm.gov.my/documents/20124/856386/cp01.pdf"
+        },
+        {
+          "label": "Bank Negara Malaysia: Maximum property financing tenure (2013)",
+          "url": "https://www.bnm.gov.my/news/measures-to-further-promote-a-sound-and-sustainable-household-sector/"
+        }
+      ]
+    },
+    {
       id: "tenancy-legal-fees",
       title: "租约律师费怎么算（SRO 2023）",
       titleEn: "How Tenancy Agreement Legal Fees Are Calculated (SRO 2023)",
@@ -187,6 +331,10 @@
     return '<article class="tpg-kb-article" lang="zh-Hans"><h3>'+esc(a.title)+'</h3>'
       +(a.english?'<p class="tpg-kb-en" lang="en">'+esc(a.english)+'</p>':'')
       +(a.intro?'<p>'+esc(a.intro)+'</p>':'')
+      +(a.table?'<div class="tpg-kb-table-wrap" style="overflow-x:auto;max-width:100%;margin:12px 0"><table class="tpg-kb-table" style="width:100%;border-collapse:collapse;min-width:640px;text-align:left">'
+        +'<thead><tr>'+a.table.headers.map(function(h){return '<th scope="col" style="border:1px solid rgba(128,128,128,.4);padding:8px;vertical-align:top">'+esc(h)+'</th>';}).join("")+'</tr></thead>'
+        +'<tbody>'+a.table.rows.map(function(r){return '<tr>'+r.map(function(cell){return '<td style="border:1px solid rgba(128,128,128,.4);padding:8px;vertical-align:top">'+esc(cell)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>'
+        +(a.tableNote?'<p>'+esc(a.tableNote)+'</p>':''):'')
       +a.sections.map(function(sec){
         return '<h4>'+esc(sec.heading)+'</h4><ul>'+sec.items.map(function(it){
           return '<li>'+(it[0]?'<strong>'+esc(it[0])+'</strong>：':'')+esc(it[1])+'</li>';
