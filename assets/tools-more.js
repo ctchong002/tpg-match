@@ -755,18 +755,14 @@
     },
     {
       "id": "johor-big-projects",
-      "title": "柔佛大型项目：RTS、JS-SEZ、ECRL",
-      "titleEn": "Major Projects: RTS Link, JS-SEZ and ECRL",
-      "summary": "RTS Link、JS-SEZ 和 ECRL 的现状与时间表（截至 2027 年 1 月 1 日）。",
-      "summaryEn": "Status and timeline of the RTS Link, JS-SEZ and ECRL (as of 1 January 2027).",
+      "title": "柔佛大型项目：JS-SEZ、ECRL",
+      "titleEn": "Major Projects: JS-SEZ and ECRL",
+      "summary": "JS-SEZ 和 ECRL 的现状与时间表（截至 2027 年 1 月 1 日）。",
+      "summaryEn": "Status and timeline of JS-SEZ and ECRL (as of 1 January 2027).",
       "sections": [
         {
           "heading": "常见问题",
           "items": [
-            [
-              "RTS Link 新柔地铁现在进度怎样？",
-              "答：RTS Link 是连接新加坡兀兰北站（Woodlands North）和新山武吉查卡站（Bukit Chagar）的跨境轨道交通，全长约 4 公里，车程约 5 分钟。2026 年 12 月 31 日，营运公司 RTS Operations 宣布系统测试和试运行已经完成，接下来进入马来西亚和新加坡的营运及安全认证和执照审批阶段。预计 2027 年 2 月开始载客。已公布的单程票价：从新加坡出发 S$9，从马来西亚出发 RM9。实际通车日期以官方公布为准。"
-            ],
             [
               "JS-SEZ 柔佛—新加坡经济特区是什么？",
               "答：JS-SEZ 是马来西亚和新加坡合作设立的经济特区。两国于 2025 年 1 月 6 日签署 JS-SEZ 协议。特区面积超过 3,500 平方公里，规划 9 个旗舰区和 11 个重点领域，包括商业服务、数字经济、教育、能源、金融服务、粮食安全、绿色经济、医疗、物流、制造和旅游。特区提供税务等奖励，详情可参考工厂知识中的 JS-SEZ 资料。这些是经济发展计划，不代表房价或租金一定会上升。"
@@ -792,10 +788,6 @@
         }
       ],
       "sources": [
-        {
-          "label": "CNA: RTS Link completes testing ahead of planned February 2027 opening",
-          "url": "https://www.channelnewsasia.com/singapore/rts-link-rtso-singapore-johor-bahru-rail-service-6744626"
-        },
         {
           "label": "Singapore EDB: Johor-Singapore Special Economic Zone",
           "url": "https://www.edb.gov.sg/en/johor-singapore-special-economic-zone.html"
