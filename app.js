@@ -235,7 +235,40 @@
       return;
     }
     var b = e.target.closest("button[data-toggle]"); if (!b) return;
-    sb.from("allowlist").update({ status: b.dataset.to }).eq("email", b.dataset.toggle).then(function (r) { if (r.error) alert(errText(r.error)); loadAgents(); });
+    function applyToggle() {
+      sb.from("allowlist").update({ status: to }).eq("email", email).then(function (r) { if (r.error) alert(errText(r.error)); loadAgents(); });
+    }
+    var to = b.dataset.to, email = b.dataset.toggle;
+    if (to !== "inactive") { applyToggle(); return; }
+    if (document.getElementById("agent-deactivate-dialog")) return;
+    var dialog = document.createElement("dialog");
+    dialog.id = "agent-deactivate-dialog";
+    dialog.className = "wa-chooser-card";
+    dialog.setAttribute("aria-label", t("setInactive"));
+    dialog.setAttribute("aria-describedby", "agent-deactivate-text");
+    dialog.style.cssText = "box-sizing:border-box;position:fixed;inset:0;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;overflow:auto;text-align:left;background:var(--card,#16130F);color:var(--ink,#F4EDE3)";
+    dialog.innerHTML = '<div id="agent-deactivate-text"><p lang="zh-CN" style="margin:0 0 10px;font-size:16px;line-height:1.5">停用前请先导出名片。确认这位 agent 已导出私人名片了吗？停用后他将无法登入门户导出。</p>' +
+      '<p lang="en" style="margin:0 0 18px;font-size:14px;line-height:1.5">Please export their name cards before deactivating. Confirm that this agent has exported their private name cards? Once deactivated, they will not be able to log in to the portal to export them.</p></div>' +
+      '<button type="button" class="wa-chooser-btn" data-deactivate="confirm">确认 / Confirm</button>' +
+      '<button type="button" class="wa-chooser-btn alt" data-deactivate="cancel" autofocus>取消 / Cancel</button>';
+    var done = false;
+    function closeDialog(confirmed) {
+      if (done) return;
+      done = true;
+      dialog.close();
+      dialog.remove();
+      if (b.isConnected) b.focus({ preventScroll: true });
+      if (confirmed) applyToggle();
+    }
+    dialog.querySelector('[data-deactivate="confirm"]').addEventListener("click", function () { closeDialog(true); });
+    dialog.querySelector('[data-deactivate="cancel"]').addEventListener("click", function () { closeDialog(false); });
+    dialog.addEventListener("cancel", function (ev) { ev.preventDefault(); closeDialog(false); });
+    var style = document.createElement("style");
+    style.textContent = "html #agent-deactivate-dialog{background:var(--card,#16130F);color:var(--ink,#F4EDE3);border-radius:16px;backdrop-filter:none;-webkit-backdrop-filter:none}html.tpg-glass:not(.theme-light) #agent-deactivate-dialog{background:#16130F;color:#F4EDE3}html #agent-deactivate-dialog::backdrop{background:rgba(6,5,4,.72)}";
+    dialog.appendChild(style);
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    dialog.querySelector('[data-deactivate="cancel"]').focus();
   });
   $("f-agent").addEventListener("submit", function (ev) {
     ev.preventDefault();
