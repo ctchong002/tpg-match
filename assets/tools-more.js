@@ -3542,7 +3542,7 @@
       });
       units.sort(function(a,b){return (a.properties.level==="town"?0:1)-(b.properties.level==="town"?0:1)||size(a)-size(b);});
       var u=units[0]||null;
-      if(!d&&u){d={properties:{name:u.properties.district}};}
+      if(!d&&u){var districts=boundaryData.features.filter(function(f){return f.properties.level==='district'&&f.properties.name===u.properties.district;});d={properties:districts.length?districts[0].properties:{name:u.properties.district}};}
       return {d:d,u:u};
     }
     function show(latlng){
