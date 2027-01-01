@@ -731,7 +731,30 @@
     ctx.fillRect(x, y, w, h);
     ctx.restore();
   }
-  window.TPGPdfWatermark = { load: loadPdfWatermark, draw: drawPdfWatermark, row: pdfRowBackground };
+  function pdfPlainText(text) {
+    var s = String(text == null ? "" : text);
+    var suffix = "[A-Za-z0-9\\-._~:/?#@!$&'*+,;=%()\\[\\]]*";
+    var explicit = new RegExp("(?:(?:https?|ftp|file|blob)\\s*:\\s*/{0,2}|www\\.|wa\\.me/|mailto:|whatsapp:)" + suffix, "gi");
+    var domain = new RegExp("(^|[^A-Za-z0-9@._-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+(?:com|net|org|my|io|co|me|info|biz|app|dev|site|xyz|online|link|sg)(?:\\.[a-z]{2})?(?![A-Za-z0-9-])(?:/" + suffix + ")?", "gi");
+    var cleaned = s.replace(explicit, "").replace(domain, "$1");
+    if (cleaned !== s) cleaned = cleaned.replace(/[ \\t]{2,}/g, " ");
+    return cleaned;
+  }
+  function downloadPdfFile(doc, filename) {
+    var blob = new Blob([doc.output("arraybuffer")], { type: "application/pdf" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.hidden = true;
+    document.body.appendChild(a);
+    try { a.click(); }
+    finally {
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    }
+  }
+  window.TPGPdfWatermark = { load: loadPdfWatermark, draw: drawPdfWatermark, row: pdfRowBackground, text: pdfPlainText, download: downloadPdfFile };
 
   function costPdf() {
     update();
@@ -751,7 +774,7 @@
       var ctx = c.getContext("2d"), left = 70, width = 1100;
       var font = '"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
       function wrap(text, max) {
-        var tokens = String(text || "").match(/[A-Za-z0-9][A-Za-z0-9.,%:/@+\-]*|\s+|[\s\S]/g) || [];
+        var tokens = pdfPlainText(text || "").match(/[A-Za-z0-9][A-Za-z0-9.,%:/@+\-]*|\s+|[\s\S]/g) || [];
         var out = [], line = "";
         tokens.forEach(function (t) {
           if (ctx.measureText(line + t).width <= max) { line += t; return; }
@@ -839,7 +862,7 @@
 
       var pdf = new window.jspdf.jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
       pdf.addImage(c.toDataURL("image/jpeg", .92), "JPEG", 0, 0, 210, 297);
-      pdf.save("TPG-" + (report.mode === "tenancy" ? "tenancy" : report.mode === "rent" ? "rental" : "purchase") + "-cost.pdf");
+      downloadPdfFile(pdf, "TPG-" + (report.mode === "tenancy" ? "tenancy" : report.mode === "rent" ? "rental" : "purchase") + "-cost.pdf");
       return true;
     }).then(function (ok) {
       if (ok && status && status.isConnected) status.textContent = T("PDF 已下载。", "PDF downloaded.");
