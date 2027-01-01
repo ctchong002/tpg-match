@@ -430,6 +430,7 @@
       + '<label>REN<input data-cost-agent="ren" readonly maxlength="40" value="' + esc(costAgent().ren) + '"></label></div></details>'
       + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page English PDF.") + '</p></div>';
     if (m === "rent") h += '<div class="tpg-share"></div>';
+    dialog.innerHTML = h;
     update();
   }
 
