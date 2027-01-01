@@ -230,7 +230,7 @@
       + '<div class="tpg-nc-export"><h3 class="tpg-section-title">' + esc(T("导出", "Export")) + '</h3><div class="tpg-nc-actions">'
       + '<button type="button" class="tpg-secondary" data-nc-csv>' + esc(T("导出 CSV", "Export CSV")) + '</button>'
       + '<button type="button" class="tpg-secondary" data-nc-xlsx>' + esc(T("导出 Excel", "Export Excel")) + '</button>'
-      + '<button type="button" class="tpg-secondary" data-nc-pdf' + (pdfBusy ? ' disabled' : '') + '>' + esc("导出 PDF / Export PDF") + '</button></div>'
+      + '<button type="button" class="tpg-secondary" data-nc-pdf' + (pdfBusy ? ' disabled' : '') + '>' + esc(T("导出 PDF", "Export PDF")) + '</button></div>'
       + (pdfUrl ? '<p class="tpg-nc-pdf-save"><a class="tpg-secondary" data-nc-pdf-save href="' + esc(pdfUrl) + '" download="' + esc(pdfName) + '">' + esc(T("再次保存 PDF", "Save PDF again")) + '</a></p>' : '')
       + '<p class="tpg-tool-note">' + esc(T("导出后可上传到你自己的 Google Drive", "After exporting, you can upload the file to your own Google Drive")) + esc(T("，用 Google Sheets 打开即可。", " and open it with Google Sheets.")) + '</p></div>'
       + '</div>';
@@ -427,7 +427,7 @@
     if (!pdfPromise) {
       pdfPromise = new Promise(function (resolve, reject) {
         var sc = document.createElement("script");
-        sc.src = "/assets/namecards-pdf.js?v=namecards-pdf-20270101";
+        sc.src = "/assets/namecards-pdf.js?v=pdf-language-20270101";
         sc.onload = function () {
           if (window.TPGNameCardsPDF) resolve(window.TPGNameCardsPDF);
           else { sc.remove(); reject(new Error("load")); }
@@ -440,7 +440,13 @@
     pdfPromise.then(function (lib) {
       return lib.generate({
         sb: sb(), zh: useZh, T: function (z, e) { return useZh ? z : e; },
-        cols: COLS, cell: cell,
+        cols: COLS, cell: function (c, k) {
+          var list = k === "category" ? CATS : k === "follow_up_status" && c.follow_up_status !== "none" ? FU : null;
+          if (list && c[k]) {
+            for (var i = 0; i < list.length; i++) if (list[i][0] === c[k]) return useZh ? list[i][1] : list[i][2];
+          }
+          return cell(c, k);
+        },
         progress: function (i, n) { status(T("正在生成 PDF… ", "Generating PDF… ") + i + " / " + n); }
       });
     }).then(function (r) {

@@ -347,7 +347,7 @@
       +'<label>'+T("姓名","Name")+'<input data-fin-agent="name" maxlength="80" value="'+esc(a.name)+'"></label>'
       +'<label>'+T("电话","Phone")+'<input data-fin-agent="phone" maxlength="30" value="'+esc(a.phone)+'"></label>'
       +'<label>REN<input data-fin-agent="ren" readonly maxlength="40" value="'+esc(a.ren)+'"></label></div></details>'
-      +'<p class="tpg-tool-note" data-fin-pdf-status role="status">'+T("生成中文 PDF。","Creates a Chinese PDF.")+'</p></div>';
+      +'<p class="tpg-tool-note" data-fin-pdf-status role="status">'+T("生成中文 PDF。","Creates an English PDF.")+'</p></div>';
     var scroll=dialog.scrollTop;
     dialog.innerHTML=h;
     update();
@@ -459,8 +459,9 @@
   }
   function pdf(){
     if(!st||!st.valid||st.busy)return;
-    var session=st,r=report(st,false),a=agent(),mode=st.mode;
-    var dis=disclaimer(false),disEn=disclaimer(true);
+    var pdfEn=!zh(),session=st,r=report(st,pdfEn),a=agent(),mode=st.mode;
+    function P(z,e){return pdfEn?e:z;}
+    var dis=disclaimer(pdfEn);
     session.busy=true;
     var status=dialog.querySelector("[data-fin-pdf-status]");
     status.textContent=T("正在生成 PDF…","Creating PDF…");
@@ -468,6 +469,7 @@
     var contactReady=loadContact();
     Promise.all([loadPdf(),document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),contactReady,window.TPGPdfWatermark?window.TPGPdfWatermark.load():Promise.reject(new Error("TPG watermark unavailable"))]).then(function(loaded){
       if(session.closed)return;
+      pdfEn=!zh();r=report(st,pdfEn);dis=disclaimer(pdfEn);
       a=agent();
       var font='"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
       var doc=new window.jspdf.jsPDF({orientation:"p",unit:"mm",format:"a4",compress:true});
@@ -500,7 +502,7 @@
         ctx.fillStyle="#29231b";ctx.fillRect(0,0,1240,190);
         ctx.fillStyle="#c9a06a";ctx.fillRect(0,190,1240,8);
         y=28;text("The Pillars Group",40,"#e2b57e",true);
-        y=91;text(r.title+"（参考）",44,"#fff",true);
+        y=91;text(r.title+P("（参考）"," (Reference)"),44,"#fff",true);
         ctx.textAlign="right";ctx.font="22px "+font;ctx.fillStyle="#eee";ctx.fillText(today(),left+width,65);ctx.textAlign="left";
         y=222;
       }
@@ -510,7 +512,7 @@
       r.info.forEach(function(t){text(t,23,"#444",false);});
       y+=16;
       r.rows.filter(function(x){return x.main;}).forEach(function(row,i){
-        var size=24,l=wrap(row.z,650,size,row.strong),rr=wrap(row.val,370,size,row.strong);
+        var size=24,l=wrap(P(row.z,row.e),650,size,row.strong),rr=wrap(row.val,370,size,row.strong);
         var count=Math.max(l.length,rr.length),h=Math.max(54,count*30+18);
         ensure(h);
         window.TPGPdfWatermark.row(ctx,row.strong?"#eee2ce":i%2===0?"#faf7f1":"#fff",left,y,width,h);
@@ -523,7 +525,7 @@
       ensure(60);
       r.pdfNotes.forEach(function(t){text(t,20,"#555",false);y+=3;});
       if(mode==="rpgt"){
-        text("来源：Real Property Gains Tax Act 1976（经修订）；LHDN 产业盈利税页面",18,"#555",false);
+        text(P("来源：Real Property Gains Tax Act 1976（经修订）；LHDN 产业盈利税页面","Source: Real Property Gains Tax Act 1976 (as amended); LHDN real property gains tax page"),18,"#555",false);
       }
       pages.forEach(function(p,i){
         canvas=p;ctx=p.getContext("2d");
@@ -536,15 +538,18 @@
           });
         }
         // Fit the contact card without discarding long names.
-        var nameLines=wrap("您的房产经纪"+(a.name?"："+a.name:""),width,26,true).slice(0,2);
+        var nameLines=wrap(P("您的房产经纪","Your property agent")+(a.name?P("：",": ")+a.name:""),width,26,true).slice(0,2);
         var ay=1404;
         nameLines.forEach(function(t){fixed(t,ay,26,"#222",true);ay+=32;});
         var contact=[a.phone,a.ren].filter(Boolean).join("    ");
         fixed((contact?contact+"    ·    ":"")+"The Pillars Group · The Roof Realty",Math.max(ay,1470),20,"#444",false);
         ctx.fillStyle="#f5efe5";ctx.fillRect(left,1540,width,165);
         var dy=1554;
-        fixed(dis,dy,27,"#30251a",true,left+18);dy+=45;
-        wrap(disEn,width-36,20,false).forEach(function(t){fixed(t,dy,20,"#444",false,left+18);dy+=28;});
+        var disclaimerSize=27;
+        ctx.font="700 "+disclaimerSize+"px "+font;
+        while(disclaimerSize>18&&ctx.measureText(dis).width>width-36){disclaimerSize--;ctx.font="700 "+disclaimerSize+"px "+font;}
+        wrap(dis,width-36,disclaimerSize,true).forEach(function(t){fixed(t,dy,disclaimerSize,"#30251a",true,left+18);dy+=disclaimerSize+18;});
+
         if(pages.length>1){ctx.textAlign="right";ctx.font="18px "+font;ctx.fillStyle="#777";ctx.fillText((i+1)+" / "+pages.length,left+width,1736);ctx.textAlign="left";}
         if(i)doc.addPage("a4","p");
         doc.addImage(p.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);

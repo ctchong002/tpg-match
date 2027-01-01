@@ -141,8 +141,7 @@
     reset();
     ctx.fillStyle = "#211b14"; ctx.fillRect(0, 0, W, 300);
     text("THE PILLARS GROUP", M + 16, 62, 13, "#e2b57e", true);
-    text("私人名片", M + 16, 122, 38, "#fff", true);
-    text("Private Name Cards", M + 16, 177, 21, "#e2b57e");
+    text(T("私人名片", "Private Name Cards"), M + 16, 143, 38, "#fff", true);
     ctx.fillStyle = "#c9a06a"; ctx.fillRect(M + 16, 338, 62, 3);
     var cy = 370;
     [

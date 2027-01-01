@@ -3440,18 +3440,43 @@
   }
   function loading(title) { return shell(title,'<div data-content><p class="tpg-tool-sub">'+T("加载中…","Loading…")+'</p></div>'); }
 
+  var RES_TYPES = {
+    terrace:["排屋","Terrace"], "semi-d":["半独立","Semi-D"], bungalow:["独立洋房","Bungalow"],
+    cluster:["Cluster 住宅","Cluster House"], condo:["公寓","Condo"], condominium:["公寓","Condominium"],
+    "serviced apartment":["服务式公寓","Serviced Apartment"], apartment:["公寓","Apartment"],
+    flat:["组屋","Flat"], townhouse:["Townhouse","Townhouse"], penthouse:["顶楼单位","Penthouse"],
+    "duplex/loft":["复式","Duplex/Loft"], "highrise (unspecified)":["高楼住宅","High-rise"],
+    land:["地皮","Land"], "residential land":["住宅地","Residential Land"], shoplot:["店面","Shoplot"],
+    factory:["工厂","Factory"], other:["其他","Other"], residential:["住宅","Residential"], "住宅":["住宅","Residential"]
+  };
+  function comparisonValue(value) {
+    var pairs=Object.keys(TYPES).map(function(k){return TYPES[k];}).concat([
+      ["永久地契","Freehold"],["租赁地契","Leasehold"],
+      ["轻工业","Light industry"],["中工业","Medium industry"],["重工业","Heavy industry"]
+    ]);
+    for(var i=0;i<pairs.length;i++)if(value===pairs[i][0]||value===pairs[i][1])return T(pairs[i][0],pairs[i][1]);
+    return value || "–";
+  }
   function comparison(list) {
     var rows=[
       [T("盘源编号","Listing"),function(x){return x.id;}],
       [T("地区","Area"),function(x){return x.area || "–";}],
-      [T("类型","Type"),function(x){return x.type || "–";}],
+      [T("类型","Type"),function(x){
+        if(x.category==="residential"){
+          var key=String(x.type || "").toLowerCase();
+          var hit=Object.prototype.hasOwnProperty.call(RES_TYPES,key)?RES_TYPES[key]:null;
+          if(!hit){Object.keys(RES_TYPES).forEach(function(k){if(RES_TYPES[k][0]===x.type||String(RES_TYPES[k][1]).toLowerCase()===key)hit=hit||RES_TYPES[k];});}
+          return hit?T(hit[0],hit[1]):(x.type || T("住宅","Residential"));
+        }
+        return comparisonValue(x.type);
+      }],
       [T("叫价","Asking price"),prices],
       [T("建筑面积","Built-up area"),function(x){return x.bu?N(x.bu)+" sf":"–";}],
       [T("土地面积","Land area"),function(x){return x.land?N(x.land)+" sf":"–";}],
       [T("电力","Power"),function(x){return x.amp?N(x.amp)+" A":"–";}],
       [T("楼高","Ceiling height"),function(x){return x.ceiling?x.ceiling+" m":"–";}],
-      [T("工业用途","Industry"),function(x){return x.industry || "–";}],
-      [T("地契","Tenure"),function(x){return x.tenure || "–";}]
+      [T("工业用途","Industry"),function(x){return comparisonValue(x.industry);}],
+      [T("地契","Tenure"),function(x){return x.tenure==="Freehold"||x.tenure==="永久地契"?T("永久地契","Freehold"):x.tenure==="Leasehold"||x.tenure==="租赁地契"?T("租赁地契","Leasehold"):(x.tenure || "–");}]
     ];
     return rows.map(function(r){return [r[0]].concat(list.map(r[1]));});
   }
@@ -3519,7 +3544,7 @@
       +comparison(list).map(function(r){return "<tr><th>"+esc(r[0])+"</th>"+r.slice(1).map(function(c){return "<td>"+esc(c)+"</td>";}).join("")+"</tr>";}).join("")
       +"</table><footer><strong>"+esc(a.name)+"</strong><br>"+esc([a.phone,a.ren].filter(Boolean).join(" · "))+"<br>The Pillars Group · The Roof Realty</footer>"
       +"<p>"+esc(T("价格可能变动，详情以现场和正式文件为准。","Prices may change. Confirm details on site and in official documents."))+"</p>";
-    d.open();d.write('<!doctype html><html><head><meta charset="utf-8"><title>The Pillars Group</title></head><body>'+html+'</body></html>');d.close();
+    d.open();d.write('<!doctype html><html lang="'+(/^zh/i.test(document.documentElement.lang)?"zh-CN":"en")+'"><head><meta charset="utf-8"><title>The Pillars Group</title></head><body>'+html+'</body></html>');d.close();
     f.contentWindow.focus();f.contentWindow.print();
   }
 

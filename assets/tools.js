@@ -310,7 +310,7 @@
       + '<label>' + T("姓名", "Name") + '<input data-cost-agent="name" maxlength="80" value="' + esc(a.name) + '"></label>'
       + '<label>' + T("电话", "Phone") + '<input data-cost-agent="phone" maxlength="30" value="' + esc(a.phone) + '"></label>'
       + '<label>REN<input data-cost-agent="ren" readonly maxlength="40" value="' + esc(a.ren) + '"></label></div></details>'
-      + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page Chinese PDF.") + '</p></div>'
+      + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page English PDF.") + '</p></div>'
       + '<details class="tpg-tool-note"><summary>' + T("印花税计算规则", "Stamp duty rules") + '</summary>'
       + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。正本最低 RM10。", "For every RM250 or part of yearly rental: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. Minimum duty on the original is RM10.")
       + ' <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" target="_blank" rel="noopener noreferrer">LHDN</a></details>'
@@ -350,13 +350,13 @@
     var minimum = stamp !== units(rent * 12, 250) * rate;
     currentReport = {
       mode: "tenancy",
-      rows: currentTenancy.items.map(function (it) { return [it[0], money(it[2])]; }),
+      rows: currentTenancy.items.map(function (it) { return [T(it[0], it[1]), money(it[2])]; }),
       total: money(total),
       info: [
-        "月租：" + money(rent) + "    租期：" + TENANCY_TERMS[v.term][0],
-        "年租金 " + money(rent * 12) + " → " + units(rent * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (minimum ? "，按最低 RM10 计算" : "")
+        T("月租：", "Monthly rent: ") + money(rent) + "    " + T("租期：", "Lease term: ") + T(TENANCY_TERMS[v.term][0], TENANCY_TERMS[v.term][1]),
+        T("年租金 ", "Annual rent ") + money(rent * 12) + " → " + units(rent * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (minimum ? T("，按最低 RM10 计算", ", minimum RM10 applied") : "")
       ],
-      notes: ["不包括律师费、押金、预付租金和经纪佣金。"]
+      notes: [T("不包括律师费、押金、预付租金和经纪佣金。", "Excludes legal fees, deposits, advance rent and agent commission.")]
     };
     pdfButton.disabled = !!state.pdfBusy;
     // Keep existing share controls in place so a blur/change event cannot remove a button mid-click.
@@ -430,7 +430,7 @@
       + '<label>' + T("姓名", "Name") + '<input data-cost-agent="name" maxlength="80" value="' + esc(costAgent().name) + '"></label>'
       + '<label>' + T("电话", "Phone") + '<input data-cost-agent="phone" maxlength="30" value="' + esc(costAgent().phone) + '"></label>'
       + '<label>REN<input data-cost-agent="ren" readonly maxlength="40" value="' + esc(costAgent().ren) + '"></label></div></details>'
-      + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page Chinese PDF.") + '</p></div>';
+      + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page English PDF.") + '</p></div>';
     if (m === "rent") {
       h += '<div class="tpg-share"></div>'
         + '<p class="tpg-tool-note">' + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。不再有 RM2,400 豁免，正本最低 RM10。每份额外副本 RM10。默认只算正本。", "For every RM250 or part of annual rent: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. The RM2,400 exemption no longer applies. Minimum duty on the original is RM10. Each additional copy is RM10. Only the original is included by default.")
@@ -541,7 +541,7 @@
     }
     function buyAdd(z, e, a, b) {
       add(T(z, e), a, b);
-      reportRows[reportRows.length - 1][0] = z;
+      reportRows[reportRows.length - 1][0] = T(z, e);
     }
     function finish(info, notes) {
       currentReport = { mode: m, rows: reportRows, total: range(total, total2), info: info, notes: notes || [] };
@@ -577,8 +577,8 @@
       show('<p class="tpg-tool-note">' + T("年租金 ", "Annual rent ") + money(monthly * 12) + " → " + units(monthly * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (stamp !== units(monthly * 12, 250) * rate ? T("，按最低 RM10 计算", ", minimum RM10 applied") : "") + '</p>');
       renderShare();
       finish([
-        "月租：RM " + Number(v.rent).toLocaleString("en-MY") + "    租期：" + Number(v.years) + " 年",
-        "年租金 " + money(monthly * 12) + " → " + units(monthly * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (stamp !== units(monthly * 12, 250) * rate ? "，按最低 RM10 计算" : "")
+        T("月租：", "Monthly rent: ") + "RM " + Number(v.rent).toLocaleString("en-MY") + "    " + T("租期：", "Lease term: ") + Number(v.years) + T(" 年", Number(v.years) === 1 ? " year" : " years"),
+        T("年租金 ", "Annual rent ") + money(monthly * 12) + " → " + units(monthly * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (stamp !== units(monthly * 12, 250) * rate ? T("，按最低 RM10 计算", ", minimum RM10 applied") : "")
       ], []);
     } else {
       var p = Number(v.price), hasLoan = v.loan === "1";
@@ -607,8 +607,8 @@
         buyAdd("同意书律师费（估算，含 8% 服务税）", "Consent legal fee (estimate, including 8% service tax)", cf * 1.08);
       }
       var extra = "", info = [
-        "售价：" + money(p) + "    买家身份：" + buyerNameZh(v.buyer) + (nonCitizen ? "    柔佛产业类别：" + PROPERTY[v.property][0] : ""),
-        hasLoan && loan > 0 ? "贷款比例：" + Number(v.ltv) + "%    年利率：" + Number(v.rate) + "%    贷款年限：" + Number(v.tenure) + " 年" : "不计入贷款"
+        T("售价：", "Sale price: ") + money(p) + "    " + T("买家身份：", "Buyer: ") + (zh(document) ? buyerNameZh(v.buyer) : buyerName(v.buyer)) + (nonCitizen ? "    " + T("柔佛产业类别：", "Johor property category: ") + T(PROPERTY[v.property][0], PROPERTY[v.property][1]) : ""),
+        hasLoan && loan > 0 ? T("贷款比例：", "Loan margin: ") + Number(v.ltv) + "%    " + T("年利率：", "Annual interest rate: ") + Number(v.rate) + "%    " + T("贷款年限：", "Loan term: ") + Number(v.tenure) + T(" 年", Number(v.tenure) === 1 ? " year" : " years") : T("不计入贷款", "Loan not included")
       ], notes = [];
       if (loan > 0) {
         var baseLoanDuty = Math.max(10, units(loan, 1000) * 5), loanDuty = baseLoanDuty;
@@ -622,7 +622,7 @@
         var ir = Number(v.rate) / 1200, n = Number(v.tenure) * 12;
         var pay = ir ? loan * ir / (1 - Math.pow(1 + ir, -n)) : loan / n;
         extra = '<p class="tpg-monthly">' + T("贷款金额 ", "Loan amount ") + money(loan) + " · " + T("预计每月供款 ", "Estimated monthly payment ") + money(pay) + '</p>';
-        info.push("贷款金额 " + money(loan) + "    预计每月供款 " + money(pay));
+        info.push(T("贷款金额 ", "Loan amount ") + money(loan) + "    " + T("预计每月供款 ", "Estimated monthly payment ") + money(pay));
       }
       if (v.buyerComm === "1") {
         var buyerCommission = cents(p * .01), buyerCommissionSst = cents(buyerCommission * .08);
@@ -632,7 +632,7 @@
       if (firstHome) {
         var savedText = cents(saved);
         extra = '<p class="tpg-tool-note tpg-tool-accent" data-first-home-saved>' + T("首购族节省印花税：", "First-time buyer stamp duty saved: ") + money(savedText) + '</p>' + extra;
-        notes.push("已计算首购族印花税减免，节省 " + money(savedText) + "。按售价估算，实际以市场价值、买卖合约签署日期及 LHDN 确认为准。");
+        notes.push(T("已计算首购族印花税减免，节省 " + money(savedText) + "。按售价估算，实际以市场价值、买卖合约签署日期及 LHDN 确认为准。", "First-time buyer stamp duty relief applied; savings " + money(savedText) + ". Estimated from the sale price; actual relief depends on market value, SPA signing date and LHDN confirmation."));
       } else if (v.firstHome === "1") {
         var noRelief = firstHomeMessage(firstHomeStatus(v));
         if (noRelief) {
@@ -641,11 +641,12 @@
         }
       }
       if (nonCitizen && p < 1000000) {
-        notes.push("售价低于柔佛非公民一般最低购买价 RM1,000,000，能否购买需律师确认。");
-        extra += '<p class="tpg-error" role="status">' + T(notes[0], "The price is below Johor's general minimum of RM1,000,000 for non-citizens. Confirm with a lawyer whether this purchase is allowed.") + '</p>';
+        var minimumPriceNote = T("售价低于柔佛非公民一般最低购买价 RM1,000,000，能否购买需律师确认。", "The price is below Johor's general minimum of RM1,000,000 for non-citizens. Confirm with a lawyer whether this purchase is allowed.");
+        notes.push(minimumPriceNote);
+        extra += '<p class="tpg-error" role="status">' + minimumPriceNote + '</p>';
       }
-      notes.push("杂费为一般估算，以律师实际报价为准。不含估价费、保险费、地契限制条款的额外同意费及其他银行费用。");
-      if (nonCitizen) notes.push("柔佛州费用按售价及一张地契估算；若 JPPH 估值较高，可能更高。购买资格及特殊情况需律师确认。");
+      notes.push(T("杂费为一般估算，以律师实际报价为准。不含估价费、保险费、地契限制条款的额外同意费及其他银行费用。", "Disbursements are general estimates; actual amounts follow your lawyer’s quote. Excludes valuation, insurance, additional consent fees for restricted titles and other bank charges."));
+      if (nonCitizen) notes.push(T("柔佛州费用按售价及一张地契估算；若 JPPH 估值较高，可能更高。购买资格及特殊情况需律师确认。", "Johor state charges are estimated from the sale price for one title; a higher JPPH valuation may increase them. Confirm purchase eligibility and special cases with a lawyer."));
       finish(info, notes);
       show(extra);
     }
@@ -769,6 +770,9 @@
     var contactReady = window.TPGMoreTools && window.TPGMoreTools.loadContact ? window.TPGMoreTools.loadContact() : Promise.resolve();
     Promise.all([loadCostPdf(), fontsReady, contactReady, loadPdfWatermark()]).then(function (loaded) {
       if (state !== session) return;
+      update();
+      if (!currentReport) throw new Error("No current calculation");
+      report = currentReport;
       a = costAgent();
       var c = document.createElement("canvas"); c.width = 1240; c.height = 1754;
       var ctx = c.getContext("2d"), left = 70, width = 1100;
@@ -798,15 +802,20 @@
       drawPdfWatermark(ctx, loaded[3]);
       ctx.fillStyle = "#29231b"; ctx.fillRect(0, 0, c.width, 190);
       ctx.fillStyle = "#c9a06a"; ctx.fillRect(0, 190, c.width, 8);
-      var title = report.mode === "tenancy" ? "租约印花税计算" : report.mode === "rent" ? "出租产业费用明细" : "产业买卖费用明细";
+      var pdfChinese = zh(document);
+      function P(z, e) { return pdfChinese ? z : e; }
+      var title = report.mode === "tenancy" ? P("租约印花税计算", "Tenancy Stamp Duty Calculation") : report.mode === "rent" ? P("出租产业费用明细", "Property Rental Cost Breakdown") : P("产业买卖费用明细", "Property Purchase Cost Breakdown");
       lines("The Pillars Group", 28, 40, "#e2b57e", true);
-      lines(title + "（参考）", 91, 44, "#fff", true);
+      var heading = title + P("（参考）", " (Reference)"), headingSize = 44;
+      ctx.font = "700 " + headingSize + "px " + font;
+      while (headingSize > 24 && ctx.measureText(heading).width > width) { headingSize--; ctx.font = "700 " + headingSize + "px " + font; }
+      lines(heading, 91, headingSize, "#fff", true);
       var date = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
       ctx.textAlign = "right"; ctx.font = "22px " + font; ctx.fillStyle = "#eee";
       ctx.fillText(date, left + width, 65); ctx.textAlign = "left";
 
       var y = 222;
-      if (area) y = lines("地区：" + area.slice(0, 80), y, 25, "#222", true);
+      if (area) y = lines(P("地区：", "Area: ") + area.slice(0, 80), y, 25, "#222", true);
       report.info.forEach(function (t) { y = lines(t, y, 23, "#444", false); });
       y += 18;
 
@@ -819,7 +828,7 @@
       var tableLimit = cardTop - 35 - noteLines.length * 29;
       var amountWidth = 330;
       function layout(size) {
-        var data = report.rows.concat([[report.mode === "rent" || report.mode === "tenancy" ? "总计" : "预计初期总现金", report.total]]);
+        var data = report.rows.concat([[report.mode === "rent" || report.mode === "tenancy" ? P("总计", "Total") : P("预计初期总现金", "Estimated initial cash"), report.total]]);
         return data.map(function (r, i) {
           var last = i === report.rows.length;
           ctx.font = (last ? "700 " : "400 ") + size + "px " + font;
@@ -848,7 +857,7 @@
       report.notes.forEach(function (t) { y = lines(t, y, noteSize, "#555", false); });
 
       ctx.fillStyle = "#a57d43"; ctx.fillRect(left, cardTop, width, 3);
-      var ay = lines("您的房产经纪" + (a.name ? "：" + a.name : ""), cardTop + 18, 28, "#222", true);
+      var ay = lines(P("您的房产经纪", "Your property agent") + (a.name ? P("：", ": ") + a.name : ""), cardTop + 18, 28, "#222", true);
       var contact = [a.phone, a.ren].filter(Boolean).join("    ");
       if (contact) ay = lines(contact, ay, 22, "#444", false);
       ay = lines("The Pillars Group · The Roof Realty", ay, 22, "#444", false);
@@ -856,8 +865,7 @@
       var dy = Math.max(1545, ay + 12);
       ctx.fillStyle = "#f5efe5"; ctx.fillRect(left, dy, width, bottom - dy);
       left += 18; width -= 36;
-      dy = lines("本计算仅供参考，准确金额须由律师准备。", dy + 16, 29, "#30251a", true);
-      lines("This calculation is for reference only. The accurate figures must be prepared by a lawyer.", dy + 3, 20, "#444", false);
+      dy = lines(P("本计算仅供参考，准确金额须由律师准备。", "This calculation is for reference only. The accurate figures must be prepared by a lawyer."), dy + 16, pdfChinese ? 29 : 23, "#30251a", true);
       left -= 18; width += 36;
 
       var pdf = new window.jspdf.jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
