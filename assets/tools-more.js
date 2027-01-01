@@ -2100,6 +2100,1037 @@
           "url": "https://www.justlaw.com.my/testing-boundaries-of-mc-on-short-term-rentals"
         }
       ]
+    },
+    {
+      "id": "property-glossary-1",
+      "title": "房地产名词与简写：文件与批准",
+      "titleEn": "Property Glossary: Documents and Approvals",
+      "summary": "CCC、CF、CFO、SPA / S&P / SNP、MOT、DOT、Form 14A、LO等名词和常用简写。",
+      "summaryEn": "Definitions of common Malaysian and Johor property terms and abbreviations: documents and approvals.",
+      "sections": [
+        {
+          "heading": "文件与批准",
+          "items": [
+            [
+              "CCC 是什么？",
+              "答：CCC（Certificate of Completion and Compliance / Sijil Perakuan Siap dan Pematuhan），中文：完工合格证书、入伙纸：建筑完工并符合批准图则及规定的证明，由负责的建筑师或工程师发出，是入住或使用新建筑的主要文件。"
+            ],
+            [
+              "CF 是什么？",
+              "答：CF（Certificate of Fitness for Occupation / Sijil Layak Menduduki），中文：适用证书、旧入伙纸：以前由地方政府发给建筑物、证明适合入住的证明；2007 年起新建筑改发 CCC。"
+            ],
+            [
+              "CFO 是什么？",
+              "答：CFO（Certificate of Fitness for Occupation / Sijil Layak Menduduki），中文：适合居住证书：在马来西亚房产资料中通常与 CF 意思相同，指旧式的适合入住证明；新山市政厅等地方政府的执照清单仍会要求 CFO 或 CCC。"
+            ],
+            [
+              "SPA / S&P / SNP 是什么？",
+              "答：SPA / S&P / SNP（Sale and Purchase Agreement / Perjanjian Jual Beli），中文：买卖合约：买卖双方签署的买卖合约，写明产业、价格、付款方式和交屋等条件。"
+            ],
+            [
+              "MOT 是什么？",
+              "答：MOT（Memorandum of Transfer / Memorandum Pindah Milik），中文：过户契、转让书：用来向土地局登记产业业权转让的文件，须先打印花再登记；登记后买家才成为注册业主。"
+            ],
+            [
+              "DOT 是什么？",
+              "答：DOT（Document of Title / Dokumen Hak Milik），中文：地契文件：DOT 在不同文件中可能有不同含义，有时指证明土地业权的地契文件；马来西亚土地业权文件常用 IDT（发出的地契）和 RDT（登记的地契），遇到时请核对原文，以实际规定为准。"
+            ],
+            [
+              "Form 14A 是什么？",
+              "答：Form 14A（National Land Code Form 14A — Memorandum of Transfer / Borang 14A — Memorandum Pindah Milik），中文：第 14A 表格：《国家土地法典》规定的业权转让表格，也就是常见的 MOT。"
+            ],
+            [
+              "LO 是什么？",
+              "答：LO（Letter of Offer / Surat Tawaran），中文：录取书、贷款批准信、意向书：书面要约，常见的有银行列出贷款额、利率和条件的贷款批准书，也有买家或租客向业主提出条件的意向书。"
+            ],
+            [
+              "LA / Loan Agreement 是什么？",
+              "答：LA / Loan Agreement（Loan Agreement / Perjanjian Pinjaman），中文：贷款合约：借款人与银行签署的正式贷款合约；LA 在盘源面积资料中也可能指土地面积（land area），或指土地局（Land Office）。"
+            ],
+            [
+              "DOA 是什么？",
+              "答：DOA（Deed of Assignment / Surat Ikatan Penyerahhakan），中文：权益转让契约：产业还没有个别地契或分层地契时，用来转让该产业权益的契约。"
+            ],
+            [
+              "POT / POC 是什么？",
+              "答：POT / POC（Perfection of Transfer / Perfection of Charge — Penyempurnaan Pindah Milik / Penyempurnaan Gadaian），中文：完成过户、完成抵押：个别地契或分层地契发出后，把业权正式登记到买家名下（POT），并登记银行抵押（POC）的手续。"
+            ],
+            [
+              "Form 16A / Charge 是什么？",
+              "答：Form 16A / Charge（Charge / Borang 16A — Gadaian），中文：抵押、按揭契约：把土地抵押给银行或其他贷款方的登记契约，通常在申请房贷时使用。"
+            ],
+            [
+              "Discharge of Charge 是什么？",
+              "答：Discharge of Charge（Discharge of Charge, Form 16N / Penyelesaian Gadaian, Borang 16N），中文：解除抵押：贷款还清后，用来注销登记在地契上的抵押的文件。"
+            ],
+            [
+              "Private Caveat 是什么？",
+              "答：Private Caveat（Kaveat Persendirian），中文：私人禁令、冻结令：有人声称对土地拥有权益时，在地契上登记的警示；有效期间会限制转让、抵押等登记。"
+            ],
+            [
+              "Land Search 是什么？",
+              "答：Land Search（Carian Tanah），中文：地契查册：查询土地局的地契记录，可看到注册业主、地契种类、抵押、禁令和限制条件。柔佛可通过 iTanah Johor 办理。"
+            ],
+            [
+              "State Consent 是什么？",
+              "答：State Consent（Kebenaran Pihak Berkuasa Negeri），中文：州政府批准：地契限制或州政府规定要求的转让、抵押等交易，须先取得州政府批准。"
+            ],
+            [
+              "POA 是什么？",
+              "答：POA（Power of Attorney / Surat Kuasa Wakil），中文：授权书：授权另一个人代表自己处理指定事务的文件，例如代签买卖或过户文件。"
+            ],
+            [
+              "KM / DO 是什么？",
+              "答：KM / DO（Planning Permission / Kebenaran Merancang; Development Order），中文：规划批准、发展令：地方政府或规划部门批准在某块土地上进行指定发展的许可。"
+            ],
+            [
+              "BP 是什么？",
+              "答：BP（Building Plan Approval / Kelulusan Pelan Bangunan），中文：建筑图批准：地方政府对建筑设计图的批准，动工前通常需要取得。"
+            ],
+            [
+              "A&A 是什么？",
+              "答：A&A（Additions and Alterations / Tambahan dan Ubah Suai），中文：扩建与改建：对现有建筑进行扩建或改建，通常需要地方政府批准；没批准的扩建可能影响买卖、贷款和执照。"
+            ],
+            [
+              "Schedule G / H 是什么？",
+              "答：Schedule G / H（Schedule G and Schedule H / Jadual G dan Jadual H），中文：G 表、H 表：《房屋发展法令》下发展商出售住宅所用的标准买卖合约：Schedule G 用于有地住宅，Schedule H 用于分层住宅。"
+            ],
+            [
+              "HDA 是什么？",
+              "答：HDA（Housing Development (Control and Licensing) Act / Akta Pembangunan Perumahan），中文：房屋发展法令、房屋发展户口：管理住宅发展商执照并保障新房买家的法令；同名的 Housing Development Account 是发展商存放买家购房款的房屋发展户口。"
+            ],
+            [
+              "PDS 是什么？",
+              "答：PDS（Product Disclosure Sheet / Helaian Pendedahan Produk），中文：产品披露书：银行贷款文件中的 PDS 指产品资料披露书，列出贷款的主要条款和费用；PDS 在其他文件中可能另有含义，须核对原文。"
+            ],
+            [
+              "MOA / MOU 是什么？",
+              "答：MOA / MOU（Memorandum of Agreement / Memorandum of Understanding — Memorandum Perjanjian / Memorandum Persefahaman），中文：协议备忘录、谅解备忘录：记录双方达成的安排或合作意向的文件；有没有法律约束力要看具体内容和用词。"
+            ],
+            [
+              "NLC 是什么？",
+              "答：NLC（National Land Code 1965 / Kanun Tanah Negara 1965），中文：国家土地法典：马来西亚半岛管理土地业权、转让、抵押和租赁登记的主要法令。"
+            ],
+            [
+              "TA 是什么？",
+              "答：TA（Tenancy Agreement / Perjanjian Penyewaan），中文：租约：房东与租客之间的租赁合约，写明租金、租期、押金和双方责任。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Easy Law - Land title types",
+          "url": "https://www.easylaw.com.my/jenis-hakmilik-tanah-di-Malaysia"
+        },
+        {
+          "label": "CCC in Malaysia",
+          "url": "https://kalvinyoung.com/articles/certificate-of-completion-and-compliance-malaysia"
+        },
+        {
+          "label": "LBS - Property abbreviations",
+          "url": "https://lbs.com.my/lbs-voice/property-guides/savvy-with-property-abbreviations/"
+        }
+      ]
+    },
+    {
+      "id": "property-glossary-2",
+      "title": "房地产名词与简写：地契与土地",
+      "titleEn": "Property Glossary: Land Titles",
+      "summary": "Strata Title、Individual Title、Master Title、QT、Geran / GRN、GM、HSD / HS(D)、HSM / HS(M)等名词和常用简写。",
+      "summaryEn": "Definitions of common Malaysian and Johor property terms and abbreviations: land titles.",
+      "sections": [
+        {
+          "heading": "地契与土地",
+          "items": [
+            [
+              "Strata Title 是什么？",
+              "答：Strata Title（Hak Milik Strata），中文：分层地契：分层建筑或分层发展中，发给个别单位的地契，同时带有共用地方的权益。"
+            ],
+            [
+              "Individual Title 是什么？",
+              "答：Individual Title（Hak Milik Individu），中文：个别地契、独立地契：单独发给一块土地（例如一间有地房屋）的地契，业主直接登记在这张地契上。"
+            ],
+            [
+              "Master Title 是什么？",
+              "答：Master Title（Hak Milik Induk），中文：总地契、大地契：涵盖整个发展项目土地的总地契，通常登记在发展商名下；个别或分层地契发出后才会分开登记。"
+            ],
+            [
+              "QT 是什么？",
+              "答：QT（Qualified Title / Hak Milik Sementara），中文：临时地契：土地完成最终测量前发出的临时地契，边界和面积可能在最终测量后调整，之后再换成正式地契。"
+            ],
+            [
+              "Geran / GRN 是什么？",
+              "答：Geran / GRN（Grant (freehold) / Geran），中文：永久地契、地契：州土地及矿产局登记的永久地契；大家平时也用 Geran 泛指各种地契。"
+            ],
+            [
+              "GM 是什么？",
+              "答：GM（Mukim Grant / Geran Mukim），中文：Mukim 永久地契：县土地局登记的永久地契。"
+            ],
+            [
+              "HSD / HS(D) 是什么？",
+              "答：HSD / HS(D)（Qualified Title (Registry) / Hak Milik Sementara (Daftar)），中文：州登记临时地契：在州土地及矿产局登记的临时地契；D 代表 Daftar（登记册），不是 Daerah。"
+            ],
+            [
+              "HSM / HS(M) 是什么？",
+              "答：HSM / HS(M)（Qualified Title (Mukim) / Hak Milik Sementara Mukim），中文：Mukim 临时地契：在县土地局登记的 Mukim 临时地契。"
+            ],
+            [
+              "PN 是什么？",
+              "答：PN（State Lease / Pajakan Negeri），中文：州租赁地契：在州土地及矿产局登记的租赁地契，有到期日。"
+            ],
+            [
+              "PM 是什么？",
+              "答：PM（Mukim Lease / Pajakan Mukim），中文：Mukim 租赁地契：在县土地局登记的租赁地契，有到期日。"
+            ],
+            [
+              "TOL 是什么？",
+              "答：TOL（Temporary Occupation Licence / Lesen Menduduki Sementara），中文：临时占用执照：州政府允许临时使用州有土地的执照，不等于拥有土地业权。"
+            ],
+            [
+              "Bumi Lot 是什么？",
+              "答：Bumi Lot（Bumiputera Lot / Lot Bumiputera），中文：土著保留单位：保留给土著买家的土地或单位；要卖给非土著，通常需要先取得州政府批准或豁免。"
+            ],
+            [
+              "Malay Reserve 是什么？",
+              "答：Malay Reserve（Malay Reserve Land / Tanah Rizab Melayu），中文：马来保留地：依法保留给马来人拥有的土地，转让受到严格限制。"
+            ],
+            [
+              "Freehold / FH 是什么？",
+              "答：Freehold / FH（Freehold / Pegangan Bebas），中文：永久地契：没有固定到期日的土地业权，但仍须遵守地契上的用途和限制条件。"
+            ],
+            [
+              "Leasehold / LH 是什么？",
+              "答：Leasehold / LH（Leasehold / Pegangan Pajakan），中文：99 年地契、租赁地契：有固定年限的土地业权，常见为 99 年；买之前要看剩余年限，续期以州政府规定为准。"
+            ],
+            [
+              "Express Condition 是什么？",
+              "答：Express Condition（Express Condition and Category of Land Use / Syarat Nyata dan Kategori Kegunaan Tanah），中文：地契用途、明示条件：写在地契上的土地用途类别和使用条件，例如农业、建筑或工业。"
+            ],
+            [
+              "Restriction in Interest 是什么？",
+              "答：Restriction in Interest（Sekatan Kepentingan），中文：权益限制：地契上对转让、抵押或出租等行为的限制，例如须先取得州政府同意。"
+            ],
+            [
+              "Land Conversion 是什么？",
+              "答：Land Conversion（Conversion / Tukar Syarat Kategori Kegunaan Tanah），中文：土地转用途、改地契用途：向州政府申请改变土地用途，例如把农业地改为工业或建筑用地。"
+            ],
+            [
+              "Subdivision / Amalgamation 是什么？",
+              "答：Subdivision / Amalgamation（Subdivision / Amalgamation — Pecah Sempadan / Penyatuan），中文：分地、合地：把一块土地分成几块，或把几块相邻土地合并成一块，都需要批准。"
+            ],
+            [
+              "IDT / RDT 是什么？",
+              "答：IDT / RDT（Issue Document of Title / Register Document of Title — Dokumen Hak Milik Keluaran / Dokumen Hak Milik Daftar），中文：地契正本、登记地契：IDT 是发给业主（或由银行保管）的地契正本；RDT 是土地局保存的登记正本。"
+            ],
+            [
+              "Mukim 是什么？",
+              "答：Mukim（Mukim），中文：乡镇：县（daerah）以下的土地行政分区，地契地址上常会写明所在的 mukim。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Johor Land and Mines Office",
+          "url": "https://ptj.johor.gov.my/"
+        },
+        {
+          "label": "Easy Law - Land title types",
+          "url": "https://www.easylaw.com.my/jenis-hakmilik-tanah-di-Malaysia"
+        }
+      ]
+    },
+    {
+      "id": "property-glossary-3",
+      "title": "房地产名词与简写：税费、贷款与管理",
+      "titleEn": "Property Glossary: Taxes, Financing and Management",
+      "summary": "RPGT / CKHT、SST、MOT Stamp Duty、SD、UD、Reinstatement Deposit、Earnest Deposit / Down Payment、JMB等名词和常用简写。",
+      "summaryEn": "Definitions of common Malaysian and Johor property terms and abbreviations: taxes, financing and management.",
+      "sections": [
+        {
+          "heading": "税费、贷款与管理",
+          "items": [
+            [
+              "RPGT / CKHT 是什么？",
+              "答：RPGT / CKHT（Real Property Gains Tax / Cukai Keuntungan Harta Tanah），中文：产业盈利税、房地产盈利税：出售房地产或房地产公司股份时，对所得盈利征收的税；税率取决于持有时间和卖家身份。"
+            ],
+            [
+              "SST 是什么？",
+              "答：SST（Sales and Service Tax / Cukai Jualan dan Perkhidmatan），中文：销售与服务税：对指定商品征收的销售税，以及对指定服务征收的服务税；产业出租是否须收服务税，以海关规定为准。"
+            ],
+            [
+              "MOT Stamp Duty 是什么？",
+              "答：MOT Stamp Duty（Memorandum of Transfer Stamp Duty / Duti Setem Memorandum Pindah Milik），中文：过户印花税：登记产业过户时须缴的印花税，通常按成交价或市价中较高者计算，一般由买家支付。"
+            ],
+            [
+              "SD 是什么？",
+              "答：SD（Security Deposit / Wang Deposit Sekuriti），中文：押金、保证金：租客交给房东的保证金，用作拖欠租金或损坏产业时的保障；在涉及税务的文件中，SD 也可能指 stamp duty（印花税）。"
+            ],
+            [
+              "UD 是什么？",
+              "答：UD（Utility Deposit / Deposit Utiliti），中文：水电押金：房东向租客收取、用来保障未缴水电费的押金；水电公司开户时也可能要求缴纳自己的押金。"
+            ],
+            [
+              "Reinstatement Deposit 是什么？",
+              "答：Reinstatement Deposit（Deposit Pemulihan），中文：还原押金、复原押金：为保障租客退租时按租约把产业恢复原状而收取的押金。"
+            ],
+            [
+              "Earnest Deposit / Down Payment 是什么？",
+              "答：Earnest Deposit / Down Payment（Earnest Deposit / Down Payment — Wang Pendahuluan / Bayaran Pendahuluan），中文：订金、首期：订金是买家表示确定购买时先付的款项；首期是买价中不靠贷款、由买家自己支付的部分。"
+            ],
+            [
+              "JMB 是什么？",
+              "答：JMB（Joint Management Body / Badan Pengurusan Bersama (BPB)），中文：联合管理机构：分层管理法团成立前，由发展商和买家共同组成、管理分层产业的机构。"
+            ],
+            [
+              "MC 是什么？",
+              "答：MC（Management Corporation / Perbadanan Pengurusan），中文：管理法团、管理委员会：分层地契发出并依法成立后，由全体分层业主组成、负责管理共用地方的法团。"
+            ],
+            [
+              "Sinking Fund 是什么？",
+              "答：Sinking Fund（Kumpulan Wang Penjelas），中文：储备金、维修基金：分层产业另外累积的储备金，用于大修或更换设备，与日常管理费分开记账。"
+            ],
+            [
+              "Service Charge / Maintenance Fee 是什么？",
+              "答：Service Charge / Maintenance Fee（Service Charge, Maintenance Charge / Caj Penyenggaraan），中文：管理费、服务费：分层产业定期收取的费用，用于保安、清洁、电梯等共用地方的日常管理。"
+            ],
+            [
+              "Quit Rent 是什么？",
+              "答：Quit Rent（Cukai Tanah），中文：地税：土地拥有人每年缴给州政府的土地税，由土地局收取。"
+            ],
+            [
+              "Assessment 是什么？",
+              "答：Assessment（Cukai Taksiran），中文：门牌税：地方政府按产业估值向产业征收的税，通常分为半年缴一次，用于地方公共服务。"
+            ],
+            [
+              "DSR 是什么？",
+              "答：DSR（Debt Service Ratio / Nisbah Khidmat Hutang），中文：偿债率：每月所有债务还款占每月收入的比例，银行用它判断借款人的还款能力。"
+            ],
+            [
+              "CCRIS 是什么？",
+              "答：CCRIS（Central Credit Reference Information System / Sistem Maklumat Rujukan Kredit Pusat），中文：中央信贷记录：马来西亚国家银行管理的信贷资料系统，记录个人和公司在金融机构的贷款及还款情况。"
+            ],
+            [
+              "CTOS 是什么？",
+              "答：CTOS（CTOS credit reporting agency / Agensi pelaporan kredit CTOS），中文：信贷报告：马来西亚的私人信贷报告机构，提供个人和公司的信贷、诉讼等相关报告；银行审核贷款时可能会参考。"
+            ],
+            [
+              "MRTA / MLTA 是什么？",
+              "答：MRTA / MLTA（Mortgage Reducing Term Assurance / Mortgage Level Term Assurance — Takaful atau insurans gadai janji），中文：房贷保险：与房贷有关的保险或伊斯兰保险；MRTA 的保额通常随贷款余额减少，MLTA 的保额通常维持不变。"
+            ],
+            [
+              "OPR 是什么？",
+              "答：OPR（Overnight Policy Rate / Kadar Dasar Semalaman），中文：隔夜政策利率：马来西亚国家银行制定的主要利率指标，会影响银行贷款利率。"
+            ],
+            [
+              "SBR / BLR 是什么？",
+              "答：SBR / BLR（Standardised Base Rate / Base Lending Rate — Kadar Asas Piawai / Kadar Asas Pinjaman），中文：标准基本利率、基本借贷利率：银行计算贷款利率的参考利率；借款人的实际利率通常是参考利率加上一定幅度。"
+            ],
+            [
+              "MOF / LTV / Margin 是什么？",
+              "答：MOF / LTV / Margin（Margin of Financing / Loan-to-Value — Margin Pembiayaan），中文：贷款成数、贷款比例：银行愿意借出的金额占房价或估值的比例，其余部分通常由买家自付。"
+            ],
+            [
+              "Lock-in Period 是什么？",
+              "答：Lock-in Period（Tempoh Kunci），中文：锁定期、禁售期：贷款或租约中约定不能提前结束的期限；提前结束可能要付违约金。"
+            ],
+            [
+              "Valuation 是什么？",
+              "答：Valuation（Penilaian），中文：估价、估值：注册估价师对产业市场价值的评估；银行通常参考估值来决定贷款额。"
+            ],
+            [
+              "Redemption Sum 是什么？",
+              "答：Redemption Sum（Jumlah Penebusan），中文：赎楼款、清贷款额：卖家还清原有贷款、解除抵押所需的金额，由卖家的银行出具。"
+            ],
+            [
+              "Refinancing 是什么？",
+              "答：Refinancing（Pembiayaan Semula），中文：再融资、转贷：用一笔新贷款偿还原有贷款，可能是为了更换贷款条件或套取部分资金。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Malaysian Property Glossary",
+          "url": "https://www.homebypeter.com/glossary/"
+        },
+        {
+          "label": "LHDN",
+          "url": "https://www.hasil.gov.my/"
+        }
+      ]
+    },
+    {
+      "id": "property-glossary-4",
+      "title": "房地产名词与简写：交易、交屋与租赁",
+      "titleEn": "Property Glossary: Transactions, Handover and Leasing",
+      "summary": "OTR、VP、DLP、LAD、Progressive Payment、Stakeholder、Completion Period、Lelong / Auction等名词和常用简写。",
+      "summaryEn": "Definitions of common Malaysian and Johor property terms and abbreviations: transactions, handover and leasing.",
+      "sections": [
+        {
+          "heading": "交易、交屋与租赁",
+          "items": [
+            [
+              "OTR 是什么？",
+              "答：OTR（Meaning unconfirmed / Maksud belum disahkan）：这个简写在马来西亚房产文件中没有查到统一的含义；车辆报价中的 OTR 通常指 on-the-road（上路价）。遇到房产资料写 OTR 时，应向发出资料的人确认。"
+            ],
+            [
+              "VP 是什么？",
+              "答：VP（Vacant Possession / Serahan Milikan Kosong），中文：交屋、交吉：卖家或发展商按合约把产业交给买家占有，买家通常在这时领取钥匙。"
+            ],
+            [
+              "DLP 是什么？",
+              "答：DLP（Defect Liability Period / Tempoh Tanggungan Kecacatan），中文：缺陷保修期、保修期：新屋交屋后，发展商负责修补建筑缺陷的期限；标准住宅买卖合约一般为 24 个月。"
+            ],
+            [
+              "LAD 是什么？",
+              "答：LAD（Liquidated Ascertained Damages / Ganti Rugi yang Ditentukan），中文：逾期交屋赔偿、违约赔偿金：合约预先订明的违约赔偿，常见于发展商延迟交屋时须付给买家的赔偿。"
+            ],
+            [
+              "Progressive Payment 是什么？",
+              "答：Progressive Payment（Bayaran berperingkat），中文：分期付款、按进度付款：购买在建产业时，按建筑进度分阶段支付给发展商的款项。"
+            ],
+            [
+              "Stakeholder 是什么？",
+              "答：Stakeholder（Pemegang Amanah），中文：托管人、保管人：替交易双方暂时保管订金或款项的第三方，例如律师，待条件满足后才付款。"
+            ],
+            [
+              "Completion Period 是什么？",
+              "答：Completion Period（Tempoh Penyempurnaan），中文：完成期限：买卖合约规定须付清余款并完成交易的期限。"
+            ],
+            [
+              "Lelong / Auction 是什么？",
+              "答：Lelong / Auction（Auction / Lelong），中文：拍卖屋：公开拍卖产业，常见的是贷款违约后由银行申请拍卖的产业。"
+            ],
+            [
+              "Rent-free Period 是什么？",
+              "答：Rent-free Period（Tempoh Tanpa Sewa），中文：免租期：租约约定的一段免付租金时间，常用于让租客装修。"
+            ],
+            [
+              "Reinstatement 是什么？",
+              "答：Reinstatement（Pemulihan），中文：还原、恢复原状：退租时按租约要求把产业恢复到原来的状态。"
+            ],
+            [
+              "Option to Renew 是什么？",
+              "答：Option to Renew（Opsyen Pembaharuan），中文：续租权：租约给予租客在约定期限内提出续租的权利，续租条件以租约为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Malaysian Property Glossary",
+          "url": "https://www.homebypeter.com/glossary/"
+        },
+        {
+          "label": "CCC replaces CFO",
+          "url": "https://www.hba.org.my/news/2007/407/paradigm_shift.htm"
+        }
+      ]
+    },
+    {
+      "id": "property-glossary-5",
+      "title": "房地产名词与简写：机构与公用事业",
+      "titleEn": "Property Glossary: Agencies and Utilities",
+      "summary": "TNB、SAJ / Ranhill SAJ、IWK、TM、PBT、MBJB、MBIJ、MBIP等名词和常用简写。",
+      "summaryEn": "Definitions of common Malaysian and Johor property terms and abbreviations: agencies and utilities.",
+      "sections": [
+        {
+          "heading": "机构与公用事业",
+          "items": [
+            [
+              "TNB 是什么？",
+              "答：TNB（Tenaga Nasional Berhad / Tenaga Nasional Berhad），中文：国家能源、国家电力局：马来西亚半岛的主要供电公司，负责申请电表、增加电力和收取电费。"
+            ],
+            [
+              "SAJ / Ranhill SAJ 是什么？",
+              "答：SAJ / Ranhill SAJ（Ranhill SAJ Sdn Bhd / Ranhill SAJ Sdn Bhd），中文：柔佛水务公司：柔佛的自来水供应公司，负责申请或更换水账户、收取水费。"
+            ],
+            [
+              "IWK 是什么？",
+              "答：IWK（Indah Water Konsortium / Indah Water Konsortium），中文：排污公司、污水处理公司：负责公共排污系统（污水管道和处理）的营运公司。"
+            ],
+            [
+              "TM 是什么？",
+              "答：TM（Telekom Malaysia / Telekom Malaysia），中文：马来西亚电信：马来西亚主要电信公司之一，提供固网电话和宽带网络（例如 Unifi）。"
+            ],
+            [
+              "PBT 是什么？",
+              "答：PBT（Local Authority / Pihak Berkuasa Tempatan），中文：地方政府、市议会：地方政府的统称，包括市政厅、市议会和县议会，负责门牌税、营业执照和建筑批准等。"
+            ],
+            [
+              "MBJB 是什么？",
+              "答：MBJB（Johor Bahru City Council / Majlis Bandaraya Johor Bahru），中文：新山市政局、新山市政厅：管理新山市中部及东北部等多个地区的地方政府。"
+            ],
+            [
+              "MBIJ 是什么？",
+              "答：MBIJ（Unconfirmed abbreviation / Singkatan belum disahkan）：没有查到名为 MBIJ 的柔佛地方政府；依斯干达公主城的官方简写是 MBIP，新山是 MBJB，请向发出资料的人确认。"
+            ],
+            [
+              "MBIP 是什么？",
+              "答：MBIP（Iskandar Puteri City Council / Majlis Bandaraya Iskandar Puteri），中文：依斯干达公主城市政局：管理新山县西部，包括士姑来和依斯干达公主城一带的地方政府。"
+            ],
+            [
+              "MBPG 是什么？",
+              "答：MBPG（Pasir Gudang City Council / Majlis Bandaraya Pasir Gudang），中文：巴西古当市政局：管理巴西古当和新山县东部部分地区的地方政府，前身为市议会 MPPG。"
+            ],
+            [
+              "MPKu 是什么？",
+              "答：MPKu（Kulai Municipal Council / Majlis Perbandaran Kulai），中文：古来市议会：管理古来、士乃等古来县地区的地方政府。"
+            ],
+            [
+              "PTG 是什么？",
+              "答：PTG（State Land and Mines Office / Pejabat Tanah dan Galian），中文：土地及矿产局：州级土地主管部门，管理土地登记和相关土地事务；官网使用 ptj.johor.gov.my。"
+            ],
+            [
+              "Pejabat Tanah / PDT 是什么？",
+              "答：Pejabat Tanah / PDT（Land Office / Pejabat Tanah; Pejabat Daerah dan Tanah），中文：土地局、县土地局：县级处理土地查册、登记、地税等事务的办事处，柔佛有些县由县署兼管。"
+            ],
+            [
+              "LPPEH / LPEPH / BOVAEP / BOVAEA 是什么？",
+              "答：LPPEH / LPEPH / BOVAEP / BOVAEA（Board of Valuers, Appraisers, Estate Agents and Property Managers / Lembaga Penilai, Pentaksir, Ejen Harta Tanah dan Pengurus Harta），中文：房地产经纪管理局：管理马来西亚估价师、房地产经纪和产业管理经理的官方机构；BOVAEA 是常用的旧称，现在英文也写作 BOVAEP。"
+            ],
+            [
+              "REN 是什么？",
+              "答：REN（Real Estate Negotiator / Perunding Harta Tanah），中文：房地产谈判员、房产经纪：在管理机构登记、隶属于注册房地产经纪公司的房地产销售人员。"
+            ],
+            [
+              "REA 是什么？",
+              "答：REA（Real Estate Agent / Registered Estate Agent — Ejen Harta Tanah Berdaftar），中文：注册房地产经纪：取得正式注册资格的房地产经纪，可担任注册经纪公司的负责人。"
+            ],
+            [
+              "PEA 是什么？",
+              "答：PEA（Probationary Estate Agent / Ejen Harta Tanah Percubaan），中文：见习房地产经纪：已通过相关考试、正在监督下累积实习经验的见习房地产经纪。"
+            ],
+            [
+              "MIDA 是什么？",
+              "答：MIDA（Malaysian Investment Development Authority / Lembaga Pembangunan Pelaburan Malaysia），中文：马来西亚投资发展局：促进马来西亚投资的联邦机构，也负责制造业执照和部分投资奖励的申请。"
+            ],
+            [
+              "JPPH 是什么？",
+              "答：JPPH（Valuation and Property Services Department / Jabatan Penilaian dan Perkhidmatan Harta），中文：估价与产业服务局：财政部属下的政府估价部门，提供产业估价和房地产市场资料。"
+            ],
+            [
+              "NAPIC 是什么？",
+              "答：NAPIC（National Property Information Centre / Pusat Maklumat Harta Tanah Negara），中文：国家产业资讯中心：JPPH 属下收集和发布全国房地产市场及成交资料的中心。"
+            ],
+            [
+              "Bomba / JBPM 是什么？",
+              "答：Bomba / JBPM（Fire and Rescue Department of Malaysia / Jabatan Bomba dan Penyelamat Malaysia），中文：消防局、消拯局：负责消防救援和审核建筑物消防安全的政府部门。"
+            ],
+            [
+              "BOMBA Cert 是什么？",
+              "答：BOMBA Cert（Fire Certificate / Sijil Perakuan Bomba），中文：消防证书：消防局发给指定场所、证明其消防安全符合要求的证书，常见于工厂和一些商业场所。"
+            ],
+            [
+              "JKR 是什么？",
+              "答：JKR（Public Works Department / Jabatan Kerja Raya），中文：公共工程局：负责政府道路、桥梁和公共建筑工程的部门。"
+            ],
+            [
+              "DOE / JAS 是什么？",
+              "答：DOE / JAS（Department of Environment / Jabatan Alam Sekitar），中文：环境局：负责环境保护和管制污染的部门，与工厂选址、排放和工业废料管理有关。"
+            ],
+            [
+              "SIRIM 是什么？",
+              "答：SIRIM（SIRIM Berhad / SIRIM Berhad），中文：马来西亚标准与工业研究院：马来西亚的机构，提供产品测试、检验和认证服务；名称源自 Standard and Industrial Research Institute of Malaysia。"
+            ],
+            [
+              "CIDB 是什么？",
+              "答：CIDB（Construction Industry Development Board / Lembaga Pembangunan Industri Pembinaan Malaysia），中文：建筑工业发展局：管理马来西亚建筑业的机构，负责建筑承包商登记等事务。"
+            ],
+            [
+              "UEM 是什么？",
+              "答：UEM（UEM Group / Kumpulan UEM），中文：UEM 集团：马来西亚的企业集团；其旗下房地产发展商 UEM Sunrise 在柔佛依斯干达公主城发展多个项目。"
+            ],
+            [
+              "Iskandar Malaysia / IRDA 是什么？",
+              "答：Iskandar Malaysia / IRDA（Iskandar Malaysia / Iskandar Regional Development Authority — Pihak Berkuasa Pembangunan Wilayah Iskandar），中文：依斯干达开发区、依斯干达区域发展局：Iskandar Malaysia 是柔佛南部的经济发展区，IRDA 是负责规划和促进该区域发展的机构。"
+            ],
+            [
+              "JS-SEZ 是什么？",
+              "答：JS-SEZ（Johor-Singapore Special Economic Zone / Zon Ekonomi Khas Johor-Singapura），中文：柔新特别经济区：柔佛与新加坡合作设立的特别经济区，区内符合条件的投资可申请相关奖励，详情以官方规定为准。"
+            ],
+            [
+              "JCorp 是什么？",
+              "答：JCorp（Johor Corporation / Johor Corporation），中文：柔佛机构：柔佛的大型企业集团，在柔佛发展和管理多个工业区等产业。"
+            ],
+            [
+              "SPAN 是什么？",
+              "答：SPAN（Suruhanjaya Perkhidmatan Air Negara / Suruhanjaya Perkhidmatan Air Negara），中文：国家水务委员会：监管供水和排污服务的国家机构。"
+            ],
+            [
+              "ST 是什么？",
+              "答：ST（Energy Commission / Suruhanjaya Tenaga），中文：能源委员会：监管电力和管道燃气等能源事务的机构。"
+            ],
+            [
+              "LHDN / HASiL 是什么？",
+              "答：LHDN / HASiL（Inland Revenue Board of Malaysia / Lembaga Hasil Dalam Negeri Malaysia），中文：内陆税收局：负责征收所得税、产业盈利税和办理印花税的联邦税务机构。"
+            ],
+            [
+              "JUPEM 是什么？",
+              "答：JUPEM（Department of Survey and Mapping Malaysia / Jabatan Ukur dan Pemetaan Malaysia），中文：测绘局：负责土地测量和绘制地图的联邦部门。"
+            ],
+            [
+              "KPKT 是什么？",
+              "答：KPKT（Ministry of Housing and Local Government / Kementerian Perumahan dan Kerajaan Tempatan），中文：房屋及地方政府部：负责房屋和地方政府事务的联邦部门，也监管住宅发展商。"
+            ],
+            [
+              "PLANMalaysia / JPBD 是什么？",
+              "答：PLANMalaysia / JPBD（Federal Department of Town and Country Planning / Jabatan Perancangan Bandar dan Desa），中文：城乡规划局：负责城乡规划政策和技术指导的联邦部门。"
+            ],
+            [
+              "COB / COSS 是什么？",
+              "答：COB / COSS（Commissioner of Buildings / Pesuruhjaya Bangunan），中文：建筑物专员：地方政府中负责监督分层楼宇管理事务的官员。"
+            ],
+            [
+              "DOSH / JKKP 是什么？",
+              "答：DOSH / JKKP（Department of Occupational Safety and Health / Jabatan Keselamatan dan Kesihatan Pekerjaan），中文：职业安全与健康局：负责工作场所安全和健康的部门，也涉及工厂机器设备的安全。"
+            ],
+            [
+              "OSC 是什么？",
+              "答：OSC（One Stop Centre / Pusat Setempat），中文：一站式中心：地方政府集中受理规划和建筑申请的单一窗口。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "KPKT - Johor local authorities",
+          "url": "https://portalosc.kpkt.gov.my/osc/PBT2_index.cfm?Neg=01&Taraf=0&S=2"
+        },
+        {
+          "label": "LPEPH",
+          "url": "https://lpeph.gov.my/"
+        },
+        {
+          "label": "Ranhill SAJ",
+          "url": "https://www.ranhillsaj.com.my/"
+        },
+        {
+          "label": "JPPH",
+          "url": "https://www.jpph.gov.my/v3/?page_id=8010&lang=ms"
+        }
+      ]
+    },
+    {
+      "id": "property-glossary-6",
+      "title": "房地产名词与简写：工业与仓库",
+      "titleEn": "Property Glossary: Industrial and Warehouses",
+      "summary": "Amp / A、kVA、kW / kWh、3-phase、1-phase、PE、PPU、MD等名词和常用简写。",
+      "summaryEn": "Definitions of common Malaysian and Johor property terms and abbreviations: industrial and warehouses.",
+      "sections": [
+        {
+          "heading": "工业与仓库",
+          "items": [
+            [
+              "Amp / A 是什么？",
+              "答：Amp / A（Ampere / Ampere），中文：安培、电流：电流的单位，盘源常用“100 amp”“300 amp”表示厂房的供电容量。"
+            ],
+            [
+              "kVA 是什么？",
+              "答：kVA（Kilovolt-ampere / Kilovolt-ampere），中文：千伏安：视在功率的单位，表示供电设备需要提供的总电力容量；1,000 kVA 等于 1 MVA。"
+            ],
+            [
+              "kW / kWh 是什么？",
+              "答：kW / kWh（Kilowatt / Kilowatt-hour — Kilowatt / Kilowatt-jam），中文：千瓦、度电：kW 是设备实际消耗的功率，等于 kVA 乘以功率因数；kWh 是一段时间内用掉的电量，电费按 kWh 计算。"
+            ],
+            [
+              "3-phase 是什么？",
+              "答：3-phase（Three-phase power supply / Bekalan elektrik tiga fasa），中文：三相电、三相电源：有三条火线的供电方式，马来西亚低压三相电一般为 400V，适合工厂机器、大马达和中央空调；单相电一般是 230V。"
+            ],
+            [
+              "1-phase 是什么？",
+              "答：1-phase（Single-phase power supply / Bekalan elektrik satu fasa），中文：单相电：马来西亚常见的单相供电为 230V，多用于住宅和用电量较小的场所。"
+            ],
+            [
+              "PE 是什么？",
+              "答：PE（Electrical Substation / Pencawang Elektrik），中文：变电站、变电房：把电力降压后分配给用户的配电设施；厂房广告说有自己的 PE，通常表示该厂房有专用变电站。"
+            ],
+            [
+              "PPU 是什么？",
+              "答：PPU（Main Distribution Substation / Pencawang Pembahagian Utama），中文：主配电站：TNB 配电网中的主要配电站，通常把 33kV 电力转为 11kV，再送到下游配电站。"
+            ],
+            [
+              "MD 是什么？",
+              "答：MD（Maximum Demand / Permintaan Maksimum），中文：最高用电需求：用户在一段计费期间内录得的最高用电需求；部分商业和工业电费会按最高需求收费。"
+            ],
+            [
+              "LV / MV / HV 是什么？",
+              "答：LV / MV / HV（Low Voltage / Medium Voltage / High Voltage — Voltan Rendah / Sederhana / Tinggi），中文：低压、中压、高压：低、中、高压供电；大型工厂可能直接采用中压或高压供电。"
+            ],
+            [
+              "Loading Bay 是什么？",
+              "答：Loading Bay（Ruang Memuat dan Memunggah），中文：装卸区、卸货台：让货车停靠、装卸货物的区域。"
+            ],
+            [
+              "Dock Leveller 是什么？",
+              "答：Dock Leveller（Perata Dok），中文：装卸调节板、登车桥：安装在卸货月台上的活动平台，用来连接月台和货车车厢，让叉车直接进出装卸。"
+            ],
+            [
+              "Ceiling Height 是什么？",
+              "答：Ceiling Height（Ketinggian Siling），中文：楼高、天花板高度、净高：厂房或仓库内部的高度；比较时要分清到屋檐、到屋顶还是到最低横梁的可用净高（clear height）。"
+            ],
+            [
+              "Floor Loading 是什么？",
+              "答：Floor Loading（Muatan Lantai），中文：地面承重、地台载重：地面每单位面积可承受的重量，常用 kN/m² 或吨/平方米表示，影响能否放置重型机器或高层货架。"
+            ],
+            [
+              "Detached Factory 是什么？",
+              "答：Detached Factory（Kilang Sesebuah），中文：独立式工厂、独栋厂房：四周不与其他厂房相连的独立厂房，通常周围有自己的空地。"
+            ],
+            [
+              "Semi-D Factory 是什么？",
+              "答：Semi-D Factory（Semi-detached Factory / Kilang Berkembar），中文：半独立式工厂、双拼厂房：两间厂房共用一面墙，每间另一侧通常有通道或空地。"
+            ],
+            [
+              "Terrace Factory 是什么？",
+              "答：Terrace Factory（Kilang Teres），中文：排楼工厂、排屋式厂房：多间厂房并排相连、左右共用墙壁的厂房。"
+            ],
+            [
+              "Cluster Factory 是什么？",
+              "答：Cluster Factory（Kilang Kluster），中文：组团式工厂、群集式厂房：几间厂房组成一组的厂房形式，配置介于半独立式和排楼式之间；具体布局因项目而异。"
+            ],
+            [
+              "I1 是什么？",
+              "答：I1（Light Industry / Industri Ringan），中文：轻工业地：盘源中常用来表示轻工业用地，适合污染、噪音和环境影响较小的活动，例如轻型组装、包装和仓储。各地方规划的编号可能不同，以实际规定及地契为准。"
+            ],
+            [
+              "I2 是什么？",
+              "答：I2（Medium Industry / Industri Sederhana），中文：中型工业地、中工业地：盘源中常用来表示中型工业用地，可进行规模或环境影响介于轻、重工业之间的制造活动，例如一般五金加工。各地方规划的编号可能不同，以实际规定及地契为准。"
+            ],
+            [
+              "I3 是什么？",
+              "答：I3（Heavy Industry / Industri Berat），中文：重工业地：盘源中常用来表示重工业用地，适合需要较大空间、可能产生较多排放或污染的活动，例如钢铁和重型加工。各地方规划的编号可能不同，以实际规定及地契为准。"
+            ],
+            [
+              "Sub-lease 是什么？",
+              "答：Sub-lease（Sublease / Sub-pajakan），中文：转租、二房东：产业的租户或承租方把全部或部分产业再租给第三方；通常须先取得原业主或地契相关方的同意，并符合地契条件。"
+            ],
+            [
+              "Lease vs Tenancy 是什么？",
+              "答：Lease vs Tenancy（Registered Lease / Tenancy — Pajakan / Penyewaan），中文：长期租约与一般租约：《国家土地法典》下，Lease 一般指可登记在地契上的较长期租赁；不超过三年的租约通常属于 Tenancy，无须登记。"
+            ],
+            [
+              "Warehouse 是什么？",
+              "答：Warehouse（Gudang），中文：仓库：主要用来存放和管理货物的建筑。"
+            ],
+            [
+              "Cold Room / Cold Storage 是什么？",
+              "答：Cold Room / Cold Storage（Cold Room / Cold Storage — Bilik Sejuk / Stor Sejuk），中文：冷库、冷藏室：能控制低温、用来保存需要冷冻或冷藏的货物的设施。"
+            ],
+            [
+              "Mezzanine 是什么？",
+              "答：Mezzanine（Mezzanine Floor / Lantai Mezanin），中文：夹层、阁楼：在较高的楼层中间加建的夹层，常用来做办公室或储物；加建通常需要批准。"
+            ],
+            [
+              "Overhead Crane 是什么？",
+              "答：Overhead Crane（Kren Atas），中文：天车、行车、桥式起重机：安装在厂房上方轨道上、用来吊运重物的起重机。"
+            ],
+            [
+              "Container Access 是什么？",
+              "答：Container Access（Akses Kontena），中文：货柜车通道：表示园区道路和厂房出入口能让货柜车进出，常见写法是 20ft 或 40ft container access。"
+            ],
+            [
+              "Apron / Open Yard 是什么？",
+              "答：Apron / Open Yard（Apron / Open Yard — Laman Hadapan / Kawasan Terbuka），中文：前院、空地：厂房前面或周围的空地，可用于停车、调头、装卸或露天存放。"
+            ],
+            [
+              "Build-to-suit / BTS 是什么？",
+              "答：Build-to-suit / BTS（Build-to-suit / Bina Mengikut Keperluan），中文：定制建造：按买家或租客的规格和要求专门设计和建造的产业。"
+            ],
+            [
+              "EIA 是什么？",
+              "答：EIA（Environmental Impact Assessment / Penilaian Kesan kepada Alam Sekeliling），中文：环境影响评估：对可能造成重大环境影响的项目进行的环境评估。"
+            ],
+            [
+              "Scheduled Waste 是什么？",
+              "答：Scheduled Waste（Buangan Terjadual），中文：管制废料、工业废料：受环境法规管制的工业废料，例如废油和化学废料，须按规定处理和处置。"
+            ],
+            [
+              "ML 是什么？",
+              "答：ML（Manufacturing Licence / Lesen Pengilangan），中文：制造执照：向 MIDA 申请、允许进行制造业活动的执照；是否需要执照取决于公司规模和业务，以实际规定为准。"
+            ],
+            [
+              "FIZ / LM 是什么？",
+              "答：FIZ / LM（Free Industrial Zone / Licensed Manufacturing Warehouse — Zon Perindustrian Bebas / Gudang Pengilangan Berlesen），中文：自由工业区、保税工厂：海关制度下主要面向出口制造企业的自由工业区或持牌制造仓库，可享有特定的关税安排。"
+            ],
+            [
+              "Plot Ratio / Plinth 是什么？",
+              "答：Plot Ratio / Plinth（Plot Ratio / Plinth Area — Nisbah Plot / Luas Tapak Bangunan），中文：容积率、建筑覆盖率：容积率是总建筑面积与土地面积的比例；plinth 指建筑物底层覆盖土地的面积或其比例。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Industrial zoning",
+          "url": "https://www.factoryhub.my/en/blog/light-medium-heavy-industry-malaysia"
+        },
+        {
+          "label": "TNB substations",
+          "url": "https://www.factoryhub.my/en/blog/tnb-substation-factory-malaysia"
+        },
+        {
+          "label": "Energy Commission - single and three phase",
+          "url": "https://www.st.gov.my/what-meant-single-phase-or-three-phase-equipment/"
+        }
+      ]
+    },
+    {
+      "id": "property-glossary-7",
+      "title": "房地产名词与简写：经纪术语与 WhatsApp 简写",
+      "titleEn": "Property Glossary: Agent Jargon and WhatsApp Shorthand",
+      "summary": "WTB、WTR、WTS、WTL、FS / FL / FR、Co-broke、Exclusive、Direct Owner / DO等名词和常用简写。",
+      "summaryEn": "Definitions of common Malaysian and Johor property terms and abbreviations: agent jargon and whatsapp shorthand.",
+      "sections": [
+        {
+          "heading": "经纪术语与 WhatsApp 简写",
+          "items": [
+            [
+              "WTB 是什么？",
+              "答：WTB（Want to Buy / Ingin Beli），中文：求购：有买家想购买产业，后面通常写地区、类型和预算。"
+            ],
+            [
+              "WTR 是什么？",
+              "答：WTR（Want to Rent / Ingin Menyewa），中文：求租：有租客想租产业，表示寻找租房或租厂房的需求。"
+            ],
+            [
+              "WTS 是什么？",
+              "答：WTS（Want to Sell / Ingin Jual），中文：出售：业主或经纪想出售产业。"
+            ],
+            [
+              "WTL 是什么？",
+              "答：WTL（Want to Lease / Want to Let — Ingin Menyewakan），中文：出租：业主或经纪有产业要出租；与 WTR 相反，WTR 是有人要找产业来租。"
+            ],
+            [
+              "FS / FL / FR 是什么？",
+              "答：FS / FL / FR（For Sale / For Lease / For Rent — Untuk Dijual / Untuk Disewa），中文：出售、出租：盘源广告中表示出售、出租的简写。"
+            ],
+            [
+              "Co-broke 是什么？",
+              "答：Co-broke（Co-broking between agents / Kerjasama antara ejen），中文：经纪合作：代表不同客户的两位经纪互相合作，促成同一笔交易。"
+            ],
+            [
+              "Exclusive 是什么？",
+              "答：Exclusive（Exclusive Listing / Penyenaraian Eksklusif），中文：独家盘、独家代理：业主在一段时间内只授权一家经纪公司代理出售或出租其产业。"
+            ],
+            [
+              "Direct Owner / DO 是什么？",
+              "答：Direct Owner / DO（Direct Owner / Pemilik Terus），中文：业主直售、直接业主：表示发布者就是产业拥有人，或可直接联系业主；在规划文件中 DO 也可能指 Development Order。"
+            ],
+            [
+              "Nego 是什么？",
+              "答：Nego（Negotiable / Boleh Tawar），中文：可议价：表示价格可以商量。"
+            ],
+            [
+              "psf 是什么？",
+              "答：psf（Per Square Foot / Setiap Kaki Persegi），中文：每尺价、每平方英尺：每平方英尺的价格或租金，例如 RM500 psf 表示每平方英尺 RM500。"
+            ],
+            [
+              "BU 是什么？",
+              "答：BU（Built-up Area / Keluasan Binaan），中文：建筑面积：建筑物各楼层的总建筑面积。"
+            ],
+            [
+              "LA / Land Area 是什么？",
+              "答：LA / Land Area（Land Area / Keluasan Tanah），中文：土地面积：盘源面积栏中的 LA 指土地本身的面积；在贷款文件中 LA 常指贷款合约。"
+            ],
+            [
+              "Sqft / SF 是什么？",
+              "答：Sqft / SF（Square Foot / Square Feet — Kaki Persegi），中文：平方英尺、平方尺：马来西亚房产常用的面积单位；1 英亩等于 43,560 平方英尺。"
+            ],
+            [
+              "AC 是什么？",
+              "答：AC（Acre / Ekar），中文：英亩：较大土地常用的面积单位，1 英亩约等于 0.4047 公顷；在其他上下文中 AC 也可能指空调。"
+            ],
+            [
+              "HA / SQM 是什么？",
+              "答：HA / SQM（Hectare / Square Metre — Hektar / Meter Persegi），中文：公顷、平方米：公顷是 10,000 平方米；1 平方米约等于 10.764 平方英尺。"
+            ],
+            [
+              "FF 是什么？",
+              "答：FF（Fully Furnished / Berperabot Penuh），中文：全装修家具、全家具：附带完整家具和家电，具体包括哪些物品应以照片和家私清单为准。"
+            ],
+            [
+              "PF 是什么？",
+              "答：PF（Partially Furnished / Berperabot Sebahagian），中文：部分家具：只附带部分家具或家电。"
+            ],
+            [
+              "NF / UF 是什么？",
+              "答：NF / UF（Non-furnished / Unfurnished — Tanpa Perabot），中文：无家具、空房：不附带家具。"
+            ],
+            [
+              "Bumi 是什么？",
+              "答：Bumi（Bumiputera / Bumiputera），中文：土著：马来西亚的马来人及其他土著群体；盘源写 Bumi 通常表示该单位是土著保留单位。"
+            ],
+            [
+              "Non-bumi 是什么？",
+              "答：Non-bumi（Non-Bumiputera / Bukan Bumiputera），中文：非土著：非土著人士；盘源写 Non-bumi 通常表示该单位没有土著保留限制，可由非土著购买。"
+            ],
+            [
+              "MM2H 是什么？",
+              "答：MM2H（Malaysia My Second Home / Malaysia Rumah Keduaku），中文：马来西亚第二家园：让符合条件的外国人长期居留马来西亚的计划，条件和参与资格以官方规定为准。"
+            ],
+            [
+              "Subsale 是什么？",
+              "答：Subsale（Secondary Market — Jualan Subsale / Pasaran Sekunder），中文：二手盘、转售：向现有业主购买已经转手的产业，而不是直接向发展商购买。"
+            ],
+            [
+              "New Launch 是什么？",
+              "答：New Launch（Pelancaran Baru），中文：新盘、新推盘：发展商新推出销售的项目或期数。"
+            ],
+            [
+              "Off-plan / Under Construction 是什么？",
+              "答：Off-plan / Under Construction（Off-plan / Under Construction — Dalam Pembinaan），中文：楼花、在建项目：建筑物尚未完工就出售的产业，买家通常按进度付款。"
+            ],
+            [
+              "Rebate 是什么？",
+              "答：Rebate（Rebat），中文：回扣、折扣返还：发展商或卖方退还或减免部分款项的优惠安排；实际计算和条件以合约为准。"
+            ],
+            [
+              "Cashback 是什么？",
+              "答：Cashback（Pulangan Tunai），中文：现金回馈：交易后由发展商或卖方退给买家的一笔现金优惠；银行可能要求披露，应以合约和银行规定为准。"
+            ],
+            [
+              "出顶 / Takeover 是什么？",
+              "答：出顶 / Takeover（Business Takeover / Ambil Alih Perniagaan），中文：顶让、生意转让：接手别人现有的生意，通常包括店铺装修、设备和存货；接手费和店铺租金一般分开计算。"
+            ],
+            [
+              "Reno 是什么？",
+              "答：Reno（Renovation / Pengubahsuaian），中文：装修：对产业进行装修、翻新或改建。"
+            ],
+            [
+              "As-is 是什么？",
+              "答：As-is（As is where is / Keadaan sedia ada），中文：现况出售：按产业目前的状况出售或出租，买家或租客应先检查现况。"
+            ],
+            [
+              "Corner / End Lot 是什么？",
+              "答：Corner / End Lot（Corner Lot / End Lot — Lot Sudut / Lot Hujung），中文：角头、端头：Corner 是一排房屋两端、侧面通常临路的单位；End lot 是一排房屋最末端的单位，两者有时混用。"
+            ],
+            [
+              "Intermediate 是什么？",
+              "答：Intermediate（Intermediate Lot / Lot Tengah），中文：中间单位、中间排楼：排楼中间的单位，两侧都与邻居相邻。"
+            ],
+            [
+              "Terrace House 是什么？",
+              "答：Terrace House（Terrace / Link House — Rumah Teres），中文：排楼、排屋：多间房屋并排相连的有地住宅。"
+            ],
+            [
+              "Bungalow 是什么？",
+              "答：Bungalow（Detached House — Banglo），中文：独立洋房、独栋洋房：独立一栋、不与其他房屋共用墙壁的住宅；马来西亚的 bungalow 也可以是双层或多层。"
+            ],
+            [
+              "SOHO / SOVO / SOFO 是什么？",
+              "答：SOHO / SOVO / SOFO（Small Office Home Office / Small Office Versatile Office / Small Office Flexible Office），中文：商住两用单位：可作小型办公室或混合用途的单位，很多登记为商业用途，购买前要查地契和批准用途。"
+            ],
+            [
+              "Serviced Apartment 是什么？",
+              "答：Serviced Apartment（Pangsapuri Servis），中文：服务式公寓：住宅式的公寓单位，马来西亚常见的这类单位建在商业用途土地上。"
+            ],
+            [
+              "Shoplot 是什么？",
+              "答：Shoplot（Shop Lot / Kedai），中文：店屋、店面：可作商店或办公室的店屋，楼上常可作办公或居住用途。"
+            ],
+            [
+              "G&G 是什么？",
+              "答：G&G（Gated and Guarded / Berpagar dan Berkawal），中文：围篱保安社区：设有围篱、管制出入口和保安的住宅区。"
+            ],
+            [
+              "Asking Price 是什么？",
+              "答：Asking Price（Harga Tawaran），中文：叫价、开价：卖方或房东开出的价格，不一定等于最后成交价。"
+            ],
+            [
+              "Transacted Price 是什么？",
+              "答：Transacted Price（Harga Transaksi），中文：成交价：买卖双方最终实际成交的价格。"
+            ],
+            [
+              "ROI / Rental Yield 是什么？",
+              "答：ROI / Rental Yield（Return on Investment / Rental Yield — Pulangan Pelaburan / Pulangan Sewa），中文：投资回报、租金回报率：租金回报率通常用一年租金收入除以产业价格计算；毛回报不扣费用，净回报会扣除费用。"
+            ],
+            [
+              "PM 是什么？",
+              "答：PM（PM on WhatsApp / Mesej Peribadi），中文：私信：WhatsApp 留言中的“PM me”表示请对方发私人讯息；写在地契上的 PM 则是 Mukim 租赁地契。"
+            ],
+            [
+              "K / M 是什么？",
+              "答：K / M（Thousand / Million — Ribu / Juta），中文：千、百万：价格简写，K 表示千，M 表示百万，例如 RM650K 是 RM650,000，RM1.2M 是 RM1,200,000。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Malaysian Property Glossary",
+          "url": "https://www.homebypeter.com/glossary/"
+        },
+        {
+          "label": "LBS - Property abbreviations",
+          "url": "https://lbs.com.my/lbs-voice/property-guides/savvy-with-property-abbreviations/"
+        }
+      ]
     }
   ];
   var currentArticle = "";
