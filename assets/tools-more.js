@@ -327,23 +327,23 @@
       "id": "new-home-purchase",
       "title": "买新盘（住宅）：流程、交屋、保修与管理费",
       "titleEn": "Buying a New Home: Process, Handover, Defects and Fees",
-      "summary": "从订购、签买卖合约、分期付款到交屋，以及 24 个月保修期、报修、管理费和维修基金。",
-      "summaryEn": "From booking and SPA to progressive payment and handover, plus the 24-month defect liability period, repairs, maintenance charges and sinking fund.",
+      "summary": "从选单位、签买卖合约、分期付款到交屋，以及 24 个月保修期、报修、管理费和维修基金。",
+      "summaryEn": "From choosing a unit and signing the SPA to progressive payment and handover, plus the 24-month defect liability period, repairs, maintenance charges and sinking fund.",
       "sections": [
         {
           "heading": "常见问题",
           "items": [
             [
               "向发展商买新住宅，流程是怎样的？",
-              "答：一般流程是： 1. 选好单位，付订金（booking fee）预订。订金金额由发展商决定，通常会算进楼价。 2. 在指定期限内签买卖合约（SPA）。有地契的排屋、半独立式等用附表 G（Schedule G）；公寓、服务式公寓等分层单位用附表 H（Schedule H）。 3. 按工程进度分期付款（progressive payment），通常由银行贷款支付。 4. 工程完成并取得完工及符合证书（CCC）后，发展商发出交屋通知。 5. 买家付清交屋时应付的款项，领取钥匙，即取得空置管有权（vacant possession, VP）。 之后还有分层地契发出、管理费等事项。"
+              "答：一般流程是： 1. 选好单位。根据《1989 年房屋发展（管制及执照）条例》第 11(2) 条，受《房屋发展法令》监管的发展商不能收取买卖合约以外的任何款项，所以选单位时不需要付订金（booking fee）。 2. 签买卖合约（SPA），签约时立即付楼价的 10%，这 10% 是分期付款的第一期。有地契的排屋、半独立式等用附表 G（Schedule G）；公寓、服务式公寓等分层单位用附表 H（Schedule H）。 3. 按工程进度分期付款（progressive payment），通常由银行贷款支付。 4. 工程完成并取得完工及符合证书（CCC）后，发展商发出交屋通知。 5. 买家付清交屋时应付的款项，领取钥匙，即取得空置管有权（vacant possession, VP）。 另外，住房及地方政府部长在 2026 年 12 月宣布，2027 年 1 月 1 日起增设购房选择权（Option to Purchase）：买家可用最多 5% 的订金锁定单位和楼价，订金须存入经审计的房屋发展账户；如果项目不进行，须全额退款并加年利率 4%。付款前请向律师确认项目适用的安排。之后还有分层地契发出、管理费等事项。"
             ],
             [
               "新盘分期付款是怎样分的？",
-              "答：按政府标准买卖合约的付款时间表，楼价大致分为： - 建筑期间按工程阶段付，共 65%：地基 10%、结构 15%、墙身 10%、屋顶及水电等 10%、内外装修 10%、排污 5%、沟渠 2.5%、道路 2.5%。 - 交屋时付 17.5%。 - 交屋并交付转让文件和地契（分层单位为分层地契）时付 2.5%。 - 余下 5% 由发展商的律师保管：交屋后 8 个月放一半，24 个月放另一半，用来保障缺陷维修。 每期款项一般在收到发展商书面通知后 30 天内付清。如果签约时部分工程已完成，相关期数会一起到期。以买卖合约为准。"
+              "答：按政府标准买卖合约的付款时间表，楼价大致分为：\n- 签买卖合约（SPA）时立即付 10%。 - 建筑期间按工程阶段付，共 65%：地基 10%、结构 15%、墙身 10%、屋顶及水电等 10%、内外装修 10%、排污 5%、沟渠 2.5%、道路 2.5%。 - 交屋时付 17.5%。 - 交屋并交付转让文件和地契（分层单位为分层地契）时付 2.5%。 - 余下 5% 由发展商的律师保管：交屋后 8 个月放一半，24 个月放另一半，用来保障缺陷维修。 每期款项一般在收到发展商书面通知后 30 天内付清。如果签约时部分工程已完成，相关期数会一起到期。以买卖合约为准。"
             ],
             [
               "发展商要在多久内交屋？迟交怎么办？",
-              "答：标准合约下，有地契的 landed 住宅一般在签约后 24 个月内交屋；分层住宅（附表 H）一般在签约后 36 个月内交屋。逾期交屋，发展商须按年利率 10% 按日计算迟交赔偿（LAD）。注意：36 个月是分层住宅的交屋期限，不是保修期。"
+              "答：标准合约下，有地契的 landed 住宅一般在签约后 24 个月内交屋；分层住宅（附表 H）一般在签约后 36 个月内交屋。逾期交屋，发展商须按楼价的年利率 10% 按日计算迟交赔偿（LAD）。注意：36 个月是分层住宅的交屋期限，不是保修期。"
             ],
             [
               "新房交屋后保修多久？",
@@ -393,6 +393,14 @@
         {
           "label": "Strata Management Act 2013, s 25",
           "url": "https://lawplayer.com/my/article/act-757/s-25"
+        },
+        {
+          "label": "KPKT: Housing Development (Control and Licensing) Regulations 1989",
+          "url": "https://www.kpkt.gov.my/index.php/dl/64584e6c636c38784c303146546b6446546b464a49457451533151765155745551533951645745314f486b784f546735596d3156634751756347526d"
+        },
+        {
+          "label": "The Star: 4 December 2026, new homebuyer measures from 2027",
+          "url": "https://www.thestar.com.my/news/nation/2026/12/04/homebuyers-to-enjoy-greater-protection-from-jan-1"
         }
       ]
     },
@@ -408,7 +416,7 @@
           "items": [
             [
               "什么是土著单位（Bumi lot）？非土著可以买吗？",
-              "答：土著单位是发展项目中保留给土著（Bumiputera）的单位，通常有折扣。非土著能否购买，要看情况： - 新盘：要看发展商是否已取得州政府的书面配额释放（release）。没有释放的土著单位不能卖给非土著。 - 二手：如果地契上注明限制，转让给非土著须取得州政府同意。 - 拍卖：拍卖公告和拍卖条件通常会写明谁可以买。 马来保留地（Malay Reserve Land）是另一套规定，一般不能卖给非马来人。外国人也不能买土著单位和马来保留地。以地契、州政府批准和律师意见为准。"
+              "答：土著单位是发展项目中保留给土著（Bumiputera）的单位，通常有折扣。非土著能否购买，要看情况： - 新盘：要看发展商是否已取得州政府的书面配额释放（release）。没有释放的土著单位不能卖给非土著。 - 二手：如果地契上注明限制，转让给非土著须取得州政府同意。 - 拍卖：拍卖公告和拍卖条件通常会写明谁可以买。 马来保留地（Malay Reserve Land）是另一套规定，一般不能卖给非马来人。外国人不能买土著单位，除非已取得柔佛州秘书处房屋部门的释放（release）；外国人也不能买马来保留地。以地契、州政府批准和律师意见为准。"
             ],
             [
               "永久地契（freehold）和租约地契（leasehold）有什么分别？",
@@ -424,11 +432,11 @@
             ],
             [
               "柔佛州政府同意要多久？",
-              "答：柔佛土地及矿物局没有公布固定的处理时间。一般需要几个星期到几个月，视文件是否齐全、是否需要估价而定。柔佛在 2025 年 6 月宣布，外国人购买的批准目标为 21 天，但这是目标，实际时间以当局为准。买卖合约通常会为取得同意预留时间（常见 4 至 12 个月）。批准后，转让一般须在 6 个月内注册。"
+              "答：柔佛官方媒体在 2025 年 6 月报道，柔佛土地及矿物局把外国人购买产业申请的批准时间缩短到 21 天。"
             ],
             [
               "什么是分层地契（strata title）？还没发出有影响吗？",
-              "答：分层地契是公寓、condo、分层店面等每个单位各自的地契。分层地契还没发出时，土地在总地契（master title）下，买家的权益来自买卖合约，转售时用转让契约（Deed of Assignment）。分层地契没发出，一般仍可买卖和贷款，但手续和时间可能不同。发展商卖出单位后，有责任申请分层。分层地契发出后，原业主须在 30 天内办理转让。"
+              "答：分层地契是公寓、condo、分层店面等每个单位各自的地契。分层地契还没发出时，土地在总地契（master title）下，买家的权益来自买卖合约，转售时用转让契约（Deed of Assignment）。分层地契没发出，一般仍可买卖和贷款，但手续和时间可能不同。发展商卖出单位后，有责任申请分层。"
             ]
           ]
         },
@@ -458,6 +466,14 @@
         {
           "label": "Strata title not issued (Strata Titles Act 1985)",
           "url": "https://malaysiaproperty4u.com/buying-guide/strata-title-not-issued/"
+        },
+        {
+          "label": "Johor Land and Mines Office: Acquisition by foreign interests",
+          "url": "https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/"
+        },
+        {
+          "label": "Johor Media Digital: PTG Johor improves services",
+          "url": "https://mediadigitaljohor.gov.my/ptg-johor-tingkat-keupayaan-perkhidmatan-kepada-rakyat/"
         }
       ]
     },
@@ -628,19 +644,19 @@
           "items": [
             [
               "怎样参加产业拍卖？",
-              "答：一般步骤： 1. 从拍卖公告（Proclamation of Sale, POS）和拍卖条件了解产业详情、底价（reserve price）、订金和付款期限。 2. 拍卖前按规定登记，并准备订金，一般用银行本票（bank draft）。 3. 拍卖当天出价。 4. 得标后当场签买卖合同（Contract of Sale），并把订金补足到成交价的规定比例。没得标的，订金会退回。 建议拍卖前请律师查看拍卖公告和地契资料。"
+              "答：一般步骤： 1. 从拍卖公告（Proclamation of Sale, POS）和拍卖条件了解产业详情、底价（reserve price）、订金和付款期限。 2. 拍卖前按规定登记，并准备订金，一般用银行本票（bank draft）。 3. 拍卖当天出价。 4. 得标后按拍卖公告和拍卖条件支付订金及余额。没得标的，订金会退回。 建议拍卖前请律师查看拍卖公告和地契资料。"
             ],
             [
               "拍卖屋要付多少订金？余额多久内付清？",
-              "答：订金按底价计算，常见为底价的 10%，有些是 5%，以拍卖公告为准。得标后要补足到成交价的相应比例。余额一般须在 90 天内付清，有时是 120 天，以拍卖公告为准。没有合理理由逾期，可能被罚款，甚至失去订金。"
+              "答：要看拍卖类型：\n- 法院或土地局拍卖：根据《国家土地法典》第 257 条和第 263 条，订金为底价的 10%。余额须在法院或土地局指定的日期付清，最迟为拍卖日起 120 天，不能延长。没有按时付清，订金会被没收。\n- 银行 LACA 拍卖：订金可能为底价的 5%（有些为 10%），余额常见须在 90 天内付清。这类条件只适用于银行 LACA 拍卖，具体以该单位的拍卖公告为准。"
             ],
             [
               "银行拍卖和法院拍卖（LACA 和 non-LACA）有什么分别？",
-              "答： - LACA（Loan Agreement cum Assignment）：银行拍卖。通常是地契还没发出、仍在总地契下的产业，银行通过转让权益收回产业后拍卖。 - Non-LACA：高等法院或土地局拍卖，一般称为法院拍卖，地契通常已经发出。 两者在登记地点、欠费处理和转让方式上可能不同。例如，不少 LACA 个案由银行承担部分拖欠的管理费、地税和门牌税；法院拍卖的欠费一般不由银行承担。以该单位的拍卖公告为准。"
+              "答： - LACA（Loan Agreement cum Assignment）：银行拍卖。通常是地契还没发出、仍在总地契下的产业，银行通过转让权益收回产业后拍卖。 - Non-LACA：高等法院或土地局拍卖，一般称为法院拍卖，地契通常已经发出。 法院或土地局拍卖的订金为底价的 10%，余额最迟在拍卖日起 120 天内付清；银行 LACA 拍卖可能收取 5% 订金，付款期常见为 90 天，以拍卖公告为准。两者在登记地点、欠费处理和转让方式上可能不同。例如，不少 LACA 个案由银行承担部分拖欠的管理费、地税和门牌税；法院拍卖的欠费一般不由银行承担。以该单位的拍卖公告为准。"
             ],
             [
               "买拍卖屋有什么风险？",
-              "答： - 产业按现状（as is where is）出售，一般不能要求卖方维修。 - 可能有拖欠的管理费、维修基金、水电费、地税或门牌税，须弄清楚由谁承担。 - 可能仍有原业主、租客或其他人居住，收回空置管有权可能需要时间和法律程序。 - 通常不能入内看屋，只能从外面看。 - 地契可能有限制，例如土著单位或需要州政府同意。 - 贷款不一定获批，但余额期限不会因此延长。 拍卖前应做地契查册，并请律师审阅拍卖公告。"
+              "答： - 产业按现状（as is where is）出售，一般不能要求卖方维修。 - 可能有拖欠的管理费、维修基金、水电费、地税或门牌税，须弄清楚由谁承担。 - 可能仍有原业主、租客或其他人居住，收回空置管有权可能需要时间和法律程序。 - 通常不能入内看屋，只能从外面看。 - 地契可能有限制，例如土著单位或需要州政府同意。柔佛土地及矿物局列明，外国人一般不能取得法院发出出售令或公开拍卖的土地。 - 贷款不一定获批，但余额期限不会因此延长。 拍卖前应做地契查册，并请律师审阅拍卖公告。"
             ]
           ]
         },
@@ -666,6 +682,14 @@
         {
           "label": "Auction property risks",
           "url": "https://www.lhlow.com.my/buying-auction-property-malaysia-legal-process-risks/"
+        },
+        {
+          "label": "National Land Code s 257 and s 263",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf"
+        },
+        {
+          "label": "Johor Land and Mines Office: Acquisition by foreign interests",
+          "url": "https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/"
         }
       ]
     },
@@ -681,7 +705,7 @@
           "items": [
             [
               "MM2H（马来西亚我的第二家园）现在分哪几类？",
-              "答：联邦 MM2H 目前分为 Silver、Gold、Platinum 和 SEZ/SFZ 类别： | 类别 | 定期存款 | 须购买的住宅最低价 | 准证期限 | | --- | --- | --- | --- | | Silver | USD150,000 | RM600,000 | 5 年，可续 | | Gold | USD500,000 | RM1,000,000 | 15 年，可续 | | Platinum | USD1,000,000 | RM2,000,000 | 20 年，可续 | | SEZ/SFZ | USD65,000（21–49 岁）；USD32,000（50 岁及以上） | 按 SEZ 项目规定，只限 Forest City 发展商的新单位 | 10 年，可续 | 一般须在准证批准后 1 年内完成购房（SEZ 类别须在批准前购买）。最多可用定期存款的一半支付房价。购买的住宅 10 年内不能出售，除非卖出后换购更贵的住宅。最低年龄：Silver、Gold、Platinum 为 25 岁，SEZ/SFZ 为 21 岁。以 MM2H 官方规定为准。"
+              "答：联邦 MM2H 目前分为 Silver、Gold、Platinum 和 SEZ/SFZ 类别： | 类别 | 定期存款 | 须购买的住宅最低价 | 准证期限 | | --- | --- | --- | --- | | Silver | USD150,000 | RM600,000 | 5 年，可续 | | Gold | USD500,000 | RM1,000,000 | 15 年，可续 | | Platinum | USD1,000,000 | RM2,000,000 | 20 年，可续 | | SEZ/SFZ | USD65,000（21–49 岁）；USD32,000（50 岁及以上） | 按 SEZ 项目规定，只限 Forest City 发展商的新单位 | 10 年，可续 | 所有类别（包括 SEZ/SFZ）都必须在取得 MM2H 批准后购买住宅。SEZ/SFZ 类别须在获批后于柔佛森林城市（Forest City）购买住宅，最低价按柔佛州的规定。最多可用定期存款的一半支付房价。购买的住宅 10 年内不能出售，除非卖出后换购更贵的住宅。最低年龄：Silver、Gold、Platinum 为 25 岁，SEZ/SFZ 为 21 岁。以 MM2H 官方规定为准。"
             ],
             [
               "有 MM2H 就可以买比较便宜的房子吗？",
@@ -689,7 +713,7 @@
             ],
             [
               "外国人在柔佛买产业，最低价是多少？",
-              "答：柔佛对非公民的一般最低购买价是 RM1,000,000。例外：由发展商直接出售的商业地契服务式公寓或 SOHO，可从 RM600,000 起，但须取得州政府批准，批准费最低 RM50,000；二手单位不能用这个例外。外国人不能买低于门槛的产业、廉价或中廉价屋、马来保留地和土著单位。购买资格以律师和州政府批准为准。"
+              "答：柔佛对非公民的一般最低购买价是 RM1,000,000。直接向发展商购买或买二手都一样。外国人不能买低于门槛的产业、廉价或中廉价屋、马来保留地，以及未获释放的土著单位；一般也不能取得法院发出出售令或公开拍卖的土地。购买资格以律师和州政府批准为准。"
             ],
             [
               "外国人或 PR 在柔佛买产业，要付哪些州政府费用？",
@@ -744,12 +768,24 @@
       "tableNote": "MM2H 不会降低各州对外国人的最低购买价，以两者较高者为准。柔佛对非公民的一般最低购买价是 RM1,000,000。",
       "sources": [
         {
-          "label": "MM2H property requirements and Johor minimum price",
+          "label": "MM2H property requirements",
           "url": "https://malaysia-realestate.com/mm2h-property-requirements/"
         },
         {
           "label": "Johor state consent and foreign buyer fees",
           "url": "https://malaysiaproperty1.com/state-consent-transfer-johor/"
+        },
+        {
+          "label": "MM2H official: SEZ / SFZ category",
+          "url": "https://www.mm2h.gov.my/category/sez"
+        },
+        {
+          "label": "MM2H official: Guidelines",
+          "url": "https://www.mm2h.gov.my/apply/guidelines"
+        },
+        {
+          "label": "Johor Land and Mines Office: Acquisition by foreign interests",
+          "url": "https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/"
         }
       ]
     },
