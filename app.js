@@ -263,6 +263,9 @@
     dialog.querySelector('[data-deactivate="confirm"]').addEventListener("click", function () { closeDialog(true); });
     dialog.querySelector('[data-deactivate="cancel"]').addEventListener("click", function () { closeDialog(false); });
     dialog.addEventListener("cancel", function (ev) { ev.preventDefault(); closeDialog(false); });
+    var style = document.createElement("style");
+    style.textContent = "html #agent-deactivate-dialog{background:var(--card,#16130F);color:var(--ink,#F4EDE3);border-radius:16px;backdrop-filter:none;-webkit-backdrop-filter:none}html.tpg-glass:not(.theme-light) #agent-deactivate-dialog{background:#16130F;color:#F4EDE3}html #agent-deactivate-dialog::backdrop{background:rgba(6,5,4,.72)}";
+    dialog.appendChild(style);
     document.body.appendChild(dialog);
     dialog.showModal();
     dialog.querySelector('[data-deactivate="cancel"]').focus();
