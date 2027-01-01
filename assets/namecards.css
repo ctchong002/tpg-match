@@ -26,3 +26,5 @@
 .tpg-nc-ocr pre{white-space:pre-wrap;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .tpg-nc-export{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}
 @media(max-width:560px){.tpg-nc-filters{grid-template-columns:1fr 1fr}.tpg-nc-filters input{grid-column:1/-1}.tpg-nc-form{grid-template-columns:1fr}.tpg-nc-card{flex-direction:column}.tpg-nc-btns{flex-direction:row}}
+.tpg-nc-pdf-save a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none}
+@media(max-width:560px){.tpg-nc-export .tpg-nc-actions button{flex:1 1 40%;min-height:44px}.tpg-nc-export [data-nc-pdf]{flex-basis:100%}}

@@ -51,6 +51,8 @@
   }, true);
   new MutationObserver(function () { if (document.getElementById("app").hidden) page.hidden = true; }).observe(document.getElementById("app"), { attributes: true, attributeFilter: ["hidden"] });
 
+  var pdfBusy = false, pdfPromise = null, pdfUrl = null, pdfName = "", pdfTimer = null;
+
   // ---------- data ----------
   function sb() { return TPG.sb; }
   function load(force) {
@@ -227,7 +229,9 @@
       + '<div class="tpg-nc-list">' + (list.length ? list.map(cardHtml).join("") : '<p class="tpg-tool-sub">' + esc(loaded ? T("还没有名片。", "No cards yet.") : T("读取中…", "Loading…")) + '</p>') + '</div>'
       + '<div class="tpg-nc-export"><h3 class="tpg-section-title">' + esc(T("导出", "Export")) + '</h3><div class="tpg-nc-actions">'
       + '<button type="button" class="tpg-secondary" data-nc-csv>' + esc(T("导出 CSV", "Export CSV")) + '</button>'
-      + '<button type="button" class="tpg-secondary" data-nc-xlsx>' + esc(T("导出 Excel", "Export Excel")) + '</button></div>'
+      + '<button type="button" class="tpg-secondary" data-nc-xlsx>' + esc(T("导出 Excel", "Export Excel")) + '</button>'
+      + '<button type="button" class="tpg-secondary" data-nc-pdf' + (pdfBusy ? ' disabled' : '') + '>' + esc("导出 PDF / Export PDF") + '</button></div>'
+      + (pdfUrl ? '<p class="tpg-nc-pdf-save"><a class="tpg-secondary" data-nc-pdf-save href="' + esc(pdfUrl) + '" download="' + esc(pdfName) + '">' + esc(T("再次保存 PDF", "Save PDF again")) + '</a></p>' : '')
       + '<p class="tpg-tool-note">' + esc(T("导出后可上传到你自己的 Google Drive", "After exporting, you can upload the file to your own Google Drive")) + esc(T("，用 Google Sheets 打开即可。", " and open it with Google Sheets.")) + '</p></div>'
       + '</div>';
     page.innerHTML = h;
@@ -405,6 +409,61 @@
     cards.forEach(function (c) { rows.push(COLS.map(function (col) { return cell(c, col[0]); })); });
     return rows;
   }
+  function clearPdf() {
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = null; pdfName = "";
+    if (pdfTimer) clearTimeout(pdfTimer);
+    pdfTimer = null;
+  }
+  function exportPdf() {
+    if (pdfBusy) return;
+    pdfBusy = true; clearPdf();
+    msg = T("正在生成 PDF…", "Generating PDF…"); msgErr = false; render();
+    function status(t) {
+      msg = t;
+      var el = page.querySelector("[data-nc-status]");
+      if (el && !editing) el.textContent = t;
+    }
+    if (!pdfPromise) {
+      pdfPromise = new Promise(function (resolve, reject) {
+        var sc = document.createElement("script");
+        sc.src = "/assets/namecards-pdf.js?v=namecards-pdf-20270101";
+        sc.onload = function () {
+          if (window.TPGNameCardsPDF) resolve(window.TPGNameCardsPDF);
+          else { sc.remove(); reject(new Error("load")); }
+        };
+        sc.onerror = function () { sc.remove(); reject(new Error("load")); };
+        document.head.appendChild(sc);
+      }).catch(function (e) { pdfPromise = null; throw e; });
+    }
+    var useZh = zh();
+    pdfPromise.then(function (lib) {
+      return lib.generate({
+        sb: sb(), zh: useZh, T: function (z, e) { return useZh ? z : e; },
+        cols: COLS, cell: cell,
+        progress: function (i, n) { status(T("正在生成 PDF… ", "Generating PDF… ") + i + " / " + n); }
+      });
+    }).then(function (r) {
+      pdfBusy = false;
+      pdfUrl = URL.createObjectURL(r.blob);
+      pdfName = "name-cards-" + r.date + ".pdf";
+      var a = document.createElement("a");
+      a.href = pdfUrl; a.download = pdfName; a.style.display = "none";
+      document.body.appendChild(a); a.click(); a.remove();
+      msg = T("已导出 PDF，共 " + r.count + " 张名片。如果没有自动下载，请点下面的「再次保存 PDF」。",
+              "PDF exported: " + r.count + " cards. If the download did not start, tap “Save PDF again” below.");
+      if (r.missingPhotos) msg += T(" 有 " + r.missingPhotos + " 张照片无法读取，请稍后再导出一次。", " " + r.missingPhotos + " photos could not be loaded. Please export again later.");
+      msgErr = !!r.missingPhotos;
+      pdfTimer = setTimeout(function () { clearPdf(); if (!page.hidden && !editing) render(); }, 10 * 60 * 1000);
+      if (!editing) render();
+    }).catch(function () {
+      pdfBusy = false; clearPdf();
+      msg = T("导出 PDF 失败，请稍后再试。", "Could not export PDF. Please try again later.");
+      msgErr = true;
+      if (!editing) render();
+    });
+  }
+
   function csvSafe(v) { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function download(blob, name) {
     var a = document.createElement("a"), u = URL.createObjectURL(blob);
@@ -471,6 +530,7 @@
     if (t.closest("[data-nc-rmphoto]")) { readForm(); draft.removePhoto = true; render(); return; }
     if (t.closest("[data-nc-csv]")) return load().then(exportCsv);
     if (t.closest("[data-nc-xlsx]")) return load().then(exportXlsx);
+    if (t.closest("[data-nc-pdf]")) return exportPdf();
   });
   page.addEventListener("change", function (e) {
     var t = e.target;
