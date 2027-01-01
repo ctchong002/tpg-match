@@ -3254,6 +3254,1316 @@
           "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3901591/PUA%20454.pdf"
         }
       ]
+    },
+    {
+      "id": "factory-guide-20270102-01",
+      "title": "柔佛卖厂完整指南：流程、文件、费用与产业盈利税（RPGT）",
+      "titleEn": "Selling a Factory in Johor: Process, Documents, Costs and RPGT",
+      "summary": "卖厂前，业主一般要准备哪些文件、工厂还在租，可以卖吗、卖厂要交多少产业盈利税（RPGT）、买家为什么要先扣 3%、5% 或 7%？（预扣款与 60 天期限）。",
+      "summaryEn": "What documents do owners usually prepare before selling; Can you sell a factory that already has a tenant; How much RPGT applies when selling a factory; Why does the buyer retain 3%, 5% or 7%? (60-day rule).",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "卖厂前，业主一般要准备哪些文件？",
+          "items": [
+            [
+              "",
+              "律师楼办理二手产业出售时，通常会请业主先准备六大类资料，不用等全部齐了才找律师，手头有什么先给律师核对，缺的再补。"
+            ],
+            [
+              "",
+              "卖家身份文件：个人业主的身份证或护照副本；如果是 Sdn Bhd 卖厂，则需 SSM 公司资料、董事与股东记录及董事会出售决议。"
+            ],
+            [
+              "",
+              "产权文件：正本或副本个人地契（Individual Title）或分层地契（Strata Title）；若还未分契，则准备原买卖合约（Principal SPA）。"
+            ],
+            [
+              "",
+              "最新地税（Cukai Tanah）和门牌税（Cukai Harta）收据，证明没有欠款。"
+            ],
+            [
+              "",
+              "银行贷款资料（如厂房仍有抵押）：银行名称、贷款账号和最近结单，方便律师向银行申请赎楼金额（Redemption Statement）。"
+            ],
+            [
+              "",
+              "建筑文件：CCC 或旧式 CF 副本、批准建筑图则，方便买家与估价师核对。"
+            ],
+            [
+              "",
+              "租约（如厂房出租中）及过往买入合约与装修发票，用于计算 RPGT 可扣成本。"
+            ],
+            [
+              "来源",
+              "ASCOLAW：二手产业出售卖家准备文件清单（二手资料）"
+            ]
+          ]
+        },
+        {
+          "heading": "工厂还在租，可以卖吗？",
+          "items": [
+            [
+              "",
+              "【实务经验，不是官方规定】可以。工厂带租约出售主要看原本的租约怎么写，包括有没有提早解约条款、租期还剩多久、押金怎么移交。"
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】在实际交易里，多数是「连租约一起卖」（The Roof Realty 的标准购买意向书上也有「sold with existing Tenancy」选项）：交易完成后，由买家接手原租约，继续向租客收租，押金按合约约定转给买家。"
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】如果买家一定要空置交厂（Vacant Possession），就要先看租约是否允许提前终止，并与律师在买卖合约里写明交空日期和条件。"
+            ],
+            [
+              "来源",
+              "工厂网站指南（实务经验来源）"
+            ]
+          ]
+        },
+        {
+          "heading": "卖厂要交多少产业盈利税（RPGT）？",
+          "items": [
+            [
+              "",
+              "产业盈利税（RPGT，马来文 CKHT）只针对卖厂「赚到的净盈利」征收，如果亏本卖或没有盈利，就不必交税（但仍要按规定申报）。税率按持有年期和卖家类别决定："
+            ],
+            [
+              "",
+              "3 年内: 马来西亚公民 / 永久居民：30%；马来西亚注册公司（含外资 Sdn Bhd）：30%；非公民非 PR / 外国注册公司：30%"
+            ],
+            [
+              "",
+              "第 4 年: 马来西亚公民 / 永久居民：20%；马来西亚注册公司（含外资 Sdn Bhd）：20%；非公民非 PR / 外国注册公司：30%"
+            ],
+            [
+              "",
+              "第 5 年: 马来西亚公民 / 永久居民：15%；马来西亚注册公司（含外资 Sdn Bhd）：15%；非公民非 PR / 外国注册公司：30%"
+            ],
+            [
+              "",
+              "第 6 年及以上: 马来西亚公民 / 永久居民：0%；马来西亚注册公司（含外资 Sdn Bhd）：10%；非公民非 PR / 外国注册公司：10%"
+            ],
+            [
+              "来源",
+              "内陆税收局 LHDN：产业盈利税（RPGT）税率表"
+            ]
+          ]
+        },
+        {
+          "heading": "买家为什么要先扣 3%、5% 或 7%？（预扣款与 60 天期限）",
+          "items": [
+            [
+              "",
+              "按《1976 年产业盈利税法令》第 21B 条及 LHDN 2026 年操作指南，买家必须从成交价中扣下一笔预扣款，并在交易日起 60 天内汇给 LHDN："
+            ],
+            [
+              "",
+              "卖家是马来西亚公民或永久居民：预扣 3%。"
+            ],
+            [
+              "",
+              "卖家是马来西亚注册公司：持有 3 年内卖出预扣 5%，第 4 年起卖出预扣 3%。"
+            ],
+            [
+              "",
+              "卖家是非公民且非永久居民，或外国注册公司：预扣 7%。"
+            ],
+            [
+              "",
+              "从 2025 年 1 月 1 日起，卖家须通过 MyTax 电子系统（e-CKHT）在交易日起 60 天内提交 CKHT 1A；买家在 60 天内提交 CKHT 2A。预扣款只是先交的押税，最后按实际盈利结算，多退少补。"
+            ],
+            [
+              "来源",
+              "内陆税收局 LHDN：2026 年产业盈利税操作指南（Bil. 2/2026）"
+            ]
+          ]
+        },
+        {
+          "heading": "卖厂还要预算哪些费用？",
+          "items": [
+            [
+              "",
+              "律师费：按《2023 年律师薪酬令》（SRO 2023）分级计算——首 RM500,000 为 1.25%，接下来 RM7,000,000 为 1%，超过 RM7,500,000 可协商（上限 1%），另加 8% 服务税；律师可给予最多 25% 折扣。"
+            ],
+            [
+              "来源",
+              "马来西亚律师公会：《2023 年律师薪酬令》（SRO 2023）"
+            ]
+          ]
+        },
+        {
+          "heading": "如果我是马来西亚公民，持有工厂超过 5 年才卖，还要报 RPGT 吗？",
+          "items": [
+            [
+              "",
+              "要。虽然第 6 年起税率为 0%，但按 LHDN 操作指南，卖家仍须在交易日起 60 天内通过 MyTax（e-CKHT）申报 CKHT 1A，并可按规定提交 CKHT 3 让买家免扣 3% 预扣款。"
+            ],
+            [
+              "来源",
+              "内陆税收局 LHDN：2026 年产业盈利税操作指南（Bil. 2/2026）"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "ASCOLAW：二手产业出售卖家准备文件清单（二手资料）",
+          "url": "https://ascolaw.co/blog/documents-sell-subsale-home-seller-lawyer"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/sell-factory-johor-process-rpgt/"
+        },
+        {
+          "label": "内陆税收局 LHDN：产业盈利税（RPGT）税率表",
+          "url": "https://www.hasil.gov.my/en/ckht/kadar-cukai-keuntungan-harta-tanah/"
+        },
+        {
+          "label": "内陆税收局 LHDN：2026 年产业盈利税操作指南（Bil. 2/2026）",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/20260317-garis-panduan-operasi-ckht-bil-2-tahun-2026.pdf"
+        },
+        {
+          "label": "马来西亚律师公会：《2023 年律师薪酬令》（SRO 2023）",
+          "url": "https://www.malaysianbar.org.my/cms/upload_files/document/Solicitors%20Remuneration%20Order%202023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-02",
+      "title": "柔佛工厂估价怎么看：正式估价、市场参考值与租金回报率",
+      "titleEn": "How Johor Factory Valuation Works: Formal Valuation vs Market Reference",
+      "summary": "正式估价和市场参考有什么分别、可以参考哪些公开成交资料、业内实务上怎么看一间工厂大概值多少钱。",
+      "summaryEn": "Formal valuation vs market reference; What public transaction data can you check; How to estimate a factory’s value in practice.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "正式估价和市场参考有什么分别？",
+          "items": [
+            [
+              "",
+              "谁可以做: 正式估价报告（Formal Valuation）：LPEPH 注册估价师（Registered Valuer），须遵守估价标准手册；市场参考值（Market Reference）：产业顾问或经纪按公开成交与市场行情整理"
+            ],
+            [
+              "",
+              "用途: 正式估价报告（Formal Valuation）：银行贷款、买卖法定用途、税务（如印花税/RPGT 评估）、财务报表；市场参考值（Market Reference）：放盘定价前参考、买厂前先看大概行情"
+            ],
+            [
+              "",
+              "银行承认吗？: 正式估价报告（Formal Valuation）：承认（须为该银行认可的估价师行）；市场参考值（Market Reference）：不能代替正式估价报告"
+            ],
+            [
+              "来源",
+              "LPEPH（估价师、评估师、地产经纪及产业管理师局）：专业人员角色"
+            ]
+          ]
+        },
+        {
+          "heading": "可以参考哪些公开成交资料？",
+          "items": [
+            [
+              "",
+              "马来西亚估价及产业服务局（JPPH）旗下的国家产业资讯中心（NAPIC）会公开发布产业成交数据。"
+            ],
+            [
+              "来源",
+              "NAPIC / JPPH：公开产业成交数据"
+            ]
+          ]
+        },
+        {
+          "heading": "业内实务上怎么看一间工厂大概值多少钱？",
+          "items": [
+            [
+              "",
+              "【实务经验，不是官方规定】以下做法不是官方估价标准："
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】先看附近同类型或相近工厂的成交记录：同样是士乃或巴西古当，独立厂、半独立厂、排厂和田字厂的成交单价（PSF）差别很大，要先找条件接近的邻近成交来对比。"
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】再看租金和租金回报率（Rental Yield / ROI）：特别是带租约出售或投资用途的厂房，有时会按年租金除以售价来反推回报率。柔佛工厂常见大约在 3.5% 至 6% ROI 左右（视地点、地契、屋龄、租客条件和电力规格而异，不是官方固定标准）。"
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】留意违建与剩余地契年限：如果厂房有未经批准的扩建，或者租赁地契剩余年限较短，银行估价师在出正式报告时可能会压低估价或扣减未批准面积。"
+            ],
+            [
+              "来源",
+              "工厂网站指南（实务经验来源）"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "LPEPH（估价师、评估师、地产经纪及产业管理师局）：专业人员角色",
+          "url": "https://lpeph.gov.my/role"
+        },
+        {
+          "label": "NAPIC / JPPH：公开产业成交数据",
+          "url": "https://napic.jpph.gov.my/en/open-sales-data?category=36&id=241"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/johor-factory-valuation-guide/"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-03",
+      "title": "本地企业家柔佛买厂完整流程：从看厂、付订金到拿钥匙",
+      "titleEn": "Buying a Factory in Johor (Local Buyers): Step-by-Step from Viewing to Keys",
+      "summary": "本地企业家买厂的主要环节、订金一定要交给 Stakeholder（代管方）、本地买家买厂需要申请州政府批准吗、如果银行贷款不批，订金可以退吗。",
+      "summaryEn": "Main stages of buying a factory as a local buyer; Always pay deposits to a Stakeholder; Does a local buyer need state approval to buy a factory; Can I get my booking deposit back if my bank loan is rejected.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "本地企业家买厂的主要环节",
+          "items": [
+            [
+              "",
+              "付订金前查地契与文件：请律师向柔佛土地及矿务局（PTG Johor）做正式土地查询（Carian Rasmi），核对注册业主、土地用途、权益限制、抵押和禁令，并核对 CCC/CF 与批准图则。"
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】申请银行贷款与估价：付订金后通常会给买家约 1 至 1.5 个月时间办理贷款和签买卖合约（SPA）。建议同时请两到三家银行评估，避免拖延。"
+            ],
+            [
+              "",
+              "过户登记（MOT）与交钥匙：PTG Johor 办理产权过户登记（客户宪章列明 1–14 天），收齐余款并结清地税、门牌税和水电后，正式交钥匙。"
+            ],
+            [
+              "来源",
+              "柔佛土地及矿务局 PTG Johor：正式土地查询（Carian Rasmi）；马来西亚律师公会：产权查册的重要性；柔佛土地及矿务局 PTG Johor：注册组客户宪章；工厂网站指南（实务经验来源）"
+            ]
+          ]
+        },
+        {
+          "heading": "订金一定要交给 Stakeholder（代管方）",
+          "items": [
+            [
+              "",
+              "代管方（Stakeholder）就是暂时替买卖双方保管订金的第三方——通常是律师楼或注册地产公司的客户账户（Client Account）。在标准购买意向书（例如 The Roof Realty 的 Purchase Form）上，会专门列明 Stakeholder 栏位，付款后也会开出正式收据（Official Receipt）。"
+            ],
+            [
+              "",
+              "提醒企业家：不论熟不熟，千万不要把订金转到任何地产经纪的个人银行户口。转账前也要先核对对方 REN 编号和公司名称。"
+            ],
+            [
+              "来源",
+              "RLSE 律师楼：马来西亚订金与意向书的法律效力（二手资料）；LPEPH BIS：查询注册地产公司与 REN（二手资料）"
+            ]
+          ]
+        },
+        {
+          "heading": "本地买家买厂需要申请州政府批准吗？",
+          "items": [
+            [
+              "",
+              "外资 433B 批准：马来西亚公民、永久居民，以及由本地人控股的马来西亚注册公司买工业产业，一般不需要申请《国家土地法典》第 433B 条的外资州政府批准。但如果地契本身写有「权益限制」（Sekatan Kepentingan），则不论本地或外资都要先办该项限制的批准。"
+            ],
+            [
+              "来源",
+              "柔佛土地及矿务局 PTG Johor：外国利益购买产业"
+            ]
+          ]
+        },
+        {
+          "heading": "如果银行贷款不批，订金可以退吗？",
+          "items": [
+            [
+              "",
+              "要看你签的意向书（OTP / Letter of Offer）怎么写。法律没有规定贷款不批就自动退订金，所以付钱前一定要把退款条件（例如需要几封银行拒贷信）白纸黑字写清楚。"
+            ],
+            [
+              "来源",
+              "RLSE 律师楼：马来西亚订金与意向书的法律效力（二手资料）"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "柔佛土地及矿务局 PTG Johor：正式土地查询（Carian Rasmi）",
+          "url": "https://ptj.johor.gov.my/pendaftaran/salinan-sah-carian-rasmi/"
+        },
+        {
+          "label": "马来西亚律师公会：产权查册的重要性",
+          "url": "https://www.malaysianbar.org.my/article/about-us/committees/conveyancing-practice/importance-of-a-property-title-search"
+        },
+        {
+          "label": "柔佛土地及矿务局 PTG Johor：注册组客户宪章",
+          "url": "https://ptj.johor.gov.my/piagam-pelanggan-pendaftaran/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/local-buyer-buy-factory-johor/"
+        },
+        {
+          "label": "RLSE 律师楼：马来西亚订金与意向书的法律效力（二手资料）",
+          "url": "https://rlse.law/only-a-booking-the-legal-effect-of-earnest-deposits-booking-fees-and-letter-of-offer-in-malaysia/"
+        },
+        {
+          "label": "LPEPH BIS：查询注册地产公司与 REN（二手资料）",
+          "url": "https://bis.lpeph.gov.my/search"
+        },
+        {
+          "label": "柔佛土地及矿务局 PTG Johor：外国利益购买产业",
+          "url": "https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-04",
+      "title": "工厂贷款：利率怎么看、要准备什么文件、为什么批不下来？",
+      "titleEn": "Factory Loan in Malaysia: Interest Rates, Required Documents and Rejection Reasons",
+      "summary": "工厂贷款利率怎么算、申请工厂贷款，银行一般要准备什么文件、为什么工厂贷款会批不下来，或批得比预期少。",
+      "summaryEn": "How are factory loan interest rates set; What documents do banks typically ask for; Why are factory loans rejected or approved for less.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "工厂贷款利率怎么算？",
+          "items": [
+            [
+              "",
+              "国家银行（BNM）在 2026 年 11 月 5 日的货币政策声明中，维持隔夜政策利率（OPR）在 2.75%。OPR 是马来西亚银行体系的基准利率，OPR 变动时，浮动利率贷款的月供也会跟着调整。"
+            ],
+            [
+              "",
+              "未找到官方的工厂贷款统一利率数字。银行给商业与工业产业的报价通常挂钩银行的基准借贷利率（BLR / BFR，如 HLB 商业房贷页面所述）或基准利率，再按公司盈利能力、现金流、贷款额和抵押厂房条件加减利差。"
+            ],
+            [
+              "来源",
+              "马来西亚国家银行 BNM：2026 年 11 月 5 日货币政策声明（OPR 2.75%）；丰隆银行 HLB：SME Business Mortgage 产品页面"
+            ]
+          ]
+        },
+        {
+          "heading": "申请工厂贷款，银行一般要准备什么文件？",
+          "items": [
+            [
+              "",
+              "不同银行的产品清单会略有差别（以你申请那家银行的最新清单为准）。综合马来西亚商业产业贷款常见要求，通常分为三类文件："
+            ],
+            [
+              "",
+              "公司注册与身份文件（Sdn Bhd）：SSM 公司注册资料、公司章程、董事与股东名单（旧称 Form 24 / 49 或 Section 58 / 78）、所有董事及担保人的身份证或护照副本。"
+            ],
+            [
+              "",
+              "财务与收入文件：最近 2 至 3 年经审计财务报表（Audited Accounts）或管理账目、最近 6 个月公司银行月结单、公司及董事报税记录（Form C / Form B 与缴税收据）、现有贷款与分期付款明细。"
+            ],
+            [
+              "",
+              "厂房交易文件：已签的购买意向书（OTP / Letter of Offer）或买卖合约（SPA）、地契副本、CCC/CF 副本（如有）。"
+            ],
+            [
+              "来源",
+              "EdgeProp：马来西亚商业产业贷款常见申请文件指南（二手资料）"
+            ]
+          ]
+        },
+        {
+          "heading": "为什么工厂贷款会批不下来，或批得比预期少？",
+          "items": [
+            [
+              "",
+              "【实务经验，不是官方规定】最常见卡关的原因有两个："
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】现有负债偏高：公司或董事名下已有较多贷款、厂房分期、机械融资或信用额度，导致银行计算偿债比率（DSR）后认为还款压力过大。"
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】申报收入偏低：公司虽然有生意在做，但报税和账面上申报的利润或董事收入偏低，账面收入不足以支撑想要的贷款额。"
+            ],
+            [
+              "",
+              "其他常见因素（综合银行审核常规）：厂房银行估价低于售价、厂房有未批准扩建、租赁地契剩余年限太短，或公司成立时间不足（部分银行中小企商业产业贷款要求营运至少 2 年，如 RHB 页面所列）。"
+            ],
+            [
+              "来源",
+              "RHB：SME 商业产业贷款产品页面；工厂网站指南（实务经验来源）"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "马来西亚国家银行 BNM：2026 年 11 月 5 日货币政策声明（OPR 2.75%）",
+          "url": "https://www.bnm.gov.my/-/monetary-policy-statement-05112026"
+        },
+        {
+          "label": "丰隆银行 HLB：SME Business Mortgage 产品页面",
+          "url": "https://www.hlb.com.my/en/business-banking/group-sme-banking/loan/business-mortgage.html"
+        },
+        {
+          "label": "EdgeProp：马来西亚商业产业贷款常见申请文件指南（二手资料）",
+          "url": "https://www.edgeprop.my/guides/home-financing/documents-needed-for-a-commercial-property-loan-in-malaysia"
+        },
+        {
+          "label": "RHB：SME 商业产业贷款产品页面",
+          "url": "https://www.rhbgroup.com/business/financing/property-loan/index.html"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-loan-rates-documents-rejection/"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-05",
+      "title": "工厂开工前要办哪些执照：MIDA 制造业执照、PBT 营业执照与 Bomba 消防证书",
+      "titleEn": "Factory Licences Before Operating in Johor: MIDA, PBT Business Licence and Bomba Fire Certificate",
+      "summary": "MIDA 制造业执照（Manufacturing Licence）与豁免信、地方政府（PBT）营业场所执照、消防局（Bomba）消防证书（Fire Certificate）、小厂不到 75 名员工、资本不到 RM250 万，就完全不用理 MIDA 吗。",
+      "summaryEn": "MIDA Manufacturing Licence & ICA10 Exemption; Local Council (PBT) Business Premise Licence; Bomba Fire Certificate (FC); If my factory has under 75 workers and under RM2.5M shareholders’ funds, can I ignore MIDA.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "MIDA 制造业执照（Manufacturing Licence）与豁免信",
+          "items": [
+            [
+              "",
+              "根据《1975 年工业协调法令》（ICA 1975）及 MIDA 2024 年 6 月 6 日申请指南，从事制造活动的公司，只要符合以下任何一项，就必须向 MIDA 申请制造业执照："
+            ],
+            [
+              "",
+              "门槛：股东资金（Shareholders’ Funds）达到 RM250 万或以上；或雇用 75 名或以上全职受薪员工。"
+            ],
+            [
+              "",
+              "未达门槛（豁免）：员工少于 75 人且股东资金少于 RM250 万，可透过 MIDA 网上系统提交 ICA10 申请制造业执照豁免确认信（持豁免信的公司也可按条件申请机器或原材料免税）。"
+            ],
+            [
+              "",
+              "主要审批条件：每名员工资本投资（CIPE）至少 RM140,000；全职员工至少 80% 为马来西亚公民；管理、技术及督导人员（MTS）至少 25%，或产品附加值（VA）至少 40%。"
+            ],
+            [
+              "来源",
+              "马来西亚投资发展局 MIDA：制造业执照申请指南（2024-06-06）；马来西亚投资发展局 MIDA：批准与执照（含豁免信说明）"
+            ]
+          ]
+        },
+        {
+          "heading": "地方政府（PBT）营业场所执照",
+          "items": [
+            [
+              "",
+              "柔佛不同工业区属于不同地方政府管辖，例如新山市政厅（MBJB）、依斯干达公主城市政厅（MBIP）、巴西古当市政厅（MBPG）、古来市议会（MPKu）等，各地方政府清单略有不同，须向所在地 PBT 核实。以 MBJB 的营业场所及招牌执照清单为例，工厂申请一般需要："
+            ],
+            [
+              "",
+              "SSM 公司注册文件（公司章程、董事与股东资料，或商业注册 Borang D）。"
+            ],
+            [
+              "",
+              "工厂或私人建筑的完工与合格证书（CCC）或旧式入伙纸（CFO）副本。"
+            ],
+            [
+              "",
+              "最新已缴清的门牌税（Cukai Harta）收据，以及已盖印花的租约（如属租客）。"
+            ],
+            [
+              "",
+              "招牌设计图（须先经国家语文局 DBP 核准马来文写法）及如有改建或雨棚，须附建筑部门批准或雨棚准证。"
+            ],
+            [
+              "",
+              "视行业性质而定：可能需要消防局（Bomba）、职业安全与健康局（DOSH / JKKP）、环境局（DOE）等部门的支持信，以及工业固体废料承包商合约。"
+            ],
+            [
+              "来源",
+              "新山市政厅 MBJB：营业场所及招牌执照申请清单"
+            ]
+          ]
+        },
+        {
+          "heading": "消防局（Bomba）消防证书（Fire Certificate）",
+          "items": [
+            [
+              "",
+              "并非每一间小型工厂都需要消防证书，只有列入《1998 年消防服务（指定场所）令》（截至 2023 年 4 月 1 日重印版）的「指定场所」（Designated Premises）才必须申请并每年更新："
+            ],
+            [
+              "",
+              "工厂（Factories）: 需要消防证书的规模 / 条件（全马适用）：单层或多层，总楼面面积 2,000 平方米或以上且装有自动洒水系统；或涉及危险工序的特殊结构"
+            ],
+            [
+              "",
+              "储存与一般用途（Storage and general）: 需要消防证书的规模 / 条件（全马适用）：总楼面面积 1,000 平方米或以上，或总容积 7,000 立方米或以上，且装有自动洒水系统；或 2,000 平方米以上地下停车场（装有洒水系统）"
+            ],
+            [
+              "",
+              "根据《1988 年消防法令》（Act 341）第 28、33 条，属于指定场所却没有有效消防证书，拥有人一经定罪可被罚款最高 RM50,000，或监禁最高 5 年，或两者兼施。申请程序包括递交表格、现场消防检查、发出通知、缴费，必要时整改后复检；官方没有统一固定天数。"
+            ],
+            [
+              "来源",
+              "总检察署：《1998 年消防服务（指定场所）令》（截至 2023-04-01）；总检察署：《1988 年消防法令》（Act 341）；马来西亚政府流程门户 myGP：消防证书申请程序"
+            ]
+          ]
+        },
+        {
+          "heading": "小厂不到 75 名员工、资本不到 RM250 万，就完全不用理 MIDA 吗？",
+          "items": [
+            [
+              "",
+              "不需要申请正式制造业执照，但通常仍建议上网提交 ICA10 拿一份「豁免确认信」（Exemption Letter）。很多地方政府、关税免税申请或银行审核都会看这份确认信。"
+            ],
+            [
+              "来源",
+              "马来西亚投资发展局 MIDA：批准与执照（含豁免信说明）"
+            ]
+          ]
+        },
+        {
+          "heading": "没有 CCC 或厂房有违建，可以拿到 PBT 营业执照吗？",
+          "items": [
+            [
+              "",
+              "以 MBJB 清单为例，工厂申请执照必须附 CFO/CCC 副本；有改建或雨棚也须附建筑部门批准。缺文件可能导致执照申请或更新受阻，所以签约前一定要先查清楚。"
+            ],
+            [
+              "来源",
+              "新山市政厅 MBJB：营业场所及招牌执照申请清单"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "马来西亚投资发展局 MIDA：制造业执照申请指南（2024-06-06）",
+          "url": "https://www.mida.gov.my/wp-content/uploads/2024/06/GD_ML_06062024.pdf"
+        },
+        {
+          "label": "马来西亚投资发展局 MIDA：批准与执照（含豁免信说明）",
+          "url": "https://www.mida.gov.my/setting-up-content/approvals-and-licensing/"
+        },
+        {
+          "label": "新山市政厅 MBJB：营业场所及招牌执照申请清单",
+          "url": "https://www.mbjb.gov.my/sites/default/files/2022-06/senarai_semak.pdf"
+        },
+        {
+          "label": "总检察署：《1998 年消防服务（指定场所）令》（截至 2023-04-01）",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1695099_BI/P.U.%20%28A%29%20276.1998-MUKTAMAD%20reprint%20as%20at%201.4.2023.pdf.pdf"
+        },
+        {
+          "label": "总检察署：《1988 年消防法令》（Act 341）",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1695102_BI/Act%20341-reprint%20(1.4.2023).pdf"
+        },
+        {
+          "label": "马来西亚政府流程门户 myGP：消防证书申请程序",
+          "url": "https://www.mygp.gov.my/tatacara-permohonan-perakuan-bomba-fc"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-06",
+      "title": "工厂印花税怎么算：买厂过户、贷款合约与租约（含 2027 年新规定）",
+      "titleEn": "Factory Stamp Duty in Malaysia: Purchase, Loan and Tenancy (Including 2027 Rules)",
+      "summary": "工厂贷款合约印花税、工厂租约印花税按什么计算、在哪里办理。",
+      "summaryEn": "Stamp duty on factory loan agreements; What is factory tenancy stamp duty based on, and where is it processed.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "工厂贷款合约印花税",
+          "items": [
+            [
+              "",
+              "一般商业/工厂贷款：按贷款额的 0.5% 计算（2027 年 7 月 1 日前按每 RM1,000 或不足 RM1,000 收 RM5；2027 年 7 月 1 日起按 Act 890 新附表直接乘 0.5%，不再向上进位）。"
+            ],
+            [
+              "",
+              "符合条件的中小企业（SME）贷款：按法令另有较低的分级税率（例如首 RM250,000 为 0.1%，RM250,001 至 RM1,000,000 为 0.25%，超过 RM1,000,000 为 RM2,000 加超出部分的 0.5%），具体适用资格由银行和律师核对。"
+            ],
+            [
+              "来源",
+              "内陆税收局 LHDN：《1949 年印花税法令》（截至 2026-01-01 版本）；联邦宪报：《2026 年财政法令》（Finance Act 2026, Act 890，2026-12-26 御准、2026-12-31 刊宪）"
+            ]
+          ]
+        },
+        {
+          "heading": "工厂租约印花税按什么计算、在哪里办理？",
+          "items": [
+            [
+              "",
+              "租约印花税按年平均租金（含配套服务或设施费）和租期计算，通常由租客缴付。STAMPS 系统已于 2025 年 12 月 31 日停用，2026 年 1 月 1 日起透过 MyTax 自评系统（STSDS）办理。"
+            ],
+            [
+              "来源",
+              "内陆税收局 LHDN：印花税自评系统（STSDS）；联邦宪报：《2026 年财政法令》（Finance Act 2026, Act 890，2026-12-26 御准、2026-12-31 刊宪）"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "内陆税收局 LHDN：《1949 年印花税法令》（截至 2026-01-01 版本）",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf"
+        },
+        {
+          "label": "联邦宪报：《2026 年财政法令》（Finance Act 2026, Act 890，2026-12-26 御准、2026-12-31 刊宪）",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3901594_BI/ACT%20890%20-%20FINANCE%20ACT%202026.pdf"
+        },
+        {
+          "label": "内陆税收局 LHDN：印花税自评系统（STSDS）",
+          "url": "https://www.hasil.gov.my/en/duti-setem/sistem-taksir-sendiri-duti-setem-stsds/"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-07",
+      "title": "永久地契与租赁地契工厂：柔佛租借地到期与续期怎么算？",
+      "titleEn": "Freehold vs Leasehold Factories in Johor: Expiry and Lease Renewal Explained",
+      "summary": "永久地契（Freehold）和租赁地契（Leasehold）差在哪里、法律怎么规定续期？（《国家土地法典》第 90A 条）、柔佛工业地续期的申请费与补地价（官方记录）。",
+      "summaryEn": "Freehold vs Leasehold at a glance; How does lease extension work under NLC s.90A; Johor application fees & premium (official records).",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "永久地契（Freehold）和租赁地契（Leasehold）差在哪里？",
+          "items": [
+            [
+              "",
+              "年限: 永久地契（Freehold）：没有届满日期；租赁地契（Leasehold）：固定年限，最长不超过 99 年（常见 60 年或 99 年）"
+            ],
+            [
+              "",
+              "到期后果: 永久地契（Freehold）：不适用；租赁地契（Leasehold）：土地归还州政府，不会自动延长"
+            ],
+            [
+              "",
+              "银行贷款与转售: 永久地契（Freehold）：不受剩余年限限制；租赁地契（Leasehold）：剩余年限会影响银行贷款成数/年限及转售，每家银行标准不同"
+            ],
+            [
+              "来源",
+              "总检察署：《国家土地法典》（National Land Code, Act 828）第 76 及 90A 条"
+            ]
+          ]
+        },
+        {
+          "heading": "法律怎么规定续期？（《国家土地法典》第 90A 条）",
+          "items": [
+            [
+              "",
+              "必须在原期限「届满前」提出申请（第 90A(2) 条）。"
+            ],
+            [
+              "",
+              "按 PTG Johor 通告 3/2017，注册业主随时可以申请续期，不必等到快到期。"
+            ],
+            [
+              "",
+              "如土地已抵押给银行或有其他登记权益人，须取得对方同意（或由州政府酌情免除）（第 90A(4) 条）。"
+            ],
+            [
+              "",
+              "批准或拒绝完全由州政府酌情决定；获批后土地局会发出 Form 5A 通知，业主须在指定期限内缴付补地价及其他费用，逾期未缴批准即失效（第 90A(5)–(6) 条）。"
+            ],
+            [
+              "来源",
+              "总检察署：《国家土地法典》（National Land Code, Act 828）第 76 及 90A 条；柔佛土地及矿务局 PTG Johor：2017 年第 3 号通告（租赁期延长申请指南）"
+            ]
+          ]
+        },
+        {
+          "heading": "柔佛工业地续期的申请费与补地价（官方记录）",
+          "items": [
+            [
+              "",
+              "申请费（PTG Johor 通告 3/2017，2017-08-01 起实施）：轻工业 RM800、中工业 RM900、重工业 RM1,000（商业建筑 RM600）。"
+            ],
+            [
+              "",
+              "补地价（2018-11-29 柔佛州议会书面答复，引 PTG 通告 1/2012）：商业／工业地若地契已走过少于 15 年，申请至 60 年为市场价值的 30%，申请至 99 年为市场价值的 50%；若已走过超过 15 年，则按剩余年限与申请增加的年数（总计不超过 99 年）结合 30%（60 年）或 50%（99 年）计算（原文件该行公式排版错位，故此处不列具体算式）。"
+            ],
+            [
+              "",
+              "重要提醒：上述补地价说明来自 2018 年柔佛州议会答复，之后柔佛州政府是否有调整算法，目前未找到更新的公开官方文件。实际费用与最新算法，请直接向柔佛土地及矿务局（PTG Johor）或相关县土地局确认。"
+            ],
+            [
+              "来源",
+              "柔佛土地及矿务局 PTG Johor：2017 年第 3 号通告（租赁期延长申请指南）；柔佛州议会：2018 年 11 月 29 日书面答复（问题 B63，补地价计算说明）"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "总检察署：《国家土地法典》（National Land Code, Act 828）第 76 及 90A 条",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf"
+        },
+        {
+          "label": "柔佛土地及矿务局 PTG Johor：2017 年第 3 号通告（租赁期延长申请指南）",
+          "url": "https://ptj.johor.gov.my/wp-content/uploads/2020/10/ptg-2017-Bil3.pdf"
+        },
+        {
+          "label": "柔佛州议会：2018 年 11 月 29 日书面答复（问题 B63，补地价计算说明）",
+          "url": "https://dewannegeri.johor.gov.my/wp-content/uploads/2019/08/20181129-SDJB.pdf"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-08",
+      "title": "独立厂、半独立厂、排厂和田字厂有什么分别？",
+      "titleEn": "Detached, Semi-D, Terrace and Cluster Factories: How to Tell Them Apart",
+      "summary": "四种厂房类型怎么分？（市场常见说法）、为什么最准确还是看地契。",
+      "summaryEn": "The four factory formats (common market descriptions); Why checking the land title is the most exact way.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "四种厂房类型怎么分？（市场常见说法）",
+          "items": [
+            [
+              "",
+              "以下厂房外形说明来自二手资料，属于市场常见说法，不是官方法定定义。"
+            ],
+            [
+              "",
+              "独立厂（Detached）: 建筑相连方式（市场常见）：单独一栋，四面不与其他单位共用外墙；选厂时常见考量：院子空间大、私密性高、大型货柜车回转较方便，通常总价最高"
+            ],
+            [
+              "",
+              "半独立厂（Semi-D）: 建筑相连方式（市场常见）：两间成对，通常与隔壁共用一面墙，其余三面有空地；选厂时常见考量：成长型中小企业常见折中选择，兼顾装卸空间与预算"
+            ],
+            [
+              "",
+              "田字厂 / 集群厂（Cluster）: 建筑相连方式（市场常见）：通常四间成一组（呈「田」字排列），每间有两面与隔壁相连、两面朝外；选厂时常见考量：柔佛新工业园（如 Eco Business Park 等）常见，现代规划、面积介于排厂和半独立厂之间"
+            ],
+            [
+              "",
+              "排厂（Terrace / Link）: 建筑相连方式（市场常见）：一排相连，中间单位左右两面与邻居共用墙；选厂时常见考量：入手门槛相对较低，常见于轻工业、组装、工程配套或小型仓储"
+            ],
+            [
+              "来源",
+              "Terra Group：马来西亚独立厂、半独立厂与排厂比较（二手资料）"
+            ]
+          ]
+        },
+        {
+          "heading": "为什么最准确还是看地契？",
+          "items": [
+            [
+              "",
+              "【实务经验，不是官方规定】看厂时眼睛一看就能分出独立、半独立、排厂或田字厂。不过，不同发展商给项目取的名字有时会让人混淆（例如把连排端头单位叫成半独立，或分层工业园内的独立外观单位）。"
+            ],
+            [
+              "",
+              "真正影响银行估价、用途限制和过户的，是地契（Individual Title / Strata Title）上的官方记载——包括土地用途类别（工业）、明示条件（Syarat Nyata）和建筑面积。所以看中厂房后，请务必透过正式土地查询（Carian Rasmi）核对地契原文。"
+            ],
+            [
+              "来源",
+              "柔佛土地及矿务局 PTG Johor：正式土地查询（Carian Rasmi）；工厂网站指南（实务经验来源）"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Terra Group：马来西亚独立厂、半独立厂与排厂比较（二手资料）",
+          "url": "https://terragroup.my/blogs/detached-vs-semi-detached-vs-terrace-factory-selangor"
+        },
+        {
+          "label": "柔佛土地及矿务局 PTG Johor：正式土地查询（Carian Rasmi）",
+          "url": "https://ptj.johor.gov.my/pendaftaran/salinan-sah-carian-rasmi/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-types-detached-semi-d-terrace-cluster/"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-09",
+      "title": "新加坡企业到柔佛设厂：买厂、租厂、开公司与 JS-SEZ 注意事项",
+      "titleEn": "Singapore Companies Setting Up a Factory in Johor: Buying, Renting and JS-SEZ",
+      "summary": "新加坡企业先租厂设厂、JS-SEZ 与新加坡官方支援、在马来西亚开 Sdn Bhd，对董事有什么要求、新加坡企业家来柔佛设厂，选厂时要注意什么。",
+      "summaryEn": "Singapore companies renting a factory first; JS-SEZ and official Singapore support; What director is required to set up a Malaysian Sdn Bhd; What Singapore business owners should consider when choosing a factory.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "新加坡企业先租厂设厂",
+          "items": [
+            [
+              "",
+              "新加坡的外资公司先租厂：3 年或以下的短期租约（Tenancy）免登记，不需要申请第 433B 条州政府批准，也没有最低租金门槛；超过 3 年的长期租赁（Lease）须登记，并适用 4% 批准费。"
+            ],
+            [
+              "来源",
+              "柔佛土地及矿务局 PTG Johor：外国利益购买产业规定；柔佛土地及矿务局 PTG Johor：2025 年第 3 号通告（外资 4% 批准费）；联邦宪报：《2026 年财政法令》（Act 890）第 16 条"
+            ]
+          ]
+        },
+        {
+          "heading": "JS-SEZ 与新加坡官方支援",
+          "items": [
+            [
+              "",
+              "新加坡与马来西亚政府于 2025 年 1 月 6 日签署柔佛—新加坡经济特区（JS-SEZ）协议，涵盖超过 3,500 平方公里、9 个旗舰区和 11 个重点行业（包括制造业和物流业）。"
+            ],
+            [
+              "",
+              "新加坡于 2025 年 4 月成立 JS-SEZ 项目办公室（JS-SEZ Project Office），集合新加坡能源、贸易与工业部（METI）、经济发展局（EDB）和企业发展局（Enterprise Singapore），为赴柔佛发展的新加坡企业提供协调支援。"
+            ],
+            [
+              "来源",
+              "新加坡经济发展局 EDB：柔佛—新加坡经济特区（JS-SEZ）与项目办公室"
+            ]
+          ]
+        },
+        {
+          "heading": "在马来西亚开 Sdn Bhd，对董事有什么要求？",
+          "items": [
+            [
+              "",
+              "在马来西亚开 Sdn Bhd：《2016 年公司法》第 196 条规定至少须有 1 名通常居住在马来西亚的董事。"
+            ],
+            [
+              "来源",
+              "马来西亚公司委员会 SSM：《2016 年公司法》第 196 条（常住董事）"
+            ]
+          ]
+        },
+        {
+          "heading": "新加坡企业家来柔佛设厂，选厂时要注意什么？",
+          "items": [
+            [
+              "",
+              "【实务经验，不是官方规定】新加坡企业家来柔佛看厂时，最容易忽略的是「行业分区」——同样是工业园，轻工业园（Light Industry）和中工业园（Medium Industry）能批准的生产活动、排污和噪音标准完全不同。"
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】所以第一步应先了解企业家的商业模式和生产流程，帮大家确认属于轻工业、中工业还是重工业，再结合电力需求、与关卡的距离和预算，给出针对性的工业区和厂房建议。"
+            ],
+            [
+              "来源",
+              "工厂网站指南（实务经验来源）"
+            ]
+          ]
+        },
+        {
+          "heading": "新加坡公司可以在柔佛买厂吗？可以用全外资的马来西亚 Sdn Bhd 买厂吗？",
+          "items": [
+            [
+              "",
+              "可以，但须满足外资 RM100 万最低门槛、申请 PTG Johor 的 433B 州政府批准（批准费 4% + RM2,000/地契），而且从 2027 年 1 月 1 日起按《2026 年财政法令》（Act 890），过户印花税按外国公司统一 4% 计算。"
+            ],
+            [
+              "来源",
+              "柔佛土地及矿务局 PTG Johor：外国利益购买产业规定；联邦宪报：《2026 年财政法令》（Act 890）第 16 条"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "柔佛土地及矿务局 PTG Johor：外国利益购买产业规定",
+          "url": "https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/"
+        },
+        {
+          "label": "柔佛土地及矿务局 PTG Johor：2025 年第 3 号通告（外资 4% 批准费）",
+          "url": "https://ptj.johor.gov.my/wp-content/uploads/2025/09/pekeliling-PTG-Bil-3-Tahun-2025-.pdf"
+        },
+        {
+          "label": "联邦宪报：《2026 年财政法令》（Act 890）第 16 条",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3901594_BI/ACT%20890%20-%20FINANCE%20ACT%202026.pdf"
+        },
+        {
+          "label": "新加坡经济发展局 EDB：柔佛—新加坡经济特区（JS-SEZ）与项目办公室",
+          "url": "https://www.edb.gov.sg/en/johor-singapore-special-economic-zone.html"
+        },
+        {
+          "label": "马来西亚公司委员会 SSM：《2016 年公司法》第 196 条（常住董事）",
+          "url": "https://www.ssm.com.my/Pages/Legal_Framework/Document/Companies%20Act%202016_as%20at%2031%20January%202025.pdf#page=106"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/singapore-companies-setup-factory-johor/"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-10",
+      "title": "看厂必看规格：地面承重、净高、卷闸门与货柜车进出",
+      "titleEn": "Factory Specifications Checklist: Floor Loading, Clear Height, Roller Shutters and Lorry Access",
+      "summary": "地面承重（Floor Loading）怎么查、净高、卷闸门与大门口动线、如果厂内要装天车（行车）或压力设备。",
+      "summaryEn": "How to verify floor loading; Clear height, roller shutters and main gate access; If installing overhead cranes or regulated machinery.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "地面承重（Floor Loading）怎么查？",
+          "items": [
+            [
+              "",
+              "【实务经验，不是官方规定】看厂时地面承重不是靠肉眼猜，主要是看文件：向业主索取工厂的批准建筑图则（Building Plans）或结构图，上面会标明设计承重。广告上写的承重数字不足以作准；如果准备放冲压机、注塑机、重型 CNC 或高层货架，一定要请结构工程师按机器点荷载和基础情况复核。"
+            ],
+            [
+              "来源",
+              "工厂网站指南（实务经验来源）"
+            ]
+          ]
+        },
+        {
+          "heading": "净高、卷闸门与大门口动线",
+          "items": [
+            [
+              "",
+              "【实务经验，不是官方规定】卷闸门净开口（看厂重点）：一定要量清楚卷闸门升到顶后的实际净高度和宽度，确认大型机器、高柜或带托盘叉车能顺利进出。"
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】大门口与转弯空间（看厂重点）：看工业园入口、道路宽度、厂房大门口宽度以及厂前空地，判断 20 尺或 40 尺货柜车、罗厘进出和倒车卸货方不方便。如果工厂有夜班装卸，也要先问清楚工业园管理方和地方政府对夜间货柜进出的限制。"
+            ],
+            [
+              "来源",
+              "工厂网站指南（实务经验来源）"
+            ]
+          ]
+        },
+        {
+          "heading": "如果厂内要装天车（行车）或压力设备",
+          "items": [
+            [
+              "",
+              "若厂房需要安装行车（Overhead Crane）、货梯、蒸汽锅炉或压力容器，除建筑结构承重外，还须遵守职业安全与健康局（DOSH / JKKP）的合格证书（CF / PMA / PMT）登记与检验规定（一般自检查日起有效 15 个月，部分小型起重机例外）。"
+            ],
+            [
+              "来源",
+              "职业安全与健康局 DOSH：2024 年须持合格证书机械规例"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-specs-floor-loading-height-loading-bay/"
+        },
+        {
+          "label": "职业安全与健康局 DOSH：2024 年须持合格证书机械规例",
+          "url": "https://dosh.gov.my/wp-content/uploads/2025/01/Peraturan%E2%80%93Peraturan-Keselamatan-dan-Kesihatan-Pekerjaan-Loji-Yang-Menghendaki-Perakuan-Kelayakan-2024.pdf"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-11",
+      "title": "仓库和工厂有什么分别？保税仓库（持牌仓库）与 LMW 说明",
+      "titleEn": "Warehouse vs Factory in Malaysia: Licensed Bonded Warehouses and LMW Explained",
+      "summary": "仓库和工厂有什么分别、什么是保税仓库（持牌仓库，Licensed Warehouse）、LMW（持牌制造仓库）与自由工业区（FIZ）有什么分别、普通租来的仓库可以直接当作保税仓用吗。",
+      "summaryEn": "Key differences between a warehouse and a factory; What is a Licensed Warehouse (bonded warehouse); LMW vs Free Industrial Zone (FIZ); Can an ordinary rented warehouse be used immediately as a bonded warehouse.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "仓库和工厂有什么分别？",
+          "items": [
+            [
+              "",
+              "业务定义：《1975 年工业协调法令》把「制造活动」定义为制造、改装、混合、装饰、加工或装配零件等，但不包括一般零售或批发贸易涉及的活动。纯仓储不属制造，不必办 MIDA 制造业执照。"
+            ],
+            [
+              "",
+              "消防证书门槛不同：按《指定场所令》，工厂为 2,000 平方米或以上（装有洒水系统）或危险工序；而「储存及一般用途」门槛较低，为 1,000 平方米或以上（或 7,000 立方米或以上，装有洒水系统）。"
+            ],
+            [
+              "",
+              "【实务经验，不是官方规定】选址重点不同：找工厂的企业家往往先看电力安培数、行业分区和机器排布；而找仓库的企业家更看重交通方便（靠近大道与港口）、靠近上下游客户或供应商，以及方便报关运回新加坡。"
+            ],
+            [
+              "来源",
+              "MIDA：制造业执照申请指南（制造活动定义）；总检察署：《1998 年消防服务（指定场所）令》；工厂网站指南（实务经验来源）"
+            ]
+          ]
+        },
+        {
+          "heading": "什么是保税仓库（持牌仓库，Licensed Warehouse）？",
+          "items": [
+            [
+              "",
+              "根据马来西亚皇家关税局（JKDM），持牌仓库（Gudang Berlesen, GB）是依《1967 年关税法令》第 65 条发出的执照，用来存放须缴关税/税务的货物。货物存放在持牌仓库期间暂缓缴税，直到取出供本地销售或再出口时才按规定处理。"
+            ],
+            [
+              "",
+              "公共持牌仓库（GBA）: 主要申请条件（关税局官方网页）：限 SSM 注册 Bhd 或 Sdn Bhd；至少 30% 土著股权及 30% 土著董事/管理层；实收资本最低 RM100 万（关键货物）或 RM25 万（非关键）；最低面积 50,000 平方尺（关键）或 20,000 平方尺（非关键）"
+            ],
+            [
+              "",
+              "私人持牌仓库（GBP）: 主要申请条件（关税局官方网页）：SSM/PBT 注册公司；只可存放持牌人自己拥有的获批货物；实收资本最低 RM15 万（关键/混合）或 RM10 万（非关键）"
+            ],
+            [
+              "",
+              "PEKEMA 持牌仓库 / 港口及机场公共持牌仓库: 主要申请条件（关税局官方网页）：分别限 PEKEMA 会员（MITI 批准 AP）或港口/机场营运方申请"
+            ],
+            [
+              "",
+              "建筑基本条件：持牌仓库必须具备 CFO / CCC 或地方政府批准、单一主出入口、海关可访问的 CCTV、24 小时警报系统、电子库存系统及银行担保；私人执照费 RM2,400/年。"
+            ],
+            [
+              "来源",
+              "马来西亚皇家关税局 JKDM：持牌仓库（Licensed Warehouse）简介；马来西亚皇家关税局 JKDM：持牌仓库执照申请条件与要求"
+            ]
+          ]
+        },
+        {
+          "heading": "LMW（持牌制造仓库）与自由工业区（FIZ）有什么分别？",
+          "items": [
+            [
+              "",
+              "LMW（Licensed Manufacturing Warehouse，马来文 GPB）：依据《1967 年关税法令》第 65A 条发给以出口为导向的制造公司，让企业在普通工业区也能享有类似保税的关税便利，开展制造和获准活动。"
+            ],
+            [
+              "",
+              "自由工业区（FIZ / Free Zone）：把工厂直接设在政府宪报公布的自由区内（例如港口自由区），进出货物按自由区法令管理。"
+            ],
+            [
+              "来源",
+              "马来西亚皇家关税局 JKDM：持牌制造仓库（LMW / GPB）简介；马来西亚皇家关税局 JKDM：自由区（Free Zone）规定"
+            ]
+          ]
+        },
+        {
+          "heading": "普通租来的仓库可以直接当作保税仓用吗？",
+          "items": [
+            [
+              "",
+              "不行。必须先向关税局申请并获发第 65 条持牌仓库执照，且厂房须满足 CFO/CCC、单一主出入口、CCTV、警报、围栏、电子库存和银行担保等全套条件。"
+            ],
+            [
+              "来源",
+              "马来西亚皇家关税局 JKDM：持牌仓库执照申请条件与要求"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "MIDA：制造业执照申请指南（制造活动定义）",
+          "url": "https://www.mida.gov.my/wp-content/uploads/2024/06/GD_ML_06062024.pdf"
+        },
+        {
+          "label": "总检察署：《1998 年消防服务（指定场所）令》",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1695099_BI/P.U.%20%28A%29%20276.1998-MUKTAMAD%20reprint%20as%20at%201.4.2023.pdf.pdf"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/warehouse-vs-factory-bonded-lmw-malaysia/"
+        },
+        {
+          "label": "马来西亚皇家关税局 JKDM：持牌仓库（Licensed Warehouse）简介",
+          "url": "https://www.customs.gov.my/en/business/facilitation/licensed-warehouse/introduction"
+        },
+        {
+          "label": "马来西亚皇家关税局 JKDM：持牌仓库执照申请条件与要求",
+          "url": "https://www.customs.gov.my/en/business/facilitation/licensed-warehouse/licensing"
+        },
+        {
+          "label": "马来西亚皇家关税局 JKDM：持牌制造仓库（LMW / GPB）简介",
+          "url": "https://www.customs.gov.my/en/business/facilitation/license-manufacturing-warehouse-lmw/introduction"
+        },
+        {
+          "label": "马来西亚皇家关税局 JKDM：自由区（Free Zone）规定",
+          "url": "https://www.customs.gov.my/en/procedure/customs/free-zone"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-12",
+      "title": "工厂装修和扩建要不要批准？地方政府、消防与电力法定规定",
+      "titleEn": "Factory Renovation and Extension Approvals in Johor: Council, Bomba and TNB Rules",
+      "summary": "建筑与内部结构改建：《1974 年街道、排水及建筑法令》（Act 133）、消防与电力改动的法定要求、租客拿了业主书面同意，就能直接加建夹层或雨棚吗。",
+      "summaryEn": "Building & structural works: Street, Drainage and Building Act 1974 (Act 133); Statutory fire and electrical approval rules; If the landlord gives written consent, can the tenant build a mezzanine or awning right away.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "建筑与内部结构改建：《1974 年街道、排水及建筑法令》（Act 133）",
+          "items": [
+            [
+              "",
+              "按《1974 年街道、排水及建筑法令》（Act 133）第 70 及 79 条，没有地方政府（PBT）事先书面批准，不得建造、改建建筑，也不得在厂内加建隔间、夹层、阁楼、屋顶或天花板等结构。"
+            ],
+            [
+              "",
+              "业主书面同意装修，不等于政府已经批准。而且第 70(17) 条推定土地上的建筑是土地业主所建，除非能证明不是。"
+            ],
+            [
+              "",
+              "未经事先书面批准建造或改建建筑（第 70(11) 条）: 法定后果：定罪后罚款最高 RM25,000；法庭可下令修改或拆除"
+            ],
+            [
+              "",
+              "未经批准改变建筑用途（第 70(12) 条）: 法定后果：罚款最高 RM25,000；收到停用通知后继续违规，每天另罚最高 RM500"
+            ],
+            [
+              "",
+              "不按批准图施工或违规建造（第 70(13) 条）: 法定后果：罚款最高 RM50,000，或监禁最高 3 年，或两者兼施；持续违规每天另罚 RM1,000"
+            ],
+            [
+              "",
+              "尚未被起诉前事后补交图则（第 70(14) 条）: 法定后果：须缴付规定费用的 5 倍至 20 倍（且不保证一定获批）"
+            ],
+            [
+              "",
+              "未经事先书面批准加建隔间、夹层、阁楼、屋顶或天花板（第 79 条）: 法定后果：属违法，地方政府可要求拆除并采取执法行动"
+            ],
+            [
+              "",
+              "此外，第 72 条允许地方政府通知业主拆除违建；新山市政厅（MBJB）营业执照清单也要求有改建或雨棚者须附建筑部门批准或雨棚准证。"
+            ],
+            [
+              "来源",
+              "总检察署：《1974 年街道、排水及建筑法令》（Act 133）第 70、72 及 79 条；新山市政厅 MBJB：营业场所执照清单（改建与雨棚批准）"
+            ]
+          ]
+        },
+        {
+          "heading": "消防与电力改动的法定要求",
+          "items": [
+            [
+              "",
+              "消防局通知（Bomba）：按《1988 年消防法令》第 32(2) 条，持有消防证书的指定场所如打算进行重大改动，使用人须在动工前通知消防局。"
+            ],
+            [
+              "",
+              "电力扩建或更改：按《1990 年供电法令》第 22 条，扩建或更改电力装置须通知能源委员会并事先取得批准（获豁免情况除外）；按《1994 年电力规章》第 11 及 75(1) 条，布线、重新布线或扩展线路须事先取得供电方书面批准，并由注册电力承包商施工。"
+            ],
+            [
+              "来源",
+              "总检察署：《1988 年消防法令》（Act 341）第 32(2) 条；总检察署：《1990 年供电法令》（Act 447）第 22 条；能源委员会 ST：《1994 年电力规章》第 11 及 75(1) 条"
+            ]
+          ]
+        },
+        {
+          "heading": "租客拿了业主书面同意，就能直接加建夹层或雨棚吗？",
+          "items": [
+            [
+              "",
+              "不能。业主同意只代表不违反租约，不代表政府批准。按 Act 133 第 70 及 79 条，仍须通过合格建筑师或工程师向地方政府提交图则并取得事先书面批准。"
+            ],
+            [
+              "来源",
+              "总检察署：《1974 年街道、排水及建筑法令》（Act 133）第 70、72 及 79 条"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "总检察署：《1974 年街道、排水及建筑法令》（Act 133）第 70、72 及 79 条",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf"
+        },
+        {
+          "label": "新山市政厅 MBJB：营业场所执照清单（改建与雨棚批准）",
+          "url": "https://www.mbjb.gov.my/sites/default/files/2022-06/senarai_semak.pdf"
+        },
+        {
+          "label": "总检察署：《1988 年消防法令》（Act 341）第 32(2) 条",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1695102_BI/Act%20341-reprint%20(1.4.2023).pdf"
+        },
+        {
+          "label": "总检察署：《1990 年供电法令》（Act 447）第 22 条",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1802865_BI/WJW23%EF%80%A21149%20Act%20447.pdf"
+        },
+        {
+          "label": "能源委员会 ST：《1994 年电力规章》第 11 及 75(1) 条",
+          "url": "https://www.st.gov.my/sites/default/files/2026-02/Electricity-Regulations-1994.pdf"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-13",
+      "title": "柔佛私人禁令及相关土地登记费",
+      "titleEn": "Johor Private Caveat and Related Land Registration Fees",
+      "summary": "柔佛登记和撤回私人禁令要多少钱。",
+      "summaryEn": "What are the Johor fees for registering and withdrawing a private caveat.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "柔佛登记和撤回私人禁令要多少钱？",
+          "items": [
+            [
+              "",
+              "2026 年 4 月 1 日起，柔佛登记私人禁令收费 RM500，自行撤回私人禁令收费 RM120。"
+            ],
+            [
+              "来源",
+              "柔佛土地与矿产局 PTG Johor：登记收费资料（Kaedah-Kaedah Tanah Johor (No. 1) (Pindaan) 2026，2026 年 4 月 1 日起生效）"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "柔佛土地与矿产局 PTG Johor：登记收费资料（Kaedah-Kaedah Tanah Johor (No. 1) (Pindaan) 2026，2026 年 4 月 1 日起生效）",
+          "url": "https://ptj.johor.gov.my/pendaftaran/maklumat-bayaran/"
+        }
+      ]
+    },
+    {
+      "id": "factory-guide-20270102-14",
+      "title": "《2026 年财政法令》（Finance Act 2026，Act 890）",
+      "titleEn": "Finance Act 2026 (Act 890)",
+      "summary": "Act 890 改了什么？外国公司新定义、2027 年 7 月 1 日起印花税新第一附表及修正申报。",
+      "summaryEn": "What did Act 890 change? New definition of foreign company; New stamp duty First Schedule from 1 July 2027 and amendments to returns.",
+      "intro": "标为「实务经验」的内容属于业内实务经验，不是官方规定或保证。标为「二手资料」的内容来自第三方资料。实际规定以相关部门、银行或律师为准。",
+      "sections": [
+        {
+          "heading": "Act 890 改了什么？外国公司新定义",
+          "items": [
+            [
+              "",
+              "《2026 年财政法令》（Finance Act 2026，Act 890）于 2026 年 12 月 26 日获御准，2026 年 12 月 31 日刊宪，是已刊宪的法令。"
+            ],
+            [
+              "",
+              "从 2027 年 1 月 1 日起，新的「外国公司」定义已生效（第 15(1)、16 条）。在印花税法下，「外国公司」包括："
+            ],
+            [
+              "",
+              "《2016 年公司法》所定义的外国公司；"
+            ],
+            [
+              "",
+              "在马来西亚依《2016 年公司法》注册的公司，只要符合以下任何一项：非公民或外国公司（或两者）直接或间接持有 50% 或以上已发行股本；直接或间接行使 50% 或以上表决权股份；或直接或间接控制公司事务、管理或董事局组成。"
+            ],
+            [
+              "",
+              "刚好 50% 也包括在内。符合上述定义的公司购买工厂、仓库或工业地，过户印花税统一为 4%；例如 RM3,000,000 为 RM120,000。外国人购买住宅的 8% 税率不适用于工厂。"
+            ],
+            [
+              "来源",
+              "Finance Act 2026 (Act 890)；LHDN Stamp Act 1949"
+            ]
+          ]
+        },
+        {
+          "heading": "2027 年 7 月 1 日起印花税新第一附表及修正申报",
+          "items": [
+            [
+              "",
+              "Act 890 第 15(2) 及 24–25 条：2027 年 7 月 1 日起，新的第一附表取代旧附表，第三附表删除。新附表直接按百分比计算，取消向上进位，并列出每类文件由谁缴税；过户文件的印花税由受让人缴付。"
+            ],
+            [
+              "",
+              "Act 890 第 23 条新增《印花税法令》第 35C 条，自 2027 年 1 月 1 日起生效：已提交的印花税申报可以用电子方式修正。不影响应缴税款的文件描述或详情，可在提交后随时修正；影响应缴税款的事实，须在提交申报后 30 天内修正，而且只能在核定税款尚未缴付时修正。每份文件只能修正一次，并须获印花税局批准。不影响应缴税款的修正不会改变原本的打印期限。"
+            ],
+            [
+              "来源",
+              "Finance Act 2026 (Act 890)"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Finance Act 2026 (Act 890)",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3901594_BI/ACT%20890%20-%20FINANCE%20ACT%202026.pdf"
+        },
+        {
+          "label": "LHDN Stamp Act 1949",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf"
+        }
+      ]
     }
   ];
   var currentArticle = "";
