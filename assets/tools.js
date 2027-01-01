@@ -102,7 +102,7 @@
     page.innerHTML = '<div class="tpg-tools-wrap"><h2>' + T("工具", "Tools") + '</h2>'
       + '<p class="tpg-tool-sub">' + T("帮客户快速估算出租和买卖产业的费用。", "Quickly estimate property rental and purchase costs for your clients.") + '</p>'
       + '<div class="tpg-tool-grid">'
-      + '<button type="button" class="tpg-tool-card" data-tool="rent">' + icon("rent") + '<span><strong>' + T("出租产业计算", "Property Rental Calculator") + '</strong><small>' + T("预付租金、押金、印花税和佣金", "Advance rent, deposits, stamp duty and commission") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年新规则", "Stamp duty under the new 2025 rules") + '</small></span></button>'
+      + '<button type="button" class="tpg-tool-card" data-tool="rent">' + icon("rent") + '<span><strong>' + T("出租产业计算", "Property Rental Calculator") + '</strong><small>' + T("预付租金、押金、印花税和可选佣金", "Advance rent, deposits, stamp duty and optional commission") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年新规则", "Stamp duty under the new 2025 rules") + '</small></span></button>'
       + '<button type="button" class="tpg-tool-card" data-tool="buy">' + icon("buy") + '<span><strong>' + T("产业买卖计算", "Property Purchase Calculator") + '</strong><small>' + T("首付、产权过户印花税、律师费和贷款", "Down payment, transfer stamp duty, legal fees and loan") + '</small></span></button>'
       + '<button type="button" class="tpg-tool-card" data-tool="tenancy">' + icon("tenancy") + '<span><strong>' + T("租约印花税计算", "Tenancy Stamp Duty Calculator") + '</strong><small>' + T("租约印花税、手续费和额外副本费用", "Tenancy stamp duty, processing fee and additional copies") + '</small><small class="tpg-tool-accent">' + T("印花税按 2025 年规则", "Stamp duty under the 2025 rules") + '</small></span></button>'
       + '</div><p class="tpg-tool-sub">' + T("盘源卡片上的「计算费用」会自动带入该盘源的价格。", "Use Calculate Costs on a listing card to fill in that listing’s price.") + '</p></div>';
@@ -145,7 +145,7 @@
   var PROPERTY = { industrial: ["工业", "Industrial"], commercial: ["商业", "Commercial"], residential: ["住宅", "Residential"] };
 
   function defaults(mode, x) {
-    if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false, manualLegal: "", legalSst: "1", reinstatement: 0, tenantComm: "0", tenantCommMonths: "0.5" };
+    if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false, manualLegal: "", legalSst: "1", reinstatement: 0, rentalCommission: "" };
     var price = x && x.sale ? x.sale : "";
     return { price: price, buyer: "local", property: x && ["industrial", "commercial", "residential"].indexOf(x.property) >= 0 ? x.property : "industrial", loan: "1", ltv: 90, rate: 4.2, tenure: x && x.property === "residential" ? 35 : 25, tenureManual: false, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: LOAN_DISB_FIXED, firstHome: "0", buyerComm: "0" };
   }
@@ -160,6 +160,7 @@
   function option(value, label, current) {
     return '<option value="' + value + '"' + (value === current ? " selected" : "") + '>' + label + '</option>';
   }
+  function hasRentalCommission(v) { return v.rentalCommission === "0.5" || v.rentalCommission === "1"; }
   function cents(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
   function defaultSecurity(years) { return Number(years) >= 3 ? 3 : 2; }
 
@@ -194,7 +195,7 @@
       lines.push("• " + L(it.z, it.e) + L("：", ": ") + range(it.a, it.b));
     });
     lines.push("");
-    lines.push("*" + (v.tenantComm === "1" ? L("租客初期费用总计：", "Tenant total upfront cost: ") : L("总计：", "Total: ")) + range(d.total, d.total2) + "*");
+    lines.push("*" + (hasRentalCommission(v) ? L("租客初期费用总计：", "Tenant total upfront cost: ") : L("总计：", "Total: ")) + range(d.total, d.total2) + "*");
     lines.push("");
     lines.push(L("印花税按 2025 年新规则。其他费用为估算，仅供参考，实际金额以律师楼、LHDN 及双方确认为准。",
                  "Stamp duty under the new 2025 rules. Other amounts are estimates for reference only; actual amounts are subject to confirmation by the solicitor, LHDN and both parties."));
@@ -393,12 +394,11 @@
         + '<div class="tpg-reinstatement">' + field("reinstatement", T("Reinstatement deposit 复原押金（选填）", "Reinstatement deposit (RM, optional)"), v.reinstatement, 'placeholder="输入金额 / Enter amount"') + '</div>'
         + '<p class="tpg-tool-note">' + T("律师费留空则不计入总计。复原押金大于 0 时才计入总计，不加 SST。", "Leave the legal fee blank to exclude it from the total. The reinstatement deposit is included only when above 0, with no SST.")
         + ' <button type="button" class="tpg-reset-disb" data-open-legal-article>' + T("查看知识库：租约律师费说明", "Knowledge Base: tenancy legal fees") + '</button></p></div>'
-        + '<div class="tpg-tenant-comm">'
-        + check("tenantComm", esc(T("Tenant Comm 租客佣金（另加 8% SST）", "Tenant Comm (plus 8% SST)")), v.tenantComm)
-        + '<div data-tenant-comm ' + (v.tenantComm === "1" ? "" : "hidden") + '><label>' + T("Tenant Comm 计算方式", "Tenant Comm based on")
-        + '<select data-f="tenantCommMonths">' + option("0.5", T("半个月租金", "Half month's rent"), v.tenantCommMonths)
-        + option("1", T("1 个月租金", "1 month's rent"), v.tenantCommMonths) + '</select></label></div>'
-        + '<p class="tpg-tool-note">' + T("勾选后，Tenant Comm 和 8% SST 会另外加入租客初期费用总计，不影响原有的经纪人佣金。", "When selected, Tenant Comm and 8% SST are added separately to the total upfront cost. The existing agent commission remains unchanged.") + '</p></div>'
+        + '<div class="tpg-tenant-comm"><label>' + T("佣金 Commission（选填）", "Commission (optional)")
+        + '<select data-f="rentalCommission">' + option("", T("不计入佣金", "No commission"), v.rentalCommission)
+        + option("0.5", T("半个月租金", "Half month's rent"), v.rentalCommission)
+        + option("1", T("1 个月租金", "1 month's rent"), v.rentalCommission) + '</select></label>'
+        + '<p class="tpg-tool-note">' + T("选择后才会计入佣金和 8% SST；不选择则不计佣金。", "Commission and 8% SST are included only when you select an option.") + '</p></div>'
         + '<p class="tpg-tool-note">' + T("默认租赁押金：1 至 2 年 2 个月，3 年或以上 3 个月。所有项目均可按实际调整。", "Default security deposit: 2 months for 1–2 years, 3 months for 3 years or longer. All fields can be adjusted.") + '</p>';
     } else {
       h += '<div class="tpg-fields">' + field("price", T("售价（RM）", "Sale price (RM)"), v.price)
@@ -518,7 +518,7 @@
     }
     function show(extra) {
       out.innerHTML = '<table><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join("")
-        + '<tr class="tpg-total"><th scope="row">' + (m === "rent" ? (state.v.rent.tenantComm === "1" ? T("租客初期费用总计", "Tenant total upfront cost") : T("总计", "Total")) : T("预计初期总现金", "Estimated initial cash")) + '</th><td>' + range(total, total2) + '</td></tr></tbody></table>' + (extra || "");
+        + '<tr class="tpg-total"><th scope="row">' + (m === "rent" ? (hasRentalCommission(state.v.rent) ? T("租客初期费用总计", "Tenant total upfront cost") : T("总计", "Total")) : T("预计初期总现金", "Estimated initial cash")) + '</th><td>' + range(total, total2) + '</td></tr></tbody></table>' + (extra || "");
     }
     var primary = m === "rent" ? v.rent : v.price;
     if (primary === "" || Number(primary) === 0) {
@@ -551,7 +551,7 @@
     }
     function finish(info, notes) {
       currentReport = { mode: m, rows: reportRows, total: range(total, total2), info: info, notes: notes || [] };
-      if (m === "rent" && v.tenantComm === "1") currentReport.tenantComm = true;
+      if (m === "rent" && hasRentalCommission(v)) currentReport.tenantComm = true;
       if (pdfButton) pdfButton.disabled = !!state.pdfBusy;
     }
     if (m === "rent") {
@@ -576,15 +576,12 @@
       if (cents(Number(v.reinstatement)) > 0) {
         rentAdd("复原押金", "Reinstatement deposit", Number(v.reinstatement));
       }
-      var commission = cents(monthly * 0.5);
-      rentAdd("经纪人佣金（半个月租金）", "Agent commission (half month's rent)", commission);
-      rentAdd("经纪人佣金服务税（8%）", "Service tax on agent commission (8%)", commission * 0.08);
-      if (v.tenantComm === "1") {
-        var tenantOneMonth = v.tenantCommMonths === "1";
-        var tenantCommission = cents(monthly * (tenantOneMonth ? 1 : 0.5));
-        rentAdd("Tenant Comm 租客佣金（" + (tenantOneMonth ? "1 个月租金" : "半个月租金") + "）",
-                "Tenant Comm (" + (tenantOneMonth ? "1 month's rent" : "half month's rent") + ")", tenantCommission);
-        rentAdd("Tenant Comm 租客佣金服务税（8% SST）", "Service tax on Tenant Comm (8% SST)", tenantCommission * 0.08);
+      if (hasRentalCommission(v)) {
+        var commissionOneMonth = v.rentalCommission === "1";
+        var commission = cents(monthly * (commissionOneMonth ? 1 : 0.5));
+        rentAdd("佣金（" + (commissionOneMonth ? "1 个月租金" : "半个月租金") + "）",
+                "Commission (" + (commissionOneMonth ? "1 month's rent" : "half month's rent") + ")", commission);
+        rentAdd("佣金服务税（8% SST）", "Service tax on commission (8% SST)", commission * 0.08);
       }
       var rate = years <= 1 ? 1 : years <= 3 ? 3 : years <= 5 ? 5 : 7;
       currentRent = { items: items, total: cents(total), total2: cents(total2) };
@@ -1002,12 +999,9 @@
         dialog.querySelector('[data-f="sec"]').value = rv.sec;
       }
       // Changing the deposit on blur must not destroy the button being clicked.
-      var tenantControl = ["tenantComm", "tenantCommMonths"].indexOf(el.getAttribute("data-f")) >= 0;
+      var tenantControl = el.getAttribute("data-f") === "rentalCommission";
       if (e.type === "change" && !tenantControl) return;
-      if (tenantControl) {
-        rv[el.getAttribute("data-f")] = el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value;
-        dialog.querySelector("[data-tenant-comm]").hidden = rv.tenantComm !== "1";
-      }
+      if (tenantControl) rv.rentalCommission = el.value;
     }
     update();
     var v = state.v[state.mode];

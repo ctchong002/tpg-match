@@ -316,6 +316,10 @@
         ] },
         { heading: "印花税（2025 年起）", items: [
           ["", "全年租金每 RM250 或不足 RM250 计一份；1 年或以下 RM1，超过 1 至 3 年 RM3，超过 3 至 5 年 RM5，超过 5 年 RM7；最低 RM10；另加副本每份 RM10。"]
+        ] },
+        { heading: "出租产业计算：可选佣金", items: [
+          ["", "佣金默认为不计入。选择半个月或 1 个月租金后，佣金和 8% SST 会分别列出并计入总计；不选择则不计佣金。"],
+          ["", "Property Rental Calculator: no commission by default. If half a month or 1 month's rent is selected, the commission and 8% SST are shown separately and included in the total. Otherwise, no commission is included."]
         ] }
       ],
       sources: [
