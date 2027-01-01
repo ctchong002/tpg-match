@@ -94,15 +94,6 @@
     var o={}; p.forEach(function(x){o[x.type]=x.value;}); return o.year+"-"+o.month+"-"+o.day;
   }
 
-  var BASE = "https://www.hasil.gov.my/en/ckht/";
-  var RPGT_SOURCES = [
-    ["税率","Rates",BASE+"kadar-cukai-keuntungan-harta-tanah/"],
-    ["日期","Dates",BASE+"tarikh-pelupusan-dan-tarikh-pemerolehan-2/"],
-    ["可扣除费用","Allowable costs",BASE+"harga-pelupusan-dan-harga-pemerolehan/"],
-    ["盈利计算","Chargeable gain",BASE+"penentuan-keuntungan-yang-boleh-dikenakan-cukai-atau-kerugian-dibenarkan/"],
-    ["豁免","Exemptions",BASE+"pengecualian/"],
-    ["买方预扣","Retention",BASE+"pegangan-dan-remitan-wang-oleh-pemeroleh/"]
-  ];
   var CATS = [
     ["citizen","马来西亚公民（个人）","Malaysian citizen (individual)"],
     ["pr","永久居民 PR（个人）","Permanent resident (individual)"],
@@ -200,20 +191,15 @@
     st.fields.forEach(function(f){if(f.k&&!visible(f,o))o[f.k]=f.type==="checkbox"?false:"";});
     return o;
   }
-  var DSR_Z="本计算只使用每月净收入，DSR＝每月债务÷每月净收入。默认 DSR 按每月净收入自动设定：少于 RM5,000 为 50%；RM5,000 至 RM10,000（含）为 70%；超过 RM10,000 为 80%。可手动修改，最终以银行决定为准。";
-  var DSR_E="This calculation uses net monthly income only. DSR = monthly debt ÷ net monthly income. Default DSR is set automatically from net monthly income: below RM5,000, 50%; RM5,000 to RM10,000 inclusive, 70%; above RM10,000, 80%. You can edit it. The bank makes the final decision.";
+  var DSR_Z="目标 DSR 按每月净收入自动设定，可手动修改。";
+  var DSR_E="Target DSR is set automatically from net monthly income and can be edited.";
   function dsrInfo(en){
     var o=st.v, net=o.net===""||o.net==null?NaN:Number(o.net);
     var has=isFinite(net)&&net>0;
-    var amount=has?"RM"+Number(net).toLocaleString("en-MY",{maximumFractionDigits:2}):"";
     var manual=o.target===""||o.target==null?"":o.target;
-    if(st.dsrManual){
-      if(!has)return en?"Manual DSR: "+(manual===""?"–":manual+"%"):"手动 DSR："+(manual===""?"–":manual+"%");
-      return en?"Net income "+amount+" → Manual DSR "+(manual===""?"–":manual+"%")+" (automatic tier: "+dsrTier(net)+"%)":
-        "净收入 "+amount+" → 手动 DSR "+(manual===""?"–":manual+"%")+"（按收入自动为 "+dsrTier(net)+"%）";
-    }
+    if(st.dsrManual)return en?"Manual DSR: "+(manual===""?"–":manual+"%"):"手动 DSR："+(manual===""?"–":manual+"%");
     if(!has)return en?"Enter net monthly income to set DSR automatically.":"填写每月净收入后会自动设定 DSR。";
-    return en?"Net income "+amount+" → DSR "+dsrTier(net)+"%":"净收入 "+amount+" → DSR "+dsrTier(net)+"%";
+    return en?"Automatic DSR: "+dsrTier(net)+"%":"自动 DSR："+dsrTier(net)+"%";
   }
   function report(st,en){
     var o=activeValues(st), info=[], rows=[], notes=[], pdfNotes=[];
@@ -233,7 +219,6 @@
       var d=dsrCalc(o);
       I("每月净收入","Net monthly income",money(d.income));
       I("目标 DSR","Target DSR",num(v(o,"target"))+"% "+(st.dsrManual?L("（手动）","(manual)"):L("（按净收入自动）","(automatic, based on net income)")));
-      info.push(dsrInfo(en));
       I("现有每月供款及债务","Existing monthly commitments",money(v(o,"commit")));
       I("利率及年限","Interest rate and term",num(v(o,"rate"))+"%"+" · "+num(v(o,"tenure"))+L(" 年"," years"));
       R("估算最高每月供款","Estimated maximum monthly instalment",money(d.max),true);
@@ -251,10 +236,6 @@
           "Affordability exceeds the property price. The margin shown is the calculated ratio; down payment is shown as zero. The bank's maximum margin still applies.",true);
       }
       if(d.max===0)note("现有债务已达到或超过目标 DSR，按此设置没有额外还款空间。","Existing commitments meet or exceed the target DSR, leaving no capacity for a new instalment.",true);
-      note("估算。"+DSR_Z,
-        "Estimate only. "+DSR_E,true);
-      note("最高每月供款＝每月净收入×目标 DSR－现有每月债务。贷款比例＝最高贷款额÷产业价格。首付未包括印花税、律师费等费用。",
-        "Maximum monthly instalment = net monthly income × target DSR − existing monthly commitments. Loan margin = maximum loan ÷ property price. Down payment excludes stamp duty, legal fees and other costs.",false);
     } else {
       var r=rpgtCalc(o), cat=CATS.filter(function(x){return x[0]===o.category;})[0];
       I("卖方身份","Seller",L(cat[1],cat[2]));
@@ -276,21 +257,11 @@
       if(r.refund>0)R("多扣税款（可向 LHDN 申请退还）","Excess retention (refund from LHDN)",money(r.refund));
       R("交易完成时卖方收到的现金","Cash to seller at completion",money(r.completion));
       R("卖方最终实得金额（扣税后）","Final net proceeds to seller after tax",money(r.net),true);
-      if(v(o,"stamp")>0)note("过户印花税已计入扣除；印花税是否可扣除：需律师/税务确认。贷款合约的印花税和律师费、贷款利息不计入。",
-        "Transfer stamp duty has been deducted; deductibility: confirm with a lawyer or tax adviser. Loan agreement stamp duty, loan legal fees and loan interest are excluded.",true);
       if(r.anniversary)note("出售日期刚好是买入周年日。本计算仍按上一个持有年段的税率；当日税率需律师/税务确认。",
         "The disposal date is an acquisition anniversary. This calculation uses the ending holding period; confirm the applicable rate with a lawyer or tax adviser.",true);
       if(r.part===1&&o.buyDate<"2013-01-01")note("公民或 PR 在 2013 年 1 月 1 日前买入的产业可能须按 2013 年 1 月 1 日市值计算。本计算使用所填金额：需律师/税务确认。",
         "A citizen's or PR's property acquired before 1 January 2013 may be based on its market value on 1 January 2013. This uses the amounts entered: confirm with a lawyer or tax adviser.",true);
       if(o.buyDate<"1970-01-01")note("1970 年前买入的产业：需律师/税务确认。","Property acquired before 1970: confirm with a lawyer or tax adviser.",false);
-      if(o.sellDate>"2026-12-31")note("2027 年或之后的出售，税率如有新预算案更改：需律师/税务确认。","For disposals in 2027 or later, confirm any budget changes with a lawyer or tax adviser.",false);
-      if(r.privateResidence)note("自住住宅豁免只限公民或 PR，一生一次。","The private residence exemption is available once in a lifetime to citizens or PRs only.",true);
-      note("买方预扣是预缴税款，不是额外税费。最终实得金额＝售价－出售费用－产业盈利税－未还清贷款，已计及多扣税款的退还。",
-        "Buyer retention is an advance tax payment, not an additional tax. Final net proceeds = disposal price − selling costs − RPGT − outstanding loan, including any refund of excess retention.",true);
-      note("按一名卖方出售全部权益计算。持有期以买卖合约日期计算；如须政府或州政府批准，以批准日期为准。联合拥有、分期出售、赠与、继承、以前的亏损及其他豁免：需律师/税务确认。",
-        "Calculated for one seller disposing of the entire interest. Holding period uses SPA dates, or government/state approval dates where approval is required. Joint ownership, partial disposals, gifts, inheritance, previous losses and other exemptions: confirm with a lawyer or tax adviser.",false);
-      note("装修只包括能提升或维持产业价值、且出售时仍反映其价值的支出，须保留单据。贷款利息不可扣除。",
-        "Renovation covers expenditure that enhances or preserves the property's value and is reflected at disposal. Keep receipts. Loan interest is not deductible.",false);
     }
     return {title:title,info:info,rows:rows,notes:notes,pdfNotes:pdfNotes};
   }
@@ -323,21 +294,11 @@
     if(!st)return;
     var t=TOOLS[st.mode], a=agent();
     var openCard=!!dialog.querySelector("[data-fin-cardbox][open]");
-    var openRates=!!dialog.querySelector("[data-fin-rates][open]");
     var h='<div class="tpg-dialog-head"><h2 id="tpg-finance-title">'+esc(T(t.z,t.e))+(zh()?'<small class="tpg-fin-en">'+esc(t.e)+'</small>':'')+'</h2><button type="button" class="tpg-secondary" data-fin-close aria-label="'+T("关闭","Close")+'">'+T("关闭","Close")+'</button></div>';
-    if(st.mode!=="yield")h+='<p class="tpg-tool-note">'+T("估算，仅供参考。","Estimate for reference only.")+'</p>';
     h+='<div class="tpg-fields">';
     h+=st.fields.map(input).join("")+'</div>';
     if(st.mode==="dsr")h+='<div class="tpg-fin-dsr"><span data-fin-dsr-tier aria-live="polite"></span><button type="button" class="tpg-secondary" data-fin-dsr-auto hidden>'+T("按收入自动","Auto by income")+'</button></div><p class="tpg-tool-note">'+T(DSR_Z,DSR_E)+'</p>';
     h+='<div class="tpg-result" aria-live="polite" data-fin-result></div><div data-fin-notes></div>';
-    if(st.mode==="rpgt"){
-      h+='<details class="tpg-fin-details" data-fin-rates'+(openRates?' open':'')+'><summary>'+T("查看 RPGT 税率表","View RPGT rates")+'</summary><div class="tpg-result"><table class="tpg-fin-rates"><thead><tr><th>'+T("持有期","Period")+'</th><th>'+T("公民 / PR","Citizens / PR")+'</th><th>'+T("马来西亚公司","Malaysian companies")+'</th><th>'+T("外国人 / 外国公司","Foreigners / foreign companies")+'</th></tr></thead><tbody>'
-      +[[T("1–3 年","Years 1–3"),30,30,30],[T("第 4 年","Year 4"),20,20,30],[T("第 5 年","Year 5"),15,15,30],[T("第 6 年起","Year 6+"),0,10,10]].map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'%</td><td>'+r[2]+'%</td><td>'+r[3]+'%</td></tr>';}).join("")
-      +'</tbody></table></div><p class="tpg-tool-note">'+T("买方标准预扣：公民 / PR 为售价的 3%；马来西亚公司 3 年内 5%，第 4 年起 3%；外国人 / 外国公司 7%。2026 年起，如卖方事先通知，买方可选择只预扣申报税额。","Standard buyer retention: citizens / PR 3% of price; Malaysian companies 5% within 3 years and 3% from year 4; foreigners / foreign companies 7%. From 2026, if the seller notifies the buyer beforehand, the buyer may retain only the declared tax.")+'</p></details>'
-      +'<p class="tpg-tool-note">'+T("来源：Real Property Gains Tax Act 1976（经修订）及 LHDN：","Sources: Real Property Gains Tax Act 1976 (as amended) and LHDN: ")
-      +RPGT_SOURCES.map(function(s){return '<a href="'+s[2]+'" target="_blank" rel="noopener noreferrer">LHDN '+esc(T(s[0],s[1]))+'</a>';}).join(" · ")
-      +'</p>';
-    }
     h+='<div class="tpg-fin-share"><div class="tpg-share-actions"><label>'+T("分享语言","Message language")+'<select data-fin-lang><option value="zh"'+(st.lang==="zh"?' selected':'')+'>中文</option><option value="en"'+(st.lang==="en"?' selected':'')+'>English</option></select></label>'
       +'<button type="button" class="tpg-share-wa" data-fin-wa disabled>'+T("生成 WhatsApp","Generate WhatsApp")+'</button>'
       +'<button type="button" class="tpg-secondary" data-fin-copy disabled>'+T("复制","Copy")+'</button></div>'
@@ -407,7 +368,6 @@
     out.push("");
     out=out.concat(r.pdfNotes);
     out.push(disclaimer(en));
-    if(st.mode==="rpgt")out.push((en?"Source: LHDN ":"来源：LHDN ")+RPGT_SOURCES[0][2],RPGT_SOURCES[5][2]);
     var contact=[a.name,a.phone,a.ren].filter(Boolean).join(" · ");
     if(contact)out.push("",contact);
     return out.join("\n");
@@ -524,9 +484,6 @@
       y+=18;
       ensure(60);
       r.pdfNotes.forEach(function(t){text(t,20,"#555",false);y+=3;});
-      if(mode==="rpgt"){
-        text(P("来源：Real Property Gains Tax Act 1976（经修订）；LHDN 产业盈利税页面","Source: Real Property Gains Tax Act 1976 (as amended); LHDN real property gains tax page"),18,"#555",false);
-      }
       pages.forEach(function(p,i){
         canvas=p;ctx=p.getContext("2d");
         ctx.fillStyle="#a57d43";ctx.fillRect(left,1390,width,3);
@@ -538,7 +495,7 @@
           });
         }
         // Fit the contact card without discarding long names.
-        var nameLines=wrap(P("您的房产经纪","Your property agent")+(a.name?P("：",": ")+a.name:""),width,26,true).slice(0,2);
+        var nameLines=a.name?wrap(a.name,width,26,true).slice(0,2):[];
         var ay=1404;
         nameLines.forEach(function(t){fixed(t,ay,26,"#222",true);ay+=32;});
         var contact=[a.phone,a.ren].filter(Boolean).join("    ");
