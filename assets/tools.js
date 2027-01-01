@@ -737,7 +737,7 @@
     var explicit = new RegExp("(?:(?:https?|ftp|file|blob)\\s*:\\s*/{0,2}|www\\.|wa\\.me/|mailto:|whatsapp:)" + suffix, "gi");
     var domain = new RegExp("(^|[^A-Za-z0-9@._-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+(?:com|net|org|my|io|co|me|info|biz|app|dev|site|xyz|online|link|sg)(?:\\.[a-z]{2})?(?![A-Za-z0-9-])(?:/" + suffix + ")?", "gi");
     var cleaned = s.replace(explicit, "").replace(domain, "$1");
-    if (cleaned !== s) cleaned = cleaned.replace(/[ \\t]{2,}/g, " ");
+    if (cleaned !== s) cleaned = cleaned.split(" ").filter(Boolean).join(" ");
     return cleaned;
   }
   function downloadPdfFile(doc, filename) {
