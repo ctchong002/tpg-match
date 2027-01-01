@@ -1,0 +1,28 @@
+.tpg-nc .tpg-nc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tpg-nc-primary{background:#E2B57E;color:#1A140C;border:1px solid #E2B57E;border-radius:10px;padding:9px 16px;font:650 14px/1.2 inherit;cursor:pointer;min-height:40px}
+.tpg-nc-primary[disabled]{opacity:.6}
+.tpg-nc-status{min-height:1.2em;margin:6px 0;font-size:13px;color:var(--g-champagne,#E2B57E)}
+.tpg-nc-status[data-err]{color:var(--danger,#e57373)}
+.tpg-nc-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:8px 0}
+.tpg-nc-filters input,.tpg-nc-filters select,.tpg-nc-form input,.tpg-nc-form select,.tpg-nc-form textarea{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:15px}
+.tpg-nc-list{display:grid;gap:10px;margin-top:8px}
+.tpg-nc-card{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
+.tpg-nc-main{min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.tpg-nc-main strong{font-size:16px;color:var(--ink)}
+.tpg-nc-main small{font-size:13px;color:var(--muted);line-height:1.45}
+.tpg-nc-main a{color:var(--g-champagne,#E2B57E);text-decoration:none}
+.tpg-nc-remark{white-space:pre-wrap;color:var(--ink)!important}
+.tpg-nc-tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px;color:var(--g-champagne,#E2B57E)}
+.tpg-nc-tag2{color:var(--muted)}
+.tpg-nc-fu{font-size:12px}
+.tpg-nc-btns{display:flex;flex-direction:column;gap:6px;flex:none}
+.tpg-nc-del{color:var(--danger,#e57373)}
+.tpg-nc-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:8px}
+.tpg-nc-f{display:flex;flex-direction:column;gap:4px;min-width:0;color:var(--muted);font-size:13px}
+.tpg-nc-wide{grid-column:1/-1}
+.tpg-nc-preview{display:block;max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--line);margin:8px 0}
+.tpg-nc-check{display:flex;align-items:center;gap:8px;margin:10px 0;color:var(--ink)}
+.tpg-nc-check input{width:auto;accent-color:#C9A06A}
+.tpg-nc-ocr pre{white-space:pre-wrap;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.tpg-nc-export{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:560px){.tpg-nc-filters{grid-template-columns:1fr 1fr}.tpg-nc-filters input{grid-column:1/-1}.tpg-nc-form{grid-template-columns:1fr}.tpg-nc-card{flex-direction:column}.tpg-nc-btns{flex-direction:row}}
