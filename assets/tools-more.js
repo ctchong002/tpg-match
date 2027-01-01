@@ -755,10 +755,10 @@
     },
     {
       "id": "johor-big-projects",
-      "title": "柔佛大型项目：JS-SEZ、ECRL",
-      "titleEn": "Major Projects: JS-SEZ and ECRL",
-      "summary": "JS-SEZ 和 ECRL 的现状与时间表（截至 2027 年 1 月 1 日）。",
-      "summaryEn": "Status and timeline of JS-SEZ and ECRL (as of 1 January 2027).",
+      "title": "柔佛大型项目：JS-SEZ",
+      "titleEn": "Major Project: JS-SEZ",
+      "summary": "JS-SEZ 的简单说明。",
+      "summaryEn": "A short explanation of the JS-SEZ.",
       "sections": [
         {
           "heading": "常见问题",
@@ -766,10 +766,6 @@
             [
               "JS-SEZ 柔佛—新加坡经济特区是什么？",
               "答：JS-SEZ 是马来西亚和新加坡合作设立的经济特区。两国于 2025 年 1 月 6 日签署 JS-SEZ 协议。特区面积超过 3,500 平方公里，规划 9 个旗舰区和 11 个重点领域，包括商业服务、数字经济、教育、能源、金融服务、粮食安全、绿色经济、医疗、物流、制造和旅游。特区提供税务等奖励，详情可参考工厂知识中的 JS-SEZ 资料。这些是经济发展计划，不代表房价或租金一定会上升。"
-            ],
-            [
-              "ECRL 东海岸铁路现在进度怎样？",
-              "答：ECRL 连接东海岸和西海岸，目前不经过柔佛。 - 第一阶段：哥打峇鲁（Kota Bharu）至鹅唛（Gombak），2026 年 12 月 12 日起开始客运服务，共 16 个车站。 - 第二阶段：鹅唛至巴生港（Port Klang），预计 2027 年 12 月完成，计划 2028 年 1 月开始营运。 - 延长线：内阁已批准约 32 公里的延长线，通往马泰边境，目前处于技术研究和征地阶段。 以上为截至 2027 年 1 月 1 日的公开资料，时间表以官方公布为准。"
             ],
             [
               "这些大型项目会让房价上涨吗？",
@@ -782,7 +778,7 @@
           "items": [
             [
               "",
-              "以上为截至 2027 年 1 月 1 日的公开资料，时间表以官方公布为准。大型项目不代表房价或租金一定会上升。"
+              "以上仅供参考。大型项目不代表房价或租金一定会上升。"
             ]
           ]
         }
@@ -791,18 +787,6 @@
         {
           "label": "Singapore EDB: Johor-Singapore Special Economic Zone",
           "url": "https://www.edb.gov.sg/en/johor-singapore-special-economic-zone.html"
-        },
-        {
-          "label": "ECRL passenger service from 12 December 2026",
-          "url": "https://www.therakyatpost.com/news/2026/12/04/ecrl-tickets-go-on-sale-starting-5-december-with-30-off-for-malaysians/"
-        },
-        {
-          "label": "ECRL Gombak to Port Klang phase due end-2027",
-          "url": "https://cj.my/163680/ecrls-gombak-to-port-klang-phase-is-due-by-end-2027-loke-says/"
-        },
-        {
-          "label": "ECRL extension to the Malaysia-Thailand border",
-          "url": "https://www.nst.com.my/news/nation/2026/10/1559677/ecrl-extension-land-acquisition-technical-studies-underway-construction"
         }
       ]
     },
@@ -852,6 +836,785 @@
         {
           "label": "Tenancy agreements in business acquisitions",
           "url": "https://lpplaw.my/insights/e-articles/tenancy-agreement-business-acquisition/"
+        }
+      ]
+    },
+    {
+      "id": "subsale-purchase",
+      "title": "二手产业买卖流程与文件",
+      "titleEn": "Subsale Purchase: Process and Documents",
+      "summary": "从出价、订金、买卖合约到贷款和交钥匙，以及贷款没批和违约时怎样处理。",
+      "summaryEn": "From offer and deposit to SPA, loan and handover, and what happens if the loan is rejected or a party defaults.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "买二手房或二手店面，流程是怎样的？",
+              "答：一般流程是： 1. 看好产业，谈妥价格，签意向书或报价，并付订金（earnest deposit）。订金常见为价格的 2% 至 3%，通常由中介暂管。 2. 双方律师草拟买卖合约（SPA）。一般在约 14 至 21 天内签 SPA，并把订金补足到价格的 10%。 3. 买卖合约在马来西亚签署后，一般须在 30 天内盖印花。 4. 买家申请贷款。如地契有限制，或分层地契还没发出，可能还要办理州政府同意或发展商同意。 5. 在合约规定的完成期内付清余额，常见约为 3 个月，有时可延长并按合约付利息。 6. 办妥转让和贷款抵押登记后交钥匙。 二手买卖的时间和订金比例是常见做法，以买卖合约为准。"
+            ],
+            [
+              "买二手产业要准备哪些文件？",
+              "答：常见文件包括： - 买家和卖方的身份证或公司文件。 - 地契副本或地契查册。 - 意向书、买卖合约和付款收据。 - 贷款批准信和贷款文件（如有贷款）。 - 转让表格：地契已发出时一般用表格 14A（Form 14A）；地契还没发出时，可能用转让契约（deed of assignment）。 - 需要时的州政府同意或发展商同意。 - 地税、门牌税和管理费已缴清的证明。 实际文件以律师要求为准。"
+            ],
+            [
+              "贷款没批，订金能退吗？",
+              "答：要看买卖合约有没有贷款条款，不能只凭一般说法。 - 没有贷款条款：合约一般无条件，贷款没批仍要完成买卖，否则可能违约。 - 写明以贷款批准为条件（subject to loan approval）：在规定期限内贷款被拒，并按规定方式书面通知卖方，订金通常可以退回。 - 只写尽力申请贷款（best efforts）：即使贷款没批，合约通常仍然有效。 应先取得银行的书面拒贷信，并尽快按合约规定书面通知卖方。以买卖合约和律师意见为准。"
+            ],
+            [
+              "签了买卖合约后，买卖双方违约怎么办？",
+              "答：后果主要看买卖合约条款。 - 买家在完成期和延长期后仍不付款，卖方通常可以终止合约，并没收订金。 - 卖方违约，例如不配合转让或无法交出产业，买家一般可按合约要求退款、赔偿，或要求继续履行合约。 不要自行扣款或强行进入产业。发生争议时，应保留合约、收据和通知，并咨询律师。"
+            ],
+            [
+              "二手买卖一般要多久？",
+              "答：从签买卖合约到拿钥匙，常见约为 3 至 4 个月。如果需要州政府同意、发展商同意，或地契、贷款有问题，时间可能再延长。实际时间以买卖合约、银行和相关部门为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Subsale SPA process, deposits and completion",
+          "url": "https://ogprop.my/blog/spa-process-malaysia-step-by-step"
+        },
+        {
+          "label": "Loan rejected after SPA and the deposit",
+          "url": "https://nabilaarisco.my/en/guides/loan-rejected-after-spa/"
+        }
+      ]
+    },
+    {
+      "id": "selling-property",
+      "title": "出售产业的步骤与卖方费用",
+      "titleEn": "Selling a Property: Steps and Seller Costs",
+      "summary": "卖方准备文件、结清贷款、解除抵押、RPGT 和交屋，以及有租客时怎样出售。",
+      "summaryEn": "Seller documents, loan redemption, discharge of charge, RPGT and handover, including sales with a sitting tenant.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "卖房子或店面要经过哪些步骤？",
+              "答：一般步骤是： 1. 准备身份证、地契、贷款资料，以及地税、门牌税和管理费收据。 2. 定价并寻找买家。 3. 买家付订金后，由律师准备买卖合约。 4. 签买卖合约。如产业仍有贷款，向银行索取结清数额（redemption statement）。 5. 买家付清余额后，先还清卖方原有贷款，解除银行抵押（discharge of charge），再把余款交给卖方。 6. 卖方在规定期限内申报产业盈利税（RPGT），并交屋、交钥匙。 有租约、地契限制或联名业主时，步骤可能更多。以律师安排为准。"
+            ],
+            [
+              "卖方要付哪些费用？",
+              "答：卖方常见费用包括： - 自己的律师费，以及解除抵押的费用（如有贷款）。 - 产业盈利税（RPGT），按持有年期和盈利计算。 - 贷款仍在锁定期内时，银行可能收取提前结清费。 - 未缴的地税、门牌税、管理费，以及交屋前按比例分担的费用。 产权过户印花税一般由买家支付。RPGT 的税率和预扣方式，可参考门户知识库的产业盈利税说明。实际金额以律师、LHDN 和银行为准。"
+            ],
+            [
+              "卖方最后能拿到多少钱？",
+              "答：大约是售价，减去未还清的贷款、解除抵押费用、卖方律师费、应付的 RPGT，以及锁定期内的提前结清费（如有）。买方律师可能先预扣一部分售价交给 LHDN，作为 RPGT 的预缴；多扣的部分在评税后退还卖方。这不是额外的税。实际到手金额以律师结算单为准。"
+            ],
+            [
+              "还有租客的房子或店面可以卖吗？",
+              "答：可以。买卖合约应写明是连同租约出售，还是交屋时必须空置（vacant possession）。 - 连同租约出售：买家一般承接原租约，押金和预收租金要结算清楚。 - 要求空置交屋：卖方须按租约合法处理租约结束和交屋，不能自行赶走租客。 租约条款、押金和交屋日期应在签约前谈清楚，并请律师写入合约。"
+            ],
+            [
+              "卖房前要准备什么文件？",
+              "答：常见包括身份证、地契或分层地契、买卖相关旧文件、贷款结清资料、地税和门牌税收据，以及管理费缴清证明。联名业主须一起签署。产业有租客时，准备租约和押金记录。以律师要求为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Selling costs and RPGT retention",
+          "url": "https://propertysifu.my/guides/selling-property-malaysia-rpgt-and-costs-2026/"
+        }
+      ]
+    },
+    {
+      "id": "rental-income-tax-sst",
+      "title": "房东的租金所得税与租赁服务税",
+      "titleEn": "Rental Income Tax and Service Tax on Leasing",
+      "summary": "租金怎样报税、哪些开销可以扣除，以及出租店面、工厂的服务税现状。",
+      "summaryEn": "How rental income is declared, which expenses are deductible, and the current service tax on commercial leasing.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "收租金要不要报税？",
+              "答：要。在马来西亚收到的租金属于应申报收入。个人把产业出租、自己不提供积极的管理或支援服务时，租金一般按投资收入申报。居民个人没有生意收入的，一般用表格 BE；把出租当作生意经营的，一般用表格 B。联名业主各自申报自己的份额。申报日期以 LHDN 当年安排为准。"
+            ],
+            [
+              "贷款利息、维修费和装修费哪些可以扣？",
+              "答：按 LHDN 公共裁定 12/2018，为赚取租金而直接支付的费用一般可以扣除，例如： - 地税、门牌税、火险。 - 购买该产业的贷款利息。 - 为保持原状而做的维修。 - 收租费用，以及续租或更换租客时的相关费用。 一般不可以扣除的包括：贷款本金、属于增值的装修、第一次出租前的费用（例如首次招租广告、第一份租约的律师费和印花税）。空置期间如果产业仍准备出租，期间的相关费用一般仍可扣除。多间非营业出租产业的盈亏会合并计算；净亏损一般不能抵消其他收入，也不能结转。以 LHDN 为准。"
+            ],
+            [
+              "出租店面或工厂要收 SST 吗？",
+              "答：从 2025 年 7 月 1 日起，租赁或出租服务（rental or leasing services）纳入服务税。从 2026 年 1 月 1 日起，这项服务税税率是 6%，不是 2025 年下半年的 8%。 住宅住宿一般不在服务税范围内，例如排屋、独立式、公寓和组屋。店面、办公室、工厂、仓库和土地出租，一般属于应税租赁。 提供应税租赁的人，如果 12 个月内的应税营业额超过 RM1,000,000，一般须登记服务税。未达门槛的个人房东，一般不必登记和征收。部分中小企业租客符合条件并在 MyPMK 登记后，可以豁免支付这项服务税。以皇家关税局（JKDM）的最新规定为准。"
+            ],
+            [
+              "住宅出租要收服务税吗？",
+              "答：一般不用。住宅住宿的出租不在这项服务税范围内。但如果单位实际用作办公室或商业用途，处理可能不同。SOHO 用作住宅时一般不征税；SOFO 用作办公室时可能要征税。以实际用途和关税局规定为准。"
+            ],
+            [
+              "非居民房东的租金税率是多少？",
+              "答：非居民个人的马来西亚租金收入，一般按净租金的 30% 征税，没有个人减免，但可先扣除允许的费用。非居民个人一般用表格 M 申报。住宅或建筑物的租金，一般不由租客预扣 10% 的预扣税。税务居民身份看在马来西亚的居留天数，不单看国籍。以 LHDN 为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "LHDN Public Ruling 12/2018, income from letting of real property",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/PR_12_2018.pdf"
+        },
+        {
+          "label": "Landlord rental income deductions",
+          "url": "https://speedhome.com/blog/what-expenses-can-a-landlord-deduct-from-rental-income-in-malaysi/"
+        },
+        {
+          "label": "Service Tax Policy No. 2/2025 (Amendment No. 5), rental or leasing",
+          "url": "https://moore.com.my/taxflash/01)-%5B2026.07.22%5D-SETP-No.2-2025-(Amendment-No.5)-Rental-or-Leasing-Services.pdf"
+        },
+        {
+          "label": "Rental and leasing services guide, 2nd edition",
+          "url": "https://landco.my/information-sharing/2026-rental-leasing-services-guide-update/"
+        }
+      ]
+    },
+    {
+      "id": "family-transfer-inheritance",
+      "title": "亲属转让与继承产业",
+      "titleEn": "Family Transfers and Inheritance",
+      "summary": "亲情转让的印花税、夫妻之间的豁免，以及没有遗嘱时的小遗产分配。",
+      "summaryEn": "Stamp duty on love-and-affection transfers, the spouse exemption, and small-estate distribution when there is no will.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "父母把房子过户给孩子，印花税怎么算？",
+              "答：亲情转让（love and affection）按转让当天的市场价值计算印花税，不是按有没有付钱。 - 夫妻之间的自愿转让：印花税豁免。 - 父母与子女之间、祖父母与孙子女之间：转让文件在 2023 年 4 月 1 日或之后签署的，市场价值首 RM1,000,000 的印花税全免；超过 RM1,000,000 的部分，按应缴印花税减免 50%。这项优惠适用于马来西亚公民的受让人。 如果孩子实际支付买价，应按买卖处理，不能当作无偿赠与。继子女、养子女或其他亲属是否适用，要以相关命令和 LHDN 为准。旧文章仍写全部减半的，可能已经过时。"
+            ],
+            [
+              "亲情转让还要申报 RPGT 吗？",
+              "答：要申报。无偿赠与仍属于产业盈利税的处置。夫妻之间、父母与子女之间、祖父母与孙子女之间，如果符合条件，赠与人可按无盈无亏处理。从 2017 年 1 月 1 日起的这项处理，赠与人须为马来西亚公民。即使最后不用缴税，仍应按时申报。以 LHDN 为准。"
+            ],
+            [
+              "业主去世后，没有遗嘱怎样过户？",
+              "答：没有遗嘱，而且遗产总值不超过 RM5,000,000 的，一般向土地及矿产总监局（JKPTG）申请小遗产分配（small estate），通过 MyLand 网上提交。这个 RM5,000,000 上限从 2024 年 7 月 15 日起实施。 - 有遗嘱：不论遗产多少，一般由遗嘱执行人向高等法院申请遗嘱认证（probate）。 - 没有遗嘱但遗产超过 RM5,000,000，或有争议：一般向高等法院申请遗产管理书（letters of administration）。 分配令发出后，受益人把分配令交给土地局，办理产业登记。非穆斯林一般按《1958 年遗产分配法令》分配；穆斯林一般按回教继承法（faraid）分配。以 JKPTG、法院和律师为准。"
+            ],
+            [
+              "继承产业要缴遗产税吗？过户印花税呢？",
+              "答：马来西亚没有遗产税。受益人办理继承过户时，印花税通常是固定的小数额，以 LHDN 为准。继承本身一般不是出售。以后再出售时，才可能涉及产业盈利税。"
+            ],
+            [
+              "继承的产业再卖，RPGT 怎么算？",
+              "答：继承后再出售，可能要缴产业盈利税。取得日期、取得成本和持有期的计算，与普通买卖不完全相同，要以 LHDN 对继承产业的规定为准。出售前应保留继承文件和价值资料，并向 LHDN 或税务顾问确认。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Love and affection transfer stamp duty",
+          "url": "https://ascolaw.co/blog/process-of-transferring-land-or-house-title-to-children-out-of-love-in-2025"
+        },
+        {
+          "label": "Gifting property to family: stamp duty and RPGT",
+          "url": "https://zagdim.com/en/malaysia/malaysia-property-gift-transfer-family/"
+        },
+        {
+          "label": "JKPTG distribution of a deceased estate",
+          "url": "https://www.jkptg.gov.my/en/services/distribution-deceaseds-estate"
+        }
+      ]
+    },
+    {
+      "id": "tenancy-documents-handover",
+      "title": "住宅及店面租约文件与交接",
+      "titleEn": "Tenancy Documents and Handover",
+      "summary": "租约应写的条款、家具清单、交屋记录，以及水电和维修责任。",
+      "summaryEn": "Clauses a tenancy should cover, inventory and handover records, and who handles utilities and repairs.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "住宅或店面租约应该写哪些条款？",
+              "答：建议至少写清楚： - 双方姓名、身份证或公司资料，以及产业地址。 - 租期、起租日、租金、付款日和逾期处理。 - 押金种类和金额，例如保证金、水电押金，以及可扣除的情况。 - 允许用途，例如只作住宅，或店面可经营的生意。 - 维修责任、装修和还原责任。 - 续约、提前解约和通知期。 - 水电、管理费和门牌税由谁支付。 - 家具和设备清单。 目前没有专门的住宅租赁法令，条款写清楚尤其重要。租约须盖印花。以双方签署的租约为准。"
+            ],
+            [
+              "家具清单和交屋记录要记录什么？",
+              "答：建议在入住和退租时一起检查，并书面记录： - 家具、电器、钥匙、门卡和遥控器的数量和状况。 - 墙、地、门窗、水电和冷气的状况，并拍照。 - 水电表读数和交屋日期。 - 双方签名。 这些记录有助于日后判断损坏是正常损耗还是租客造成的。"
+            ],
+            [
+              "水电什么时候过户，由谁负责维修？",
+              "答：水电和网络账户由谁申请、何时转到租客名下，应在租约写明。常见做法是入住时记录读数，退租时结清费用。 维修责任也看租约。一般原则是：结构性或非租客造成的损坏由房东负责；租客使用造成的损坏由租客负责。店面的装修、招牌和还原责任应单独写明。以租约为准。"
+            ],
+            [
+              "店面租约和住宅租约有什么不同？",
+              "答：店面租约通常还会写明营业用途、营业执照由谁申请、装修和招牌、营业时间，以及租约结束时是否要还原。店面租金如果房东须登记服务税，还可能另加服务税。住宅租约则较常涉及家具清单和居住用途。两者都以租约为准。"
+            ],
+            [
+              "租约要不要盖印花？",
+              "答：要。租约属于须盖印花的文件，印花税按租期和租金计算。计算方式可参考门户的租约印花税说明。以 LHDN 为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Tenancy issues already in the knowledge base",
+          "url": "https://ai.thepillarsgroup.com"
+        }
+      ]
+    },
+    {
+      "id": "quit-rent-assessment",
+      "title": "地税、门牌税与持有费用",
+      "titleEn": "Quit Rent, Assessment and Holding Costs",
+      "summary": "地税和门牌税的分别、柔佛怎样查和缴费，以及逾期的后果。",
+      "summaryEn": "The difference between quit rent and assessment, how to check and pay in Johor, and what happens if payment is late.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "地税（cukai tanah）和门牌税（cukai taksiran）有什么分别？",
+              "答：两者都是业主每年要付的费用，但收款单位不同。 - 地税：交给州政府，柔佛通过土地及矿产局（PTG）或县土地局收取。按土地面积和土地用途类别计算。分层单位按份额单位分摊。 - 门牌税：交给地方政府，例如新山市议会（MBJB）、依斯干达公主城市政厅（MBIP）。按地方政府评估的年值计算，用来支付市政服务。 金额以各自的账单为准。"
+            ],
+            [
+              "柔佛业主去哪里查和缴费？",
+              "答： - 地税：可在柔佛土地局网上服务查询和缴付，或到县土地局柜台办理。需要地契号码和地段资料。 - 门牌税：向产业所在的地方政府缴付，可到柜台或使用该地方政府接受的网上或银行缴费方式。 缴费渠道可能调整，以土地局和地方政府当时的公布为准。"
+            ],
+            [
+              "地税和门牌税什么时候要缴？过期没缴会怎样？",
+              "答：地税一般须在每年 5 月 31 日或之前缴清。门牌税一般分两期：上半年在 2 月 28 日或之前，下半年在 8 月 31 日或之前。逾期可能被加收罚款。 地税长期不缴，州政府可发出通知，严重时可能依法收回土地。门牌税长期不缴，地方政府可依法追讨。实际罚款和程序以账单和相关部门为准。"
+            ],
+            [
+              "买卖或出租时，地税和门牌税由谁付？",
+              "答：业主负责缴付。买卖时，签约前通常要确认没有欠款；交屋前后的费用如何分担，看买卖合约。出租时，租约可约定由房东或租客承担，没有写明时一般仍由业主对政府负责。"
+            ],
+            [
+              "还有哪些持有费用？",
+              "答：分层产业通常还有管理费和维修基金。有贷款的还有贷款供款和保险。这些不是地税或门牌税，但都是持有成本。金额以管理处、银行和账单为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Quit rent and assessment in Johor Bahru",
+          "url": "https://propcashflow.my/blog/property-tax-johor-bahru/"
+        }
+      ]
+    },
+    {
+      "id": "property-valuation",
+      "title": "产业正式估价",
+      "titleEn": "Formal Property Valuation",
+      "summary": "银行估价、市场参考价和 LHDN 市场价值的分别，以及估价偏低或有异议时怎样处理。",
+      "summaryEn": "Bank valuation, market estimates and LHDN market value, and what to do if a valuation is low or disputed.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "银行估价、中介估价和 LHDN 估价有什么不同？",
+              "答： - 银行估价：银行委托注册估价师评估，用来决定贷款金额。贷款成数通常按购价和银行估价中较低的一个计算。 - 中介或市场估价：用来参考叫价，不是银行或政府的正式估价，不能代替银行估价报告。 - LHDN 估价：印花税按市场价值计算。LHDN 可参考估价及产业服务局（JPPH）的估值。如果申报价格明显低于市场价值，印花税可能按较高的市场价值计算。 正式估价报告由注册估价师出具。"
+            ],
+            [
+              "估价费谁付、要多久？",
+              "答：银行贷款估价费一般由申请人支付，金额和所需时间视银行、估价师和产业而定。没有统一的全国收费和天数，以银行或估价师报价为准。"
+            ],
+            [
+              "估价比售价低怎么办？",
+              "答：银行通常按较低的价值计算贷款，买家可能要准备更多首付。也可以向银行了解估价依据，或按银行程序要求复核。不能要求银行必须按售价贷款。以银行为准。"
+            ],
+            [
+              "LHDN 对成交价有疑问，会被提高印花税吗？",
+              "答：有可能。转让印花税按市场价值计算。如果成交价低于市场价值，LHDN 可按评定的市场价值征收印花税。对估值有异议时，可按 LHDN 的程序提出，并准备买卖文件和估价资料。以 LHDN 的评定为准。"
+            ],
+            [
+              "买卖前要不要自己做正式估价？",
+              "答：不是每次买卖都必须自己委托估价，但正式估价有助于了解市场价值，也可在价格或印花税有争议时作为参考。银行贷款通常会安排银行估价。是否需要，视买卖和贷款情况而定。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Loan margin and valuation",
+          "url": "https://ai.thepillarsgroup.com"
+        }
+      ]
+    },
+    {
+      "id": "refinance-topup-settlement",
+      "title": "再融资、加贷与提前结清贷款",
+      "titleEn": "Refinancing, Top-Up and Early Settlement",
+      "summary": "转贷和加贷的条件、个人用途加贷的还款期，以及结清后取回地契。",
+      "summaryEn": "Conditions for refinancing and top-ups, the tenure for personal-use cash-outs, and getting the title back after settlement.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "转贷或加贷要什么条件？",
+              "答：转贷（refinancing）是用新贷款还清旧贷款，旧抵押解除，再登记新抵押。加贷（top-up）是在原贷款上增加贷款额。 银行一般会看还款记录、收入和债务比率（DSR）、产业估价，以及还欠多少贷款。可贷金额大约是银行估价乘以贷款成数，再减去未还余额，同时还要符合 DSR。第三笔未还清的房贷，贷款成数上限一般为 70%。以银行为准。"
+            ],
+            [
+              "加贷拿到的现金，还款期有限制吗？",
+              "答：公开资料显示，从 2027 年 1 月 1 日起，用于个人用途、超过原贷款额或超过所转贷款余额的加贷或套现，银行可能按个人融资处理，还款期不超过 10 年。只用于装修、贷款保险、律师费、教育或本身独资生意，以及取回已提前偿还的款项，可能不在这项 10 年限制内，但有条件。以银行和国家银行的规定为准。"
+            ],
+            [
+              "提前还清房贷要付哪些费用？",
+              "答：如果仍在锁定期内提前全部还清、转贷或卖房，银行可能收取提前结清费。锁定期和费用以银行批准信为准。另外可能有解除抵押的律师费和相关杂费。锁定期过后，提前结清一般不再收这项费用，但仍应向银行确认结清数额。"
+            ],
+            [
+              "结清贷款后，怎样取得原本地契？",
+              "答：向银行取得结清证明后，办理解除抵押（discharge of charge），并向土地局登记。登记完成后，抵押解除，地契交还业主。如果地契还没发出，处理方式可能是解除转让权益下的贷款安排，以银行和律师为准。"
+            ],
+            [
+              "转贷一定比较划算吗？",
+              "答：不一定。要比较新利率、律师费、印花税、估价费、解除抵押费用和锁定期费用。如果节省的利息不够支付这些费用，转贷未必值得。以银行报价和个人情况为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Refinance costs and lock-in",
+          "url": "https://thewalaoeh.com/home-loan-refinance-malaysia-2026-lock-in-legal-fees-stamp-duty/"
+        },
+        {
+          "label": "Home loan top-up and the 2027 rule",
+          "url": "https://malaysiaproperty1.com/home-loan-top-up"
+        }
+      ]
+    },
+    {
+      "id": "jmb-mc",
+      "title": "分层管理：JMB 与 MC",
+      "titleEn": "Strata Management: JMB and MC",
+      "summary": "JMB 和 MC 的分别、业主怎样参与决定，以及管理纠纷去哪里投诉。",
+      "summaryEn": "The difference between a JMB and an MC, how owners take part in decisions, and where to complain about management disputes.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "JMB 和 MC 有什么分别？",
+              "答： - 联合管理机构（Joint Management Body, JMB）：分层地契发出前的过渡管理机构，由发展商和全体买家组成。发展商一般须在交屋后 12 个月内召开第一次年度大会。 - 管理机构（Management Corporation, MC）：分层地契发出、分层登记册开册后，依法自动成立，由全体分层业主组成。 JMB 在 MC 召开第一次年度大会后解散。如果 MC 在 JMB 应召开第一次年度大会之前已经成立，该项目可能不会成立 JMB。以《2013 年分层管理法令》和《1985 年分层地契法令》为准。"
+            ],
+            [
+              "管理层加收管理费，业主可以怎样参与决定？",
+              "答：管理费和维修基金的调整，一般须按法令和管理机构的程序，在大会上由业主决定，不能只由管理层私下决定。业主可出席年度大会或特别大会，查阅账目，并投票。具体通知期和表决要求以法令和管理机构章程为准。"
+            ],
+            [
+              "公共地方漏水或管理纠纷去哪里投诉？",
+              "答：先书面通知管理处或 JMB、MC，要求检查和维修，并保留照片和信件。如果属于分层管理纠纷，例如管理费、公共部分维修或违规，可向分层管理仲裁庭（Strata Management Tribunal）提出。它不代替法院处理所有私人纠纷。以仲裁庭和管理机构的程序为准。"
+            ],
+            [
+              "业主不缴管理费会怎样？",
+              "答：管理机构可依法追讨欠缴的管理费和维修基金，并可能收取法令允许的费用。长期欠费可能影响产业买卖时的结清证明。金额和程序以管理机构和管理法令为准。"
+            ],
+            [
+              "管理费和维修基金有什么不同？",
+              "答：管理费用于日常管理、保安、清洁和公共设施维护。维修基金（sinking fund）用于较长期的维修和更换，例如外墙、电梯和公共设施。两者都由分层业主缴付。详见门户知识库中买新盘的管理费说明。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "JMB and MC under the Strata Management Act",
+          "url": "https://www.legalthatworks.com/blog/jmb-vs-mc-malaysia-strata-management"
+        }
+      ]
+    },
+    {
+      "id": "renovation-approval",
+      "title": "住宅与店面装修批准",
+      "titleEn": "Renovation Approval for Homes and Shops",
+      "summary": "landed 住宅、公寓和店面装修要向谁申请，以及买到违建时怎样处理。",
+      "summaryEn": "Who must approve renovations for landed homes, strata units and shops, and what to do if a subsale home has unapproved works.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "哪些装修要向地方政府申请？",
+              "答：有地契的 landed 住宅，粉刷、换地板、换橱柜或更换设备，一般不必向地方政府申请。一旦涉及结构、扩建、加建、新隔间、阁楼、天花板，或改变临街外观，一般须先取得地方政府的书面批准。 在新山一带，按产业所在地分别向 MBJB、MBIP 或其他地方政府申请。图则一般由合格呈交人（例如建筑师或工程师）提交。未批准前不要开工。以地方政府为准。"
+            ],
+            [
+              "公寓装修要交什么给管理处？",
+              "答：分层单位装修，不论是否涉及结构，一般须先取得 JMB 或 MC 的书面批准。常见要求包括： - 书面申请，说明工程范围，有时附图或照片。 - 装修押金，用来保障电梯、走廊等公共部分。押金金额由各座大厦规定。 - 遵守施工时间、使用指定电梯，以及湿区防水要求。 部分工程，例如加层或改动外部门窗，可能还要地方政府批准。以该大厦的装修规则为准。"
+            ],
+            [
+              "店面装修要申请什么？",
+              "答：店面装修可能同时涉及业主同意、地方政府的装修或招牌批准，以及营业执照。改动结构、外观或用途时，一般须先取得批准。如果是租来的店面，还要看租约是否允许装修，以及退租时是否要还原。以地方政府、业主和租约为准。"
+            ],
+            [
+              "买到有违建的二手房怎么办？",
+              "答：先查清楚违建是什么，例如未批准的扩建、遮盖后院或改变结构，并向地方政府了解能否补办批准，或是否须拆除。违建可能影响贷款、保险和日后出售。签约前应请律师和相关专业人士检查，不要只听口头说明。"
+            ],
+            [
+              "没有批准就装修会怎样？",
+              "答：可能被勒令停工、罚款，或被要求拆除或恢复原状。分层单位还可能被管理层按大厦规则处理。罚款金额视情况和地方政府而定，以相关部门为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Renovation approval for landed and strata property",
+          "url": "https://www.duotonestudio.my/blog/renovation-approval-mbsa-dbkl-management"
+        }
+      ]
+    },
+    {
+      "id": "land-conversion-subdivision",
+      "title": "土地转换用途与分割",
+      "titleEn": "Land Conversion and Subdivision",
+      "summary": "农业地转换用途、分割地契，以及买空地前要确认的道路和水电。",
+      "summaryEn": "Changing land-use category, subdividing a title, and checking access and utilities before buying vacant land.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "柔佛农业地怎样转成住宅、商业或工业地？",
+              "答：地契上写明土地用途类别，例如农业、住宅、商业或工业。改变用途叫转换用途（tukar syarat），一般向土地所在的县土地局申请，并按《国家土地法典》第 124 条办理。 一般步骤是：先向土地局了解是否可行；准备申请表、地契、测量图和计划；由规划、工程、环境、电力和供水等单位提供意见；最后由州行政会议决定。获批准后，通常须缴付地价补偿金（premium），再更新地契。 能否批准，要看地方规划、道路和水电、环境限制，以及是否属于马来保留地等。所需时间和费用以土地局和州政府为准。"
+            ],
+            [
+              "一块地可以分成几张地契吗？",
+              "答：可以申请分割（pecah sempadan），把一张地契分成几张较小的地契，以便分开出售或使用。分割和转换用途是不同程序，也可以同时申请。须符合土地局和规划要求，并可能需要测量。以土地局为准。"
+            ],
+            [
+              "买空地前怎样确认有路进出和能通水电？",
+              "答：建议检查： - 地契上的用途类别、面积、期限和限制。 - 是否有合法道路或通路权可以进出。 - 附近是否有电力和供水，以及申请接通的可行性。 - 地方规划是否允许打算的用途。 - 是否有保留地、环境限制或他人占用。 可向土地局、地方政府和相关水电单位查询。不要只凭现场看起来有路或有电线就下结论。"
+            ],
+            [
+              "土地用途和地方政府的规划分区是同一件事吗？",
+              "答：不完全相同。地契上的用途类别是土地登记的用途。地方政府的地方规划则说明该区规划作什么用途。两者都要符合，才能合法发展或改变用途。以土地局和地方政府为准。"
+            ],
+            [
+              "转换用途一定会批准吗？",
+              "答：不一定。即使提出申请，州政府也可以不批准。环境敏感区、优质农田、马来保留地和容易淹水的地区，限制可能更多。买地前不要假设以后一定能转换用途。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Johor land conversion and subdivision",
+          "url": "https://johorland.net/blog/johor-land-conversion-zoning-guide"
+        }
+      ]
+    },
+    {
+      "id": "developer-licence-hda",
+      "title": "发展商执照与买家款项保障",
+      "titleEn": "Developer Licence and Buyer Fund Protection",
+      "summary": "怎样在 TEDUH 查执照和销售准证、房屋发展账户，以及烂尾项目。",
+      "summaryEn": "How to check a developer licence and advertising permit on TEDUH, the Housing Development Account, and abandoned projects.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "怎样查发展商有没有执照和销售准证？",
+              "答：可在房屋及地方政府部（KPKT）的 TEDUH 门户或应用查看发展商执照、广告及销售准证（APDL）、项目进度，以及项目是否被列为延误、问题或烂尾。KPKT 在 2026 年 9 月再次提醒买家，买房前先查这些资料。买新住宅前应核对项目名称和发展商名称是否一致。"
+            ],
+            [
+              "房屋发展账户（HDA）如何保障买家的钱？",
+              "答：受《房屋发展法令》监管的发展商，须开设房屋发展账户。买家按工程进度支付的款项须存入这个账户。提款受房屋监管官管制，并须与核实的工程进度相关。这样做是为了把买家的钱和发展商其他用途分开，减低项目停工的风险。以法令和发展商的账户安排为准。"
+            ],
+            [
+              "新盘烂尾怎么办？",
+              "答：先向 TEDUH 查看项目状态，并向 KPKT 或国家房屋局投诉。属于购房者索偿范围的，可向购房者索偿仲裁庭提出。已有贷款的，也应通知贷款银行。项目能否复工，要看主管部门的安排，不能保证一定完成。以 KPKT 和律师为准。"
+            ],
+            [
+              "店面、服务式公寓是否受房屋发展法令保障？",
+              "答：《房屋发展法令》主要保障向持牌发展商购买的住宅。服务式公寓和 SOHO 一般也在保障范围内。商业店面、SOFO、SOVO 或办公室单位，一般不受这项法令保障，买家主要依靠买卖合约。签约前应请律师确认该单位是否受法令保障。"
+            ],
+            [
+              "发展商没有执照可以卖房吗？",
+              "答：在半岛，发展商须有执照和广告及销售准证才能销售受法令监管的住宅。没有这些批准就收款，风险很高。付款前应在 TEDUH 核对，并确认款项是付给发展商的房屋发展账户，而不是个人账户。以 KPKT 资料为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "KPKT: check developer status on TEDUH before buying",
+          "url": "https://www.kpkt.gov.my/kpkt/resources/user_1/media_akhbar/2026/SM_070926_TEDUHBERSAMA_PEMBELI_RUMAH_DISERU_SEMAK_STATUS_PEMAJU_DALAM_PORTAL_TEDUH_SEBELUM_BELI.pdf"
+        },
+        {
+          "label": "Abandoned projects and the Housing Development Account",
+          "url": "https://clickbina.com/guides/abandoned-housing-project-malaysia/"
+        }
+      ]
+    },
+    {
+      "id": "joint-ownership-divorce",
+      "title": "联名产权与离婚分产",
+      "titleEn": "Joint Ownership and Divorce",
+      "summary": "共同业主一方去世、地契加人名或删人名，以及离婚时房子和贷款。",
+      "summaryEn": "When a co-owner dies, adding or removing a name on the title, and the home and loan on divorce.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "共同业主中一方去世，产业归谁？",
+              "答：要看地契上的共有方式，不能一律认为自动归另一方。 - 按份共有（tenancy in common）：去世一方的份额属于遗产，按遗嘱或继承程序处理，不会自动转给另一位业主。 - 联权共有（joint tenancy）：在符合规定时，去世一方的权益可按生存者取得权处理。 马来西亚的共同产业很多是按份共有。应以地契登记和律师意见为准。"
+            ],
+            [
+              "怎样在地契上加人名或删人名？",
+              "答：加人名或删人名，一般是转让全部或部分产权，须签署转让文件、处理印花税，并向土地局登记。如果产业有贷款，还要取得银行同意，或先处理贷款。亲属之间的转让，可能适用亲情转让的印花税处理，但要符合条件。以土地局、银行和律师为准。"
+            ],
+            [
+              "离婚时房子和房贷怎么处理？",
+              "答：非穆斯林的离婚财产分配，一般由民事法院按《1976 年法律改革（婚姻与离婚）法令》处理，法院会考虑双方的贡献等因素。穆斯林的离婚和财产事项，一般由回教法院处理。 离婚不会自动取消房贷。即使一方不再住在屋里，只要仍是借款人，仍可能要对银行负责。产业归谁、谁继续供款，应以双方协议或法院命令，以及银行同意为准。"
+            ],
+            [
+              "联名贷款和联名业主是同一件事吗？",
+              "答：不是。地契上的业主，不一定和贷款借款人完全相同。贷款笔数怎样计算，可参考门户的贷款问答。买卖或转让前，应同时核对地契和贷款文件。"
+            ],
+            [
+              "一方不同意卖，另一方可以单独卖吗？",
+              "答：一般不可以。出售或转让共有产业，通常须全体业主同意并签署。一方只能处理自己的份额时，也要符合法律和登记要求。有争议时应咨询律师。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Joint ownership",
+          "url": "https://en.khidmatguaman.my/joint-property-ownership-in"
+        },
+        {
+          "label": "Divorce and matrimonial property",
+          "url": "https://malaysiadivorcelawyer.com/guides/matrimonial-property"
+        }
+      ]
+    },
+    {
+      "id": "overseas-sale-poa",
+      "title": "海外业主出售与授权书",
+      "titleEn": "Selling from Overseas and Power of Attorney",
+      "summary": "人在国外怎样签署卖房文件、授权书，以及海外房东的租金税务。",
+      "summaryEn": "How an owner abroad signs sale documents, using a power of attorney, and tax on rent for an overseas landlord.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "人在新加坡或国外，怎样签马来西亚的卖房文件？",
+              "答：常见做法有两种：本人在国外签署，再按律师和土地局接受的方式认证；或签署授权书（power of attorney），委托他人代为签署和处理。 在国外签署的文件，通常须经当地公证，或经马来西亚驻外使馆或领事官员认证。是否还要其他认证，以处理律师和土地局为准。产业盈利税可网上申报，不一定要本人到马来西亚。"
+            ],
+            [
+              "授权书可以让别人代卖产业吗？",
+              "答：可以，但授权书须写明授权范围，例如可否签买卖合约、收钱、签转让表格和办理过户。授权书一般须按规定签署和认证。在半岛，授权书通常还须向高等法院登记存放后才生效；专门用于土地局交易、并按规定见证的授权书，可能有例外。授权书也须盖印花。以律师和土地局为准。"
+            ],
+            [
+              "海外房东的租金需要预扣税吗？",
+              "答：住宅或建筑物的租金，一般不由租客预扣 10%。非居民个人一般自行申报，并按净租金的 30% 征税，可先扣除允许的费用。以 LHDN 为准。"
+            ],
+            [
+              "海外业主卖房，RPGT 怎样申报？",
+              "答：卖方仍须在规定期限内申报产业盈利税。申报可通过 MyTax 网上办理，也可由律师或税务代理协助。没有税号的，可先申请税号。买方律师可能按规定预扣一部分售价。税率和预扣见门户的产业盈利税说明。"
+            ],
+            [
+              "授权书可以随时取消吗？",
+              "答：一般可以按授权书和法律程序撤销，并通知受托人和相关机构。已经合法完成的事项，不一定能撤回。撤销方式和通知对象以律师意见为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Selling from abroad and power of attorney",
+          "url": "https://zagdim.com/en/malaysia/malaysia-sell-property-abroad-power-of-attorney/"
+        },
+        {
+          "label": "Non-resident rental income tax",
+          "url": "https://malaysiaproperty1.com/property-tax-malaysia/rental-income-tax/"
+        }
+      ]
+    },
+    {
+      "id": "commercial-vs-residential-title",
+      "title": "商业地契与住宅地契的分别",
+      "titleEn": "Commercial Title vs Residential Title",
+      "summary": "服务式公寓、店面能不能住人，以及住宅做短租的限制。",
+      "summaryEn": "Serviced apartments, whether a shop can be lived in, and limits on short-term rental of a home.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "商业地契的服务式公寓和住宅公寓有什么分别？",
+              "答：地契类别不一定决定能不能住。服务式公寓和 SOHO 常建在商业用途土地上，但仍作出售居住用途。分别主要在适用的收费和规定，例如水电费率和门牌税可能按商业类别计算，可能比住宅高。业主可向电力公司了解能否申请住宅电费。贷款年限和成数也可能不同，可参考门户的贷款简表。以地契、账单和银行为准。"
+            ],
+            [
+              "店面可以住人吗？",
+              "答：店面的批准用途一般是商业。能否住人，要看规划批准、地契用途和地方政府规定，不能因为店面空着就自行改为住宅。改建用途可能须申请批准。以地方政府和地契为准。"
+            ],
+            [
+              "住宅可以开店或做 Airbnb 吗？",
+              "答：住宅一般应按住宅用途使用。开设商店或办公室，可能违反用途规定，须先向地方政府了解。 短租方面，马来西亚没有全国禁止 Airbnb，但分层大厦的管理机构可以通过 house rules 禁止短租。联邦法院在 2020 年确认，管理机构根据《2013 年分层管理法令》第 70 条订立的这类规则可以执行。地方政府的执照不能推翻大厦本身的禁令。做短租前，应查看地契用途和大厦规则。"
+            ],
+            [
+              "商业地契会影响转售吗？",
+              "答：可能影响买家、贷款和费用，但不代表不能转售。买家会关心用途、管理费、水电和门牌税，以及外国人购买时的最低价和州政府费用。出售前应准备地契和近期账单，方便买家核对。"
+            ],
+            [
+              "怎样知道自己的单位是住宅地契还是商业地契？",
+              "答：查看地契或分层地契上的土地用途类别，以及买卖合约和发展商资料。也可以向土地局查册。服务式公寓即使可以居住，地契仍可能是商业用途。以地契为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Residential and commercial title",
+          "url": "https://www.propertymalaysiainvestment.com/residential-commercial-development/"
+        },
+        {
+          "label": "Short-term rental and strata by-laws",
+          "url": "https://propertysifu.my/guides/airbnb-short-term-rental-condo-malaysia/"
         }
       ]
     }
