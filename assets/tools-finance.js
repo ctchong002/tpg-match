@@ -474,7 +474,7 @@
       var pages=[],canvas,ctx,y=0,left=70,width=1100;
       function wrap(text,max,size,bold){
         ctx.font=(bold?"700 ":"400 ")+size+"px "+font;
-        var tokens=String(text||"").match(/[A-Za-z0-9][A-Za-z0-9.,%:/@+\-]*|\s+|[\s\S]/g)||[];
+        var tokens=window.TPGPdfWatermark.text(text||"").match(/[A-Za-z0-9][A-Za-z0-9.,%:/@+\-]*|\s+|[\s\S]/g)||[];
         var out=[],line="";
         tokens.forEach(function(t){
           if(ctx.measureText(line+t).width<=max){line+=t;return;}
@@ -524,7 +524,6 @@
       r.pdfNotes.forEach(function(t){text(t,20,"#555",false);y+=3;});
       if(mode==="rpgt"){
         text("来源：Real Property Gains Tax Act 1976（经修订）；LHDN 产业盈利税页面",18,"#555",false);
-        text("https://www.hasil.gov.my/en/ckht/",18,"#555",false);
       }
       pages.forEach(function(p,i){
         canvas=p;ctx=p.getContext("2d");
@@ -550,7 +549,7 @@
         if(i)doc.addPage("a4","p");
         doc.addImage(p.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
       });
-      doc.save("TPG-"+mode+".pdf");
+      window.TPGPdfWatermark.download(doc,"TPG-"+mode+".pdf");
       if(st===session)setStatus(T("PDF 已下载。","PDF downloaded."));
     }).catch(function(err){
       console.error("TPG finance PDF:",err);
