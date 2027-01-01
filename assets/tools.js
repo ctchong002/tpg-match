@@ -398,7 +398,7 @@
         + '<select data-f="rentalCommission">' + option("", T("不计入佣金", "No commission"), v.rentalCommission)
         + option("0.5", T("半个月租金", "Half month's rent"), v.rentalCommission)
         + option("1", T("1 个月租金", "1 month's rent"), v.rentalCommission) + '</select></label>'
-        + '<p class="tpg-tool-note">' + T("选择后才会计入佣金和 8% SST；不选择则不计佣金。", "Commission and 8% SST are included only when you select an option.") + '</p></div>'
+        + '<p class="tpg-tool-note">' + T("选择后才会计入佣金（含 SST）；不选择则不计佣金。", "Commission (incl. SST) is added only when you select an option.") + '</p></div>'
         + '<p class="tpg-tool-note">' + T("默认租赁押金：1 至 2 年 2 个月，3 年或以上 3 个月。所有项目均可按实际调整。", "Default security deposit: 2 months for 1–2 years, 3 months for 3 years or longer. All fields can be adjusted.") + '</p>';
     } else {
       h += '<div class="tpg-fields">' + field("price", T("售价（RM）", "Sale price (RM)"), v.price)
@@ -447,7 +447,7 @@
         + '<p>' + T("过户印花税：马来西亚公民和永久居民按 1% 至 4% 分级计算；外国人个人和外国公司购买非住宅为 4%，2026 年 1 月 1 日起购买住宅为 8%。贷款印花税一般为 0.5%。", "Transfer stamp duty: Malaysian citizens and permanent residents pay tiered rates of 1% to 4%. Foreign individuals and foreign companies pay 4% for non-residential property and 8% for residential property from 1 January 2026. Loan stamp duty is generally 0.5%.") + '</p>'
         + '<p>' + T("首购族：只限马来西亚公民购买仅作自住用途的一个住宅单位，且从未拥有任何住宅（包括继承或受赠、个人或联名持有），须提交法定声明；贷款须来自规定的贷款机构。这里按售价和今天的日期估算，实际按市场价值和买卖合约签署日期计算。买卖合约须最迟于 2030 年 12 月 31 日签署；超过 RM500,000 至 RM750,000 的住宅，买卖合约须于 2027 年 1 月 1 日起签署。", "First-time buyers: Malaysian citizens buying one residential unit solely to live in, who have never owned any residential property (including inherited, gifted, individual or joint ownership), must provide a statutory declaration. The loan must be from a qualifying lender. This estimate uses the sale price and today’s date; actual relief depends on market value and the SPA signing date. The SPA must be signed by 31 December 2030; for homes above RM500,000 up to RM750,000, it must be signed from 1 January 2027.") + '</p>'
         + '<p>' + T("柔佛州（2026 年 4 月 1 日起的收费表）：PR 和外国人购买工业产业的州政府批准费为 4%，无最低金额；商业和住宅为 3%，最低 RM30,000；另加每张地契 RM2,000 申请费。最低购买价一般为 RM1,000,000，工业产业及部分商业店面另有条件（需律师确认）。经州政府批准，发展商可以把部分商业服务式公寓或 SOHO 以低于 RM1,000,000 的价格出售给外国买家或 PR；这类单位的州批准费为 3%，最低 RM50,000，计算器可能低估这类费用，请以律师确认为准。", "Johor (fee schedule from 1 April 2026): PRs and foreigners pay a 4% state approval levy for industrial property, with no minimum; 3% for commercial and residential property, minimum RM30,000; plus RM2,000 application fee per title. The minimum purchase price is generally RM1,000,000. Additional conditions apply to industrial property and some commercial shophouses (confirm with a lawyer). With State Authority approval, developers may sell certain commercial serviced apartments or SOHO units to foreign buyers or PRs below RM1,000,000; the state levy is 3%, minimum RM50,000. The calculator may underestimate this fee (confirm with a lawyer).") + '</p>'
-        + '<p>' + T("本地公司、联合购买、外资控股的马来西亚公司、特殊减免、其他州属，以及售价超过 RM100 万时注册费不足 RM50,000 的部分（暂按一份计算）：需律师确认。同意书律师费为估算。律师费按未折扣的《2023 年律师酬金令》估算，另加 8% 服务税。不含估价费、保险费、地契限制条款的额外同意费及其他银行费用。", "Local companies, joint purchases, foreign-controlled Malaysian companies, special exemptions, other states, and registration fees for partial RM50,000 increments above RM1,000,000 (estimated by rounding up): confirm with a lawyer. Consent legal fees are estimates. Legal fees use undiscounted SRO 2023 rates, plus 8% service tax. Excludes valuation, insurance, additional consent fees for restricted titles and other bank charges.") + '</p>'
+        + '<p>' + T("本地公司、联合购买、外资控股的马来西亚公司、特殊减免、其他州属，以及售价超过 RM100 万时注册费不足 RM50,000 的部分（暂按一份计算）：需律师确认。同意书律师费为估算。律师费按未折扣的《2023 年律师酬金令》估算，结果中的律师费金额已含 SST。不含估价费、保险费、地契限制条款的额外同意费及其他银行费用。", "Local companies, joint purchases, foreign-controlled Malaysian companies, special exemptions, other states, and registration fees for partial RM50,000 increments above RM1,000,000 (estimated by rounding up): confirm with a lawyer. Consent legal fees are estimates. Legal fees use undiscounted SRO 2023 rates; the legal fees shown include SST. Excludes valuation, insurance, additional consent fees for restricted titles and other bank charges.") + '</p>'
         + '<p>' + T("来源：", "Sources: ")
         + '<a href="https://www.malaysianbar.org.my/cms/upload_files/document/Circular%20No%20027-2024.pdf" target="_blank" rel="noopener noreferrer">Finance (No. 2) Act 2023</a> · '
         + '<a href="https://lawplayer.com/my/act/act-874/section/chapter-4" target="_blank" rel="noopener noreferrer">Finance Act 2025</a> · '
@@ -549,6 +549,16 @@
       add(T(z, e), a, b);
       reportRows[reportRows.length - 1][0] = T(z, e);
     }
+    function buyAddWithSst(z, e, fee) {
+      // Preserve the previous line-item rounding and the exact accumulated total.
+      var tax = fee * .08;
+      var combined = cents(Math.round(fee * 100) / 100 + Math.round(tax * 100) / 100);
+      var label = T(z + "（含 SST）", e + " (incl. SST)");
+      rows.push([label, range(combined, combined)]);
+      reportRows.push([label, range(combined, combined)]);
+      total += fee; total2 += fee;
+      total += tax; total2 += tax;
+    }
     function finish(info, notes) {
       currentReport = { mode: m, rows: reportRows, total: range(total, total2), info: info, notes: notes || [] };
       if (m === "rent" && hasRentalCommission(v)) currentReport.tenantComm = true;
@@ -557,7 +567,15 @@
     if (m === "rent") {
       var monthly = Number(v.rent), years = Number(v.years), stamp = rentStamp(monthly, years), copies = Number(v.copies);
       var items = [];
-      function rentAdd(z, e, a, b) {
+      function rentAddWithSst(z, e, fee, taxRate) {
+      var tax = cents(fee * taxRate), combined = cents(fee + tax);
+      var before = total, before2 = total2;
+      rentAdd(z + "（含 SST）", e + " (incl. SST)", combined);
+      total = before; total2 = before2;
+      total += fee; total2 += fee;
+      total += tax; total2 += tax;
+    }
+    function rentAdd(z, e, a, b) {
         a = cents(a); b = b == null ? a : cents(b);
         items.push({ z: z, e: e, a: a, b: b });
         buyAdd(z, e, a, b);
@@ -570,8 +588,8 @@
       rentAdd("印花税手续费", "Stamp duty processing fee", 20);
       if (String(v.manualLegal).trim() !== "") {
         var legal = cents(Number(v.manualLegal));
-        rentAdd("租约律师费 / 合同费", "Tenancy agreement legal fee", legal);
-        if (v.legalSst === "1") rentAdd("律师费服务税（8%）", "Service tax on legal fee (8%)", legal * .08);
+        if (v.legalSst === "1") rentAddWithSst("租约律师费 / 合同费", "Tenancy agreement legal fee", legal, .08);
+        else rentAdd("租约律师费 / 合同费", "Tenancy agreement legal fee", legal);
       }
       if (cents(Number(v.reinstatement)) > 0) {
         rentAdd("复原押金", "Reinstatement deposit", Number(v.reinstatement));
@@ -579,9 +597,8 @@
       if (hasRentalCommission(v)) {
         var commissionOneMonth = v.rentalCommission === "1";
         var commission = cents(monthly * (commissionOneMonth ? 1 : 0.5));
-        rentAdd("佣金（" + (commissionOneMonth ? "1 个月租金" : "半个月租金") + "）",
-                "Commission (" + (commissionOneMonth ? "1 month's rent" : "half month's rent") + ")", commission);
-        rentAdd("佣金服务税（8% SST）", "Service tax on commission (8% SST)", commission * 0.08);
+        rentAddWithSst("佣金（" + (commissionOneMonth ? "1 个月租金" : "半个月租金") + "）",
+                "Commission (" + (commissionOneMonth ? "1 month's rent" : "half month's rent") + ")", commission, 0.08);
       }
       var rate = years <= 1 ? 1 : years <= 3 ? 3 : years <= 5 ? 5 : 7;
       currentRent = { items: items, total: cents(total), total2: cents(total2) };
@@ -605,8 +622,7 @@
       var saved = baseMot - mot;
       buyAdd("产权过户印花税（MOT" + (dutyRate ? " " + dutyRate : "") + "）", "Transfer stamp duty (MOT" + (dutyRate ? " " + dutyRate : "") + ")", mot);
       var spa = legalFee(p);
-      buyAdd("买卖合约律师费", "SPA legal fee", spa);
-      buyAdd("买卖合约律师费服务税（8%）", "Service tax on SPA legal fee (8%)", spa * .08);
+      buyAddWithSst("买卖合约律师费", "SPA legal fee", spa);
       buyAdd("买卖合约律师杂费（估算）", "SPA disbursements (estimate)", Number(v.spaDisb));
       if (nonCitizen) {
         var cf = p > 1000000 ? 3000 : p > 100000 ? 500 : 200;
@@ -615,7 +631,7 @@
         buyAdd(industrial ? "柔佛州批准费（Levy，工业 4%）" : "柔佛州批准费（Levy，3%，最低 RM30,000）",
                industrial ? "Johor state levy (industrial 4%)" : "Johor state levy (3%, minimum RM30,000)", levy);
         buyAdd("柔佛州批准申请费（1 张地契）", "Johor approval application fee (one title)", 2000);
-        buyAdd("同意书律师费（估算，含 8% 服务税）", "Consent legal fee (estimate, including 8% service tax)", cf * 1.08);
+        buyAdd("同意书律师费（估算）（含 SST）", "Consent legal fee (estimate) (incl. SST)", cf * 1.08);
       }
       var extra = "", info = [
         T("售价：", "Sale price: ") + money(p) + "    " + T("买家身份：", "Buyer: ") + (zh(document) ? buyerNameZh(v.buyer) : buyerName(v.buyer)) + (nonCitizen ? "    " + T("柔佛产业类别：", "Johor property category: ") + T(PROPERTY[v.property][0], PROPERTY[v.property][1]) : ""),
@@ -627,8 +643,7 @@
         saved += baseLoanDuty - loanDuty;
         buyAdd("贷款印花税（0.5%）", "Loan stamp duty (0.5%)", loanDuty);
         var lf = legalFee(loan);
-        buyAdd("贷款律师费", "Loan legal fee", lf);
-        buyAdd("贷款律师费服务税（8%）", "Service tax on loan legal fee (8%)", lf * .08);
+        buyAddWithSst("贷款律师费", "Loan legal fee", lf);
         buyAdd("贷款合约律师杂费（估算）", "Loan disbursements (estimate)", Number(v.loanDisb));
         var ir = Number(v.rate) / 1200, n = Number(v.tenure) * 12;
         var pay = ir ? loan * ir / (1 - Math.pow(1 + ir, -n)) : loan / n;
@@ -637,8 +652,7 @@
       }
       if (v.buyerComm === "1") {
         var buyerCommission = cents(p * .01), buyerCommissionSst = cents(buyerCommission * .08);
-        buyAdd("Buyer Comm（售价 1% + 8% SST）", "Buyer Comm (1% of price + 8% SST)", cents(buyerCommission + buyerCommissionSst));
-        extra = '<p class="tpg-tool-note">' + T("Buyer Comm：", "Buyer Comm: ") + money(buyerCommission) + ' + SST ' + money(buyerCommissionSst) + '</p>' + extra;
+        buyAdd("Buyer Comm（售价 1%）（含 SST）", "Buyer Comm (1% of price) (incl. SST)", cents(buyerCommission + buyerCommissionSst));
       }
       if (firstHome) {
         var savedText = cents(saved);
