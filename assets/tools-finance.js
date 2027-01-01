@@ -466,7 +466,7 @@
     status.textContent=T("正在生成 PDF…","Creating PDF…");
     dialog.querySelector("[data-fin-pdf]").disabled=true;
     var contactReady=loadContact();
-    Promise.all([loadPdf(),document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),contactReady]).then(function(){
+    Promise.all([loadPdf(),document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),contactReady,window.TPGPdfWatermark?window.TPGPdfWatermark.load():Promise.reject(new Error("TPG watermark unavailable"))]).then(function(loaded){
       if(session.closed)return;
       a=agent();
       var font='"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
@@ -496,6 +496,7 @@
         canvas=document.createElement("canvas");canvas.width=1240;canvas.height=1754;ctx=canvas.getContext("2d");
         pages.push(canvas);
         ctx.fillStyle="#fff";ctx.fillRect(0,0,1240,1754);
+        window.TPGPdfWatermark.draw(ctx,loaded[3]);
         ctx.fillStyle="#29231b";ctx.fillRect(0,0,1240,190);
         ctx.fillStyle="#c9a06a";ctx.fillRect(0,190,1240,8);
         y=28;text("The Pillars Group",40,"#e2b57e",true);
@@ -512,7 +513,7 @@
         var size=24,l=wrap(row.z,650,size,row.strong),rr=wrap(row.val,370,size,row.strong);
         var count=Math.max(l.length,rr.length),h=Math.max(54,count*30+18);
         ensure(h);
-        ctx.fillStyle=row.strong?"#eee2ce":i%2===0?"#faf7f1":"#fff";ctx.fillRect(left,y,width,h);
+        window.TPGPdfWatermark.row(ctx,row.strong?"#eee2ce":i%2===0?"#faf7f1":"#fff",left,y,width,h);
         ctx.font=(row.strong?"700 ":"400 ")+size+"px "+font;ctx.fillStyle=row.strong?"#5e4320":"#222";
         ctx.textAlign="left";l.forEach(function(t,j){ctx.fillText(t,left+18,y+(h-l.length*30)/2+size+j*30);});
         ctx.textAlign="right";rr.forEach(function(t,j){ctx.fillText(t,left+width-18,y+(h-rr.length*30)/2+size+j*30);});

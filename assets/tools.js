@@ -665,6 +665,74 @@
     });
     return pdfLoading;
   }
+  var pdfWatermark = null;
+  function loadPdfWatermark() {
+    if (!pdfWatermark) pdfWatermark = new Promise(function (resolve, reject) {
+      var img = new Image();
+      var timer = setTimeout(function () { fail(); }, 15000);
+      function fail() {
+        clearTimeout(timer);
+        pdfWatermark = null;
+        reject(new Error("TPG watermark unavailable"));
+      }
+      img.onerror = fail;
+      img.onload = function () {
+        clearTimeout(timer);
+        try {
+          var full = document.createElement("canvas");
+          full.width = img.naturalWidth; full.height = img.naturalHeight;
+          var c = full.getContext("2d");
+          c.drawImage(img, 0, 0);
+          var image = c.getImageData(0, 0, full.width, full.height), px = image.data;
+          var minX = full.width, minY = full.height, maxX = -1, maxY = -1;
+          // The existing TPG logo is gold on a dark grey background. Keep only the gold mark.
+          for (var y = 0; y < full.height; y++) {
+            for (var x = 0; x < full.width; x++) {
+              var i = (y * full.width + x) * 4;
+              var alpha = Math.max(0, Math.min(1, (px[i] - px[i + 2] - 12) / 58));
+              var shade = Math.max(0, Math.min(1, (px[i] - 120) / 135));
+              px[i] = Math.round(170 + 35 * shade);
+              px[i + 1] = Math.round(126 + 34 * shade);
+              px[i + 2] = Math.round(65 + 30 * shade);
+              px[i + 3] = Math.round(alpha * 255);
+              if (alpha > .1) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          if (maxX < minX || maxY < minY) throw new Error("TPG watermark is empty");
+          c.putImageData(image, 0, 0);
+          var mark = document.createElement("canvas");
+          mark.width = maxX - minX + 1; mark.height = maxY - minY + 1;
+          mark.getContext("2d").drawImage(full, minX, minY, mark.width, mark.height, 0, 0, mark.width, mark.height);
+          resolve(mark);
+        } catch (e) { fail(); }
+      };
+      img.src = "/assets/logo-gold.jpg";
+    });
+    return pdfWatermark;
+  }
+  function drawPdfWatermark(ctx, mark) {
+    if (!mark) return;
+    var c = ctx.canvas, w = c.width * .6, h = w * mark.height / mark.width;
+    ctx.save();
+    ctx.globalAlpha = .4;
+    ctx.drawImage(mark, (c.width - w) / 2, (c.height - h) / 2, w, h);
+    ctx.restore();
+  }
+  function pdfRowBackground(ctx, color, x, y, w, h) {
+    ctx.save();
+    // Keep the logo visible through the light table shading, behind the text.
+    ctx.globalCompositeOperation = "multiply";
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
+  }
+  window.TPGPdfWatermark = { load: loadPdfWatermark, draw: drawPdfWatermark, row: pdfRowBackground };
+
   function costPdf() {
     update();
     if (!currentReport || !state || state.pdfBusy) return;
@@ -676,7 +744,7 @@
     status.textContent = T("正在生成 PDF…", "Creating PDF…");
     var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     var contactReady = window.TPGMoreTools && window.TPGMoreTools.loadContact ? window.TPGMoreTools.loadContact() : Promise.resolve();
-    Promise.all([loadCostPdf(), fontsReady, contactReady]).then(function () {
+    Promise.all([loadCostPdf(), fontsReady, contactReady, loadPdfWatermark()]).then(function (loaded) {
       if (state !== session) return;
       a = costAgent();
       var c = document.createElement("canvas"); c.width = 1240; c.height = 1754;
@@ -704,6 +772,7 @@
         return y;
       }
       ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+      drawPdfWatermark(ctx, loaded[3]);
       ctx.fillStyle = "#29231b"; ctx.fillRect(0, 0, c.width, 190);
       ctx.fillStyle = "#c9a06a"; ctx.fillRect(0, 190, c.width, 8);
       var title = report.mode === "tenancy" ? "租约印花税计算" : report.mode === "rent" ? "出租产业费用明细" : "产业买卖费用明细";
@@ -738,8 +807,7 @@
       var size = 25, data = layout(size);
       while (y + data.reduce(function (sum, r) { return sum + r.h; }, 0) > tableLimit && size > 14) { size--; data = layout(size); }
       data.forEach(function (r, i) {
-        ctx.fillStyle = r.last ? "#eee2ce" : i % 2 === 0 ? "#faf7f1" : "#fff";
-        ctx.fillRect(left, y, width, r.h);
+        pdfRowBackground(ctx, r.last ? "#eee2ce" : i % 2 === 0 ? "#faf7f1" : "#fff", left, y, width, r.h);
         ctx.font = (r.last ? "700 " : "400 ") + size + "px " + font;
         ctx.fillStyle = r.last ? "#5e4320" : "#222";
         var lh = size + 6;
