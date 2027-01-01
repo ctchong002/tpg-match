@@ -3498,7 +3498,7 @@
   function addBoundaryControls(map,w){
     var toggle=w.querySelector("[data-boundary-toggle]"),status=w.querySelector("[data-boundary-status]"),hit=w.querySelector("[data-boundary-hit]");
     if(!toggle)return;
-    var layer=null,loading=false,attrib='<a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">'+T("界线：geoBoundaries（CC BY 3.0 / CC BY 4.0）","Boundaries: geoBoundaries (CC BY 3.0 / CC BY 4.0)")+'</a>';
+    var layer=null,loading=false,attrib='<a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">'+T("界线：geoBoundaries（CC BY 3.0 / CC BY 4.0）","Boundaries: geoBoundaries (CC BY 3.0 / CC BY 4.0)")+'</a>'+' · <a href="https://commons.wikimedia.org/wiki/File:Map_of_Peninsular_Malaysia_with_third-level_administrative_divisions.svg" target="_blank" rel="noopener">'+T("丰盛港补充：UPI 2021（CC BY-SA 4.0）","Mersing additions: UPI 2021 (CC BY-SA 4.0)")+'</a>';
     if(!map.getPane("tpgBounds")){map.createPane("tpgBounds").style.zIndex=350;}
     function dName(p){return p.zh&&/^zh/i.test(document.documentElement.lang)?p.name+"（"+p.zh+"）":p.name;}
     function unitName(p){
@@ -3575,7 +3575,7 @@
       if(layer||loading)return;
       if(boundaryData){draw(boundaryData);return;}
       loading=true;status.textContent=T("正在载入界线…","Loading boundaries…");
-      fetch("/assets/boundaries/johor-boundaries.geojson?v=boundaries-20270101").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(data){
+      fetch("/assets/boundaries/johor-boundaries.geojson?v=mersing-20270101").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(data){
         loading=false;
         if(!map||!toggle.isConnected)return;
         if(toggle.checked)draw(data);else status.textContent="";
@@ -3598,7 +3598,7 @@
         +'<div class="tpg-map-bounds"><label class="tpg-map-toggle"><input type="checkbox" data-boundary-toggle> '+T("显示县 / Mukim 界线","Show district / mukim boundaries")+'</label>'
         +'<span class="tpg-tool-note" data-boundary-status></span>'
         +'<p class="tpg-map-zone" data-boundary-hit>'+T("开启界线后，点地图任意位置，查看该处属于哪个县和 Mukim。","Turn on the boundaries, then tap anywhere on the map to see its district and mukim.")+'</p>'
-        +'<p class="tpg-tool-note">'+T("界线：geoBoundaries（CC BY 3.0 / CC BY 4.0）。仅供参考，不是地契正式界线。","Boundaries: geoBoundaries (CC BY 3.0 / CC BY 4.0). For reference only, not official title boundaries.")+'</p></div>'
+        +'<p class="tpg-tool-note">'+T("界线：geoBoundaries（CC BY 3.0 / CC BY 4.0）。丰盛港补充：UPI 2021（CC BY-SA 4.0）。仅供参考，不是地契正式界线。","Boundaries: geoBoundaries (CC BY 3.0 / CC BY 4.0). Mersing additions: UPI 2021 (CC BY-SA 4.0). For reference only, not official title boundaries.")+'</p></div>'
         +'<p class="tpg-tool-note" data-map-note></p>';
       map=L.map(w.querySelector("#tpg-map"),{scrollWheelZoom:false}).setView([1.55,103.72],10);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
