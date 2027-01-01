@@ -118,7 +118,23 @@
     for (var i = 0; i < bands.length; i++) if (p <= bands[i][0]) return bands[i][1];
     return 4500 + units(p - 1000000, 50000) * (buyer === "local" ? 250 : 400);
   }
-  function defaultSpaDisb(p, buyer) { return transferRegistration(p, buyer) + 500; }
+  var SPA_DISB_FIXED = 2500, LOAN_DISB_FIXED = 2000;
+  function defaultSpaDisb(p, buyer) { return transferRegistration(p, buyer) + SPA_DISB_FIXED; }
+  // Federal Gazette P.U.(A) 453, 454, 460 and 461/2026. Eligibility depends on the SPA date.
+  function firstHomeToday() {
+    var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    var d = {};
+    parts.forEach(function (x) { d[x.type] = x.value; });
+    return d.year + "-" + d.month + "-" + d.day;
+  }
+  function firstHomeStatus(v) {
+    if (v.buyer !== "local") return "buyer";
+    if (v.property !== "residential") return "property";
+    var p = positive(v.price), today = firstHomeToday();
+    if (p > 750000) return "price";
+    if (p > 0 && (today > "2030-12-31" || today < (p > 500000 ? "2027-01-01" : "2021-01-01"))) return "date";
+    return "ok";
+  }
   function isForeignInterest(buyer) { return buyer === "pr" || buyer === "foreign"; }
   function buyerName(buyer) {
     return buyer === "pr" ? T("永久居民 PR", "Permanent resident (PR)") : buyer === "foreign" ? T("外国人（个人或公司）", "Foreigner (individual or company)") : T("马来西亚公民", "Malaysian citizen");
@@ -131,7 +147,7 @@
   function defaults(mode, x) {
     if (mode === "rent") return { rent: x && x.rent ? x.rent : "", years: 2, adv: 1, sec: 2, util: 0.5, copies: 0, secManual: false, manualLegal: "", legalSst: "1", reinstatement: 0 };
     var price = x && x.sale ? x.sale : "";
-    return { price: price, buyer: "local", property: x && ["industrial", "commercial", "residential"].indexOf(x.property) >= 0 ? x.property : "industrial", loan: "1", ltv: 90, rate: 4.2, tenure: x && x.property === "residential" ? 35 : 25, tenureManual: false, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: 1000 };
+    return { price: price, buyer: "local", property: x && ["industrial", "commercial", "residential"].indexOf(x.property) >= 0 ? x.property : "industrial", loan: "1", ltv: 90, rate: 4.2, tenure: x && x.property === "residential" ? 35 : 25, tenureManual: false, spaDisb: defaultSpaDisb(Number(price), "local"), spaDisbManual: false, loanDisb: LOAN_DISB_FIXED, firstHome: "0", buyerComm: "0" };
   }
   function readValues() {
     [].forEach.call(dialog.querySelectorAll("[data-f]"), function (el) {
@@ -385,7 +401,7 @@
         + option("pr", T("永久居民 PR", "Permanent resident (PR)"), v.buyer)
         + option("foreign", T("外国人（个人或公司）", "Foreigner (individual or company)"), v.buyer)
         + '</select></label></div><div class="tpg-fields">'
-        + '<label data-buyer-property ' + (isForeignInterest(v.buyer) ? "" : "hidden") + '>' + T("柔佛产业类别", "Johor property category") + '<select data-f="property">'
+        + '<label data-buyer-property>' + '<span data-property-label>' + (isForeignInterest(v.buyer) ? T("柔佛产业类别", "Johor property category") : T("产业类别", "Property category")) + '</span><select data-f="property">'
         + option("industrial", T("工业产业", "Industrial property"), v.property)
         + option("commercial", T("商业", "Commercial"), v.property)
         + option("residential", T("住宅", "Residential"), v.property)
@@ -397,10 +413,15 @@
         + field("rate", T("年利率（%）", "Annual interest rate (%)"), v.rate, 'max="100"')
         + field("tenure", T("贷款年限（年）", "Loan term (years)"), v.tenure, 'max="100"')
         + '</div>';
+      h += '<div class="tpg-purchase-options">'
+        + '<label class="tpg-check"><input type="checkbox" data-f="firstHome" aria-describedby="tpg-first-home-note"' + (v.firstHome === "1" && v.buyer === "local" && v.property === "residential" ? " checked" : "") + (v.buyer !== "local" || v.property !== "residential" ? " disabled" : "") + '><span>' + T("首购族 First-time buyer", "First-time buyer 首购族") + '</span></label>'
+        + '<p class="tpg-tool-note" id="tpg-first-home-note" data-first-home-note role="status" hidden></p>'
+        + check("buyerComm", "Buyer Comm", v.buyerComm)
+        + '</div>';
       h += '<div class="tpg-fields tpg-disb">'
         + field("spaDisb", T("买卖律师杂费（估算 RM）", "SPA disbursements (estimated RM)"), v.spaDisb)
         + '<div data-loan ' + (v.loan === "1" ? "" : "hidden") + '>' + field("loanDisb", T("贷款律师杂费（估算 RM）", "Loan disbursements (estimated RM)"), v.loanDisb) + '</div>'
-        + '</div><p class="tpg-tool-note">' + T("律师杂费是估算，可按律师报价修改。买卖合约默认金额 = 柔佛过户注册费 + RM500 查册、盖章副本、打印及快递费；贷款合约默认 RM1,000，包括抵押登记、查册、禁令、盖章及快递。已另列的印花税和外资州费用不重复计算。", "Disbursements are estimates; edit them to match your lawyer’s quote. Default SPA disbursements = Johor transfer registration fee + RM500 for searches, stamped copies, printing and courier. Default loan disbursements = RM1,000, including charge registration, searches, caveat, stamping and courier. Stamp duty and foreign-interest state charges listed separately are not counted again.") + '</p>'
+        + '</div><p class="tpg-tool-note">' + T("杂费为一般估算，以律师实际报价为准。可手动修改。", "Disbursements are general estimates and can be edited. Actual amounts follow your lawyer’s quote.") + '</p>'
         + '<button type="button" class="tpg-reset-disb" data-reset-disb>' + T("恢复默认律师杂费", "Reset disbursements to defaults") + '</button>';
     }
     h += '<div class="tpg-result" aria-live="polite"></div>';
@@ -417,12 +438,14 @@
         + '<p class="tpg-tool-note">' + T("租约律师费由经纪人按律师报价填写。押金由双方协商。假设月租不变。", "The agent enters the tenancy legal fee quoted by the solicitor. Deposits are negotiable. Monthly rent is assumed to stay the same.") + '</p>';
     } else {
       h += '<div class="tpg-tool-note tpg-sources">'
-        + '<p>' + T("过户印花税：马来西亚公民和永久居民按 1% 至 4% 分级计算；外国人个人和外国公司购买非住宅为 4%，2026 年 1 月 1 日起购买住宅为 8%。贷款印花税均为 0.5%。", "Transfer stamp duty: Malaysian citizens and permanent residents pay tiered rates of 1% to 4%. Foreign individuals and foreign companies pay 4% for non-residential property and 8% for residential property from 1 January 2026. Loan stamp duty is 0.5% for all.") + '</p>'
+        + '<p>' + T("过户印花税：马来西亚公民和永久居民按 1% 至 4% 分级计算；外国人个人和外国公司购买非住宅为 4%，2026 年 1 月 1 日起购买住宅为 8%。贷款印花税一般为 0.5%。", "Transfer stamp duty: Malaysian citizens and permanent residents pay tiered rates of 1% to 4%. Foreign individuals and foreign companies pay 4% for non-residential property and 8% for residential property from 1 January 2026. Loan stamp duty is generally 0.5%.") + '</p>'
+        + '<p>' + T("首购族：只限马来西亚公民购买仅作自住用途的一个住宅单位，且从未拥有任何住宅（包括继承或受赠、个人或联名持有），须提交法定声明；贷款须来自规定的贷款机构。这里按售价和今天的日期估算，实际按市场价值和买卖合约签署日期计算。买卖合约须最迟于 2030 年 12 月 31 日签署；超过 RM500,000 至 RM750,000 的住宅，买卖合约须于 2027 年 1 月 1 日起签署。", "First-time buyers: Malaysian citizens buying one residential unit solely to live in, who have never owned any residential property (including inherited, gifted, individual or joint ownership), must provide a statutory declaration. The loan must be from a qualifying lender. This estimate uses the sale price and today’s date; actual relief depends on market value and the SPA signing date. The SPA must be signed by 31 December 2030; for homes above RM500,000 up to RM750,000, it must be signed from 1 January 2027.") + '</p>'
         + '<p>' + T("柔佛州（2026 年 4 月 1 日起的收费表）：PR 和外国人购买工业产业的州政府批准费为 4%，无最低金额；商业和住宅为 3%，最低 RM30,000；另加每张地契 RM2,000 申请费。最低购买价一般为 RM1,000,000，工业产业及部分商业店面另有条件（需律师确认）。经州政府批准，发展商可以把部分商业服务式公寓或 SOHO 以低于 RM1,000,000 的价格出售给外国买家或 PR；这类单位的州批准费为 3%，最低 RM50,000，计算器可能低估这类费用，请以律师确认为准。", "Johor (fee schedule from 1 April 2026): PRs and foreigners pay a 4% state approval levy for industrial property, with no minimum; 3% for commercial and residential property, minimum RM30,000; plus RM2,000 application fee per title. The minimum purchase price is generally RM1,000,000. Additional conditions apply to industrial property and some commercial shophouses (confirm with a lawyer). With State Authority approval, developers may sell certain commercial serviced apartments or SOHO units to foreign buyers or PRs below RM1,000,000; the state levy is 3%, minimum RM50,000. The calculator may underestimate this fee (confirm with a lawyer).") + '</p>'
         + '<p>' + T("本地公司、联合购买、外资控股的马来西亚公司、特殊减免、其他州属，以及售价超过 RM100 万时注册费不足 RM50,000 的部分（暂按一份计算）：需律师确认。同意书律师费为估算。律师费按未折扣的《2023 年律师酬金令》估算，另加 8% 服务税。不含估价费、保险费、地契限制条款的额外同意费及其他银行费用。", "Local companies, joint purchases, foreign-controlled Malaysian companies, special exemptions, other states, and registration fees for partial RM50,000 increments above RM1,000,000 (estimated by rounding up): confirm with a lawyer. Consent legal fees are estimates. Legal fees use undiscounted SRO 2023 rates, plus 8% service tax. Excludes valuation, insurance, additional consent fees for restricted titles and other bank charges.") + '</p>'
         + '<p>' + T("来源：", "Sources: ")
         + '<a href="https://www.malaysianbar.org.my/cms/upload_files/document/Circular%20No%20027-2024.pdf" target="_blank" rel="noopener noreferrer">Finance (No. 2) Act 2023</a> · '
         + '<a href="https://lawplayer.com/my/act/act-874/section/chapter-4" target="_blank" rel="noopener noreferrer">Finance Act 2025</a> · '
+        + '<a href="https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3901607/PUA%20461_2026.pdf" target="_blank" rel="noopener noreferrer">' + T("首购印花税宪报", "First-home stamp duty gazette") + '</a> · '
         + '<a href="https://ptj.johor.gov.my/pendaftaran/maklumat-bayaran/" target="_blank" rel="noopener noreferrer">PTG Johor ' + T("收费表", "fees") + '</a> · '
         + '<a href="https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/" target="_blank" rel="noopener noreferrer">PTG Johor ' + T("外资购产规定", "foreign acquisition rules") + '</a></p></div>';
     }
@@ -431,9 +454,38 @@
     update();
   }
 
+  function firstHomeMessage(status) {
+    if (status === "buyer") return T("首购豁免仅适用于马来西亚公民。", "First-home relief is only for Malaysian citizens.");
+    if (status === "property") return T("首购豁免仅适用于住宅。如购买住宅，请将产业类别选为「住宅」。", "First-home relief is only for residential property. If this is a home, select Residential as the property category.");
+    if (status === "price") return T("售价超过 RM750,000，首购豁免不适用", "Sale price exceeds RM750,000; first-home relief does not apply.");
+    if (status === "date") return T("今天不在首购豁免期限内，首购豁免不适用。", "Today is outside the first-home relief period; relief does not apply.");
+    return "";
+  }
+  function syncFirstHome() {
+    if (!state || state.mode !== "buy") return;
+    var v = state.v.buy, el = dialog.querySelector('[data-f="firstHome"]');
+    if (!el) return;
+    var status = firstHomeStatus(v);
+    var disabled = v.buyer !== "local" || v.property !== "residential";
+    if (disabled) { el.checked = false; v.firstHome = "0"; }
+    el.disabled = disabled;
+    var note = dialog.querySelector("[data-first-home-note]");
+    var text = status === "buyer" || status === "property" || v.firstHome === "1" ? firstHomeMessage(status) : "";
+    if (v.firstHome === "1" && status === "ok" && positive(v.price) > 0) {
+      text = positive(v.price) <= 500000
+        ? T("MOT 和贷款印花税全免。", "MOT and loan stamp duty are fully exempt.")
+        : T("MOT 和贷款印花税：各自首 RM500,000 全免，其余部分减半。", "MOT and loan stamp duty: first RM500,000 of each is exempt; the remainder is charged at 50%.");
+    }
+    if (note.textContent !== text) note.textContent = text;
+    note.hidden = !text;
+    var label = dialog.querySelector("[data-property-label]");
+    if (label) label.textContent = isForeignInterest(v.buyer) ? T("柔佛产业类别", "Johor property category") : T("产业类别", "Property category");
+  }
+
   function update() {
     if (!state) return;
     readValues();
+    syncFirstHome();
     currentRent = null;
     currentReport = null;
     currentTenancy = null;
@@ -536,7 +588,11 @@
       var dutyRate = v.buyer === "foreign" ? (v.property === "residential" ? "8%" : "4%") : "";
       var dutySuffix = dutyRate ? "（" + dutyRate + "）" : "";
       buyAdd(hasLoan ? "首付" : "全款", hasLoan ? "Down payment" : "Full purchase price", p - loan);
-      buyAdd("产权过户印花税（MOT" + (dutyRate ? " " + dutyRate : "") + "）", "Transfer stamp duty (MOT" + (dutyRate ? " " + dutyRate : "") + ")", transferStamp(p, dutyCategory));
+      var firstHome = v.firstHome === "1" && firstHomeStatus(v) === "ok";
+      var baseMot = transferStamp(p, dutyCategory), mot = baseMot;
+      if (firstHome) mot = p <= 500000 ? 0 : cents((baseMot - transferStamp(500000, "local")) * .5);
+      var saved = baseMot - mot;
+      buyAdd("产权过户印花税（MOT" + (dutyRate ? " " + dutyRate : "") + "）", "Transfer stamp duty (MOT" + (dutyRate ? " " + dutyRate : "") + ")", mot);
       var spa = legalFee(p);
       buyAdd("买卖合约律师费", "SPA legal fee", spa);
       buyAdd("买卖合约律师费服务税（8%）", "Service tax on SPA legal fee (8%)", spa * .08);
@@ -555,7 +611,10 @@
         hasLoan && loan > 0 ? "贷款比例：" + Number(v.ltv) + "%    年利率：" + Number(v.rate) + "%    贷款年限：" + Number(v.tenure) + " 年" : "不计入贷款"
       ], notes = [];
       if (loan > 0) {
-        buyAdd("贷款印花税（0.5%）", "Loan stamp duty (0.5%)", Math.max(10, units(loan, 1000) * 5));
+        var baseLoanDuty = Math.max(10, units(loan, 1000) * 5), loanDuty = baseLoanDuty;
+        if (firstHome) loanDuty = loan <= 500000 ? 0 : cents((units(loan, 1000) - 500) * 5 * .5);
+        saved += baseLoanDuty - loanDuty;
+        buyAdd("贷款印花税（0.5%）", "Loan stamp duty (0.5%)", loanDuty);
         var lf = legalFee(loan);
         buyAdd("贷款律师费", "Loan legal fee", lf);
         buyAdd("贷款律师费服务税（8%）", "Service tax on loan legal fee (8%)", lf * .08);
@@ -565,11 +624,27 @@
         extra = '<p class="tpg-monthly">' + T("贷款金额 ", "Loan amount ") + money(loan) + " · " + T("预计每月供款 ", "Estimated monthly payment ") + money(pay) + '</p>';
         info.push("贷款金额 " + money(loan) + "    预计每月供款 " + money(pay));
       }
+      if (v.buyerComm === "1") {
+        var buyerCommission = cents(p * .01), buyerCommissionSst = cents(buyerCommission * .08);
+        buyAdd("Buyer Comm（售价 1% + 8% SST）", "Buyer Comm (1% of price + 8% SST)", cents(buyerCommission + buyerCommissionSst));
+        extra = '<p class="tpg-tool-note">' + T("Buyer Comm：", "Buyer Comm: ") + money(buyerCommission) + ' + SST ' + money(buyerCommissionSst) + '</p>' + extra;
+      }
+      if (firstHome) {
+        var savedText = cents(saved);
+        extra = '<p class="tpg-tool-note tpg-tool-accent" data-first-home-saved>' + T("首购族节省印花税：", "First-time buyer stamp duty saved: ") + money(savedText) + '</p>' + extra;
+        notes.push("已计算首购族印花税减免，节省 " + money(savedText) + "。按售价估算，实际以市场价值、买卖合约签署日期及 LHDN 确认为准。");
+      } else if (v.firstHome === "1") {
+        var noRelief = firstHomeMessage(firstHomeStatus(v));
+        if (noRelief) {
+          extra = '<p class="tpg-tool-note" role="status">' + esc(noRelief) + '</p>' + extra;
+          notes.push(noRelief);
+        }
+      }
       if (nonCitizen && p < 1000000) {
         notes.push("售价低于柔佛非公民一般最低购买价 RM1,000,000，能否购买需律师确认。");
         extra += '<p class="tpg-error" role="status">' + T(notes[0], "The price is below Johor's general minimum of RM1,000,000 for non-citizens. Confirm with a lawyer whether this purchase is allowed.") + '</p>';
       }
-      notes.push("律师杂费为估算。不含估价费、保险费、地契限制条款的额外同意费及其他银行费用。");
+      notes.push("杂费为一般估算，以律师实际报价为准。不含估价费、保险费、地契限制条款的额外同意费及其他银行费用。");
       if (nonCitizen) notes.push("柔佛州费用按售价及一张地契估算；若 JPPH 估值较高，可能更高。购买资格及特殊情况需律师确认。");
       finish(info, notes);
       show(extra);
@@ -775,8 +850,8 @@
     if (e.target.closest("[data-reset-disb]") && state && state.mode === "buy") {
       readValues();
       state.v.buy.spaDisbManual = false;
-      state.v.buy.loanDisb = 1000;
-      dialog.querySelector('[data-f="loanDisb"]').value = 1000;
+      state.v.buy.loanDisb = LOAN_DISB_FIXED;
+      dialog.querySelector('[data-f="loanDisb"]').value = LOAN_DISB_FIXED;
       update();
       return;
     }
@@ -819,7 +894,7 @@
     update();
     var v = state.v[state.mode];
     [].forEach.call(dialog.querySelectorAll("[data-loan]"), function (el) { el.hidden = v.loan !== "1"; });
-    [].forEach.call(dialog.querySelectorAll("[data-buyer-property],[data-buyer-note]"), function (el) { el.hidden = !isForeignInterest(v.buyer); });
+    [].forEach.call(dialog.querySelectorAll("[data-buyer-note]"), function (el) { el.hidden = !isForeignInterest(v.buyer); });
   }
   dialog.addEventListener("input", onEdit);
   dialog.addEventListener("change", function (e) {
