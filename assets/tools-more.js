@@ -2122,15 +2122,143 @@
         return '<li><a href="'+esc(src.url)+'" target="_blank" rel="noopener noreferrer">'+esc(src.label)+'</a></li>';
       }).join("")+'</ul></article>';
   }
+  var kbQuery = "", kbLoad = null, kbFailed = false, kbIndex = null, kbSignature = "", kbSource = null;
+  var KB_VERSION = "kbsearch-20270101";
+  function kbScript(src) {
+    return new Promise(function (resolve, reject) {
+      var el=document.createElement("script"), done=false;
+      var timer=setTimeout(function(){finish(false);},8000);
+      function finish(ok) {
+        if(done)return;
+        done=true;clearTimeout(timer);
+        el.onload=null;el.onerror=null;
+        if(ok)resolve();else{el.remove();reject(new Error("Could not load "+src));}
+      }
+      el.src=src;
+      el.onload=function(){finish(true);};
+      el.onerror=function(){finish(false);};
+      document.head.appendChild(el);
+    });
+  }
+  function kbPlain(q) {
+    var n=function(v){return String(v==null?"":v).normalize("NFKC").toLowerCase();};
+    var s=n(q).trim(), words=s.split(/\s+/).filter(Boolean);
+    if(!words.length)return [];
+    function texts(v,out) {
+      if(typeof v==="string"||typeof v==="number")out.push(String(v));
+      else if(Array.isArray(v))v.forEach(function(x){texts(x,out);});
+      else if(v&&typeof v==="object")Object.keys(v).forEach(function(k){if(k!=="id"&&k!=="url"&&k!=="sources")texts(v[k],out);});
+      return out;
+    }
+    return KNOWLEDGE_ARTICLES.map(function(a){
+      var parts=texts(a,[]), all=n(parts.join("\n"));
+      if(!words.every(function(w){return all.indexOf(w)>=0;}))return null;
+      var hit=parts.filter(function(p){return n(p).indexOf(words[0])>=0 && p!==a.title && p!==a.titleEn;})[0]||a.summary||"";
+      var start=Math.max(0,n(hit).indexOf(words[0])-28);
+      return {article:a,snippet:(start?"…":"")+hit.slice(start,start+120)+(hit.length>start+120?"…":""),score:n(String(a.title||"")+" "+String(a.titleEn||"")).indexOf(s)>=0?1:0};
+    }).filter(Boolean).sort(function(a,b){return b.score-a.score;});
+  }
+  function kbEnsure() {
+    if(kbLoad)return kbLoad;
+    kbFailed=false;
+    var tasks=[];
+    if(!window.MiniSearch)tasks.push(kbScript("/vendor/tools/minisearch-7.3.0.min.js?v="+KB_VERSION));
+    if(!window.TPGKBSearch)tasks.push(kbScript("/assets/kb-search.js?v="+KB_VERSION));
+    kbLoad=Promise.all(tasks).then(function(){
+      if(typeof window.MiniSearch!=="function"||!window.TPGKBSearch)throw new Error("Search unavailable");
+      kbFailed=false;
+      kbDraw();
+    }).catch(function(){
+      kbFailed=true;kbLoad=null;kbIndex=null;kbSignature="";
+      kbDraw();
+    });
+    return kbLoad;
+  }
+  function kbResults(q) {
+    if(!kbFailed&&window.MiniSearch&&window.TPGKBSearch) {
+      try {
+        var sig=JSON.stringify(KNOWLEDGE_ARTICLES);
+        if(!kbIndex||kbSource!==KNOWLEDGE_ARTICLES||sig!==kbSignature) {
+          kbIndex=window.TPGKBSearch.build(KNOWLEDGE_ARTICLES,window.MiniSearch);
+          kbSignature=sig;kbSource=KNOWLEDGE_ARTICLES;
+        }
+        return kbIndex.search(q);
+      } catch(e) {
+        kbFailed=true;kbIndex=null;kbSignature="";
+      }
+    }
+    return kbPlain(q);
+  }
+  var kbTimer=null;
+  function kbDraw() {
+    var box=page.querySelector("[data-kb-search]");
+    if(!box)return;
+    var input=box.querySelector("input"), list=page.querySelector("[data-kb-articles]");
+    var status=box.querySelector("[data-kb-status]"), results=box.querySelector("[data-kb-results]");
+    var clear=box.querySelector("[data-kb-clear]");
+    var q=input.value.trim();
+    results.replaceChildren();
+    clear.hidden=!input.value;
+    if(list)list.hidden=!!q;
+    if(!q){status.textContent="";return;}
+    var found=kbResults(q);
+    status.textContent=found.length?T("找到 "+found.length+" 篇文章",found.length+" articles found"):T("没有找到相关文章","No articles found");
+    if(!kbFailed&&!window.MiniSearch&&kbLoad)status.textContent+=" · "+T("正在加载搜索…","Loading search…");
+    if(kbFailed)status.textContent+=" · "+T("已改用普通文字搜索","Using basic text search");
+    found.slice(0,20).forEach(function(r){
+      var b=document.createElement("button");
+      b.type="button";b.className="tpg-tool-card tpg-kb-result";
+      b.setAttribute("data-kb-article",r.article.id);
+      var span=document.createElement("span"), title=document.createElement("strong"), sn=document.createElement("small");
+      title.textContent=T(r.article.title,r.article.titleEn||r.article.title)||"";
+      sn.textContent=r.snippet||"";
+      span.append(title,sn);b.appendChild(span);results.appendChild(b);
+    });
+  }
+  function kbSearchHtml() {
+    return '<div class="tpg-kb-search" role="search" data-kb-search><div class="tpg-kb-search-row">'
+      +'<input type="search" id="tpg-kb-search-input" placeholder="搜索知识库（可打错字）" aria-label="搜索知识库（可打错字）" autocomplete="off" maxlength="120" enterkeyhint="search">'
+      +'<button type="button" class="tpg-secondary tpg-kb-clear" data-kb-clear hidden>'+esc(T("清除","Clear"))+'</button></div>'
+      +'<p class="tpg-kb-status" role="status" aria-live="polite" data-kb-status></p><div class="tpg-kb-list" data-kb-results></div></div>';
+  }
+  function kbBind() {
+    var box=page.querySelector("[data-kb-search]");
+    if(!box)return;
+    var input=box.querySelector("input"), composing=false;
+    input.value=kbQuery;
+    function update() {
+      clearTimeout(kbTimer);
+      kbQuery=input.value;
+      kbTimer=setTimeout(kbDraw,100);
+    }
+    input.addEventListener("focus",function(){kbEnsure();});
+    input.addEventListener("compositionstart",function(){composing=true;});
+    input.addEventListener("compositionend",function(){composing=false;if(!kbFailed)kbEnsure();update();});
+    input.addEventListener("input",function(e){
+      if(composing||e.isComposing)return;
+      if(!kbFailed)kbEnsure();update();
+    });
+    box.querySelector("[data-kb-clear]").addEventListener("click",function(){
+      clearTimeout(kbTimer);input.value="";kbQuery="";kbDraw();input.focus();
+    });
+    input.addEventListener("keydown",function(e){
+      if(e.isComposing)return;
+      if(e.key==="Enter"){e.preventDefault();clearTimeout(kbTimer);kbDraw();}
+      else if(e.key==="Escape"&&input.value){clearTimeout(kbTimer);input.value="";kbQuery="";kbDraw();}
+    });
+    kbDraw();
+  }
+
   function renderKnowledge() {
     if(currentArticle && articleHtml(currentArticle)) {
       shell(T("知识库","Knowledge Base"),'<div class="tpg-kb-nav"><button type="button" class="tpg-secondary" data-kb-list>← '+T("全部文章","All articles")+'</button></div>'+articleHtml(currentArticle));
       return;
     }
-    shell(T("知识库","Knowledge Base"),'<p class="tpg-tool-sub">'+T("团队常用的产业知识参考。","Reference articles for the team.")+'</p><div class="tpg-kb-list">'
+    shell(T("知识库","Knowledge Base"),kbSearchHtml()+'<p class="tpg-tool-sub">'+T("团队常用的产业知识参考。","Reference articles for the team.")+'</p><div class="tpg-kb-list" data-kb-articles>'
       +KNOWLEDGE_ARTICLES.map(function(a){
         return '<button type="button" class="tpg-tool-card" data-kb-article="'+esc(a.id)+'"><span><strong>'+esc(T(a.title,a.titleEn||a.title))+'</strong><small>'+esc(T(a.summary,a.summaryEn||a.summary))+'</small></span></button>';
       }).join("")+'</div>');
+    kbBind();
   }
 
   function shell(title,body) {
@@ -2148,6 +2276,7 @@
     loadAgentContact();
     current=kind;
     currentArticle="";
+    kbQuery="";
     if(window.TPGFav) TPGFav.close();
     document.getElementById("inbox-close").click();
     TPG.openMeetingListing("tools-more");
