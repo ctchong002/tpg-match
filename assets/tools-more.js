@@ -2113,11 +2113,11 @@
           "items": [
             [
               "CCC 是什么？",
-              "答：CCC（Certificate of Completion and Compliance / Sijil Perakuan Siap dan Pematuhan），中文：完工合格证书、入伙纸：建筑完工并符合批准图则及规定的证明，由负责的建筑师或工程师发出，是入住或使用新建筑的主要文件。"
+              "答：CCC（Certificate of Completion and Compliance / Sijil Perakuan Siap dan Pematuhan），中文：完工合格证书：建筑完工并符合批准图则及规定的证明，由负责的建筑师或工程师发出，是入住或使用新建筑的主要文件。"
             ],
             [
               "CF 是什么？",
-              "答：CF（Certificate of Fitness for Occupation / Sijil Layak Menduduki），中文：适用证书、旧入伙纸：以前由地方政府发给建筑物、证明适合入住的证明；2007 年起新建筑改发 CCC。"
+              "答：CF（Certificate of Fitness for Occupation / Sijil Layak Menduduki），中文：入伙纸、旧入伙证书：Act 133（街道、排水及建筑法令）的修订法令 A1286 于 2007-04-12 生效后，由 CCC 取代 CF；部分过渡项目可能仍取得 CF。"
             ],
             [
               "CFO 是什么？",
@@ -2133,7 +2133,7 @@
             ],
             [
               "DOT 是什么？",
-              "答：DOT（Document of Title / Dokumen Hak Milik），中文：地契文件：DOT 在不同文件中可能有不同含义，有时指证明土地业权的地契文件；马来西亚土地业权文件常用 IDT（发出的地契）和 RDT（登记的地契），遇到时请核对原文，以实际规定为准。"
+              "答：DOT（Not a standard title code / Bukan kod hakmilik standard）：DOT 不是标准的地契代码；视上下文而定，有时可以理解为 document of title（地契文件）。常见的地契文件代码是 IDT（发出的地契）和 RDT（登记的地契）。"
             ],
             [
               "Form 14A 是什么？",
@@ -2145,7 +2145,7 @@
             ],
             [
               "LA / Loan Agreement 是什么？",
-              "答：LA / Loan Agreement（Loan Agreement / Perjanjian Pinjaman），中文：贷款合约：借款人与银行签署的正式贷款合约；LA 在盘源面积资料中也可能指土地面积（land area），或指土地局（Land Office）。"
+              "答：LA / Loan Agreement（Loan Agreement / Perjanjian Pinjaman），中文：贷款合约：借款人与银行签署的正式贷款合约；LA 通常指贷款合约（loan agreement）或土地面积（land area），含义取决于上下文。"
             ],
             [
               "DOA 是什么？",
@@ -2181,7 +2181,7 @@
             ],
             [
               "KM / DO 是什么？",
-              "答：KM / DO（Planning Permission / Kebenaran Merancang; Development Order），中文：规划批准、发展令：地方政府或规划部门批准在某块土地上进行指定发展的许可。"
+              "答：KM / DO（Planning Permission / Kebenaran Merancang; Development Order），中文：规划批准、发展令：KM 和规划文件中的 DO 指地方政府或规划部门批准在某块土地上进行指定发展的许可。盘源帖子中的 DO 也可能指 Direct Owner（直接业主），含义取决于上下文。"
             ],
             [
               "BP 是什么？",
@@ -2201,7 +2201,7 @@
             ],
             [
               "PDS 是什么？",
-              "答：PDS（Product Disclosure Sheet / Helaian Pendedahan Produk），中文：产品披露书：银行贷款文件中的 PDS 指产品资料披露书，列出贷款的主要条款和费用；PDS 在其他文件中可能另有含义，须核对原文。"
+              "答：PDS（Product Disclosure Sheet; Private Debt Securities / Helaian Pendedahan Produk; Sekuriti Hutang Persendirian），中文：产品披露书：银行贷款文件中的 PDS 指产品资料披露书，列出贷款的主要条款和费用；在资本市场文件中，PDS 也指私人债务证券（Private Debt Securities）。"
             ],
             [
               "MOA / MOU 是什么？",
@@ -2443,7 +2443,7 @@
             ],
             [
               "SBR / BLR 是什么？",
-              "答：SBR / BLR（Standardised Base Rate / Base Lending Rate — Kadar Asas Piawai / Kadar Asas Pinjaman），中文：标准基本利率、基本借贷利率：银行计算贷款利率的参考利率；借款人的实际利率通常是参考利率加上一定幅度。"
+              "答：SBR / BLR（Standardised Base Rate / Base Lending Rate — Kadar Asas Piawai / Kadar Asas Pinjaman），中文：标准基本利率、基本借贷利率：银行计算贷款利率的参考利率，实际利率通常是参考利率加上一定幅度。自 2015-01-02 起，新的零售贷款改用 Base Rate（基本利率）取代 BLR；自 2022-08-01 起，新的零售浮动利率贷款改用 SBR 取代 Base Rate。"
             ],
             [
               "MOF / LTV / Margin 是什么？",
@@ -2451,7 +2451,7 @@
             ],
             [
               "Lock-in Period 是什么？",
-              "答：Lock-in Period（Tempoh Kunci），中文：锁定期、禁售期：贷款或租约中约定不能提前结束的期限；提前结束可能要付违约金。"
+              "答：Lock-in Period（Tempoh Kunci），中文：锁定期：贷款或租约中约定不能提前结束的期限；提前结束可能要付违约金。"
             ],
             [
               "Valuation 是什么？",
@@ -2500,7 +2500,7 @@
           "items": [
             [
               "OTR 是什么？",
-              "答：OTR（Meaning unconfirmed / Maksud belum disahkan）：这个简写在马来西亚房产文件中没有查到统一的含义；车辆报价中的 OTR 通常指 on-the-road（上路价）。遇到房产资料写 OTR 时，应向发出资料的人确认。"
+              "答：OTR（Depends on context / Bergantung pada konteks）：车辆报价中的 OTR 指 on-the-road（上路价）；SPEEDHOME 用 OTR 表示 On-Time Rental（按时付租）。在房产文件中，OTR 没有统一的含义，应向发出资料的人确认。"
             ],
             [
               "VP 是什么？",
@@ -2569,7 +2569,7 @@
       "id": "property-glossary-5",
       "title": "房地产名词与简写：机构与公用事业",
       "titleEn": "Property Glossary: Agencies and Utilities",
-      "summary": "TNB、SAJ / Ranhill SAJ、IWK、TM、PBT、MBJB、MBIJ、MBIP等名词和常用简写。",
+      "summary": "TNB、SAJ / Ranhill SAJ、IWK、TM、PBT、MBJB、MBIP、MBPG等名词和常用简写。",
       "summaryEn": "Definitions of common Malaysian and Johor property terms and abbreviations: agencies and utilities.",
       "sections": [
         {
@@ -2598,10 +2598,6 @@
             [
               "MBJB 是什么？",
               "答：MBJB（Johor Bahru City Council / Majlis Bandaraya Johor Bahru），中文：新山市政局、新山市政厅：管理新山市中部及东北部等多个地区的地方政府。"
-            ],
-            [
-              "MBIJ 是什么？",
-              "答：MBIJ（Unconfirmed abbreviation / Singkatan belum disahkan）：没有查到名为 MBIJ 的柔佛地方政府；依斯干达公主城的官方简写是 MBIP，新山是 MBJB，请向发出资料的人确认。"
             ],
             [
               "MBIP 是什么？",
@@ -2716,8 +2712,8 @@
               "答：PLANMalaysia / JPBD（Federal Department of Town and Country Planning / Jabatan Perancangan Bandar dan Desa），中文：城乡规划局：负责城乡规划政策和技术指导的联邦部门。"
             ],
             [
-              "COB / COSS 是什么？",
-              "答：COB / COSS（Commissioner of Buildings / Pesuruhjaya Bangunan），中文：建筑物专员：地方政府中负责监督分层楼宇管理事务的官员。"
+              "COB 是什么？",
+              "答：COB（Commissioner of Buildings / Pesuruhjaya Bangunan），中文：建筑物专员：地方政府中负责监督分层楼宇管理事务的官员。"
             ],
             [
               "DOSH / JKKP 是什么？",
@@ -2838,15 +2834,15 @@
             ],
             [
               "I1 是什么？",
-              "答：I1（Light Industry / Industri Ringan），中文：轻工业地：盘源中常用来表示轻工业用地，适合污染、噪音和环境影响较小的活动，例如轻型组装、包装和仓储。各地方规划的编号可能不同，以实际规定及地契为准。"
+              "答：I1（Light Industry / Industri Ringan），中文：轻工业地：盘源中常用来表示轻工业用地，适合污染、噪音和环境影响较小的活动，例如轻型组装、包装和仓储。各地方规划的编号可能不同，以实际规划和地契为准。"
             ],
             [
               "I2 是什么？",
-              "答：I2（Medium Industry / Industri Sederhana），中文：中型工业地、中工业地：盘源中常用来表示中型工业用地，可进行规模或环境影响介于轻、重工业之间的制造活动，例如一般五金加工。各地方规划的编号可能不同，以实际规定及地契为准。"
+              "答：I2（Medium Industry / Industri Sederhana），中文：中型工业地、中工业地：盘源中常用来表示中型工业用地，可进行规模或环境影响介于轻、重工业之间的制造活动，例如一般五金加工。各地方规划的编号可能不同，以实际规划和地契为准。"
             ],
             [
               "I3 是什么？",
-              "答：I3（Heavy Industry / Industri Berat），中文：重工业地：盘源中常用来表示重工业用地，适合需要较大空间、可能产生较多排放或污染的活动，例如钢铁和重型加工。各地方规划的编号可能不同，以实际规定及地契为准。"
+              "答：I3（Heavy Industry / Industri Berat），中文：重工业地：盘源中常用来表示重工业用地，适合需要较大空间、可能产生较多排放或污染的活动，例如钢铁和重型加工。各地方规划的编号可能不同，以实际规划和地契为准。"
             ],
             [
               "Sub-lease 是什么？",
@@ -2897,8 +2893,8 @@
               "答：ML（Manufacturing Licence / Lesen Pengilangan），中文：制造执照：向 MIDA 申请、允许进行制造业活动的执照；是否需要执照取决于公司规模和业务，以实际规定为准。"
             ],
             [
-              "FIZ / LM 是什么？",
-              "答：FIZ / LM（Free Industrial Zone / Licensed Manufacturing Warehouse — Zon Perindustrian Bebas / Gudang Pengilangan Berlesen），中文：自由工业区、保税工厂：海关制度下主要面向出口制造企业的自由工业区或持牌制造仓库，可享有特定的关税安排。"
+              "FIZ / LMW 是什么？",
+              "答：FIZ / LMW（Free Industrial Zone / Licensed Manufacturing Warehouse — Zon Perindustrian Bebas / Gudang Pengilangan Berlesen），中文：自由工业区、保税工厂：海关制度下主要面向出口制造企业的安排：FIZ 是自由工业区，LMW 是持牌制造仓库，可享有特定的关税安排。"
             ],
             [
               "Plot Ratio / Plinth 是什么？",
@@ -2935,8 +2931,8 @@
       "id": "property-glossary-7",
       "title": "房地产名词与简写：经纪术语与 WhatsApp 简写",
       "titleEn": "Property Glossary: Agent Jargon and WhatsApp Shorthand",
-      "summary": "WTB、WTR、WTS、WTL、FS / FL / FR、Co-broke、Exclusive、Direct Owner / DO等名词和常用简写。",
-      "summaryEn": "Definitions of common Malaysian and Johor property terms and abbreviations: agent jargon and whatsapp shorthand.",
+      "summary": "以下是房地产行业和 WhatsApp 中的常用说法，不是法律定义。WTB、WTR、WTS、WTL、FS / FL / FR、Co-broke、Exclusive、Direct Owner / DO等名词和常用简写。",
+      "summaryEn": "Common real estate industry and WhatsApp usage, not legal definitions. Definitions of common Malaysian and Johor property terms and abbreviations: agent jargon and whatsapp shorthand.",
       "sections": [
         {
           "heading": "经纪术语与 WhatsApp 简写",
@@ -2987,7 +2983,7 @@
             ],
             [
               "LA / Land Area 是什么？",
-              "答：LA / Land Area（Land Area / Keluasan Tanah），中文：土地面积：盘源面积栏中的 LA 指土地本身的面积；在贷款文件中 LA 常指贷款合约。"
+              "答：LA / Land Area（Land Area / Keluasan Tanah），中文：土地面积：LA 通常指土地面积（land area）或贷款合约（loan agreement），含义取决于上下文；盘源面积栏中的 LA 指土地本身的面积。"
             ],
             [
               "Sqft / SF 是什么？",
@@ -3130,7 +3126,8 @@
           "label": "LBS - Property abbreviations",
           "url": "https://lbs.com.my/lbs-voice/property-guides/savvy-with-property-abbreviations/"
         }
-      ]
+      ],
+      "intro": "以下是房地产行业和 WhatsApp 中的常用说法，不是法律定义。"
     }
   ];
   var currentArticle = "";
