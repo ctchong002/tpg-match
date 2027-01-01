@@ -1665,6 +1665,405 @@
           "url": "https://propertysifu.my/guides/airbnb-short-term-rental-condo-malaysia/"
         }
       ]
+    },
+    {
+      "id": "land-search-anti-scam",
+      "title": "地契查册与防骗",
+      "titleEn": "Land Search and Avoiding Property Scams",
+      "summary": "怎样做地契查册、私人禁令是什么、怎样确认卖家是屋主，以及订金保管和虚假盘源的迹象。",
+      "summaryEn": "Land searches, private caveats, checking the seller is the owner, holding deposits safely and fake listing warning signs.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "怎样做地契查册（land search）？",
+              "答：柔佛土地及矿产局的网上平台 iTanah Johor 可以网上购买私人查册（carian persendirian）和正式查册（carian rasmi），付款后可下载查册文件。律师也可以代办。查册可以看到注册业主、地契类别和期限、抵押给哪家银行、有没有禁令（caveat），以及有没有权益限制。付订金前应先做查册。费用以 iTanah Johor 当时公布为准。"
+            ],
+            [
+              "什么是私人禁令（private caveat）？",
+              "答：私人禁令是登记在地契上的记录，用来保障对这块土地有权益的人，例如已签买卖合约的买家。根据《国家土地法典》第 323 条登记。禁令有效期间，土地局一般不会登记转让、抵押或租赁，除非禁令登记人同意。私人禁令有效期最长 6 年。查册看到禁令时，应请律师查清楚是谁登记、为什么登记，再决定是否继续交易。"
+            ],
+            [
+              "怎样确认卖家真的是屋主？",
+              "答：可以这样做：\n- 做地契查册，核对注册业主姓名。\n- 请卖家出示身份证，核对姓名和身份证号码是否与地契一致。\n- 联名业主须全部同意出售并签署文件。\n- 卖家是公司时，核对公司文件和授权签署人。\n- 卖家是代理人时，查看授权书（power of attorney）是否有效。\n- 查看近期的地税、门牌税或水电账单上的名字。\n有疑问时请律师核实，不要只凭口头说明。"
+            ],
+            [
+              "订金应该交给谁保管？",
+              "答：较稳妥的做法是把订金交给律师，存入律师的客户户口（client account），由律师作为保管人（stakeholder），按买卖合约的条件处理。通过注册中介公司付款时，订金应存入中介公司的客户户口，不要转入个人户口。付款后要索取收据，并保留转账记录。"
+            ],
+            [
+              "虚假盘源有哪些迹象？",
+              "答：要小心这些情况：\n- 价格明显低于同类产业，并催促马上付款。\n- 不肯安排看房，或不肯出示地契和身份证。\n- 要求把订金转入个人户口。\n- 对方没有 REN 证，或在 LPPEH 查不到登记。\n- 只通过网上联络，不愿当面或通过律师处理。\n- 照片像从别处复制，或同一单位有多个不同的“业主”。\n遇到这些情况，先暂停付款，做地契查册并请律师核实。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "iTanah Johor",
+          "url": "https://itanah.johor.gov.my/"
+        },
+        {
+          "label": "Private caveat, NLC s 323",
+          "url": "https://fareezlaw.com/free-article/private-caveat-malaysia/"
+        },
+        {
+          "label": "Solicitors' Account Rules 1990, rule 3",
+          "url": "https://www.malaysianbar.org.my/solicitors_account_rules_1990/rule_3._duty_to_pay_money_into_client_account.html"
+        }
+      ]
+    },
+    {
+      "id": "agent-earnest-deposit",
+      "title": "中介与订金规矩",
+      "titleEn": "Estate Agents and Earnest Deposits",
+      "summary": "订金的常见做法、由谁保管、交易不成怎样退，以及怎样查中介的 REN/REA 登记。",
+      "summaryEn": "Common earnest deposit practice, who holds it, refunds when a deal fails, and how to check a REN or REA registration.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "买房付的订金（earnest deposit）一般是多少？",
+              "答：二手买卖中，买家常见先付价格的 2% 至 3% 作为订金，签买卖合约（SPA）时再补足到 10%。这是常见做法，不是法律规定，实际金额以双方同意和意向书为准。向发展商买新住宅的付款安排不同，可参考门户知识库的买新盘说明。"
+            ],
+            [
+              "订金由谁保管？",
+              "答：注册中介公司代收的订金属于客户款项。根据产业代理相关规则（《1986 年估价师、鉴定师、产业代理及产业管理经理规则》第 49 条），中介公司收到客户款项后，须尽快存入客户户口（client's account），不能和公司自己的钱混在一起。也可以约定由律师作为保管人。不要把订金转入中介个人的户口。"
+            ],
+            [
+              "交易不成，订金可以退吗？",
+              "答：要看意向书、订房表格或买卖合约的条款：\n- 卖方不卖或违约：一般应退还订金，具体按条款处理。\n- 买家改变主意：订金可能被没收，视条款而定。\n- 贷款没批：要看有没有写明以贷款批准为条件，可参考门户知识库的二手买卖说明。\n签约前应看清楚退款条件，并保留收据和书面通知。有争议时请律师协助。"
+            ],
+            [
+              "怎样查中介有没有登记？",
+              "答：可以在产业代理监管机构 LPPEH（BOVAEP，估价师、鉴定师、产业代理及产业管理经理理事会）的公开查询中，按姓名或登记号码查询：\n- REN 是房地产谈判员（Real Estate Negotiator），须在注册中介公司旗下工作。\n- 注册产业代理（Registered Estate Agent）可以独立执业；谈判员（REN）须在注册中介公司旗下工作。\n查询结果应显示当年有效（Active），并核对所属公司。谈判员须佩戴有二维码的 REN 证，扫码应显示相同资料。"
+            ],
+            [
+              "付款前要检查什么？",
+              "答：付款前先查 REN 证和公司登记，确认收款户口是中介公司的客户户口，不是个人户口。保留收据、意向书和中介的 REN 号码。如果发现对方没有登记，应停止交易，可向 LPPEH 举报。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Valuers, Appraisers and Estate Agents Rules 1986, rules 49-50",
+          "url": "https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf"
+        },
+        {
+          "label": "How to check a REN number (PEPS, cites LPPEH)",
+          "url": "https://peps.org.my/articles/how-to-verify-registered-estate-agent-valuer-malaysia/"
+        }
+      ]
+    },
+    {
+      "id": "utilities-handover",
+      "title": "水电过户与交屋检查",
+      "titleEn": "Utilities Transfer and Handover Checklist",
+      "summary": "TNB 电表过户、柔佛 Ranhill SAJ 水表过名和押金、IWK 排污费，以及交钥匙时的检查清单。",
+      "summaryEn": "TNB account transfer, Ranhill SAJ water account and deposit in Johor, IWK sewerage, and a key handover checklist.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "买卖或出租后，TNB 电表怎样过户？",
+              "答：TNB 把更换账户持有人称为 Change of Tenancy。新业主或租客可在 myTNB 网上或到 Kedai Tenaga 申请，一般须提交申请表、身份证副本和 TNB 声明表；租客通常还要提交已盖印花的租约。须缴付押金等费用，金额以 TNB 为准。账户仍在原业主或原租客名下时，欠费仍由原账户持有人负责，所以最好在交屋或入住前办好。"
+            ],
+            [
+              "柔佛的水表怎样过名？押金多少？",
+              "答：柔佛的供水由 Ranhill SAJ 负责。更换账户名，须填写供水服务申请表，交到 Ranhill SAJ 柜台：\n- 业主：身份证副本、见证人身份证副本、买卖合约副本和地契副本。\n- 租客：身份证副本、见证人身份证副本和租约；也可能需要法定声明、业主确认信或门牌税单。\n- 公司租户：另须公司注册文件。\n批准后按产业类别缴付押金、重接费和印花税（如适用）。押金金额以 Ranhill SAJ 为准。"
+            ],
+            [
+              "IWK 排污费怎样处理？",
+              "答：产业易手时，应通知 IWK（Indah Water Konsortium）更新业主资料，可在 IWK 客户网站提交。一般须提供买卖合约的相关页（日期、双方姓名、产业地址和签名页），以及写有注册业主姓名和地址的门牌税单。如果没有事先通知 IWK，买家可能要负责该产业的排污费，所以买卖时应确认没有欠费，并在交易中结清。"
+            ],
+            [
+              "交钥匙时要检查什么？",
+              "答：建议买卖双方或房东与租客一起检查，并书面记录：\n- 钥匙、门卡、遥控器和信箱钥匙的数量。\n- 水电表读数，并拍照。\n- 墙、地、门窗、水电、冷气和固定装置的状况。\n- 附送的家具和电器清单。\n- 地税、门牌税、管理费、水电和排污费是否已结清。\n- 分层单位的管理处资料和装修规定。\n双方签名，各保留一份。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Ranhill SAJ change of account name",
+          "url": "https://www.ranhillsaj.com.my/services-change-of-account-name"
+        },
+        {
+          "label": "IWK change of ownership FAQ",
+          "url": "https://customerportal.iwk.com.my/en/faq/account_changes_or_requests"
+        },
+        {
+          "label": "TNB change of tenancy overview",
+          "url": "https://speedhome.com/blog/tnb-2/"
+        }
+      ]
+    },
+    {
+      "id": "property-insurance",
+      "title": "产业保险：火险、屋主保险与屋内财物保险",
+      "titleEn": "Property Insurance: Fire, Houseowner and Householder",
+      "summary": "银行贷款为什么要火险、houseowner 和 householder 的分别、房东和租客各买什么，以及公寓的大厦保险。",
+      "summaryEn": "Why banks require fire insurance, houseowner vs householder cover, what landlords and tenants buy, and strata building insurance.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "银行贷款为什么要买火险？",
+              "答：银行贷款买产业时，银行一般要求为建筑物购买火险或同等保障，保障期内如果发生火灾等损失，可以保障建筑物的价值。银行可以规定保障要求，但一般不能强迫借款人向指定的保险公司购买，借款人可以自行选择符合要求的保险公司或 takaful。以银行和保单为准。"
+            ],
+            [
+              "屋主保险（houseowner）和屋内财物保险（householder）有什么分别？",
+              "答：- 屋主保险（houseowner）：保障建筑物本身，包括墙、屋顶、固定装置、车库、大门和围栏，一般涵盖火灾、闪电、水管爆裂、风暴等保单列明的事故。\n- 屋内财物保险（householder）：保障屋内的家具、电器和个人物品。\n基本火险主要保障建筑物因火灾等造成的损失，保障范围较窄。实际保障以保单为准。"
+            ],
+            [
+              "房东应该买什么保险？",
+              "答：房东一般应保障建筑物，例如火险或屋主保险；有贷款时，银行通常也会要求。出租的产业可考虑加上屋内属于房东的家具和设备。分层单位的建筑物一般已由大厦的总保单保障，房东可向管理处索取保险证明。"
+            ],
+            [
+              "租客需要买保险吗？",
+              "答：房东的保险一般不保障租客自己的财物。租客可考虑购买屋内财物保险（householder），保障自己的家具、电器和个人物品。店面或工厂租户还可考虑保障货物、设备和营业中断的保险。是否购买由租客决定，以保单为准。"
+            ],
+            [
+              "公寓的保险由谁买？",
+              "答：根据《2013 年分层管理法令》第 93 条，负责管理和维修分层建筑物的机构（JMB 或 MC）须为建筑物购买损坏保险，保障火灾、闪电等造成的损失。这笔费用一般包含在管理费中。大厦总保单一般不保障屋内财物，业主可另外考虑屋内财物保险。"
+            ],
+            [
+              "MRTA 和 MLTA 是什么？",
+              "答：MRTA 和 MLTA 是房贷人寿保障，与火险不同。两者的分别可参考门户知识库的贷款问答「MRTA 和 MLTA 有什么区别？」。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Allianz Houseowner & Householder",
+          "url": "https://www.allianz.com.my/personal/home-motor-and-travel/home/houseowner-and-householder-insurance.html"
+        },
+        {
+          "label": "Berjaya Sompo Houseowner / Householder",
+          "url": "https://www.berjayasompo.com.my/product/houseowner-householder"
+        },
+        {
+          "label": "Strata Management Act 2013 s 93",
+          "url": "https://lawplayer.com/my/article/act-757/s-93"
+        }
+      ]
+    },
+    {
+      "id": "personal-vs-company",
+      "title": "用个人名义还是公司名义买产业",
+      "titleEn": "Buying Property in a Personal Name or a Company Name",
+      "summary": "个人和公司买产业在贷款、税务、RPGT 上的分别，以及产业公司（RPC）股份转让的规定。",
+      "summaryEn": "Differences between personal and company ownership in loans, tax and RPGT, and rules on real property company share transfers.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "用个人名义和公司名义买产业有什么分别？",
+              "答：主要分别在贷款、税务和持有成本：\n- 贷款：公司买住宅的贷款成数较低，可参考下面的问题。\n- 所得税：公司收到的租金按公司所得税计算；个人按个人所得税计算。\n- 出售时的产业盈利税（RPGT）：公司和个人的税率不同。\n- 公司还要承担公司秘书、账目审计等维持费用。\n适合哪一种，要看用途和持有计划，建议咨询税务顾问或律师。"
+            ],
+            [
+              "公司买住宅可以贷多少？",
+              "答：公司购买住宅，贷款最高为 60%，这是国家银行（BNM）的规定，第一笔住宅贷款就适用。详情可参考门户知识库的贷款简表。"
+            ],
+            [
+              "个人和公司出售产业，RPGT 有什么不同？",
+              "答：按门户已有的 RPGT 说明：\n- 公民或永久居民个人：持有第 6 年起税率为 0%。\n- 马来西亚公司：持有第 6 年起税率仍为 10%。\n- 个人可豁免 RM10,000 或盈利的 10%，取较高者；公司没有这项个人豁免。\n税率和预扣方式可参考门户知识库的产业盈利税说明。"
+            ],
+            [
+              "什么是产业公司（real property company, RPC）？",
+              "答：产业公司是受控制公司，其拥有的马来西亚不动产、其他产业公司股份或两者的价值，不少于公司有形资产总值的 75%。出售产业公司的股份，会被视为出售产业，可能须缴税。"
+            ],
+            [
+              "买卖产业公司的股份要缴什么税？",
+              "答：- 个人出售产业公司股份：须按产业盈利税（RPGT）处理。个人可豁免 RM10,000 或盈利的 10%，取较高者。\n- 公司、有限责任合伙、信托或合作社：从 2024 年 1 月 1 日起，买卖产业公司股份不再按 RPGT 处理，改按资本利得税（CGT）处理。\n股份转让文件还须盖印花税。实际税务以 LHDN 和税务顾问为准。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "LHDN shares in real property company",
+          "url": "https://www.hasil.gov.my/en/ckht/saham-dalam-syarikat-harta-tanah-sht/"
+        },
+        {
+          "label": "Share transfer stamp duty and RPC (3E Accounting)",
+          "url": "https://www.3ecpa.com.my/blog/what-taxes-apply-to-a-share-transfer-in-malaysia/"
+        }
+      ]
+    },
+    {
+      "id": "factory-shop-solar-fitout",
+      "title": "工厂与店面的太阳能、管理费与装修期",
+      "titleEn": "Factory and Shop: Rooftop Solar, Service Charges and Fit-out",
+      "summary": "NEM 结束后的屋顶太阳能计划 Solar ATAP 和自用太阳能 SELCO，以及商业分层单位的管理费和装修期。",
+      "summaryEn": "Rooftop solar after NEM (Solar ATAP and SELCO), service charges for commercial strata units, and fit-out periods.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "NEM 太阳能计划还在吗？",
+              "答：净能源计量计划（Net Energy Metering, NEM）已在 2025 年 6 月底结束。政府接着推出太阳能加速转型行动计划（Solar Accelerated Transition Action Programme, Solar ATAP），由 SEDA 负责执行，2026 年 1 月 1 日起可通过 eATAP 网上系统申请。"
+            ],
+            [
+              "Solar ATAP 是怎样运作的？",
+              "答：Solar ATAP 让用户在屋顶装太阳能，主要供自己使用，多余的电可以输出到电网，抵扣同一个电费账期的用电：\n- 住宅用户：按适用的电费单价计算抵扣。\n- 非住宅用户（例如工厂、店面）：按平均系统边际价格（Average SMP）计算抵扣。\n同一账期内没用完的抵扣不能带到下一个月。抵扣不能用来抵扣自动燃料调整（AFA）。非住宅装置容量最高为用户最大需求（Maximum Demand）的 100%，并且不超过 1,000kW。"
+            ],
+            [
+              "自用太阳能（SELCO）是什么？",
+              "答：自用太阳能（Solar for Self-Consumption, SELCO）由能源委员会（Suruhanjaya Tenaga）监管，能源委员会在 2026 年发出了 2026 年 6 月版的指南。SELCO 发出的电全部在现场自己使用，不输出到电网，多余的电须由系统控制或存入电池。适合白天用电量大的工厂。选择 ATAP 还是 SELCO，可请合格的太阳能承包商评估。"
+            ],
+            [
+              "租来的工厂或店面可以装太阳能吗？",
+              "答：Solar ATAP 的申请人须是现有的电力用户，并符合计划条件；同一产业有多个租户的用户不符合资格。租户安装前，应先取得业主书面同意，并查看租约是否允许改装屋顶。申请和安装应由注册的太阳能承包商处理。以 SEDA、TNB 和租约为准。"
+            ],
+            [
+              "商业分层单位要付管理费吗？装修期是什么？",
+              "答：分层的店面、办公室或商业单位，业主一般也要付管理费和维修基金，金额按份额单位计算，以管理机构为准。租用店面或工厂时，租约可能约定一段装修期（fit-out period），让租户在开业前装修；装修期是否免租、有多长，由双方商定并写入租约。装修前要取得业主和管理处同意，需要时也要取得地方政府批准，可参考门户知识库的装修批准说明。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "SEDA Solar ATAP",
+          "url": "https://www.seda.gov.my/reportal/atap/"
+        },
+        {
+          "label": "SEDA Solar ATAP Guidelines (30 Dec 2025)",
+          "url": "https://www.seda.gov.my/reportal/wp-content/uploads/2025/12/GUIDELINES-FOR-SOLAR-ACCELERATED.pdf"
+        },
+        {
+          "label": "SEDA eATAP launch",
+          "url": "https://www.seda.gov.my/announcement-launch-of-solar-accelerated-transition-action-programme-online-system-eatap/"
+        },
+        {
+          "label": "Energy Commission SELCO",
+          "url": "https://www.st.gov.my/sustainability/energy-transition-programmes/self-consumption-selco"
+        }
+      ]
+    },
+    {
+      "id": "johor-short-term-rental",
+      "title": "柔佛短租与 Airbnb",
+      "titleEn": "Short-Term Rental and Airbnb in Johor",
+      "summary": "柔佛短租的规定现状、全国短租指南的进度，以及分层大厦的 JMB/MC 能否禁止短租。",
+      "summaryEn": "Current status of short-term rental rules in Johor, national guideline progress, and whether a JMB or MC can ban short-term rental.",
+      "sections": [
+        {
+          "heading": "常见问题",
+          "items": [
+            [
+              "在柔佛做 Airbnb 短租合法吗？",
+              "答：截至 2026 年底的公开资料，没有找到柔佛专门针对住宅或公寓 Airbnb 短租的执照规定。柔佛在 2025 年 11 月提出《2025 年柔佛酒店法令》，适用于酒店、旅馆和住宿场所，但没有找到该法令适用于公寓短租的明确规定。地方政府的一般营业执照规定是否适用于短租，也没有明确说明。以地方政府和州政府的最新规定为准。"
+            ],
+            [
+              "全国有统一的短租规定吗？",
+              "答：住房及地方政府部（KPKT）在 2026 年 11 月 6 日与马来西亚私人住宿协会（MySTRA）在雪兰莪雪邦（Sepang）展开短租住宿（STRA）管理框架的试点。KPKT 说明，参加试点不等于自动获准经营短租，现有法律和地方政府规定继续适用。全国短租规划指南仍在制定中。以 KPKT 的最新公布为准。"
+            ],
+            [
+              "公寓的 JMB 或 MC 可以禁止短租吗？",
+              "答：可以。分层大厦的管理机构可以通过内部规则（house rules）禁止或限制短租。联邦法院在 2020 年的判决中确认，管理机构根据《2013 年分层管理法令》第 70 条订立的这类规则可以执行。即使地方政府允许，也不能推翻大厦本身的禁令。"
+            ],
+            [
+              "做短租前要检查什么？",
+              "答：- 查看大厦的 house rules 和业主大会议决，确认有没有禁止或限制短租。\n- 查看地契用途，住宅一般应按住宅用途使用。\n- 向地方政府了解是否需要执照。\n- 有贷款或租约的，查看贷款合约或租约是否限制转租或短租。\n- 租金收入须依法申报，可参考门户知识库的租金所得税说明。\n以管理机构、地方政府和律师为准。"
+            ],
+            [
+              "住宅可以做短租吗？",
+              "答：住宅一般应按住宅用途使用。有地住宅做短租，要看地方政府规定和邻居影响；分层住宅还要看大厦规则。可参考门户知识库「商业地契与住宅地契的分别」中关于 Airbnb 的说明。"
+            ]
+          ]
+        },
+        {
+          "heading": "注意事项",
+          "items": [
+            [
+              "",
+              "以上仅供参考，以实际规定、相关部门、银行或律师为准。"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Johor Hotel Enactment 2025 (Media Digital Johor)",
+          "url": "https://mediadigitaljohor.gov.my/johor-perkenal-enakmen-hotel-perkukuh-industri-perhotelan/"
+        },
+        {
+          "label": "KPKT Sepang STRA pilot (EdgeProp, 10 Nov 2026)",
+          "url": "https://www.edgeprop.my/content/1918235/kpkt-tests-stra-management-framework-through-sepang-pilot"
+        },
+        {
+          "label": "Federal Court Innab Salil v Verve Suites (BurgieLaw)",
+          "url": "https://www.burgielaw.com/2021/01/08/can-a-mc-stop-short-term-rental-in-a-stratified-development-area-innab-salil-ors-v-verve-suites"
+        },
+        {
+          "label": "Johor Airbnb status review (RoomGuru, updated 2026)",
+          "url": "https://roomguru.co/blog/airbnb-rules-johor-vs-penang/"
+        }
+      ]
     }
   ];
   var currentArticle = "";
