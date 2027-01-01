@@ -42,6 +42,8 @@ var initial=industry.slice(0,4).map(function(r,i){
 var favs=read("favorites",initial);
 var profile=read("profile",{email:"test-agent@example.com",locale:"zh",wa_signature:["测试经纪人 Amy","REN 00000"].join(String.fromCharCode(10)),wa_draft_mode:"suggested",wa_draft_template:"",sort:"new",font:"std",appearance:"dark"});
 var me={email:"test-agent@example.com",role:"agent",status:"active",full_name:"测试经纪人 Amy",phone:"",ren:"REN 00000"};
+var testRole=new URLSearchParams(location.search).get("agents-test");
+if(testRole==="owner"||testRole==="admin"){me.role=testRole;}
 function ok(v){return {data:v,error:null,count:Array.isArray(v)?v.length:null};}
 function chain(fn){
  var p=null;
@@ -55,6 +57,19 @@ function chain(fn){
 function query(table){
  var op="select",payload=null,filters=[],one=false;
  function run(){
+  (window.TPG_TEST_TABLES=window.TPG_TEST_TABLES||[]).push(table);
+  if(table==="allowlist"&&(testRole==="owner"||testRole==="admin")){
+   var list=read("deactivate-agents",[
+    {email:"deactivate-test@example.com",full_name:"测试停用经纪人",phone:"",note:"",role:"agent",status:"active",created_at:"2027-01-01T00:00:00Z"},
+    {email:"unchanged-test@example.com",full_name:"测试对照经纪人",phone:"",note:"",role:"agent",status:"active",created_at:"2027-01-01T00:00:01Z"}
+   ]);
+   if(op==="update"){
+    (window.TPG_TEST_UPDATES=window.TPG_TEST_UPDATES||[]).push({payload:payload,filters:filters});
+    list.forEach(function(r){if(filters.every(function(f){return r[f[0]]===f[1];}))Object.assign(r,payload);});
+    write("deactivate-agents",list);
+   }
+   return ok(list);
+  }
   if(table==="listing_catalogs"){
    var f=filters.find(function(x){return x[0]==="category";});
    var cat=f?f[1]:"industry";
