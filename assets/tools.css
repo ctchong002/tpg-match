@@ -110,3 +110,10 @@ html.theme-light .tpg-reset-disb{color:#755018}
 #tpg-cost-dialog .tpg-purchase-options input:disabled+span{color:var(--muted)}
 .tpg-purchase-options .tpg-tool-note{margin:0 0 4px 24px}
 #tpg-cost-dialog .tpg-result .tpg-total td{white-space:nowrap}
+
+.tpg-tenant-comm{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0}
+#tpg-cost-dialog .tpg-tenant-comm .tpg-check{min-height:36px;margin:0}
+.tpg-tenant-comm [hidden]{display:none}
+#tpg-cost-dialog .tpg-tenant-comm [data-tenant-comm]>label{display:block;margin:8px 0 0}
+#tpg-cost-dialog .tpg-tenant-comm select{box-sizing:border-box;display:block;width:100%;margin-top:6px;min-height:44px;font-size:16px}
+.tpg-tenant-comm .tpg-tool-note{margin:6px 0 0}
