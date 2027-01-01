@@ -17,7 +17,7 @@
   var page = document.createElement("div");
   page.id = "pane-tools-more"; page.className = "pane scroll tpg-tools"; page.hidden = true;
   home.after(page);
-  var current = "", selected = [], chartKind = "rent", mapArea = "", map = null, generation = 0;
+  var current = "", selected = [], chartKind = "rent", mapArea = "", map = null, generation = 0, boundaryData = null;
   var cardEdits = {};
   var loaded = {};
 
@@ -73,7 +73,7 @@
   }
   function find(list,key) { for (var i=0;i<list.length;i++) if(list[i].key===key) return list[i]; return null; }
   function calcData(x) { return {area:x.area,rent:x.rent,sale:x.sale}; }
-  function destroyMap() { if(map){map.remove();map=null;} }
+  function destroyMap() { if(map){map.remove();map=null;} boundaryData=null; }
 
   // Group the tools hub into two clear sections.
   function decorateHome() {
@@ -2337,9 +2337,100 @@
     }).catch(failure);
   }
 
+  // Johor district / mukim boundary overlay (geoBoundaries). Display only: never used by search or matching.
+  function addBoundaryControls(map,w){
+    var toggle=w.querySelector("[data-boundary-toggle]"),status=w.querySelector("[data-boundary-status]"),hit=w.querySelector("[data-boundary-hit]");
+    if(!toggle)return;
+    var layer=null,loading=false,attrib='<a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">'+T("界线：geoBoundaries（CC BY 3.0 / CC BY 4.0）","Boundaries: geoBoundaries (CC BY 3.0 / CC BY 4.0)")+'</a>';
+    if(!map.getPane("tpgBounds")){map.createPane("tpgBounds").style.zIndex=350;}
+    function dName(p){return p.zh&&/^zh/i.test(document.documentElement.lang)?p.name+"（"+p.zh+"）":p.name;}
+    function unitName(p){
+      if(p.level==="town")return T("城镇","Town")+" "+p.name;
+      return "Mukim "+p.name;
+    }
+    function label(d,u){
+      var s=d?T("县：","District: ")+dName(d.properties):"";
+      if(u)s+=(s?" · ":"")+(u.properties.level==="town"?unitName(u.properties):"Mukim "+u.properties.name);
+      return s;
+    }
+    function inRing(lat,lng,ring){
+      var inside=false;
+      for(var i=0,j=ring.length-1;i<ring.length;j=i++){
+        var xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+        if(((yi>lat)!==(yj>lat))&&(lng<(xj-xi)*(lat-yi)/(yj-yi)+xi))inside=!inside;
+      }
+      return inside;
+    }
+    function inPoly(lat,lng,poly){
+      if(!poly.length||!inRing(lat,lng,poly[0]))return false;
+      for(var h=1;h<poly.length;h++)if(inRing(lat,lng,poly[h]))return false;
+      return true;
+    }
+    function contains(f,lat,lng){
+      var g=f.geometry;if(!g)return false;
+      if(g.type==="Polygon")return inPoly(lat,lng,g.coordinates);
+      if(g.type==="MultiPolygon"){for(var i=0;i<g.coordinates.length;i++)if(inPoly(lat,lng,g.coordinates[i]))return true;}
+      return false;
+    }
+    function size(f){
+      var g=f.geometry,c=g.type==="Polygon"?[g.coordinates]:g.coordinates,a=0;
+      c.forEach(function(poly){var r=poly[0]||[];for(var i=0,j=r.length-1;i<r.length;j=i++)a+=r[j][0]*r[i][1]-r[i][0]*r[j][1];});
+      return Math.abs(a);
+    }
+    function locate(lat,lng){
+      var d=null,units=[];
+      boundaryData.features.forEach(function(f){
+        if(!contains(f,lat,lng))return;
+        if(f.properties.level==="district"){if(!d)d=f;}else units.push(f);
+      });
+      units.sort(function(a,b){return (a.properties.level==="town"?0:1)-(b.properties.level==="town"?0:1)||size(a)-size(b);});
+      var u=units[0]||null;
+      if(!d&&u){d={properties:{name:u.properties.district}};}
+      return {d:d,u:u};
+    }
+    function show(latlng){
+      if(!boundaryData||!toggle.checked)return;
+      var r=locate(latlng.lat,latlng.lng);
+      hit.textContent=(r.d||r.u)?label(r.d,r.u):T("这个位置不在柔佛界线内。","This point is outside the Johor boundaries.");
+    }
+    map.on("click",function(e){show(e.latlng);});
+    function style(f){
+      if(f.properties.level==="district")return {pane:"tpgBounds",color:"#8b6230",weight:2.2,opacity:.9,fill:false,interactive:true};
+      if(f.properties.level==="town")return {pane:"tpgBounds",color:"#6b7f99",weight:.8,opacity:.8,fillColor:"#9fb3cc",fillOpacity:.18};
+      return {pane:"tpgBounds",color:"#7a6a55",weight:.8,opacity:.75,dashArray:"3,3",fillColor:"#c8a46a",fillOpacity:.06};
+    }
+    function draw(data){
+      boundaryData=data;
+      layer=L.geoJSON(data,{pane:"tpgBounds",style:style,onEachFeature:function(f,l){
+        var text=f.properties.level==="district"?T("县：","District: ")+dName(f.properties):unitName(f.properties)+" · "+T("县：","District: ")+f.properties.district;
+        l.bindTooltip(esc(text),{sticky:true,direction:"top"});
+        l.on("click",function(e){show(e.latlng);});
+      }}).addTo(map);
+      map.attributionControl.addAttribution(attrib);
+      status.textContent="";
+    }
+    toggle.addEventListener("change",function(){
+      if(!toggle.checked){
+        if(layer){map.removeLayer(layer);map.attributionControl.removeAttribution(attrib);}
+        layer=null;hit.textContent=T("开启界线后，点地图任意位置，查看该处属于哪个县和 Mukim。","Turn on the boundaries, then tap anywhere on the map to see its district and mukim.");
+        return;
+      }
+      if(layer||loading)return;
+      if(boundaryData){draw(boundaryData);return;}
+      loading=true;status.textContent=T("正在载入界线…","Loading boundaries…");
+      fetch("/assets/boundaries/johor-boundaries.geojson?v=boundaries-20270101").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(data){
+        loading=false;
+        if(!map||!toggle.isConnected)return;
+        if(toggle.checked)draw(data);else status.textContent="";
+      }).catch(function(){loading=false;status.textContent=T("界线载入失败，请稍后再试。","Could not load boundaries. Please try again later.");toggle.checked=false;});
+    });
+  }
+
   function renderMap(ticket) {
     loading(T("柔佛地图","Johor Map"));
-    Promise.all([getIndustry(),load("/vendor/tools/leaflet.css?v="+V,true),load("/vendor/tools/leaflet.js?v="+V)]).then(function(parts){
+    Promise.all([getIndustry(),load("/vendor/tools/leaflet.css?v="+V,true),load("/vendor/tools/leaflet.js?v="+V).then(function(){
+        return Promise.all([load("/vendor/tools/MarkerCluster.css?v=boundaries-20270101",true),load("/vendor/tools/MarkerCluster.Default.css?v=boundaries-20270101",true),load("/vendor/tools/leaflet.markercluster.js?v=boundaries-20270101")]);
+      })]).then(function(parts){
       if(ticket!==generation)return;
       var list=parts[0],groups=Object.create(null),unplaced=[];
       list.forEach(function(x){(groups[x.area]||(groups[x.area]=[])).push(x);});
@@ -2347,6 +2438,10 @@
       w.innerHTML='<p class="tpg-tool-sub">'+T("点地图上的地区，查看该区盘源。原有的关键字搜索不变。","Select an area on the map to see its listings. Existing keyword search is unchanged.")+'</p>'
         +'<div class="tpg-map-layout"><div id="tpg-map" aria-label="'+T("柔佛地图","Johor Map")+'"></div><div class="tpg-map-side"><label>'+T("地区","Area")+'<select data-map-area><option value="">'+T("选择地区","Select an area")+'</option>'
         +Object.keys(groups).sort().map(function(a){return '<option value="'+esc(a)+'">'+esc(a)+' ('+groups[a].length+')</option>';}).join("")+'</select></label><div data-map-list></div></div></div>'
+        +'<div class="tpg-map-bounds"><label class="tpg-map-toggle"><input type="checkbox" data-boundary-toggle> '+T("显示县 / Mukim 界线","Show district / mukim boundaries")+'</label>'
+        +'<span class="tpg-tool-note" data-boundary-status></span>'
+        +'<p class="tpg-map-zone" data-boundary-hit>'+T("开启界线后，点地图任意位置，查看该处属于哪个县和 Mukim。","Turn on the boundaries, then tap anywhere on the map to see its district and mukim.")+'</p>'
+        +'<p class="tpg-tool-note">'+T("界线：geoBoundaries（CC BY 3.0 / CC BY 4.0）。仅供参考，不是地契正式界线。","Boundaries: geoBoundaries (CC BY 3.0 / CC BY 4.0). For reference only, not official title boundaries.")+'</p></div>'
         +'<p class="tpg-tool-note" data-map-note></p>';
       map=L.map(w.querySelector("#tpg-map"),{scrollWheelZoom:false}).setView([1.55,103.72],10);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
@@ -2366,6 +2461,7 @@
             +(x.cat==="I"?'<button type="button" class="tpg-secondary" data-map-calc="'+i+'">'+T("计算费用","Calculate Costs")+'</button>':'')+'</div></div>';
         }).join("")+(rows.length>limit?'<button type="button" class="tpg-secondary" data-map-more>'+T("显示更多","Show more")+'</button>':'');
       }
+      var cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:44,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,chunkedLoading:true});
       Object.keys(groups).forEach(function(a){
         var rows=groups[a],p=own(pins.areas,a);
         if(!p) {
@@ -2379,10 +2475,13 @@
       Object.keys(groups).forEach(function(a){
         var rows=groups[a],p=own(pins.areas,a)||own(pins.districts,rows[0].district);
         if(!p)return;
-        var marker=L.circleMarker(p,{radius:Math.max(7,Math.min(19,6+Math.sqrt(rows.length)*1.7)),color:"#8b6230",weight:2,fillColor:"#E2B57E",fillOpacity:.85}).addTo(map);
+        var marker=L.circleMarker(p,{radius:Math.max(7,Math.min(19,6+Math.sqrt(rows.length)*1.7)),color:"#8b6230",weight:2,fillColor:"#E2B57E",fillOpacity:.85});
+        cluster.addLayer(marker);
         marker.bindTooltip(esc(a)+" · "+rows.length);
         marker.on("click",function(){showArea(a);});
       });
+      map.addLayer(cluster);
+      addBoundaryControls(map,w);
       if(bounds.length)map.fitBounds(bounds,{padding:[30,30],maxZoom:11});
       w.querySelector("[data-map-note]").textContent=T("坐标只用于显示，不参与搜索或配对。","Coordinates are for display only and do not affect search or matching.")
         +(unplaced.length?" "+T("未定位的地区仍可从列表选择：","Areas without a map location can still be selected from the list: ")+unplaced.join("、"):"");

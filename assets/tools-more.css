@@ -65,3 +65,10 @@
 #app .tpg-kb-article a{color:var(--g-champagne,#E2B57E)}
 html.theme-light #app .tpg-kb-article a,html.theme-light .tpg-kb-article h3{color:#755018}
 @media(max-width:760px){.tpg-kb-article{padding:16px;font-size:14px}.tpg-kb-article h3{font-size:19px}.tpg-kb-article ul{padding-left:19px}}
+
+.tpg-map-bounds{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tpg-map-toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);cursor:pointer}
+.tpg-map-toggle input{width:18px;height:18px}
+.tpg-map-zone{margin:6px 0;font-size:14px;color:var(--ink)}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background-color:rgba(226,181,126,.45)}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background-color:rgba(139,98,48,.88);color:#fff;font-weight:600}
