@@ -197,8 +197,7 @@
     lines.push("");
     lines.push("*" + (hasRentalCommission(v) ? L("租客初期费用总计：", "Tenant total upfront cost: ") : L("总计：", "Total: ")) + range(d.total, d.total2) + "*");
     lines.push("");
-    lines.push(L("印花税按 2025 年新规则。其他费用为估算，仅供参考，实际金额以律师楼、LHDN 及双方确认为准。",
-                 "Stamp duty under the new 2025 rules. Other amounts are estimates for reference only; actual amounts are subject to confirmation by the solicitor, LHDN and both parties."));
+    lines.push(L("本计算仅供参考，准确金额须由律师准备。", "This calculation is for reference only. The accurate figures must be prepared by a lawyer."));
     var a = costAgent(), contact = [a.name, a.phone, a.ren].filter(Boolean).join(" · ");
     if (contact) lines.push("", contact);
     return lines.join("\n");
@@ -304,7 +303,6 @@
       + output("copyCost", "副本印花税", "Additional Copy Duty")
       + output("total", "总计", "Grand Total", "tpg-tenancy-total")
       + '<p class="tpg-error" data-tenancy-error role="alert" hidden></p></div>'
-      + '<p class="tpg-tool-note">' + T("总计 = 印花税 + RM20 手续费 + 额外副本 × RM10。不包括律师费、押金、预付租金和经纪佣金；完整出租产业费用请用「出租产业计算」。", "Grand total = stamp duty + RM20 processing fee + additional copies × RM10. Excludes legal fees, deposits, advance rent and agent commission; use Property Rental Calculator for full rental costs.") + '</p>'
       + '<div class="tpg-share"></div>'
       + '<div class="tpg-cost-pdf"><button type="button" class="tpg-share-wa" data-cost-pdf disabled>' + T("生成 PDF", "Generate PDF") + '</button>'
       + '<details><summary>' + T("PDF 上的本人名片", "Your contact card on the PDF") + '</summary><div class="tpg-fields tpg-three">'
@@ -312,10 +310,6 @@
       + '<label>' + T("电话", "Phone") + '<input data-cost-agent="phone" maxlength="30" value="' + esc(a.phone) + '"></label>'
       + '<label>REN<input data-cost-agent="ren" readonly maxlength="40" value="' + esc(a.ren) + '"></label></div></details>'
       + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page English PDF.") + '</p></div>'
-      + '<details class="tpg-tool-note"><summary>' + T("印花税计算规则", "Stamp duty rules") + '</summary>'
-      + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。正本最低 RM10。", "For every RM250 or part of yearly rental: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. Minimum duty on the original is RM10.")
-      + ' <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" target="_blank" rel="noopener noreferrer">LHDN</a></details>'
-      + '<p class="tpg-tool-note">' + T("本计算仅供参考，准确金额须由律师准备。", "This calculation is for reference only. The accurate figures must be prepared by a lawyer.") + '</p>';
     update();
   }
   function updateTenancy() {
@@ -343,21 +337,19 @@
       items: [
         ["应付印花税（2025 年规则）", "Stamp Duty Payable (2025 rules)", stamp],
         ["手续费", "Processing Fee", processing],
-        ["副本印花税（" + copies + " 份 × RM10）", "Additional Copy Duty (" + copies + " × RM10)", copyCost]
+        ["副本印花税（" + copies + " 份）", "Additional Copy Duty (" + copies + ")", copyCost]
       ]
     };
     put("yearly", money(rent * 12)); put("stamp", money(stamp)); put("processing", money(processing));
     put("copyCost", money(copyCost)); put("total", money(total));
-    var minimum = stamp !== units(rent * 12, 250) * rate;
     currentReport = {
       mode: "tenancy",
       rows: currentTenancy.items.map(function (it) { return [T(it[0], it[1]), money(it[2])]; }),
       total: money(total),
       info: [
-        T("月租：", "Monthly rent: ") + money(rent) + "    " + T("租期：", "Lease term: ") + T(TENANCY_TERMS[v.term][0], TENANCY_TERMS[v.term][1]),
-        T("年租金 ", "Annual rent ") + money(rent * 12) + " → " + units(rent * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (minimum ? T("，按最低 RM10 计算", ", minimum RM10 applied") : "")
+        T("月租：", "Monthly rent: ") + money(rent) + "    " + T("租期：", "Lease term: ") + T(TENANCY_TERMS[v.term][0], TENANCY_TERMS[v.term][1]) + "    " + T("年租金 ", "Annual rent ") + money(rent * 12)
       ],
-      notes: [T("不包括律师费、押金、预付租金和经纪佣金。", "Excludes legal fees, deposits, advance rent and agent commission.")]
+      notes: []
     };
     pdfButton.disabled = !!state.pdfBusy;
     // Keep existing share controls in place so a blur/change event cannot remove a button mid-click.
@@ -427,7 +419,7 @@
       h += '<div class="tpg-fields tpg-disb">'
         + field("spaDisb", T("买卖律师杂费（估算 RM）", "SPA disbursements (estimated RM)"), v.spaDisb)
         + '<div data-loan ' + (v.loan === "1" ? "" : "hidden") + '>' + field("loanDisb", T("贷款律师杂费（估算 RM）", "Loan disbursements (estimated RM)"), v.loanDisb) + '</div>'
-        + '</div><p class="tpg-tool-note">' + T("杂费为一般估算，以律师实际报价为准。可手动修改。", "Disbursements are general estimates and can be edited. Actual amounts follow your lawyer’s quote.") + '</p>'
+        + '</div><p class="tpg-tool-note">' + T("律师杂费可按实际报价手动修改。", "Disbursements can be edited.") + '</p>'
         + '<button type="button" class="tpg-reset-disb" data-reset-disb>' + T("恢复默认律师杂费", "Reset disbursements to defaults") + '</button>';
     }
     h += '<div class="tpg-result" aria-live="polite"></div>';
@@ -437,25 +429,7 @@
       + '<label>' + T("电话", "Phone") + '<input data-cost-agent="phone" maxlength="30" value="' + esc(costAgent().phone) + '"></label>'
       + '<label>REN<input data-cost-agent="ren" readonly maxlength="40" value="' + esc(costAgent().ren) + '"></label></div></details>'
       + '<p class="tpg-tool-note" data-cost-pdf-status role="status">' + T("生成一页中文 PDF。", "Creates a one-page English PDF.") + '</p></div>';
-    if (m === "rent") {
-      h += '<div class="tpg-share"></div>'
-        + '<p class="tpg-tool-note">' + T("全年租金每 RM250 或不足 RM250：租期 1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年 RM7。不再有 RM2,400 豁免，正本最低 RM10。每份额外副本 RM10。默认只算正本。", "For every RM250 or part of annual rent: up to 1 year RM1; over 1 to 3 years RM3; over 3 to 5 years RM5; over 5 years RM7. The RM2,400 exemption no longer applies. Minimum duty on the original is RM10. Each additional copy is RM10. Only the original is included by default.")
-        + ' <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" target="_blank" rel="noopener noreferrer">LHDN</a></p>'
-        + '<p class="tpg-tool-note">' + T("租约律师费由经纪人按律师报价填写。押金由双方协商。假设月租不变。", "The agent enters the tenancy legal fee quoted by the solicitor. Deposits are negotiable. Monthly rent is assumed to stay the same.") + '</p>';
-    } else {
-      h += '<div class="tpg-tool-note tpg-sources">'
-        + '<p>' + T("过户印花税：马来西亚公民和永久居民按 1% 至 4% 分级计算；外国人个人和外国公司购买非住宅为 4%，2026 年 1 月 1 日起购买住宅为 8%。贷款印花税一般为 0.5%。", "Transfer stamp duty: Malaysian citizens and permanent residents pay tiered rates of 1% to 4%. Foreign individuals and foreign companies pay 4% for non-residential property and 8% for residential property from 1 January 2026. Loan stamp duty is generally 0.5%.") + '</p>'
-        + '<p>' + T("首购族：只限马来西亚公民购买仅作自住用途的一个住宅单位，且从未拥有任何住宅（包括继承或受赠、个人或联名持有），须提交法定声明；贷款须来自规定的贷款机构。这里按售价和今天的日期估算，实际按市场价值和买卖合约签署日期计算。买卖合约须最迟于 2030 年 12 月 31 日签署；超过 RM500,000 至 RM750,000 的住宅，买卖合约须于 2027 年 1 月 1 日起签署。", "First-time buyers: Malaysian citizens buying one residential unit solely to live in, who have never owned any residential property (including inherited, gifted, individual or joint ownership), must provide a statutory declaration. The loan must be from a qualifying lender. This estimate uses the sale price and today’s date; actual relief depends on market value and the SPA signing date. The SPA must be signed by 31 December 2030; for homes above RM500,000 up to RM750,000, it must be signed from 1 January 2027.") + '</p>'
-        + '<p>' + T("柔佛州（2026 年 4 月 1 日起的收费表）：PR 和外国人购买工业产业的州政府批准费为 4%，无最低金额；商业和住宅为 3%，最低 RM30,000；另加每张地契 RM2,000 申请费。最低购买价一般为 RM1,000,000，工业产业及部分商业店面另有条件（需律师确认）。经州政府批准，发展商可以把部分商业服务式公寓或 SOHO 以低于 RM1,000,000 的价格出售给外国买家或 PR；这类单位的州批准费为 3%，最低 RM50,000，计算器可能低估这类费用，请以律师确认为准。", "Johor (fee schedule from 1 April 2026): PRs and foreigners pay a 4% state approval levy for industrial property, with no minimum; 3% for commercial and residential property, minimum RM30,000; plus RM2,000 application fee per title. The minimum purchase price is generally RM1,000,000. Additional conditions apply to industrial property and some commercial shophouses (confirm with a lawyer). With State Authority approval, developers may sell certain commercial serviced apartments or SOHO units to foreign buyers or PRs below RM1,000,000; the state levy is 3%, minimum RM50,000. The calculator may underestimate this fee (confirm with a lawyer).") + '</p>'
-        + '<p>' + T("本地公司、联合购买、外资控股的马来西亚公司、特殊减免、其他州属，以及售价超过 RM100 万时注册费不足 RM50,000 的部分（暂按一份计算）：需律师确认。同意书律师费为估算。律师费按未折扣的《2023 年律师酬金令》估算，结果中的律师费金额已含 SST。不含估价费、保险费、地契限制条款的额外同意费及其他银行费用。", "Local companies, joint purchases, foreign-controlled Malaysian companies, special exemptions, other states, and registration fees for partial RM50,000 increments above RM1,000,000 (estimated by rounding up): confirm with a lawyer. Consent legal fees are estimates. Legal fees use undiscounted SRO 2023 rates; the legal fees shown include SST. Excludes valuation, insurance, additional consent fees for restricted titles and other bank charges.") + '</p>'
-        + '<p>' + T("来源：", "Sources: ")
-        + '<a href="https://www.malaysianbar.org.my/cms/upload_files/document/Circular%20No%20027-2024.pdf" target="_blank" rel="noopener noreferrer">Finance (No. 2) Act 2023</a> · '
-        + '<a href="https://lawplayer.com/my/act/act-874/section/chapter-4" target="_blank" rel="noopener noreferrer">Finance Act 2025</a> · '
-        + '<a href="https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3901607/PUA%20461_2026.pdf" target="_blank" rel="noopener noreferrer">' + T("首购印花税宪报", "First-home stamp duty gazette") + '</a> · '
-        + '<a href="https://ptj.johor.gov.my/pendaftaran/maklumat-bayaran/" target="_blank" rel="noopener noreferrer">PTG Johor ' + T("收费表", "fees") + '</a> · '
-        + '<a href="https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/" target="_blank" rel="noopener noreferrer">PTG Johor ' + T("外资购产规定", "foreign acquisition rules") + '</a></p></div>';
-    }
-    h += '<p class="tpg-tool-note">' + T("估算，仅供参考。实际金额以律师楼、LHDN 和银行为准。", "Estimate for reference only. Actual amounts are confirmed by the solicitor, LHDN and the bank.") + '</p>';
+    if (m === "rent") h += '<div class="tpg-share"></div>';
     dialog.innerHTML = h;
     update();
   }
@@ -600,13 +574,11 @@
         rentAddWithSst("佣金（" + (commissionOneMonth ? "1 个月租金" : "半个月租金") + "）",
                 "Commission (" + (commissionOneMonth ? "1 month's rent" : "half month's rent") + ")", commission, 0.08);
       }
-      var rate = years <= 1 ? 1 : years <= 3 ? 3 : years <= 5 ? 5 : 7;
       currentRent = { items: items, total: cents(total), total2: cents(total2) };
-      show('<p class="tpg-tool-note">' + T("年租金 ", "Annual rent ") + money(monthly * 12) + " → " + units(monthly * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (stamp !== units(monthly * 12, 250) * rate ? T("，按最低 RM10 计算", ", minimum RM10 applied") : "") + '</p>');
+      show('<p class="tpg-tool-note">' + T("年租金 ", "Annual rent ") + money(monthly * 12) + '</p>');
       renderShare();
       finish([
-        T("月租：", "Monthly rent: ") + "RM " + Number(v.rent).toLocaleString("en-MY") + "    " + T("租期：", "Lease term: ") + Number(v.years) + T(" 年", Number(v.years) === 1 ? " year" : " years"),
-        T("年租金 ", "Annual rent ") + money(monthly * 12) + " → " + units(monthly * 12, 250).toLocaleString("en-MY") + " × RM " + rate + (stamp !== units(monthly * 12, 250) * rate ? T("，按最低 RM10 计算", ", minimum RM10 applied") : "")
+        T("月租：", "Monthly rent: ") + "RM " + Number(v.rent).toLocaleString("en-MY") + "    " + T("租期：", "Lease term: ") + Number(v.years) + T(" 年", Number(v.years) === 1 ? " year" : " years") + "    " + T("年租金 ", "Annual rent ") + money(monthly * 12)
       ], []);
     } else {
       var p = Number(v.price), hasLoan = v.loan === "1";
@@ -657,7 +629,7 @@
       if (firstHome) {
         var savedText = cents(saved);
         extra = '<p class="tpg-tool-note tpg-tool-accent" data-first-home-saved>' + T("首购族节省印花税：", "First-time buyer stamp duty saved: ") + money(savedText) + '</p>' + extra;
-        notes.push(T("已计算首购族印花税减免，节省 " + money(savedText) + "。按售价估算，实际以市场价值、买卖合约签署日期及 LHDN 确认为准。", "First-time buyer stamp duty relief applied; savings " + money(savedText) + ". Estimated from the sale price; actual relief depends on market value, SPA signing date and LHDN confirmation."));
+        notes.push(T("首购族节省印花税：", "First-time buyer stamp duty saved: ") + money(savedText));
       } else if (v.firstHome === "1") {
         var noRelief = firstHomeMessage(firstHomeStatus(v));
         if (noRelief) {
@@ -670,8 +642,6 @@
         notes.push(minimumPriceNote);
         extra += '<p class="tpg-error" role="status">' + minimumPriceNote + '</p>';
       }
-      notes.push(T("杂费为一般估算，以律师实际报价为准。不含估价费、保险费、地契限制条款的额外同意费及其他银行费用。", "Disbursements are general estimates; actual amounts follow your lawyer’s quote. Excludes valuation, insurance, additional consent fees for restricted titles and other bank charges."));
-      if (nonCitizen) notes.push(T("柔佛州费用按售价及一张地契估算；若 JPPH 估值较高，可能更高。购买资格及特殊情况需律师确认。", "Johor state charges are estimated from the sale price for one title; a higher JPPH valuation may increase them. Confirm purchase eligibility and special cases with a lawyer."));
       finish(info, notes);
       show(extra);
     }
@@ -882,7 +852,8 @@
       report.notes.forEach(function (t) { y = lines(t, y, noteSize, "#555", false); });
 
       ctx.fillStyle = "#a57d43"; ctx.fillRect(left, cardTop, width, 3);
-      var ay = lines(P("您的房产经纪", "Your property agent") + (a.name ? P("：", ": ") + a.name : ""), cardTop + 18, 28, "#222", true);
+      var ay = cardTop + 18;
+      if (a.name) ay = lines(a.name, ay, 28, "#222", true);
       var contact = [a.phone, a.ren].filter(Boolean).join("    ");
       if (contact) ay = lines(contact, ay, 22, "#444", false);
       ay = lines("The Pillars Group · The Roof Realty", ay, 22, "#444", false);

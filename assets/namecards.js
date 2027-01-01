@@ -427,7 +427,7 @@
     if (!pdfPromise) {
       pdfPromise = new Promise(function (resolve, reject) {
         var sc = document.createElement("script");
-        sc.src = "/assets/namecards-pdf.js?v=pdf-language-20270101";
+        sc.src = "/assets/namecards-pdf.js?v=simplify-calc-20270102";
         sc.onload = function () {
           if (window.TPGNameCardsPDF) resolve(window.TPGNameCardsPDF);
           else { sc.remove(); reject(new Error("load")); }

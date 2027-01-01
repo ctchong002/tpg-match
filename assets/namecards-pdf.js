@@ -145,13 +145,15 @@
     ctx.fillStyle = "#c9a06a"; ctx.fillRect(M + 16, 338, 62, 3);
     var cy = 370;
     [
-      [T("经纪人", "Agent"), agent],
+      ["", agent],
       [T("导出日期", "Export date"), date + " " + time + " (UTC+8)"],
       [T("名片总数", "Total cards"), String(all.length)]
     ].forEach(function (item) {
-      text(item[0], M + 16, cy, 11, "#777");
       var lines = wrap(item[1], W - 2 * M - 32, 20, true);
-      cy += 20;
+      if (item[0]) {
+        text(item[0], M + 16, cy, 11, "#777");
+        cy += 20;
+      }
       lines.forEach(function (l) { text(l, M + 16, cy, 20, "#222", true); cy += 27; });
       cy += 24;
     });
