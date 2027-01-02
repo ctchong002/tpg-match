@@ -6362,6 +6362,6488 @@
           "url": "https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf"
         }
       ]
+    },
+    {
+      "id": "practical-qa-20270102",
+      "title": "工厂实务问答：开工、执照、水电、买卖与排坑",
+      "titleEn": "Practical factory Q&A: operating, licences, utilities, buying and troubleshooting",
+      "summary": "工厂拿到 Operating Business（开工营业）前要跑几个部门？先后顺序是什么？；柔佛地方政府（MBJB / MBPG / MBIP）工厂营业执照要交什么文件？哪些行业要支持信？；柔佛工厂怎么申请水电户口（Ranhill SAJ 水 + TNB 电）？公司要准备什么文件？；租工厂大概要准备多少钱？押金、印花税和流程怎么走？；租工厂或仓库要不要付服务税（SST）？怎么判断和计算？；本地公司或个人在柔佛买工厂，流程怎么走、要准备什么费用？",
+      "summaryEn": "Practical answers for everyday agent questions, in Chinese and English.",
+      "intro": "先讲结论，再列步骤、要准备的文件和实务提醒。标为「实务经验」的内容不是官方规定。",
+      "sections": [
+        {
+          "heading": "工厂拿到 Operating Business（开工营业）前要跑几个部门？先后顺序是什么？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：一般工厂开工前要跑 3–4 个核心环节（SSM 注册、确认厂房地契与 CCC、MIDA 制造业执照或豁免信、地方政府 PBT 营业执照）；如果行业涉及排放、特殊设备或消防指定场所，再加 1–3 个部门（Bomba、DOE 环境局、DOSH 职业安全局等）。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 公司注册（SSM）：先成立 Sdn Bhd（官方注册费 RM1,000，不含秘书费）。"
+            ],
+            [
+              "",
+              "2. 确认厂房合规：核实工业土地用途、CCC（或旧式 CF）及现有电力容量，不要先签再查。"
+            ],
+            [
+              "",
+              "3. MIDA 申请：股东资金 ≥ RM250 万或全职受薪员工 ≥ 75 人，须申请制造业执照；两者皆未达到，可申请 ICA10 豁免确认信。"
+            ],
+            [
+              "",
+              "4. 按行业过技术部门（视需要）："
+            ],
+            [
+              "",
+              "   - Bomba：总楼面 ≥ 2,000 平方米且装有自动洒水系统等「指定场所」须办消防证书（FC，每年更新）。"
+            ],
+            [
+              "",
+              "   - DOE（环境局）：有新空气排放源或工业废水须提前 30 天书面通知；产生指定废料（scheduled waste）须在 30 天内通知；一般中小型厂通常免做 EIA。"
+            ],
+            [
+              "",
+              "   - DOSH（职业安全局）：有蒸汽锅炉、压力容器或起重机械须先拿安装批准与合格证书（CF）；5 名员工以上须委任内部 OSH 协调员。"
+            ],
+            [
+              "",
+              "5. 地方政府 PBT（MBJB / MBIP / MBPG / MPKu）：提交营业场所执照（Lesen Premis）与招牌执照，视行业附 Bomba / DOSH / DOE 支持信。"
+            ],
+            [
+              "",
+              "③ 要准备的文件（MBJB 官方清单）：SSM 公司文件（含董事/股东记录）、当年门牌税单（Cukai Harta）、厂房 CCC/CF 副本、租约（若租用）、2 张护照照片、招牌设计图（Artwork），以及对应技术部门支持信。"
+            ],
+            [
+              "",
+              "④ 实务提醒：官方未统一公布全部门总耗时，且各行业卡关点不同（实务经验，不是官方规定）；在柔佛设厂可先联系 Invest Johor / IMFC-J 或 MIDA 协助核对所需部门清单，再下定金签约。"
+            ],
+            [
+              "",
+              "⑤ 来源：MIDA（https://www.mida.gov.my/setting-up-content/approvals-and-licensing/）、MBJB（https://www.mbjb.gov.my/en/business/licensing）、myGP Bomba（https://www.mygp.gov.my/tatacara-permohonan-perakuan-bomba-fc）、DOE / DOSH 官方规例、Invest Johor（https://www.investjohor.gov.my/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How many government departments before a factory can operate in Johor? What is the order?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Most factories go through 3–4 core steps (SSM company setup, confirming industrial title & CCC/CF, MIDA Manufacturing Licence or ICA10 exemption letter, and Local Council PBT business premise licence), plus 1–3 technical agencies (Bomba, DOE, DOSH) depending on industry, emissions, or machinery."
+            ],
+            [
+              "",
+              "2. Practical order:"
+            ],
+            [
+              "",
+              "- Step 1 (SSM): Incorporate Sdn Bhd (official statutory fee RM1,000, excluding company secretary fees)."
+            ],
+            [
+              "",
+              "- Step 2 (Premises check): Verify industrial land use, CCC (or old CF), and existing power before signing."
+            ],
+            [
+              "",
+              "- Step 3 (MIDA): Manufacturing Licence if shareholders' funds ≥ RM2.5M OR ≥ 75 full-time paid employees; otherwise apply for an ICA10 Exemption Confirmation Letter."
+            ],
+            [
+              "",
+              "- Step 4 (Technical agencies, if applicable): Bomba Fire Certificate (designated premises e.g. ≥ 2,000 sqm with sprinklers, renewed annually); DOE written notification (at least 30 days ahead for new air emission/industrial effluent sources; within 30 days for scheduled waste; SMEs are generally outside the EIA list); DOSH Certificate of Fitness for steam boilers, pressure vessels, or hoisting machinery (plus internal OSH coordinator if ≥ 5 employees)."
+            ],
+            [
+              "",
+              "- Step 5 (PBT — MBJB / MBIP / MBPG / MPKu): Apply for Business Premise & Signboard Licence, attaching supporting letters where required."
+            ],
+            [
+              "",
+              "3. Documents to prepare (MBJB official checklist): SSM company registration & director/shareholder records, current-year property assessment tax receipt (Cukai Harta), CCC/CF copy, tenancy agreement (if renting), 2 passport photos, signboard artwork, and agency supporting letters."
+            ],
+            [
+              "",
+              "4. Practical tip: There is no single fixed government timeline across all industries; contact Invest Johor / IMFC-J or MIDA to confirm the exact agency checklist before paying a booking deposit."
+            ],
+            [
+              "",
+              "5. Sources: MIDA, MBJB Licensing, myGP Bomba, DOE/DOSH regulations, Invest Johor."
+            ]
+          ]
+        },
+        {
+          "heading": "柔佛地方政府（MBJB / MBPG / MBIP）工厂营业执照要交什么文件？哪些行业要支持信？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：向新山（MBJB）或巴西古当（MBPG）等地方政府申请工厂营业场所与招牌执照，必须备齐 6 项基本文件；食品加工及多数制造加工行业，还须先拿 Bomba、DOSH、DOE 等支持信。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "1. 先核实厂房有 CCC/CF，且业主已缴清当年门牌税（Cukai Harta）。"
+            ],
+            [
+              "",
+              "2. 按业务类别先向技术部门申请支持信（Surat Sokongan）："
+            ],
+            [
+              "",
+              "   - 食品制造业（MBJB 清单）：Bomba + DOSH（JKKP）+ 卫生局（Jabatan Kesihatan）+ 兽医局（如涉及）。"
+            ],
+            [
+              "",
+              "   - 加工制造业（橡胶、电子、化工气体、泡沫、纤维、玻璃、电镀、工业实验室、染整、电池、喷雾、油漆、油墨、纺织、木材、家具等）：Bomba + DOSH + DOE（环境局）。"
+            ],
+            [
+              "",
+              "3. 填表并连同基本文件、招牌设计图一并向所属 PBT 提交，缴费并配合现场检查。"
+            ],
+            [
+              "",
+              "③ 必备 6 项文件（MBJB 官方清单）："
+            ],
+            [
+              "",
+              "- SSM 公司注册文件（含章程及董事/股东资料）"
+            ],
+            [
+              "",
+              "- 当年门牌税单副本（Resit Cukai Harta）"
+            ],
+            [
+              "",
+              "- 厂房 CCC 或旧式 CFO/CF 副本"
+            ],
+            [
+              "",
+              "- 租约副本（若为租用厂房）"
+            ],
+            [
+              "",
+              "- 2 张申请人护照照片"
+            ],
+            [
+              "",
+              "- 招牌/广告牌设计图（Artwork）"
+            ],
+            [
+              "",
+              "④ 实务提醒：MBPG 官方规定执照须长期挂在厂房显眼处，厂内须备妥合格灭火器与急救箱、保持通道与逃生口畅通；后续变更持照人/公司名/业务类别，MBPG 官方收费 RM50。租厂前务必先让业主确认门牌税无欠费且能提供 CCC 副本。"
+            ],
+            [
+              "",
+              "⑤ 来源：MBJB Licensing（https://www.mbjb.gov.my/en/business/licensing）、MBPG Licensing（https://www.mbpg.gov.my/en/rakyat/pelesenan）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What documents are needed for a Johor council (MBJB/MBPG/MBIP) factory business licence?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Applying for a factory Business Premise & Signboard Licence with Johor councils (MBJB, MBPG, MBIP, MPKu) requires 6 core documents, plus technical supporting letters for food and most manufacturing/processing activities."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Confirm the factory has a valid CCC/CF and current-year assessment tax (Cukai Harta) is paid."
+            ],
+            [
+              "",
+              "- Obtain supporting letters (Surat Sokongan) where required (MBJB list): Food manufacturing → Bomba, DOSH, Health Dept (and Veterinary Dept if applicable); Processing (rubber, electronics, foam, fibre, glass, electroplating, industrial lab, dyeing, battery, paint/ink, textile, wood, furniture, etc.) → Bomba, DOSH, and DOE."
+            ],
+            [
+              "",
+              "- Submit the application with signboard artwork and pay licence fees (MBPG charges RM50 for name/company/business-type changes)."
+            ],
+            [
+              "",
+              "3. 6 mandatory documents (MBJB official list): SSM company documents & director/shareholder records, current-year Cukai Harta receipt, CCC/CFO copy, tenancy agreement (if rented), 2 passport photos, and signboard artwork."
+            ],
+            [
+              "",
+              "4. Practical tip: MBPG rules require displaying the licence on-site, keeping fire extinguishers & First Aid kits ready, and keeping exits unobstructed. Always ask the landlord for the CCC copy and paid Cukai Harta receipt before signing."
+            ],
+            [
+              "",
+              "5. Sources: MBJB Licensing, MBPG Licensing."
+            ]
+          ]
+        },
+        {
+          "heading": "柔佛工厂怎么申请水电户口（Ranhill SAJ 水 + TNB 电）？公司要准备什么文件？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：柔佛工厂新开水表须经持牌水管工向 Ranhill SAJ 递交，新开/改动电表须经能源委员会注册电力承包商向 TNB 申请；公司业主与公司租客所需文件不同，需提前备齐 SSM 与授权信。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "- Ranhill SAJ（水务，官方流程）："
+            ],
+            [
+              "",
+              "  1. 委任持牌水管工安装厂内水管，并由其代表递交新水供申请。"
+            ],
+            [
+              "",
+              "  2. 打印《水供服务协议表格》（Services Agreement Form），连同支持文件一并交到 Ranhill SAJ 柜台审核并缴付水务押金。"
+            ],
+            [
+              "",
+              "- TNB（电力）："
+            ],
+            [
+              "",
+              "  1. 先核实厂房现有配电盘与安培数（如 100A/200A/400A），再由注册电力承包商/电工代表向 TNB 申请开户或转名（Change of Tenancy）。"
+            ],
+            [
+              "",
+              "  2. 缴付 TNB 电力押金并安排测试通电。"
+            ],
+            [
+              "",
+              "③ 要准备的文件（Ranhill SAJ 官方清单）："
+            ],
+            [
+              "",
+              "- 公司业主（Company Owner）：董事身份证副本、见证人身份证副本、买卖合约（SPA）、SSM 注册证、Form 24 & Form 49（或现行公司法对应股东/董事资料）、代表授权信。"
+            ],
+            [
+              "",
+              "- 公司租客（Company Tenant）：申请人及见证人身份证副本、已盖印花税的租约（Tenancy Agreement）、SSM 注册证、Form 24 & Form 49、代表授权信（必要时附业主确认信）。"
+            ],
+            [
+              "",
+              "④ 实务提醒：租厂交接时，先确认上手租客或业主是否已结清水电欠费；如果是新厂首次开水电，建议在签约后立即启动，避免拖延装修和试机。"
+            ],
+            [
+              "",
+              "⑤ 来源：Ranhill SAJ（https://www.ranhillsaj.com.my/services-application）、TNB Electricity Supply Application（https://www.tnb.com.my/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How to apply for factory water (Ranhill SAJ) and electricity (TNB) accounts in Johor?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: New factory water supply in Johor is submitted through a licensed plumber to Ranhill SAJ, while electricity accounts/changes go through an Energy Commission-registered electrical contractor to TNB."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Ranhill SAJ (official steps): (1) Appoint a licensed plumber to install internal plumbing and submit the new supply application; (2) Print the Services Agreement Form and submit with supporting documents at the Ranhill SAJ counter, then pay the water deposit."
+            ],
+            [
+              "",
+              "- TNB: Verify existing factory switchgear/amps, submit account opening or Change of Tenancy via a registered electrical contractor, and pay the TNB deposit."
+            ],
+            [
+              "",
+              "3. Documents to prepare (Ranhill SAJ official list):"
+            ],
+            [
+              "",
+              "- Company Owner: Director NRIC copy, witness NRIC copy, S&P Agreement, SSM certificate, Form 24 & Form 49 (or current Companies Act equivalents), authorization letter."
+            ],
+            [
+              "",
+              "- Company Tenant: Applicant & witness NRIC copies, stamped Tenancy Agreement, SSM certificate, Form 24 & Form 49, authorization letter (and owner confirmation letter where required)."
+            ],
+            [
+              "",
+              "4. Practical tip: Check that prior water/electricity bills are cleared before handover, and start utility applications immediately after signing so machine testing is not delayed."
+            ],
+            [
+              "",
+              "5. Sources: Ranhill SAJ Application for Water Supply, TNB."
+            ]
+          ]
+        },
+        {
+          "heading": "租工厂大概要准备多少钱？押金、印花税和流程怎么走？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：租工厂的前期现金通常不只是首月租金，还要加安全押金、水电押金、租约印花税和律师费（含 8% 服务税）；以月租 RM25,000、租 3 年示范，前期合计约 RM107,650 – RM110,350（未含水电公司押金与装修）。"
+            ],
+            [
+              "",
+              "② 实务步骤（7 步）："
+            ],
+            [
+              "",
+              "1. 核对厂房用途（轻/中工业）、CCC/CF 及现有电力（Amp）。"
+            ],
+            [
+              "",
+              "2. 请律师查地契，确认出租人是注册业主；若厂房抵押给银行，依国家土地法典第 226 条须取得银行同意。"
+            ],
+            [
+              "",
+              "3. 谈妥租金、免租装修期（Rent-Free）、押金与还原本状条款，签署要约书（Letter of Offer），订金交给律所或代理机构托管账户（Stakeholder，不交个人账户，实务经验，不是官方规定）。"
+            ],
+            [
+              "",
+              "4. 签正式租约（Tenancy，≤3 年免注册；>3 年为 Lease 须向土地局注册）。"
+            ],
+            [
+              "",
+              "5. 缴付租约印花税（2025 年起新表：按年租金每 RM250 或不足 RM250 计一份，≤1 年 RM1/份、>1 至 3 年 RM3/份、>3 至 5 年 RM5/份、>5 年 RM7/份；最低 RM10，副本每份 RM10）。"
+            ],
+            [
+              "",
+              "6. 办理水电开户/转名（TNB + Ranhill SAJ）。"
+            ],
+            [
+              "",
+              "7. 点交钥匙并留存交接照片记录。"
+            ],
+            [
+              "",
+              "③ 示范账单（月租 RM25,000、租 3 年，示范数字）："
+            ],
+            [
+              "",
+              "- 付给业主（按常见 1 个月预付租金 + 2 个月抵押金 + 1 个月水电押金假设）：RM100,000"
+            ],
+            [
+              "",
+              "- 租约印花税：RM25,000 × 12 ÷ 250 × RM3 = RM3,600（另加副本 RM10/份）"
+            ],
+            [
+              "",
+              "- 租约律师费（SRO 2023：月租 >RM10,000 收月租 15%–25%）+ 8% 服务税：约 RM4,050 – RM6,750"
+            ],
+            [
+              "",
+              "④ 实务提醒：签约前务必问清楚业主有没有登记 SST（若有须另加 6% 租金服务税），以及退租时是否需要拆除夹层/恢复原状。"
+            ],
+            [
+              "",
+              "⑤ 来源：Finance Act 2024（Act 862）、Solicitors' Remuneration Order 2023、National Land Code s.221/223/226、本网站租厂指南（https://ctchong-industrial.com/guides/rent-factory-johor-process-costs/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How much upfront cash is needed to rent a factory in Johor, and what are the steps?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Upfront cash for renting a factory includes advance rent, security & utility deposits, tenancy stamp duty, and legal fees (incl. 8% service tax). Using a worked example of RM25,000/month for 3 years, total upfront is roughly RM107,650–RM110,350 (excluding TNB/SAJ utility company deposits and renovation)."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Verify light/medium zoning, CCC/CF, and existing power (Amps)."
+            ],
+            [
+              "",
+              "- Conduct a land title search; if charged to a bank, bank consent is required (National Land Code s.226)."
+            ],
+            [
+              "",
+              "- Negotiate rent-free period, deposits, and reinstatement terms; pay booking deposit to a stakeholder account (law firm or agency account, never an individual — field practice, not an official rule)."
+            ],
+            [
+              "",
+              "- Sign the Tenancy Agreement (≤3 years exempt from registration; >3 years is a Lease requiring registration)."
+            ],
+            [
+              "",
+              "- Stamp the agreement (from 1 Jan 2025: per RM250 or part thereof of annual rent — ≤1 yr RM1, >1–3 yrs RM3, >3–5 yrs RM5, >5 yrs RM7; min RM10, duplicate RM10)."
+            ],
+            [
+              "",
+              "- Open/transfer TNB & Ranhill SAJ accounts, then complete key handover with photo records."
+            ],
+            [
+              "",
+              "3. Worked example (RM25,000/mo, 3 yrs, illustrative): RM100,000 to landlord (1 mo advance + 2 mos security + 1 mo utility assumed) + RM3,600 stamp duty + RM4,050–RM6,750 legal fee incl. 8% SST."
+            ],
+            [
+              "",
+              "4. Practical tip: Confirm upfront whether the landlord is SST-registered (6% rental SST applies) and clarify reinstatement obligations before signing."
+            ],
+            [
+              "",
+              "5. Sources: Finance Act 2024 (Act 862), SRO 2023, National Land Code."
+            ]
+          ]
+        },
+        {
+          "heading": "租工厂或仓库要不要付服务税（SST）？怎么判断和计算？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：如果业主已登记 SST（或其 12 个月应税租赁收入超过 RM100 万门槛），租工厂、仓库、店面等非住宅产业一般要在租金上另加 6% 服务税（2026 年 1 月 1 日起由原本 8% 调降至 6%）；住宅租金不收服务税。"
+            ],
+            [
+              "",
+              "② 实务判断步骤："
+            ],
+            [
+              "",
+              "1. 问业主是否已登记 SST（可索取 SST 注册号核对）。"
+            ],
+            [
+              "",
+              "2. 确认租金报价是「未含税（excl. SST）」还是「已含税」，并在要约书（Letter of Offer）和租约写清楚。"
+            ],
+            [
+              "",
+              "3. 核算每月现金流：示范数字——月租 RM20,000 + 6% SST（RM1,200）= RM21,200；月租 RM25,000 + 6% SST（RM1,500）= RM26,500。"
+            ],
+            [
+              "",
+              "③ 要准备/核对的文件：业主 SST 注册资料、含 SST 明细的税务发票（Invoice）、列明税务责任的租约条款。"
+            ],
+            [
+              "",
+              "④ 实务提醒：很多客户谈租金时只看净租金，忘了多出来的 6% 每月现金流；带看及报价阶段就应先向业主确认是否收 SST，避免签约时才产生争议。"
+            ],
+            [
+              "",
+              "⑤ 来源：马来西亚财政部新闻稿（2026-01-05）、马来西亚皇家关税局《租赁或租借服务指南》第 2 版（2026-05-14）、本网站租金 SST 指南（https://ctchong-industrial.com/guides/rental-sst-malaysia-factory/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Does renting a factory or warehouse attract Service Tax (SST), and how is it calculated?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Yes, if the landlord is SST-registered (or exceeds RM1 million in 12-month taxable leasing revenue), commercial/industrial factory & warehouse rent generally attracts 6% Service Tax (SST) (reduced from 8% effective 1 January 2026). Residential rent is exempt."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Ask the landlord upfront whether they are SST-registered and request their SST registration number."
+            ],
+            [
+              "",
+              "- State clearly in the Letter of Offer and Tenancy Agreement whether quoted rent excludes SST."
+            ],
+            [
+              "",
+              "- Illustrative example: RM20,000/month + 6% SST (RM1,200) = RM21,200/month; RM25,000/month + 6% SST (RM1,500) = RM26,500/month."
+            ],
+            [
+              "",
+              "3. Documents to check: Landlord's SST registration details, tax invoice format, and SST clause in the tenancy agreement."
+            ],
+            [
+              "",
+              "4. Practical tip: Clarify SST at the offer stage so tenants budget the extra 6% monthly cash flow accurately."
+            ],
+            [
+              "",
+              "5. Sources: Ministry of Finance Malaysia (5 Jan 2026), Royal Malaysian Customs Guide on Leasing or Rental Services (v2, 14 May 2026)."
+            ]
+          ]
+        },
+        {
+          "heading": "本地公司或个人在柔佛买工厂，流程怎么走、要准备什么费用？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：本地买家买厂一般走 6 个步骤，签约前通常有 1 至 1.5 个月办理贷款并签署买卖合约（实务经验，不是官方规定）；除首付外，主要费用是过户印花税（MOT）、SPA 与贷款律师费（含 8% SST）、柔佛土地局 Form 14A 注册费及贷款印花税（0.5%）。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "1. 选厂核查：确认地契用途（轻/中工业）、CCC/CF、现有电力与楼面承重（可查建筑图则）。"
+            ],
+            [
+              "",
+              "2. 下定签要约书（OTP / Letter of Offer）：订金存入律师楼或代理机构托管账户（Stakeholder），切勿汇入个人账户（实务经验，不是官方规定）。"
+            ],
+            [
+              "",
+              "3. 申请银行贷款并委任估价师（通常 1 至 1.5 个月内完成贷款批复与签 SPA，实务经验，不是官方规定）。"
+            ],
+            [
+              "",
+              "4. 签正式买卖合约（SPA）与贷款合约（Loan Agreement），按银行与律师楼清单缴付首付余额。"
+            ],
+            [
+              "",
+              "5. 律师办理产权查册、若属租赁地契（Leasehold）或有限制地契则先向州政府/土地局申请过户同意书（Consent to Transfer）。"
+            ],
+            [
+              "",
+              "6. 缴付 MOT 印花税、在柔佛土地局（PTG）注册 Form 14A 过户、银行放款、拿钥匙交厂。"
+            ],
+            [
+              "",
+              "③ 费用清单（官方税率）："
+            ],
+            [
+              "",
+              "- MOT 过户印花税（公民/PR/本地公司分级）：首 RM100k 为 1%、RM100k–RM500k 为 2%、RM500k–RM1M 为 3%、超过 RM1M 为 4%。"
+            ],
+            [
+              "",
+              "- SPA 与贷款律师费：按 SRO 2023 分级收费 + 8% 服务税。"
+            ],
+            [
+              "",
+              "- 贷款合约印花税：一般 0.5%（中小企业贷款首 RM250,000 有 0.05% 优惠税率，视条件）。"
+            ],
+            [
+              "",
+              "- 柔佛 Form 14A 过户注册费 + 杂费（按柔佛土地局官方分级表）。"
+            ],
+            [
+              "",
+              "④ 实务提醒：如果厂房是本地注册的 Sdn Bhd 购买，但非公民或外国公司持有 50% 或以上股权/表决权/控制权，自 2027 年 1 月 1 日起依《2026 年财政法令》（Act 890）在印花税法下视为「外国公司」，MOT 按统一 4% 计算，务必先查公司股权结构！"
+            ],
+            [
+              "",
+              "⑤ 来源：Stamp Act 1949、Finance Act 2026（Act 890）、SRO 2023、PTG Johor、本网站本地买厂指南（https://ctchong-industrial.com/guides/local-buyer-buy-factory-johor/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What is the process and cost for a Malaysian company or citizen to buy a factory in Johor?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Local buyers typically follow 6 steps, with around 1–1.5 months to arrange bank financing and sign the SPA (field practice, not an official rule). Beyond down payment, main costs are MOT stamp duty, SPA & loan legal fees (incl. 8% SST), loan stamp duty (0.5%), and Johor Form 14A registration fees."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Verify zoning, CCC/CF, power capacity, and floor loading (from building plans)."
+            ],
+            [
+              "",
+              "- Sign Offer to Purchase and pay booking deposit to a stakeholder account (law firm or agency account, never an individual — field practice, not an official rule)."
+            ],
+            [
+              "",
+              "- Apply for factory loan & valuation (usually 1–1.5 months to loan approval & SPA signing — field practice, not an official rule)."
+            ],
+            [
+              "",
+              "- Sign SPA & Loan Agreement; lawyer conducts title search and applies for state consent if leasehold/restricted title."
+            ],
+            [
+              "",
+              "- Adjudicate & pay MOT stamp duty, register Form 14A at PTG Johor, bank disburses, and keys are handed over."
+            ],
+            [
+              "",
+              "3. Statutory costs: Tiered MOT (1% first RM100k, 2% next RM400k, 3% next RM500k, 4% above RM1M), SRO 2023 legal fees + 8% SST, 0.5% loan stamp duty, plus Johor Form 14A registration fee."
+            ],
+            [
+              "",
+              "4. Practical tip: Check company shareholding! Under Finance Act 2026 (Act 890, effective 1 Jan 2027), a Malaysian Sdn Bhd that is 50% or more foreign-owned/controlled is treated as a \"foreign company\" for stamp duty and pays flat 4% MOT."
+            ],
+            [
+              "",
+              "5. Sources: Stamp Act 1949, Finance Act 2026 (Act 890), SRO 2023, PTG Johor."
+            ]
+          ]
+        },
+        {
+          "heading": "新加坡或外国公司来柔佛买厂，最低多少钱、要走什么流程、给什么税和批准费？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：外国个人、外国公司或外资持股 ≥50% 的马来西亚 Sdn Bhd 在柔佛买工厂，一般门槛为 RM100 万或以上；须向柔佛土地局（PTG Johor）申请第 433B 条州政府批准，主要税费为 4% 过户印花税（MOT）+ 4% 柔佛工业州批准费（Levy）+ RM2,000/张地契申请费。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "1. 先了解生产模式并区分轻/中/重工业，再匹配符合分区的厂房（实务经验，不是官方规定）。"
+            ],
+            [
+              "",
+              "2. 如需设本地公司：通过 SSM 成立 Sdn Bhd（官方注册费 RM1,000；保留公司名 RM50/30 天，不含秘书费）。"
+            ],
+            [
+              "",
+              "3. 签要约书与买卖合约（SPA，订金入托管账户），合约须列明「以取得 PTG Johor 第 433B 条批准为先决条件」。"
+            ],
+            [
+              "",
+              "4. 律师代表向 PTG Johor 递交 433B 申请（附申请费 RM2,000/张地契）。"
+            ],
+            [
+              "",
+              "5. 获批后缴付 4% 州政府批准费（2025 年 7 月 1 日起工业产业为 4%）、4% 统一过户印花税（住宅 8% 不适用于工业厂房）及律师费（含 8% SST），完成过户交厂。"
+            ],
+            [
+              "",
+              "③ 重要新规（2027 年 1 月 1 日起生效）：依《2026 年财政法令》（Act 890），在马来西亚注册的 Sdn Bhd 只要非公民或外国公司直接/间接持有 50% 或以上股权、表决权或控制权，印花税法下即属「外国公司」，买厂统一按 4% 缴 MOT（例：RM3,000,000 工厂 MOT 为 RM120,000）。"
+            ],
+            [
+              "",
+              "④ 实务提醒：外资买厂贷款成数和条件因银行而异，建议签 SPA 前先做银行初步评估，并把 433B 审批时间充分写入 SPA 的完成期限，避免违约。"
+            ],
+            [
+              "",
+              "⑤ 来源：Finance Act 2026（Act 890）、PTG Johor 第 433B 条指南、SSM Table of Fees（https://www.ssm.com.my/Pages/Services/Registration-of-Company-(ROC)/Table-of-Fees.aspx）、本网站外资买厂指南（https://ctchong-industrial.com/guides/foreigner-buy-factory-johor/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Minimum price, steps, taxes and state levy for a Singapore/foreign company buying a factory in Johor",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Foreign individuals, foreign companies, or Malaysian Sdn Bhds ≥50% foreign-owned buying a factory in Johor generally face a RM1,000,000 minimum price, require PTG Johor Section 433B state consent, and pay 4% flat MOT stamp duty + 4% Johor industrial state levy + RM2,000/title application fee."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Classify the business as light, medium, or heavy industry before shortlisting factories (field practice, not an official rule)."
+            ],
+            [
+              "",
+              "- If incorporating locally, register a Sdn Bhd with SSM (official statutory fee RM1,000; name reservation RM50/30 days, excluding secretary fees)."
+            ],
+            [
+              "",
+              "- Sign SPA subject to Section 433B state consent; lawyer submits to PTG Johor with RM2,000/title fee."
+            ],
+            [
+              "",
+              "- Upon approval, pay 4% industrial levy (effective 1 Jul 2025), 4% flat MOT stamp duty (the 8% residential foreign rate does not apply to factories), and SRO 2023 legal fees incl. 8% SST."
+            ],
+            [
+              "",
+              "3. Key 2027 rule (Finance Act 2026, Act 890, effective 1 Jan 2027): Any Malaysian Sdn Bhd with ≥50% foreign shareholding, voting power, or control is classed as a \"foreign company\" for stamp duty and pays 4% flat MOT (e.g. RM120,000 on RM3M)."
+            ],
+            [
+              "",
+              "4. Practical tip: Foreign financing margins vary by bank — do an upfront bank check and ensure SPA completion timelines allow for 433B approval."
+            ],
+            [
+              "",
+              "5. Sources: Finance Act 2026 (Act 890), PTG Johor, SSM Table of Fees."
+            ]
+          ]
+        },
+        {
+          "heading": "买工厂贷款最多可以借几成、供几年？银行一般要准备什么文件？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：买工厂、仓库或店面，本地买家一般最高可贷 85%，公司（Sdn Bhd）最长 25 年、个人名义最长 30 年（多数银行批 25 年），年龄上限一般 65 岁，董事通常须做担保（实务经验，不是官方规定；以上仅供参考，实际以银行最终批准为准）。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "1. 先拿地契副本与大约售价，找 2–3 家银行做初步估价（Indicative Valuation）与 DSR 评估。"
+            ],
+            [
+              "",
+              "2. 备齐公司/个人财务文件一次交齐，避免来回补件拖过 1 至 1.5 个月的签 SPA 期限。"
+            ],
+            [
+              "",
+              "3. 银行批出 Letter of Offer 后，核对利率、锁定期（Lock-in Period）及是否附带 MRTA/MLTA 或火险要求，再签贷款合约。"
+            ],
+            [
+              "",
+              "③ 银行申请文件清单（参考 CIMB SME 商业/工业产业融资官方清单）："
+            ],
+            [
+              "",
+              "- Sdn Bhd 公司：董事身份证（大马人）或护照（外国人）副本、最近 3 年审计账目（Audited Accounts）与管理账目、最近 6 个月公司银行流水、购买凭证（地契副本 / 买卖合约 / 现有贷款 Offer Letter）。"
+            ],
+            [
+              "",
+              "- 独资 / 合伙 / LLP：商业注册文件（Form A/D/E 或合伙契约）、身份证副本、最近 3 年管理账目、最近 6 个月银行流水、最近 3 年报税表（Form B/P/PT）、地契/SPA 副本。"
+            ],
+            [
+              "",
+              "④ 实务提醒：对比参考——个人买住宅第 1–2 间最高 90%、第 3 间起 70%（可到 70 岁）；公司买住宅一般 60%；外国人买厂成数视个别银行政策而定。以上仅供参考，实际以银行最终批准为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：CIMB SME Biz Property Financing（https://www.cimb.com.my/en/business/business-solutions/financing/sme-financing/sme-biz-property-financing.html）、本网站工厂贷款指南（https://ctchong-industrial.com/guides/factory-loan-tenure-malaysia/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What is the max loan margin and tenure for buying a factory, and what documents do banks require?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: For factories, warehouses, or shoplots, local buyers can typically finance up to 85%, up to 25 years under a Sdn Bhd or 30 years under an individual (most banks approve 25 years), up to age 65, with directors usually providing personal guarantees (field practice, not an official rule; indicative only, subject to final bank approval)."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Request indicative valuations from 2–3 banks using the title copy before signing SPA."
+            ],
+            [
+              "",
+              "- Submit a complete financial pack at once so approval fits inside the typical 1–1.5 month SPA window."
+            ],
+            [
+              "",
+              "- Review the Letter of Offer (rate, lock-in period, fire insurance/MRTA) before signing."
+            ],
+            [
+              "",
+              "3. Bank document checklist (per CIMB SME Biz Property Financing official list):"
+            ],
+            [
+              "",
+              "- Sdn Bhd: Directors' NRIC / Passport copies, latest 3 years' Audited & Management Accounts, latest 6 months' bank statements, and purchase evidence (title copy / SPA / existing Letter of Offer)."
+            ],
+            [
+              "",
+              "- Sole Prop / Partnership / LLP: Business registration (Form A/D/E), NRIC, 3 years' management accounts, 6 months' bank statements, 3 years' income tax returns (Form B/P/PT), and title/SPA."
+            ],
+            [
+              "",
+              "4. Practical tip: For comparison, individual residential loans are 90% (1st–2nd) / 70% (3rd+, up to age 70), company residential is 60%, and foreign factory loans depend on the bank. Indicative only, subject to final bank approval."
+            ],
+            [
+              "",
+              "5. Sources: CIMB SME Biz Property Financing, Factory Loan Tenure Guide."
+            ]
+          ]
+        },
+        {
+          "heading": "卖工厂流程怎么走？RPGT 税率多少、还有租客能一起卖吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：卖厂须按持有年数与卖家身份缴产业盈利税（RPGT），买卖双方须在交易日起 60 天内 申报 CKHT；如果工厂还有租客，多数情况可以连租约一起卖，买家接手继续收租（实务经验，不是官方规定）。"
+            ],
+            [
+              "",
+              "② 实务步骤与官方期限："
+            ],
+            [
+              "",
+              "1. 备齐卖厂文件交律师核对（不用等齐才找律师，缺的再补）。"
+            ],
+            [
+              "",
+              "2. 若厂房在租：先查原租约有没有提前解约条款、剩余租期及押金移交方式；连租约卖时，押金按合约在交割日转给买家。"
+            ],
+            [
+              "",
+              "3. 签 SPA 后 60 天内（LHDN 官方规定）：卖家提交 CKHT 1A，买家提交 CKHT 2A 并向 LHDN 缴付预扣款（按卖家身份为成交价的 3%、5% 或 7%）。"
+            ],
+            [
+              "",
+              "4. 律师处理赎回原有银行贷款（Redemption）、州政府过户同意（若需要）及尾款交割。"
+            ],
+            [
+              "",
+              "③ RPGT 官方税率（LHDN）："
+            ],
+            [
+              "",
+              "- 大马公民 / PR：第 1–3 年 30%、第 4 年 20%、第 5 年 15%、第 6 年起 0%。"
+            ],
+            [
+              "",
+              "- 马来西亚注册公司（含外资 Sdn Bhd）：第 1–3 年 30%、第 4 年 20%、第 5 年 15%、第 6 年起 10%。"
+            ],
+            [
+              "",
+              "- 外国个人 / 外国注册公司：前 5 年 30%、第 6 年起 10%。"
+            ],
+            [
+              "",
+              "④ 卖家需准备的 6 类文件：身份证/护照（或公司 SSM、董事/股东记录与董事会出售决议）、原本地契与原 SPA、最新地税（Cukai Tanah）与门牌税单、银行现有贷款赎回资料、CCC/CF 及扩建批准文件、现行租约（若带租约出售）。"
+            ],
+            [
+              "",
+              "⑤ 来源：LHDN RPGT 税率表（https://www.hasil.gov.my/en/ckht/kadar-cukai-keuntungan-harta-tanah/）、LHDN 2026 年操作指南 Bil. 2/2026（https://www.hasil.gov.my/wp-content/uploads/20260317-garis-panduan-operasi-ckht-bil-2-tahun-2026.pdf）、本网站卖厂指南（https://ctchong-industrial.com/guides/sell-factory-johor-process-rpgt/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How to sell a factory in Johor: RPGT rates, 60-day CKHT filing, and selling with an existing tenant",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Selling a factory triggers RPGT based on holding period and seller type, with mandatory 60-day CKHT filing from disposal date. Tenanted factories are usually sold together with the tenancy, with the buyer taking over rent collection (field practice, not an official rule)."
+            ],
+            [
+              "",
+              "2. Practical steps & official deadlines:"
+            ],
+            [
+              "",
+              "- Hand available documents to the lawyer early (title, original SPA, SSM/board resolution if company, latest Cukai Tanah & Cukai Harta receipts, existing loan details, CCC/CF, and current tenancy agreement)."
+            ],
+            [
+              "",
+              "- Within 60 days of disposal (LHDN official rule): Seller files CKHT 1A; buyer files CKHT 2A and remits retention sum (3%, 5%, or 7% of purchase price depending on seller category) to LHDN."
+            ],
+            [
+              "",
+              "- Lawyer handles loan redemption, state consent (if leasehold/restricted), and balance settlement."
+            ],
+            [
+              "",
+              "3. Official RPGT rates (LHDN):"
+            ],
+            [
+              "",
+              "- Citizen / PR: 30% (yrs 1–3), 20% (yr 4), 15% (yr 5), 0% (yr 6+)."
+            ],
+            [
+              "",
+              "- Malaysian-incorporated company (incl. foreign-owned Sdn Bhd): 30% / 20% / 15% / 10% (yr 6+)."
+            ],
+            [
+              "",
+              "- Foreign individual / foreign company: 30% (yrs 1–5), 10% (yr 6+)."
+            ],
+            [
+              "",
+              "4. Practical tip: If the buyer demands vacant possession on a tenanted factory, check early-termination clauses first and state the exact handover date in the SPA."
+            ],
+            [
+              "",
+              "5. Sources: LHDN RPGT Rates & Operational Guidelines Bil. 2/2026."
+            ]
+          ]
+        },
+        {
+          "heading": "什么厂房需要办 Bomba 消防证书（Fire Certificate / FC）？申请流程是什么？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：并非所有工厂都要办 Bomba 消防证书（FC），只有列入《1998 年消防服务（指定场所）令》的「指定场所」（例如总楼面面积 ≥ 2,000 平方米且装有自动洒水系统的工厂）才须持有，且须每年更新。"
+            ],
+            [
+              "",
+              "② 实务步骤（官方 myGP 流程）："
+            ],
+            [
+              "",
+              "1. 确认厂房是否属于「指定场所」，并准备消防系统保养记录与申请表（可通过 ePremis Bomba 或属地消防局提交）。"
+            ],
+            [
+              "",
+              "2. 提交申请表与相关建筑/消防图则。"
+            ],
+            [
+              "",
+              "3. 消防局安排现场消防安全检查（Pemeriksaan Keselamatan Kebakaran）。"
+            ],
+            [
+              "",
+              "4. 检查通过则缴费发证；若有不合规项目，Bomba 会发出整改通知（FC6 或 FC4 通知）。"
+            ],
+            [
+              "",
+              "5. 完成整改后预约消防局复检，复检通过并缴费即可获发 Fire Certificate。"
+            ],
+            [
+              "",
+              "③ 要准备的文件：申请表、建筑/消防批准图则、CCC/CF 副本、消防设备（灭火器、洒水系统、火警铃、消防栓等）合格保养记录。"
+            ],
+            [
+              "",
+              "④ 实务提醒：即使不属于须持 FC 的「指定场所」，申请 MBJB/MBPG 营业执照时，食品或加工类工厂通常仍需要 Bomba 支持信，且厂内必须备齐灭火器与畅通逃生通道。"
+            ],
+            [
+              "",
+              "⑤ 来源：myGP《Perakuan Bomba (FC) 申请程序》（https://www.mygp.gov.my/tatacara-permohonan-perakuan-bomba-fc）、总检察署《1998 年消防服务（指定场所）令》（截至 2023-04-01）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Which factories need a Bomba Fire Certificate (FC), and what is the application process?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Only \"designated premises\" under the Fire Services (Designated Premises) Order 1998 require a Bomba Fire Certificate (FC) — for example, factories with ≥ 2,000 sqm total floor area equipped with automatic sprinkler systems — and it must be renewed annually."
+            ],
+            [
+              "",
+              "2. Practical steps (official myGP workflow):"
+            ],
+            [
+              "",
+              "- Confirm designated-premises status and submit the FC application form (via ePremis Bomba or local Bomba station)."
+            ],
+            [
+              "",
+              "- Undergo Bomba's on-site fire safety inspection."
+            ],
+            [
+              "",
+              "- If compliant, pay the fee to receive the FC; if items need fixing, Bomba issues a remedial notice (FC6 or FC4)."
+            ],
+            [
+              "",
+              "- Complete rectification and arrange re-inspection to obtain the FC."
+            ],
+            [
+              "",
+              "3. Documents to prepare: Application form, approved building/fire plans, CCC/CF copy, and servicing records for fire protection systems."
+            ],
+            [
+              "",
+              "4. Practical tip: Even if a smaller factory doesn't need an annual FC, food and processing factories still commonly need a Bomba supporting letter for their PBT business licence."
+            ],
+            [
+              "",
+              "5. Sources: myGP Tatacara Permohonan Perakuan Bomba (FC), Fire Services (Designated Premises) Order 1998."
+            ]
+          ]
+        },
+        {
+          "heading": "Light Industry（轻工业）和 Medium Industry（中工业）怎么帮客户选厂？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：看工序，不看厂房大小。实务原则是「向上可以，向下不行」：轻工业业务通常可以选中工业厂房，但中工业业务千万不要为了省租金搬进轻工业厂房。"
+            ],
+            [
+              "",
+              "② 官方区分标准（环境局 DOE SZIRA 2012 指南）："
+            ],
+            [
+              "",
+              "- Light Industry（轻工业）：与住宅区最少隔 50 米缓冲区；适合干净、低噪音、无烟囱、无危险废料（scheduled waste）的业务（如仓储、轻装配、包装）。"
+            ],
+            [
+              "",
+              "- Medium Industry（中工业）：与住宅区最少隔 150 米（部分特定行业整体缓冲区须 200–300 米）；可承接有适度噪音、粉尘、气味或经处理工业废水的制造工序。"
+            ],
+            [
+              "",
+              "③ 实务选厂步骤："
+            ],
+            [
+              "",
+              "1. 先问清楚客户实际工序（有没有喷漆、电镀、锅炉、化学废料、大噪音或废水）。"
+            ],
+            [
+              "",
+              "2. 查地契上的土地类别与特别条件（Syarat Nyata）及地方政府规划分区。"
+            ],
+            [
+              "",
+              "3. 拿不准时，签约前先向地方政府（PBT）或 DOE 确认该工序是否获准在该地段运作。"
+            ],
+            [
+              "",
+              "④ 实务提醒：很多客户一开始只问面积和租金，搬进轻工业区后才发现 PBT 或 DOE 不批营业执照，白白损失装修和搬迁费；带看前先分类能帮客户省大坑（实务经验，不是官方规定）。"
+            ],
+            [
+              "",
+              "⑤ 来源：马来西亚环境局 DOE SZIRA 2012 指南、本网站轻中工业选厂指南（https://ctchong-industrial.com/guides/light-vs-medium-industry-malaysia/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How to choose between Light Industry and Medium Industry factories in Johor?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Judge by the manufacturing process, not factory size. Practical rule: upward is fine, downward is not — light-industry operations can usually use a medium-industry factory, but medium-industry operations should never squeeze into light industry just to save rent."
+            ],
+            [
+              "",
+              "2. Official standards (DOE SZIRA 2012):"
+            ],
+            [
+              "",
+              "- Light Industry: Minimum 50m buffer from residential zones; clean, low noise, no chimneys, no scheduled waste (e.g. warehousing, light assembly, packing)."
+            ],
+            [
+              "",
+              "- Medium Industry: Minimum 150m buffer (up to 200–300m for specific industries); handles moderate noise, dust, odour, or treated industrial effluent."
+            ],
+            [
+              "",
+              "3. Practical steps: Ask about the exact process (painting, electroplating, boilers, chemicals, effluent) → verify land title conditions (Syarat Nyata) and PBT zoning → confirm with PBT/DOE before signing if borderline."
+            ],
+            [
+              "",
+              "4. Practical tip: Classifying the client's business model first avoids signing a light-industry lease only to get rejected for a PBT/DOE licence later (field practice, not an official rule)."
+            ],
+            [
+              "",
+              "5. Sources: DOE SZIRA 2012, Light vs Medium Industry Guide."
+            ]
+          ]
+        },
+        {
+          "heading": "保税仓和 LMW 是什么？普通租来的仓库可以直接当保税仓用吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：不能直接用。无论是公共/私人保税仓（Bonded Warehouse）还是持牌制造仓库（LMW），都必须向马来西亚皇家关税局（JKDM）申请并获批执照，且厂房须满足海关的实体隔离、安保和账目监管要求。"
+            ],
+            [
+              "",
+              "② 两者区别："
+            ],
+            [
+              "",
+              "- LMW（Licensed Manufacturing Warehouse）：适合以出口为主的制造厂（通常出口比例须达 80% 或以上），进口原材料、零件与机器可免关税和销售税，前提是先符合 MIDA 制造业执照/豁免条件并获关税局批准。"
+            ],
+            [
+              "",
+              "- Bonded Warehouse（保税仓）：主要用于储存未清关的进口货物，待转口或内销清关时才缴税。"
+            ],
+            [
+              "",
+              "③ 选厂/租仓实务步骤："
+            ],
+            [
+              "",
+              "1. 找仓前先问客户是否需要 LMW / 保税资格、进出柜动线及往新加坡清关便利性（实务经验，不是官方规定）。"
+            ],
+            [
+              "",
+              "2. 确认厂房独立围墙、出入口管控与防火合规（海关审批会检查实体安保）。"
+            ],
+            [
+              "",
+              "3. 签租约前把「海关 LMW/保税仓审批」写入条件或预留免租期，并向关税局核实最新文件清单。"
+            ],
+            [
+              "",
+              "④ 实务提醒：LMW 是可选资格，不是每间出口工厂都强制要办；如果客户出口额不大或内销比例高，普通厂房搭配其他免税机制可能更划算。"
+            ],
+            [
+              "",
+              "⑤ 来源：马来西亚皇家关税局（JKDM）LMW 指南、本网站仓库与保税仓指南（https://ctchong-industrial.com/guides/warehouse-vs-factory-bonded-lmw-malaysia/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What are Bonded Warehouses and LMW, and can an ordinary rented warehouse be used directly?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: No — an ordinary rented warehouse cannot be used as a Bonded Warehouse or LMW without Royal Malaysian Customs (JKDM) licensing and meeting physical security, perimeter, and inventory control standards."
+            ],
+            [
+              "",
+              "2. Key difference:"
+            ],
+            [
+              "",
+              "- LMW (Licensed Manufacturing Warehouse): For export-oriented manufacturers (typically ≥80% export), allowing customs duty/sales tax exemption on imported raw materials and machinery."
+            ],
+            [
+              "",
+              "- Bonded Warehouse: Stores uncleared imported goods until re-export or local clearance."
+            ],
+            [
+              "",
+              "3. Practical steps: Confirm export ratio & logistics/Singapore customs needs (field practice, not an official rule) → shortlist detached/secured premises with proper perimeter fencing & CCC → build Customs approval into tenancy conditions/rent-free period."
+            ],
+            [
+              "",
+              "4. Practical tip: LMW is optional; confirm with Customs or a tax adviser whether LMW fits the client's export/local-sales mix before committing."
+            ],
+            [
+              "",
+              "5. Sources: Royal Malaysian Customs (JKDM) LMW Guidelines, Warehouse vs Factory Guide."
+            ]
+          ]
+        },
+        {
+          "heading": "JS-SEZ 柔新经济特区 5% 税率谁能拿？怎么通过 IMFC-J / MIDA 申请？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：5% 税率不是搬进柔佛就自动有。公司必须落户 JS-SEZ 指定的旗舰区、从事指定高价值行业、达到投资额与用工门槛，并在开出第一张销售发票前向 MIDA 提出申请。"
+            ],
+            [
+              "",
+              "② 官方门槛（财政部与 MIDA 公布）："
+            ],
+            [
+              "",
+              "- 10 年 5% 公司税率：新设合格制造公司，不含土地的资本投资（Capex）达 RM5 亿。"
+            ],
+            [
+              "",
+              "- 15 年 5% 公司税率：不含土地的资本投资超过 RM10 亿。"
+            ],
+            [
+              "",
+              "- 投资税务津贴（ITA）：适用于智能物流、下游特种化工及部分海外搬迁项目。"
+            ],
+            [
+              "",
+              "- 申请窗口：2025 年 1 月 1 日至 2034 年 12 月 31 日。"
+            ],
+            [
+              "",
+              "③ 实务步骤："
+            ],
+            [
+              "",
+              "1. 先确认目标工业园属于 JS-SEZ 9 大旗舰区之一，且客户行业在鼓励名单内。"
+            ],
+            [
+              "",
+              "2. 通过 IMFC-J（柔佛投资一站式协调中心） 或 Invest Johor / MIDA 预约前置咨询，对接土地、审批与执照。"
+            ],
+            [
+              "",
+              "3. 务必在项目开出第一张销售发票之前向 MIDA 正式递交税务优惠申请。"
+            ],
+            [
+              "",
+              "④ 实务提醒：如果客户投资额达不到 RM5 亿，仍可查询 MIDA 常规制造业奖励（如新兴工业地位 Pioneer Status 或常规 ITA），不要误导客户以为进特区就一律 5%。"
+            ],
+            [
+              "",
+              "⑤ 来源：马来西亚财政部（2025-01-08）、MIDA、JS-SEZ / IMFC-J、本网站 JS-SEZ 指南（https://ctchong-industrial.com/guides/js-sez-johor-factory-incentives/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Who qualifies for the JS-SEZ 5% tax rate, and how to apply via MIDA / IMFC-J?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: The JS-SEZ 5% corporate tax rate is NOT automatic. Companies must locate in designated flagship zones, operate in qualifying sectors, meet capex/hiring thresholds, and apply to MIDA before issuing their first sales invoice."
+            ],
+            [
+              "",
+              "2. Official thresholds (MOF / MIDA):"
+            ],
+            [
+              "",
+              "- 10 years at 5%: New qualifying manufacturing company with ≥ RM500M capex (excluding land)."
+            ],
+            [
+              "",
+              "- 15 years at 5%: Qualifying capex > RM1 billion (excluding land)."
+            ],
+            [
+              "",
+              "- Investment Tax Allowance (ITA): Available for smart logistics, downstream specialty chemicals, and qualifying relocated operations."
+            ],
+            [
+              "",
+              "- Application window: 1 Jan 2025 to 31 Dec 2034."
+            ],
+            [
+              "",
+              "3. Practical steps: Verify industrial park is in one of the 9 JS-SEZ flagship zones → consult IMFC-J / Invest Johor / MIDA early → submit MIDA incentive application before the first sales invoice."
+            ],
+            [
+              "",
+              "4. Practical tip: Clients below RM500M capex can still explore standard MIDA incentives rather than assuming JS-SEZ 5% applies automatically."
+            ],
+            [
+              "",
+              "5. Sources: MOF Malaysia, MIDA, Invest Johor / IMFC-J."
+            ]
+          ]
+        },
+        {
+          "heading": "从中国带过来的 380V 机器，在马来西亚 400V 工厂能直接用吗？要不要装变压器？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：先核对铭牌，不要凭感觉决定。马来西亚三相标准电压是 400V / 50Hz（比中国 380V 高约 5.3%），落在国际马达标准 IEC 60034-1 的 B 区——接上去通常能转，但比正常状态更容易发热，且电网波动偏高（可达 440V）时风险更大。"
+            ],
+            [
+              "",
+              "② 实务核查步骤："
+            ],
+            [
+              "",
+              "1. 让客户把所有关键机器的铭牌与电控说明发给设备原厂和本地注册电工核对（重点看允许电压范围，例如是否标明 380V–415V）。"
+            ],
+            [
+              "",
+              "2. 区分普通马达与精密设备（PLC、伺服驱动器、CNC、加热器等对电压更敏感）。"
+            ],
+            [
+              "",
+              "3. 测量目标厂房实际空载/负载电压；TNB 不提供 380V 专压，但企业可自行在厂内加装 400V→380V 变压器或稳压器。"
+            ],
+            [
+              "",
+              "③ 要准备的资料：机器功率清单（kW / kVA）、每台机器铭牌照片、启动电流要求。"
+            ],
+            [
+              "",
+              "④ 实务提醒：把变压器/稳压器预算和安装空间在签约前算进去，同时核对厂房总安培数（Amp）够不够带全部机器一起开。"
+            ],
+            [
+              "",
+              "⑤ 来源：TNB Electricity System、IEC 60034-1、GB/T 156-2017、本网站 380V 设备指南（https://ctchong-industrial.com/guides/china-380v-machines-malaysia/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Can 380V machines from China run directly on Malaysia's 400V supply, or is a transformer needed?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Check the machine nameplate first — don't guess. Malaysia's standard 3-phase supply is 400V / 50Hz (~5.3% higher than China's 380V), which sits in IEC 60034-1 Zone B: motors usually run, but run hotter, and grid swings up to 440V exceed Zone B."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Check each machine's nameplate/manual with the OEM and a licensed Malaysian electrical contractor (especially PLC, CNC, servo drives)."
+            ],
+            [
+              "",
+              "- Measure actual voltage at the factory; TNB does not supply 380V, so install a step-down transformer (400V→380V) or voltage stabilizer if required."
+            ],
+            [
+              "",
+              "3. Documents to prepare: Full machinery load list (kW/kVA) and nameplate photos."
+            ],
+            [
+              "",
+              "4. Practical tip: Budget for transformers and confirm total factory Amps before signing the lease or SPA."
+            ],
+            [
+              "",
+              "5. Sources: TNB Electricity System, IEC 60034-1, China 380V Machines Guide."
+            ]
+          ]
+        },
+        {
+          "heading": "【排坑】厂房没有 CCC（或只有旧 CF），还能买或租吗？遇到怎么办？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：先不要付定金或签约，核实清楚再说。如果没有有效 CCC 或旧式 CF，租客拿不到地方政府（MBJB 等）营业执照，买家的银行贷款和火险也可能受阻，且无证占用本身违法。"
+            ],
+            [
+              "",
+              "② 实务排查与解决方案（按顺序）："
+            ],
+            [
+              "",
+              "1. 先分清是不是旧厂：2007 年 4 月 12 日前完工的旧厂拿的是 CF / CFO（入伙纸） 而不是 CCC——有合法 CF 且无违建通常可用，向业主索取副本并去当地 PBT 核实真伪。"
+            ],
+            [
+              "",
+              "2. 如果真的既无 CCC 也无 CF（或扩建后没重拿 CCC）："
+            ],
+            [
+              "",
+              "   - 租客：建议直接换厂，或要求业主书面承诺在交厂前通过建筑师/工程师向 PBT 与 Bomba 补办合格手续并取得新 CCC。"
+            ],
+            [
+              "",
+              "   - 买家：若仍考虑购买，须先向银行和保险公司书面确认能否批贷和承保，并由律师把「卖方取得 CCC」写成 SPA 先决条件。"
+            ],
+            [
+              "",
+              "③ 需向业主索取核对的文件：CCC（表格 F）或旧式 CFO/CF 副本、批准建筑图则（Approved Building Plan）、历次加建/扩建批准信。"
+            ],
+            [
+              "",
+              "④ 实务提醒：依法无 CCC 占用最高可面临 RM250,000 罚款或 10 年监禁（Act 133 第 70(27)(f) 条），且 MBJB 营业执照清单明文要求提交 CCC/CFO 副本，切勿轻信口头保证「以前租客都能开」。"
+            ],
+            [
+              "",
+              "⑤ 来源：Act 133（1974 年街道、排水及建筑法令）及 A1286 修正案、MBJB 营业执照清单（https://www.mbjb.gov.my/sites/default/files/2022-06/senarai_semak.pdf）、本网站地契与 CCC 清单（https://ctchong-industrial.com/guides/johor-factory-title-ccc-checklist/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: [Troubleshooting] Can a client buy or rent a factory without CCC (or only old CF)? What to do?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Do NOT pay a booking deposit or sign yet. Without a valid CCC (or old CF), tenants cannot obtain a PBT business licence (e.g. MBJB), bank loans and fire insurance may be blocked, and occupying without CCC is an offence."
+            ],
+            [
+              "",
+              "2. Practical troubleshooting steps:"
+            ],
+            [
+              "",
+              "- Step 1 (Check age): Factories completed before 12 Apr 2007 hold an old CF/CFO instead of CCC. Request a copy and verify its authenticity with the local PBT."
+            ],
+            [
+              "",
+              "- Step 2 (If truly missing CCC/CF, or unapproved extensions): Tenants should shortlist another unit or require the landlord in writing to regularize plans via an architect/engineer & Bomba before handover; buyers must get written bank/insurer confirmation and make CCC a condition precedent in the SPA."
+            ],
+            [
+              "",
+              "3. Documents to request: CCC (Form F) or CFO/CF copy, approved building plans, and extension approvals."
+            ],
+            [
+              "",
+              "4. Practical tip: Statutory penalty for occupying without CCC is up to RM250,000 fine and/or 10 years' jail (Act 133 s.70(27)(f)), and MBJB requires a CCC/CFO copy for business licences."
+            ],
+            [
+              "",
+              "5. Sources: Act 133 (as amended by Act A1286), MBJB Business Licence Checklist."
+            ]
+          ]
+        },
+        {
+          "heading": "【排坑】工厂电力（Amp）不够，要向 TNB 申请增容（Upgrade）怎么弄、要等多久？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：签约前先让注册电工核实可否增容。增容须走 6 个步骤；按能源委员会（ST）官方最低服务水平（MSL），仅通知接电费就要 30–60 天，若涉及新建变电站工程则需 60–180 天，实际常更久。"
+            ],
+            [
+              "",
+              "② 实务解决步骤（6 步）："
+            ],
+            [
+              "",
+              "1. 整理完整机器功率清单（kW / kVA）与同时启动需求（参考：400A 三相 400V ≈ 277.13 kVA ≈ 235.56 kW @ PF 0.85；超过 1,000 kVA / 850 kW 须用中压供电）。"
+            ],
+            [
+              "",
+              "2. 请能源委员会注册电力承包商或顾问工程师核查厂房现有总开关与周边变电站余量。"
+            ],
+            [
+              "",
+              "3. 正式向 TNB 提交增容申请，由 TNB 研究供电方案并报价（Connection Charge）。"
+            ],
+            [
+              "",
+              "4. 缴付 TNB 接电费与押金（租客申请须先拿业主书面同意）。"
+            ],
+            [
+              "",
+              "5. 施工改造厂内配电盘及外部电缆/变电站工程。"
+            ],
+            [
+              "",
+              "6. 通过检验、测试并通电。"
+            ],
+            [
+              "",
+              "③ 官方参考时间（能源委员会 MSL 标准）："
+            ],
+            [
+              "",
+              "- 通知接电费：30 天或 60 天。"
+            ],
+            [
+              "",
+              "- 涉及新建变电站供电工程：60 天、120 天或 180 天。"
+            ],
+            [
+              "",
+              "- 实务常见延误原因：附近变电站容量不足、挖路/通行许可（Wayleave）、变电站用地或建筑未准备好。"
+            ],
+            [
+              "",
+              "④ 实务提醒：如果客户急着 1–2 个月内投产，直接找现有电力够用的厂房通常比租低电力厂房再等 TNB 增容更省时间也更少风险；若必须增容，务必在租约/SPA 里谈妥费用由谁承担以及免租期。"
+            ],
+            [
+              "",
+              "⑤ 来源：能源委员会（ST）电力最低服务水平（MSL）、TNB 供电指南、本网站电力与 TNB 增容指南（https://ctchong-industrial.com/guides/johor-factory-power-tnb-upgrade/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: [Troubleshooting] Factory power (Amps) is not enough — how to upgrade TNB supply and how long does it take?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Verify upgrade feasibility with a registered electrical contractor BEFORE signing. Upgrading TNB supply takes 6 steps; under the Energy Commission's (ST) official Minimum Service Level (MSL), connection fee notice alone is 30–60 days, and projects needing a new substation take 60–180 days (often longer in practice)."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Compile the machine load list (note: 400A 3-phase 400V ≈ 277.13 kVA ≈ 235.56 kW at PF 0.85; >1,000 kVA / 850 kW requires medium-voltage supply)."
+            ],
+            [
+              "",
+              "- Have a registered electrical contractor/consultant check existing switchgear and nearby substation capacity."
+            ],
+            [
+              "",
+              "- Submit upgrade application to TNB → TNB issues supply scheme & connection charge → pay fees (with landlord written consent if renting) → execute internal/external works → testing & energisation."
+            ],
+            [
+              "",
+              "3. Official MSL timelines (ST): 30 or 60 days for connection fee notice; 60, 120, or 180 days if substation works are required. Common delays: insufficient nearby substation capacity, wayleave permits, substation room readiness."
+            ],
+            [
+              "",
+              "4. Practical tip: If the client needs to operate within 1–2 months, shortlisting a factory with sufficient existing Amps is usually safer and faster than upgrading."
+            ],
+            [
+              "",
+              "5. Sources: Energy Commission (ST) MSL Performance Standards, TNB, Johor Factory Power & TNB Upgrade Guide."
+            ]
+          ]
+        },
+        {
+          "heading": "【排坑】租客想加建夹层（Mezzanine）、雨棚（Awning）或改结构，业主同意就能做吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：不能。业主书面同意只代表不违反租约，不代表政府批准；任何结构改动、加建夹层（Mezzanine）、雨棚（Awning）或扩建，都须通过合格建筑师或工程师向地方政府（PBT）提交建筑图则并先获书面批准。"
+            ],
+            [
+              "",
+              "② 实务合规步骤："
+            ],
+            [
+              "",
+              "1. 先拿业主书面同意（并写清退租时是否保留或须拆除还原）。"
+            ],
+            [
+              "",
+              "2. 委任注册建筑师/工程师（PSP）评估承重、消防与退线要求，并通过地方政府 OSC 提呈建筑/扩建图则。"
+            ],
+            [
+              "",
+              "3. 若涉及消防洒水/逃生改动或大电力改造，同步申请 Bomba 及注册电力承包商审批。"
+            ],
+            [
+              "",
+              "4. 获书面批准后才动工，完工后按要求更新 CCC / 合格文件。"
+            ],
+            [
+              "",
+              "③ 私自加建的 4 个实际后果："
+            ],
+            [
+              "",
+              "- 面临地方政府罚款或强制拆除令（Act 133 第 70 及 79 条）。"
+            ],
+            [
+              "",
+              "- 影响厂房原有 CCC 有效性，导致营业执照续期或新租客办照受阻。"
+            ],
+            [
+              "",
+              "- Bomba 消防检查不过关，甚至影响火险理赔。"
+            ],
+            [
+              "",
+              "- 退租时引发高额还原费用与押金扣款纠纷。"
+            ],
+            [
+              "",
+              "④ 实务提醒：带看时若发现厂房已有未批准的夹层或雨棚，买/租前务必向业主确认有没有正式批准图则，不要口头带过。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1974 年街道、排水及建筑法令》（Act 133）第 70 及 79 条、本网站工厂装修与扩建指南（https://ctchong-industrial.com/guides/factory-renovation-extension-approvals-johor/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: [Troubleshooting] Can a tenant build a mezzanine, awning, or extension with only the landlord's consent?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: No. Landlord consent only satisfies the tenancy agreement — it is NOT government approval. Structural changes, mezzanines, awnings, or extensions require building plan submission via a qualified architect/engineer and prior written PBT approval."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Get landlord's written consent (agreeing upfront on reinstatement at lease end)."
+            ],
+            [
+              "",
+              "- Appoint a registered architect/engineer (PSP) to submit building/extension plans via PBT OSC, plus Bomba/electrical approvals if fire or power systems are affected."
+            ],
+            [
+              "",
+              "- Start works only after written approval, and update CCC/compliance records upon completion."
+            ],
+            [
+              "",
+              "3. Real risks of unapproved works: PBT fines or demolition orders (Act 133 s.70 & 79), invalidating CCC and blocking business licences, failing Bomba inspection / fire insurance claims, and deposit disputes on reinstatement."
+            ],
+            [
+              "",
+              "4. Practical tip: If an existing factory already has a mezzanine or awning, ask the owner for approved plans before paying a booking deposit."
+            ],
+            [
+              "",
+              "5. Sources: Act 133 s.70 & 79, Factory Renovation & Extension Guide."
+            ]
+          ]
+        },
+        {
+          "heading": "【排坑】Bomba 消防检查不过（收到 FC4/FC6）或 PBT 营业执照卡关怎么办？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：先拿书面缺陷清单，逐项整改再复检。执照卡关通常不是「办不了」，而是缺关键支持文件（CCC、当年门牌税单、技术部门支持信）或厂内有未批准加建/消防缺陷。"
+            ],
+            [
+              "",
+              "② 实务排坑步骤："
+            ],
+            [
+              "",
+              "- 情况 A — Bomba 消防检查不过："
+            ],
+            [
+              "",
+              "  1. 索取并核对 Bomba 发出的正式整改通知（FC6 或 FC4 通知），列明不合规项目。"
+            ],
+            [
+              "",
+              "  2. 委任合格消防承包商逐项修复（常见：灭火器过期/不足、逃生通道或楼梯被货架阻挡、洒水/火警系统未保养、擅自加建夹层改变防火分区）。"
+            ],
+            [
+              "",
+              "  3. 整改完毕并缴费后，正式向 Bomba 申请复检（Pemeriksaan Semula）。"
+            ],
+            [
+              "",
+              "- 情况 B — PBT（MBJB / MBPG / MBIP）营业执照卡关："
+            ],
+            [
+              "",
+              "  1. 对照 PBT 官方清单检查是否缺件：CCC/CF 副本、当年已缴门牌税单、SSM 完整文件、招牌设计图。"
+            ],
+            [
+              "",
+              "  2. 检查所属行业是否漏交 Bomba、DOSH（JKKP）或 DOE 支持信（食品和加工类工厂尤其常见）。"
+            ],
+            [
+              "",
+              "  3. 核查厂房工业分区是否与实际工序相符（例如中工业工序进了轻工业厂房）。"
+            ],
+            [
+              "",
+              "③ 实务提醒：各行业和厂房卡关点没有固定单一答案（实务经验，不是官方规定）；若遇跨部门协调问题，柔佛制造企业可向 Invest Johor / IMFC-J 或 MIDA 寻求官方协调协助。"
+            ],
+            [
+              "",
+              "④ 来源：myGP Bomba FC 流程（https://www.mygp.gov.my/tatacara-permohonan-perakuan-bomba-fc）、MBJB Licensing（https://www.mbjb.gov.my/en/business/licensing）、MBPG Licensing（https://www.mbpg.gov.my/en/rakyat/pelesenan）、Invest Johor（https://www.investjohor.gov.my/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: [Troubleshooting] What to do if Bomba inspection fails (FC4/FC6 notice) or PBT business licence is stuck?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Get the written deficiency list and rectify item by item before re-inspection. Licence delays usually stem from missing core documents (CCC, paid Cukai Harta, agency supporting letters) or unapproved extensions/fire safety gaps."
+            ],
+            [
+              "",
+              "2. Practical fixes:"
+            ],
+            [
+              "",
+              "- Bomba failed: Review the official FC6 or FC4 notice, hire a qualified fire contractor to fix gaps (extinguishers, blocked exits, alarm/sprinkler servicing, unapproved partitions/mezzanines), pay required fees, and book Bomba re-inspection."
+            ],
+            [
+              "",
+              "- PBT licence stuck: Audit against the council checklist (CCC/CF, current-year Cukai Harta receipt, SSM records, signboard artwork), confirm required Bomba/DOSH/DOE supporting letters are attached, and verify factory zoning matches the operation."
+            ],
+            [
+              "",
+              "3. Practical tip: Bottlenecks vary by industry and building (field practice, not an official rule); for multi-agency coordination in Johor, manufacturers can seek facilitation from Invest Johor / IMFC-J or MIDA."
+            ],
+            [
+              "",
+              "4. Sources: myGP Bomba FC Procedure, MBJB & MBPG Licensing, Invest Johor."
+            ]
+          ]
+        },
+        {
+          "heading": "【排坑】客户买厂贷款被银行拒批，常见原因和补救方案是什么？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：买厂贷款被拒，实务上最常见两大原因是 现有债务太高（DSR 过高） 或 公司/个人报税收入偏低、账目看不出真实盈利（实务经验，不是官方规定）；补救要先问清拒批原因，再对症调方案或换银行。"
+            ],
+            [
+              "",
+              "② 实务排查与补救步骤："
+            ],
+            [
+              "",
+              "1. 先问清银行具体原因：是财务能力（DSR/现金流）、CCRIS/CTOS 信用记录、还是厂房本身问题（如无 CCC、估值不足、剩余地契太短）。"
+            ],
+            [
+              "",
+              "2. 若是债务偏高 / DSR 爆表：先结清小额高月供贷款、调整贷款成数（提高首付）、增加联名借款人或财力较强的董事担保人，或延长至允许上限年限（公司最高 25 年，实务经验，不是官方规定）。"
+            ],
+            [
+              "",
+              "3. 若是报税或账目偏弱：整理完整的 最近 3 年审计账目 + 管理账目 + 最近 6 个月公司银行流水（CIMB 等银行标准文件），补充定单合约或资产证明，再向偏好 SME 现金流评估的其他银行递件。"
+            ],
+            [
+              "",
+              "4. 若是厂房本身问题（估价不足或无 CCC）：重新跟业主议价，或改选手续齐全的厂房。"
+            ],
+            [
+              "",
+              "③ 要准备的补强文件：最新 CCRIS/CTOS 报告、3 年审计账目与报税单、6 个月完整公司与个人银行流水、现有贷款清单、资产/定期存款证明。"
+            ],
+            [
+              "",
+              "④ 实务提醒：下定金前务必先做银行预审，且要在要约书（OTP）写明「贷款不批退定金」的条件，避免没批贷又损失定金。以上仅供参考，实际以银行最终批准为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：CIMB SME Biz Property Financing（https://www.cimb.com.my/en/business/business-solutions/financing/sme-financing/sme-biz-property-financing.html）、本网站工厂贷款指南（https://ctchong-industrial.com/guides/factory-loan-rates-documents-rejection/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: [Troubleshooting] Why are factory loans rejected, and what practical solutions can help?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: The two most common real-world reasons factory loans are rejected are high existing debt (DSR) and under-declared company/personal income (field practice, not an official rule). Ask the banker the exact reason before reapplying."
+            ],
+            [
+              "",
+              "2. Practical fixes:"
+            ],
+            [
+              "",
+              "- Pinpoint the cause: borrower financials/DSR, CCRIS/CTOS credit record, or property issue (missing CCC, low valuation, short lease)."
+            ],
+            [
+              "",
+              "- If DSR is too high: settle small high-instalment commitments, increase down payment, add a stronger guarantor/co-borrower, or stretch tenure within bank limits (up to 25 yrs for Sdn Bhd — field practice, not an official rule)."
+            ],
+            [
+              "",
+              "- If declared income is low: compile complete 3 years' audited & management accounts + 6 months' bank statements (standard bank pack e.g. CIMB) plus asset/FD proof, and approach SME-focused banks."
+            ],
+            [
+              "",
+              "- If property valuation falls short: renegotiate price or shortlist a cleaner unit."
+            ],
+            [
+              "",
+              "3. Practical tip: Always run a pre-check before booking and include a \"subject to loan approval\" refund clause in the Offer to Purchase. Indicative only, subject to final bank approval."
+            ],
+            [
+              "",
+              "4. Sources: CIMB SME Biz Property Financing, Factory Loan Rejection Guide."
+            ]
+          ]
+        },
+        {
+          "heading": "【排坑】客户想把仓库改作工厂，或把农业地改工业用途（Change of Use / Tukar Syarat）怎么办？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：不能直接搬进去开工。把建筑物改变用途（如仓库改为工厂）须先向地方政府（PBT）申请规划批准（Kebenaran Merancang）与建筑合规更新；若是农业地/住宅地转工业地，还须向柔佛土地局（PTG Johor）申请土地条件转换（Tukar Syarat）并缴付补地价（Premium）。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "- 情况 A — 工业区内的建筑改变用途（例：仓库改生产厂房）："
+            ],
+            [
+              "",
+              "  1. 先查地契特别条件（Syarat Nyata）与地方政府规划分区是否允许该类工业。"
+            ],
+            [
+              "",
+              "  2. 委任注册城市规划师（Town Planner）与建筑师，通过地方政府 OSC（一站式中心） 提呈规划批准（Kebenaran Merancang）及建筑图则改动。"
+            ],
+            [
+              "",
+              "  3. 同步过 Bomba、DOE、DOSH 等技术部门审核，完工并取得合规文件后再申办 PBT 营业执照。"
+            ],
+            [
+              "",
+              "- 情况 B — 农业地/非工业地转工业地（Tukar Syarat）："
+            ],
+            [
+              "",
+              "  1. 先核查柔佛地方蓝图（Local Plan）该地块是否已划为工业区（若不在工业规划区，获批难度极大）。"
+            ],
+            [
+              "",
+              "  2. 委任土地测量师与规划师向 PTG Johor / 县土地局递交转换用途申请，获批后缴付地价差额（Premium）并换发新条件地契。"
+            ],
+            [
+              "",
+              "③ 实务提醒：官方未统一公布固定审批周期，涉及跨部门审核时间较长且有不批风险；如果客户急着投产，直接租买现成工业用途且分区相符的厂房通常远比买地转用途稳妥。"
+            ],
+            [
+              "",
+              "④ 来源：《1976 年城乡规划法令》（Act 172）、地方政府 OSC 机制、本网站工厂执照与规划指南（https://ctchong-industrial.com/guides/factory-operating-licences-malaysia-johor/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: [Troubleshooting] Client wants to convert a warehouse into a factory or change land use (Change of Use / Tukar Syarat) — what to do?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Do NOT move in and operate first. Changing building use (e.g. warehouse → factory) requires PBT Planning Permission (Kebenaran Merancang) and building/CCC compliance; changing land category (e.g. agricultural → industrial) requires a PTG Johor land conversion (Tukar Syarat) and premium payment."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Building change of use: Check title express conditions (Syarat Nyata) & PBT zoning → appoint a registered town planner & architect to submit Kebenaran Merancang & amended building plans via PBT OSC → clear Bomba/DOE/DOSH → obtain updated compliance before applying for PBT business licence."
+            ],
+            [
+              "",
+              "- Land conversion (Tukar Syarat): Check whether the Local Plan already zones the plot as industrial → submit via licensed surveyor/planner to PTG Johor / Land Office → pay conversion premium upon approval."
+            ],
+            [
+              "",
+              "3. Practical tip: There is no single fixed government timeline and approvals are not guaranteed; clients with urgent production timelines are generally much safer choosing an existing industrial-zoned factory."
+            ],
+            [
+              "",
+              "4. Sources: Town and Country Planning Act 1976 (Act 172), PBT OSC, Factory Operating Licences Guide."
+            ]
+          ]
+        },
+        {
+          "heading": "工厂二手买卖合同（SPA）要看哪些条款？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：工厂二手买卖合同没有一套全国统一的固定版本。经纪签约前要逐条核对：订金交给谁、完成期和延期、迟付利息、贷款条款、交厂方式、州政府批准是否先决条件、RPGT 预扣、费用分摊、CCC 与加建、附带设备清单、违约怎么处理。完成期、延期和迟付利息以合约写明的为准，官方没有规定工厂二手买卖必须用某一个天数或利率。"
+            ],
+            [
+              "",
+              "② 签约前按顺序核对："
+            ],
+            [
+              "",
+              "1. 订金：写明金额、交给谁保管。实务经验，不是官方规定：订金交给托管方（律师楼或代理机构账户），不要交给经纪个人。"
+            ],
+            [
+              "",
+              "2. 签买卖合同的时间：实务经验，不是官方规定：买家通常有 1 至 1.5 个月安排贷款并签署买卖合同。这不是法定期限。"
+            ],
+            [
+              "",
+              "3. 完成期与延期：写明从哪一天开始算、可否延期、延期多久。外资买厂时，网站指南写明完成期一般从拿到州政府批准那天开始算，常见说法是 3 个月加 1 个月延期，但这是市场常见说法，不是官方数字，以买卖合同为准。"
+            ],
+            [
+              "",
+              "4. 迟付利息：如果余款迟付，利息怎么算，必须看合同条文，不要口头约定。"
+            ],
+            [
+              "",
+              "5. 贷款条款：法律没有规定贷款不批就自动退订金。付钱前把「以贷款获批为前提」、需要什么拒贷证明、不获批时退多少、几天内退，写进要约函或买卖合同。"
+            ],
+            [
+              "",
+              "6. 交厂方式：写明空置交厂，还是连同现有租约出售。"
+            ],
+            [
+              "",
+              "7. 先决条件：需要州政府批准、第 433B 条批准或地契限制权益同意书时，写明由谁申请、期限、能否延期、拿不到时是否取消并退款。"
+            ],
+            [
+              "",
+              "8. 费用分摊：地税、门牌税、水电费在交厂前后怎么分担，看买卖合同。签约前确认没有欠款。"
+            ],
+            [
+              "",
+              "9. 建筑文件：向卖方要 CCC 或旧式 CF、批准建筑图则和加建批准。发现违建时，写明由卖方处理、减价，还是取消交易并退款。"
+            ],
+            [
+              "",
+              "10. 附带物品：机器、起重机、变压器、货架等是否随厂出售，列成清单附在合同后面，避免交厂时争议。"
+            ],
+            [
+              "",
+              "11. 违约：哪一方不完成交易时，订金没收还是退还、能否追讨损失，以合同写明的为准。"
+            ],
+            [
+              "",
+              "③ 要准备的文件：双方身份证或公司 SSM 与董事会决议、地契副本、要约函、现有贷款资料、最新地税和门牌税收据、CCC/CF 与批准图则、租约（如有）、附带设备清单。"
+            ],
+            [
+              "",
+              "④ 实务提醒：要约函如果写清楚双方、厂房和价格并且对方已接受，可能已经有约束力。先让律师看过要约函，再签字、再付钱。"
+            ],
+            [
+              "",
+              "⑤ 来源：本网站本地买厂指南、FAQ（订金与先决条件）、《1950 年合同法令》第 10、33、36、66 条；完成期常见说法见外资买厂指南，并标明不是官方数字。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Which clauses should agents check in a factory sub-sale SPA?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: There is no single nationwide fixed form for a factory sub-sale SPA. Before signing, check: who holds the deposit, the completion period and extension, late-payment interest, the financing clause, how the factory is handed over, whether state consent is a condition precedent, RPGT retention, apportionment of outgoings, CCC and extensions, the fixtures/machinery list, and default. The completion period, extension and late-payment interest are whatever the SPA states. No official rule fixes one number of days or one interest rate for a factory sub-sale."
+            ],
+            [
+              "",
+              "2. Check in this order:"
+            ],
+            [
+              "",
+              "- Deposit: state the amount and who holds it. field practice, not an official rule: the deposit goes to a stakeholder (a law firm or agency account), never to an agent personally."
+            ],
+            [
+              "",
+              "- Time to sign the SPA: field practice, not an official rule: buyers usually have 1 to 1.5 months to arrange the loan and sign the SPA. This is not a statutory deadline."
+            ],
+            [
+              "",
+              "- Completion and extension: state the start date, whether an extension is allowed, and how long. For foreign buyers, the website guide says completion usually runs from the date of state approval, and a commonly quoted market period is 3 months plus 1 month extension. That is market wording, not an official figure; the SPA controls."
+            ],
+            [
+              "",
+              "- Late-payment interest: if the balance is paid late, the rate must be read from the SPA."
+            ],
+            [
+              "",
+              "- Financing: the law does not automatically refund a deposit if the loan is rejected. Before paying, write whether the deal depends on loan approval, what rejection proof is needed, and how much is refunded and within how many days."
+            ],
+            [
+              "",
+              "- Handover: state vacant possession, or sale with the existing tenancy."
+            ],
+            [
+              "",
+              "- Conditions precedent: if state consent, section 433B approval, or consent for a restriction in interest is needed, state who applies, the deadline, whether it can be extended, and whether the deal is cancelled and refunded if approval is not obtained."
+            ],
+            [
+              "",
+              "- Apportionment: how quit rent, assessment and utilities are shared around handover depends on the SPA. Confirm there are no arrears before signing."
+            ],
+            [
+              "",
+              "- Building papers: ask for CCC or old CF, approved building plans and extension approvals. If unauthorised works are found, state whether the seller rectifies, the price is reduced, or the deal is cancelled and refunded."
+            ],
+            [
+              "",
+              "- Fixtures: list machinery, cranes, transformers or racks included in the sale and attach the list to the SPA."
+            ],
+            [
+              "",
+              "- Default: whether the deposit is forfeited or refunded, and whether losses can be claimed, depends on the SPA."
+            ],
+            [
+              "",
+              "3. Documents: identity documents or SSM records and board resolution, title copy, letter of offer, existing loan details, latest quit rent and assessment receipts, CCC/CF and approved plans, tenancy agreement if any, and the fixtures list."
+            ],
+            [
+              "",
+              "4. Practical tip: a letter of offer that identifies the parties, the factory and the price, and is accepted, may already be binding. Have a lawyer review it before signing or paying."
+            ],
+            [
+              "",
+              "5. Sources: local-buyer factory guide and site FAQ on deposits and conditions precedent; Contracts Act 1950 sections 10, 33, 36 and 66. The common completion wording is from the foreign-buyer guide and is not an official figure."
+            ]
+          ]
+        },
+        {
+          "heading": "买卖合同要写空置交厂，还是连同现有租约出售？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：买卖合同必须写清楚交厂方式。实务经验，不是官方规定：工厂已经租出去时，能不能带租约卖，主要看租约怎么写；多数情况是连租约一起卖，买家接手原租约，继续向租客收租。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "1. 先读现有租约：有没有提早解约条款、租期还剩多久、押金和预收租金怎么处理。"
+            ],
+            [
+              "",
+              "2. 如果连同租约出售：合同写明买家承接原租约；押金按合约约定在交割时转给买家；写明交厂日前后的租金归谁。"
+            ],
+            [
+              "",
+              "3. 如果买家一定要空置交厂：先看租约是否允许提前终止，并在买卖合同写明交空日期和条件。不能自行赶走租客。"
+            ],
+            [
+              "",
+              "4. 把租约副本、押金数额和租客资料交给律师，写进买卖合同附件。"
+            ],
+            [
+              "",
+              "③ 要准备的文件：现行租约及补充协议、押金收据、租金缴付记录、租客书面确认（如律师要求）。"
+            ],
+            [
+              "",
+              "④ 实务提醒：两种交厂方式的价格、交厂日期和风险不同，不要等到签买卖合同当天才决定。"
+            ],
+            [
+              "",
+              "⑤ 来源：本网站卖厂指南（实地经验部分，不是官方规定）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Should the SPA say vacant possession, or sale with the existing tenancy?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: The SPA must state how the factory is handed over. field practice, not an official rule: if the factory is already tenanted, whether it can be sold with the tenancy depends mainly on the tenancy agreement; in most cases it is sold with the tenancy, and the buyer takes over and keeps collecting rent."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Read the tenancy: early-termination clause, remaining term, and how deposits and rent paid in advance are handled."
+            ],
+            [
+              "",
+              "- If sold with the tenancy: state that the buyer takes over the tenancy, that the deposit is passed to the buyer on completion as agreed, and who keeps rent around the handover date."
+            ],
+            [
+              "",
+              "- If the buyer requires vacant possession: check whether the tenancy allows early termination, and state the vacant-handover date and conditions in the SPA. The tenant cannot simply be forced out."
+            ],
+            [
+              "",
+              "- Give the lawyer the tenancy copy, deposit amount and tenant details for the SPA schedule."
+            ],
+            [
+              "",
+              "3. Documents: current tenancy and any supplement, deposit receipt, rent payment record, and tenant confirmation if the lawyer asks."
+            ],
+            [
+              "",
+              "4. Practical tip: price, handover date and risk differ between the two methods, so decide before SPA signing day."
+            ],
+            [
+              "",
+              "5. Source: sell-factory guide (field practice, not an official rule)."
+            ]
+          ]
+        },
+        {
+          "heading": "买卖合同里的州政府批准、433B、限制权益和 Bumi / 马来保留地要怎么写？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：如果过户需要州政府批准，买卖合同应把取得批准写成先决条件。外国利益在柔佛买工业产业，每一宗都要向 PTG Johor 申请《国家土地法典》第 433B 条批准；违反第 433B 条的交易无效（第 433C 条）。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "1. 先查地契：看有没有限制权益（restriction in interest）、是否租赁地契、是否马来保留地或土著配额单位。"
+            ],
+            [
+              "",
+              "2. 外国利益：工业类没有配额限制，但价格须 RM100 万或以上，并须申请 433B。PTG Johor 列明外国利益不能买法院拍卖土地、马来保留地上的产业、土著配额单位（除非获得豁免）；农业地不能拥有，只能申请租。"
+            ],
+            [
+              "",
+              "3. 租赁地契或有限制权益的地契：过户前可能要另外申请同意书。是否需要，以地契上的批注和律师查册为准，不要假设每间工厂都一样。"
+            ],
+            [
+              "",
+              "4. 合同写明：由谁申请、申请期限、能否延期、批准附带条件时怎么办、期限内拿不到批准时交易是否取消并退款。"
+            ],
+            [
+              "",
+              "5. 433B 申请常见文件（PTG Johor）：护照、公司章程、Form 24/49、董事会决议、买卖合同、地契、地税和门牌税收据等。"
+            ],
+            [
+              "",
+              "③ 要准备的文件：地契副本及查册结果、买卖双方身份或公司文件、要约函或买卖合同草稿。"
+            ],
+            [
+              "",
+              "④ 实务提醒：PTG 没有公布 433B 的固定审批时间。网站引用的二手资料说 4–12 个月，不能当成官方期限。把审批时间写进合同完成期时，要留足空间。"
+            ],
+            [
+              "",
+              "⑤ 来源：PTG Johor 外国利益购买产业页面、国家土地法典第 433B 及 433C 条、本网站外资买厂指南与 FAQ。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How should state consent, section 433B, restriction in interest and Bumi or Malay reserve lots be handled in the SPA?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: If the transfer needs state consent, the SPA should make obtaining that consent a condition precedent. A foreign interest buying industrial property in Johor must apply to PTG Johor for approval under National Land Code section 433B. A transaction that breaches section 433B is void (section 433C)."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Read the title first: restriction in interest, leasehold, Malay reserve, or Bumiputera quota unit."
+            ],
+            [
+              "",
+              "- Foreign interest: industrial property has no quota limit, but the price must be RM1 million or more and 433B approval is required. PTG Johor states that a foreign interest cannot buy land sold by court order or public auction, property on Malay reserve land, or a Bumiputera quota unit unless exempted; agricultural land cannot be owned, only leased."
+            ],
+            [
+              "",
+              "- Leasehold or restricted titles may need a separate consent before transfer. Whether consent is required depends on the endorsement on the title and the lawyer's search. Do not assume every factory is the same."
+            ],
+            [
+              "",
+              "- The SPA should state who applies, the deadline, whether it can be extended, what happens if approval comes with conditions, and whether the deal is cancelled and refunded if approval is not obtained in time."
+            ],
+            [
+              "",
+              "- Common 433B documents listed for PTG Johor include passport, company constitution, Forms 24/49, board resolution, SPA, title, and quit rent and assessment receipts."
+            ],
+            [
+              "",
+              "3. Documents: title copy and search, identity or company documents, and the draft offer or SPA."
+            ],
+            [
+              "",
+              "4. Practical tip: PTG has not published a fixed 433B processing time. A secondary source quoted on the website says 4–12 months; do not treat that as an official deadline. Leave enough time in the SPA completion period."
+            ],
+            [
+              "",
+              "5. Sources: PTG Johor foreign-interest page, National Land Code sections 433B and 433C, foreign-buyer guide and site FAQ."
+            ]
+          ]
+        },
+        {
+          "heading": "买卖合同里，买家要预扣多少 RPGT？什么时候交给 LHDN？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：买家要从成交价中预扣一笔钱交给 LHDN，作为卖方产业盈利税的预缴。这不是买家另外多付的税。预扣比例按卖方身份："
+            ],
+            [
+              "",
+              "- 第一类，例如马来西亚公民或永久居民：3%"
+            ],
+            [
+              "",
+              "- 第二类，在马来西亚注册的公司：持有 3 年内出售 5%；第 4 年起出售 3%"
+            ],
+            [
+              "",
+              "- 第三类，非公民且非永久居民的个人，或在马来西亚以外注册的公司：7%"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "1. 签约前确认卖方属于哪一类，以及公司卖方持有了多久。"
+            ],
+            [
+              "",
+              "2. 买卖合同写明预扣比例、由谁保管、何时汇给 LHDN。"
+            ],
+            [
+              "",
+              "3. 买家在交易日起 60 天内提交 CKHT 2A，并把预扣款交给 LHDN。卖家在 60 天内提交 CKHT 1A。"
+            ],
+            [
+              "",
+              "4. 从 2026 课税年的出售起，如果卖方在汇款前通知买家一个核定税额，买家可以选择汇出：全部售价、上表的 3%/5%/7%，或该核定税额，以较低者为准。"
+            ],
+            [
+              "",
+              "5. 买家没有按时缴付预扣款，未缴金额会加征 10%。"
+            ],
+            [
+              "",
+              "③ 要准备的文件：卖方身份或公司注册地证明、买入日期以判断持有年数、买卖合同、CKHT 表格。"
+            ],
+            [
+              "",
+              "④ 实务提醒：公民持有到第 6 年起 RPGT 税率可以是 0%，但仍须在 60 天内申报。预扣款和最终税款不是同一笔，多扣的部分按 LHDN 评税处理。"
+            ],
+            [
+              "",
+              "⑤ 来源：LHDN《Retention and Remittance by Acquirer》（页面更新 2026-05-25）https://www.hasil.gov.my/en/ckht/pegangan-dan-remitan-wang-oleh-pemeroleh/ ；LHDN 2026 年产业盈利税操作指南。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How much RPGT must the buyer retain in a factory sale, and when is it paid to LHDN?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: The buyer must retain part of the price and remit it to LHDN as an advance on the seller's RPGT. It is not an extra tax paid by the buyer. Rates:"
+            ],
+            [
+              "",
+              "- Part I, for example a Malaysian citizen or permanent resident: 3%"
+            ],
+            [
+              "",
+              "- Part II, a company incorporated in Malaysia: 5% if disposed of within 3 years; 3% from the 4th year onwards"
+            ],
+            [
+              "",
+              "- Part III, a non-citizen who is not a permanent resident, or a company incorporated outside Malaysia: 7%"
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Confirm the seller category and, for a company seller, the holding period."
+            ],
+            [
+              "",
+              "- State the retention rate, who holds it, and when it is remitted."
+            ],
+            [
+              "",
+              "- Within 60 days of disposal, the buyer files CKHT 2A and remits the retention sum; the seller files CKHT 1A within 60 days."
+            ],
+            [
+              "",
+              "- For disposals from year of assessment 2026, if the disposer notifies the acquirer of a deemed assessment amount before remittance, the acquirer may remit the whole consideration, the 3%/5%/7% in the table, or that deemed amount, whichever is lower."
+            ],
+            [
+              "",
+              "- If the acquirer does not pay, an increase of 10% of the unpaid amount is imposed."
+            ],
+            [
+              "",
+              "3. Documents: proof of seller status or place of incorporation, acquisition date, SPA, and CKHT forms."
+            ],
+            [
+              "",
+              "4. Practical tip: a citizen selling from year 6 may have a 0% RPGT rate, but must still file within 60 days. The retention sum is not the final tax."
+            ],
+            [
+              "",
+              "5. Source: LHDN Retention and Remittance by Acquirer (updated 25 May 2026); LHDN RPGT operational guidelines 2026."
+            ]
+          ]
+        },
+        {
+          "heading": "工厂向 TNB 申请新供电、转名或增容，要准备什么文件？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：先分清转名和新供电。商业转名（Change of Tenancy）官方文件是：申请表、授权代表身份证、公司信头授权信、注册证明、占用证明。土地拥有权证明或地主同意书、以及地方政府发展令，是商业和工业「新供电」的额外文件，不是转名清单上的项目。文件分三种情况。新供电（负载不超过 100A）由能源委员会注册电工经 myTNB 递交；搬进已有电表的厂房或转名（Change of Tenancy）可以不经电工，由申请人自己办；增容按负载大小另交图则和负荷资料。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "- 新供电，负载不超过 100A（TNB 供电申请手册）："
+            ],
+            [
+              "",
+              "  1. 委任注册电工，由电工经 myTNB 递交。"
+            ],
+            [
+              "",
+              "  2. 备齐申请人和电工文件。"
+            ],
+            [
+              "",
+              "  3. 缴付接电费、保证金和印花税，可在 Kedai Tenaga 或 myTNB 缴付。"
+            ],
+            [
+              "",
+              "  4. 款项收齐后，TNB 安装电表并接电。"
+            ],
+            [
+              "",
+              "- 转名 / 搬进已有电表的厂房：手册写明可跳过委任电工。商业用户可在 myTNB 或最近的 Kedai Tenaga 办理。"
+            ],
+            [
+              "",
+              "- 增容：先核实可否增容，再由注册电工或顾问工程师向 TNB 申请。较大负载还要交图则、负荷和计量资料。"
+            ],
+            [
+              "",
+              "③ 官方文件清单："
+            ],
+            [
+              "",
+              "新供电不超过 100A，申请人："
+            ],
+            [
+              "",
+              "- 填妥并签署的申请表"
+            ],
+            [
+              "",
+              "- 公司：授权代表的身份证或护照副本，以及公司信头授权信"
+            ],
+            [
+              "",
+              "- 公司注册证明（例如 Form 9，或商业登记 Form D）"
+            ],
+            [
+              "",
+              "- 占用证明：买卖合约相关页、租约、拍卖产业的法庭命令、地契或分层地契；没有这些时，可用写有申请人名字的其他水电账单或官方信件"
+            ],
+            [
+              "",
+              "- 商业和工业用户额外文件：土地拥有权证明或地主同意书，以及地方政府的发展令（Development Order）"
+            ],
+            [
+              "",
+              "电工提交：Form G 监督与完工证书及图则、Form H 测试证书及图则、位置图、厂房照片（包括电表面板位置）、最近供电点照片。"
+            ],
+            [
+              "",
+              "商业转名（myTNB 商业转名页）："
+            ],
+            [
+              "",
+              "- 填妥并签署的申请表"
+            ],
+            [
+              "",
+              "- 授权代表身份证副本（正反面，左上角注明「For TNB Purpose Only」或「Untuk Kegunaan TNB Sahaja」）"
+            ],
+            [
+              "",
+              "- 公司信头授权信"
+            ],
+            [
+              "",
+              "- 注册证明（Form 9 及 49，或其他官方注册文件）"
+            ],
+            [
+              "",
+              "- 占用厂房证明"
+            ],
+            [
+              "",
+              "官方列明的转名费用：押金为两个月电费（视产业类型，现金或支票）、印花税 RM10、手续费低压 RM3 或中高压 RM80。"
+            ],
+            [
+              "",
+              "手册另一处写明：收到押金通知后，缴付相当于两个月电费的押金（金额会不时检讨）；押金超过 RM2,000 时，鼓励用银行担保。"
+            ],
+            [
+              "",
+              "④ 实务提醒：租客申请时，商业和工业新供电清单要求土地拥有权证明或地主同意书，签约后应尽早向业主索取。转名可以避免租客搬走后欠费仍挂在业主名下，但业主转名给租客后，就不能因租客欠电费而自行要求断电。"
+            ],
+            [
+              "",
+              "⑤ 来源：TNB《Electricity Supply Application Handbook》及 Appendix 2 https://www.tnb.com.my/assets/files/2022_ESAH_3.1.pdf ；TNB Required Documents by Applicant https://www.tnb.com.my/assets/files/Required_Documents_by_Applicant.pdf ；myTNB 商业转名 https://www.mytnb.com.my/business/get-electricity/change-of-tenancy ；TNB 业主与租客 FAQ。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What documents are needed for TNB new supply, change of tenancy, or an upgrade at a factory?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Separate change of tenancy from new supply. Official business change-of-tenancy documents are: application form, authorised representative's ID, authorisation letter on company letterhead, registration certificate, and proof of occupancy. Proof of land ownership or the land owner's consent, and the local authority Development Order, are extra documents for commercial and industrial new supply, not items on the change-of-tenancy list. Documents depend on the case. New supply up to 100A is submitted through myTNB by an electrical contractor registered with the Energy Commission. Moving into a premise that already has a meter, or a change of tenancy, can skip appointing a contractor. An upgrade needs drawings and load details depending on the load."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- New supply up to 100A (TNB handbook): appoint a registered electrical contractor to apply through myTNB; complete the documents; pay the connection charge, security deposit and stamp duty at Kedai Tenaga or through myTNB; TNB installs the meter and connects supply after payment."
+            ],
+            [
+              "",
+              "- Change of tenancy or move-in with no load change: the handbook says Step 1, appointing a contractor, is skipped. A business applicant may apply on myTNB or at the nearest Kedai Tenaga."
+            ],
+            [
+              "",
+              "- Upgrade: check feasibility first, then apply through a registered contractor or consulting engineer. Larger loads also need plans, load and metering details."
+            ],
+            [
+              "",
+              "3. Official document lists:"
+            ],
+            [
+              "",
+              "New supply up to 100A, applicant: completed and signed application form; for a company, ID copy of the authorised representative and an authorisation letter on company letterhead; registration certificate (for example Form 9, or business Form D); proof of occupancy (relevant SPA pages, tenancy agreement, court order for auction property, land title or strata title, or if none, another utility bill or official letter in the applicant's name). Additional documents for commercial and industrial customers: proof of land ownership or consent from the land owner, and the Development Order from the local authority."
+            ],
+            [
+              "",
+              "Contractor: Form G supervision and completion certificate and drawings, Form H test certificate and drawings, location map, premise photo including the meter panel, and a photo of the nearest power supply."
+            ],
+            [
+              "",
+              "Business change of tenancy (myTNB): completed and signed application form; ID copy of the authorised representative (both sides, crossed with \"For TNB Purpose Only\" or \"Untuk Kegunaan TNB Sahaja\"); authorisation letter on company letterhead; registration certificate (Form 9 and 49, or other official registration); documentary proof of premise occupancy."
+            ],
+            [
+              "",
+              "Official change-of-tenancy payments: deposit of two months of electricity depending on the type of premises (cash or cheque), RM10 stamp duty, and a processing fee of RM3.00 for low voltage or RM80.00 for medium and high voltage."
+            ],
+            [
+              "",
+              "The handbook also says the applicant deposits a sum equivalent to 2 months' bill, as reviewed from time to time, upon receiving the notice of deposit; for a deposit of more than RM2,000, settlement by bank guarantee is encouraged."
+            ],
+            [
+              "",
+              "4. Practical tip: for commercial and industrial new supply, the list asks for proof of land ownership or the land owner's consent, so ask the owner early if the applicant is a tenant. Changing the account to the tenant makes the tenant responsible for charges, but the owner then loses the ability to disconnect if the tenant defaults."
+            ],
+            [
+              "",
+              "5. Sources: TNB Electricity Supply Application Handbook and Appendix 2; TNB Required Documents by Applicant; myTNB business change of tenancy; TNB owner/tenant FAQ."
+            ]
+          ]
+        },
+        {
+          "heading": "MIDA 制造业执照怎么申请？要准备什么文件？要多久？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：先分清两种申请。制造业执照和豁免确认信不是同一份文件清单。豁免确认信（ICA10）官方列明要交：公司章程或 SSM 公司资料、地方政府营业执照、生产流程图。制造业执照本身的完整上传清单，MIDA 2024 年指南没有公布，要以 InvestMalaysia 当时要求为准。股东资金 RM250 万或以上，或全职受薪员工 75 人或以上，须向 MIDA 申请制造业执照。两者都未达到，可申请豁免确认信（ICA10）。申请只能在网上办理：https://investmalaysia.mida.gov.my ，不能交纸本。"
+            ],
+            [
+              "",
+              "② 实务步骤："
+            ],
+            [
+              "",
+              "1. 先判断规模：股东资金和全职员工是否达到门槛。"
+            ],
+            [
+              "",
+              "2. 在 InvestMalaysia 选择「Manufacturing licence (e-ML)」或「Exemption from manufacturing licence (ICA10)」。"
+            ],
+            [
+              "",
+              "3. 资料齐全后等审批。MIDA 客户宪章写明：收到完整资料后，快速通道 7 天、普通通道 60 天内批准制造业执照。这是官方宪章时间，资料不齐会另计。"
+            ],
+            [
+              "",
+              "4. 在 InvestMalaysia 追踪进度。MIDA 收到申请后会发确认信，写明负责官员。"
+            ],
+            [
+              "",
+              "5. 如果要申请机器或设备的进口税或销售税豁免：先向 MIDA 申请确认信 SPM，再把 SPM 和机器清单交给关税局。申请须在进口或购买之前提交。SPM 可在同一 InvestMalaysia 门户网上申请。"
+            ],
+            [
+              "",
+              "③ 文件："
+            ],
+            [
+              "",
+              "- 豁免确认信：MIDA 常见问题列明，网上申请并提交以下文件副本：公司章程，或马来西亚公司委员会（SSM/CCM）的公司资料；地方政府营业执照；生产流程图。"
+            ],
+            [
+              "",
+              "- 制造业执照本身：2024 年 6 月 6 日的 MIDA 申请指南写明网上申请，并提到网上表格的项目融资、项目成本和人力部分，但没有另附一份完整的上传文件清单。不要把豁免信的三份文件直接当成制造业执照的全部文件。递交前以 InvestMalaysia 当时要求上传的文件为准。"
+            ],
+            [
+              "",
+              "- 执照资格还包括：每名员工资本投资（CIPE）至少 RM140,000；全职员工中至少 80% 是马来西亚人；全职员工中至少 25% 是有学位或文凭的管理、技术及监督人员，或产品附加值至少 40%。"
+            ],
+            [
+              "",
+              "④ 实务提醒：地方政府营业执照出现在豁免信文件清单里，所以准备 MIDA 豁免信时，往往也要同时准备地方政府营业执照。获豁免制造业执照的公司，如果产品和项目符合条件，仍可申请新兴工业地位或投资税务津贴。"
+            ],
+            [
+              "",
+              "⑤ 来源：MIDA《Guideline on Application for Manufacturing Licence》（2024-06-06）https://www.mida.gov.my/wp-content/uploads/2024/06/GD_ML_06062024.pdf ；MIDA ICA10 豁免指南；MIDA FAQ https://www.mida.gov.my/faq/faq-general-accordion/ ；MIDA Online Applications（SPM）https://www.mida.gov.my/forms-and-guidelines/online-applications/ 。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How do you apply for a MIDA manufacturing licence, what documents are needed, and how long does it take?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Separate the two applications. The exemption confirmation letter (ICA10) officially lists: constitution or SSM company profile, local-authority business licence, and manufacturing process flow chart. MIDA's 2024 guideline does not publish a full upload checklist for the manufacturing licence itself; follow InvestMalaysia at the time of application. A company with shareholders' funds of RM2.5 million or more, or 75 or more full-time paid employees, must apply to MIDA for a manufacturing licence. If both are below those levels, it may apply for a confirmation letter of exemption (ICA10). Applications can only be made online at https://investmalaysia.mida.gov.my, not in hardcopy."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Check whether shareholders' funds or full-time employees meet the threshold."
+            ],
+            [
+              "",
+              "- On InvestMalaysia, choose Manufacturing licence (e-ML) or Exemption from manufacturing licence (ICA10)."
+            ],
+            [
+              "",
+              "- MIDA's Client Charter says a manufacturing licence is approved within seven days (fast track) or 60 days (normal track) after complete information is received. This is the official charter timing; incomplete files take longer."
+            ],
+            [
+              "",
+              "- Track the application on InvestMalaysia. MIDA issues an acknowledgement naming the officers in charge."
+            ],
+            [
+              "",
+              "- For import duty or sales tax exemption on machinery and equipment, apply to MIDA for a confirmation letter (SPM) before importation or purchase, then submit the SPM and the machinery list to Customs. SPM can be applied for online on InvestMalaysia."
+            ],
+            [
+              "",
+              "3. Documents:"
+            ],
+            [
+              "",
+              "- Exemption confirmation letter: MIDA's FAQ says to submit copies of the Memorandum and Articles of Association or the corporate profile from the Companies Commission of Malaysia, the business licence from the local authority, and the manufacturing process flow chart."
+            ],
+            [
+              "",
+              "- Manufacturing licence itself: the MIDA guideline dated 6 June 2024 says the application is online and refers to online-form sections on project financing, project cost and manpower, but it does not attach a separate full upload checklist. Do not treat the three exemption-letter documents as the complete manufacturing-licence list. Follow the uploads requested on InvestMalaysia at the time of application."
+            ],
+            [
+              "",
+              "- Eligibility also includes capital investment per employee of at least RM140,000; at least 80% Malaysian full-time workforce; and at least 25% managerial, technical and supervisory staff with degree or diploma/certificate, or product value added of at least 40%."
+            ],
+            [
+              "",
+              "4. Practical tip: the local-authority business licence is on the exemption-letter list, so prepare that PBT document together with the exemption application. A company exempted from a manufacturing licence may still apply for Pioneer Status or Investment Tax Allowance if the product and project qualify."
+            ],
+            [
+              "",
+              "5. Sources: MIDA manufacturing licence guideline (6 June 2024), ICA10 exemption guideline, MIDA FAQ, MIDA online applications (SPM)."
+            ]
+          ]
+        },
+        {
+          "heading": "一站式：工厂开工前文件总清单",
+          "items": [
+            [
+              "",
+              "① 一句话结论：开工前把文件按部门分成六组准备：公司注册、水、电、地方政府营业执照、消防（如适用）、MIDA。不是每一间工厂都要全部部门，但 SSM、厂房 CCC/CF、水电和 PBT 文件几乎都会用到。"
+            ],
+            [
+              "",
+              "② 按部门准备："
+            ],
+            [
+              "",
+              "1. SSM 公司：注册文件、董事和股东资料。成立股份有限公司的官方注册费是 RM1,000，不含秘书费。"
+            ],
+            [
+              "",
+              "2. Ranhill SAJ 水：公司业主准备董事身份证、见证人身份证、买卖合约、SSM 注册证、Form 24 和 Form 49、授权信。公司租客准备申请人及见证人身份证、租约、SSM 注册证、Form 24 和 Form 49、授权信。由持牌水管工递交。"
+            ],
+            [
+              "",
+              "3. TNB 电：申请表、授权代表身份证、公司信头授权信、注册证明、占用证明。商业和工业新供电另要土地拥有权证明或地主同意书，以及地方政府发展令。电工另交 Form G、Form H、位置图和照片。"
+            ],
+            [
+              "",
+              "4. 地方政府 PBT 营业执照（MBJB 清单）：SSM 公司文件、当年门牌税收据、CCC 或 CFO 副本、租约（如租用）、两张护照照片、招牌设计图。食品制造常要 Bomba、DOSH、卫生局支持信；多项加工制造常要 Bomba、DOSH、DOE 支持信。"
+            ],
+            [
+              "",
+              "5. Bomba：只有指定场所才须消防证书，例如总楼面 2,000 平方米或以上并装有自动洒水系统的工厂。即使不须消防证书，申请营业执照时仍可能要 Bomba 支持信。"
+            ],
+            [
+              "",
+              "6. MIDA：达到门槛申请制造业执照；未达到可申请豁免确认信。豁免信官方文件：公司章程或 SSM 公司资料、地方政府营业执照、生产流程图。制造业执照的上传文件以 InvestMalaysia 当时要求为准。"
+            ],
+            [
+              "",
+              "③ 建议先收齐的共用文件：SSM 资料、董事身份证、地契或买卖合约或租约、CCC/CF、当年门牌税和地税收据、授权信、机器清单和生产流程图、招牌设计图。"
+            ],
+            [
+              "",
+              "④ 实务提醒：实务经验，不是官方规定：执照卡在哪一个部门，没有固定答案，要看行业和厂房。柔佛可先请 Invest Johor 或 MIDA 协助核对清单。"
+            ],
+            [
+              "",
+              "⑤ 来源：SSM 收费表、Ranhill SAJ 供水申请页、TNB 文件清单与 myTNB 商业转名、MBJB 执照页、MIDA FAQ 与制造业执照指南。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: One-stop checklist: documents to prepare before a factory starts operating",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Before operating, group the documents by agency: company registration, water, electricity, local-council business licence, fire certificate if applicable, and MIDA. Not every factory needs every agency, but SSM papers, CCC/CF, utility papers and PBT papers are almost always used."
+            ],
+            [
+              "",
+              "2. By agency:"
+            ],
+            [
+              "",
+              "- SSM: registration documents and director/shareholder records. The official incorporation fee for a company limited by shares is RM1,000, excluding secretarial fees."
+            ],
+            [
+              "",
+              "- Ranhill SAJ water: company owner — director IC, witness IC, SPA, SSM certificate, Forms 24 and 49, authorisation letter. Company tenant — applicant and witness IC, tenancy agreement, SSM certificate, Forms 24 and 49, authorisation letter. Submitted by a licensed plumber."
+            ],
+            [
+              "",
+              "- TNB electricity: application form, authorised representative's ID, authorisation letter on company letterhead, registration certificate, proof of occupancy. Commercial and industrial new supply also needs proof of land ownership or the land owner's consent, and the local authority Development Order. The contractor submits Form G, Form H, a location map and photos."
+            ],
+            [
+              "",
+              "- PBT business licence (MBJB list): SSM documents, current assessment-tax receipt, CCC or CFO copy, tenancy agreement if rented, two passport photos, signboard artwork. Food manufacturing commonly needs supporting letters from Bomba, DOSH and the Health Department; many processing activities commonly need Bomba, DOSH and DOE."
+            ],
+            [
+              "",
+              "- Bomba: a fire certificate is required only for designated premises, for example a factory with total floor area of 2,000 square metres or more and an automatic sprinkler system. A Bomba supporting letter may still be needed for the business licence."
+            ],
+            [
+              "",
+              "- MIDA: manufacturing licence if the threshold is met; otherwise an exemption confirmation letter. Official exemption-letter documents: constitution or SSM company profile, local-authority business licence, and manufacturing process flow chart. Manufacturing-licence uploads follow InvestMalaysia at the time of application."
+            ],
+            [
+              "",
+              "3. Shared papers to collect first: SSM records, director ICs, title or SPA or tenancy, CCC/CF, current assessment and quit-rent receipts, authorisation letter, machinery list and process flow chart, signboard artwork."
+            ],
+            [
+              "",
+              "4. Practical tip: field practice, not an official rule: there is no fixed answer on where a licence gets stuck; it depends on the industry and the building. In Johor, Invest Johor or MIDA can help check the list."
+            ],
+            [
+              "",
+              "5. Sources: SSM fee table, Ranhill SAJ water application, TNB document lists and myTNB business change of tenancy, MBJB licensing, MIDA FAQ and manufacturing licence guideline."
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "www.mida.gov.my",
+          "url": "https://www.mida.gov.my/setting-up-content/approvals-and-licensing/"
+        },
+        {
+          "label": "www.mbjb.gov.my",
+          "url": "https://www.mbjb.gov.my/en/business/licensing"
+        },
+        {
+          "label": "www.mygp.gov.my",
+          "url": "https://www.mygp.gov.my/tatacara-permohonan-perakuan-bomba-fc"
+        },
+        {
+          "label": "www.investjohor.gov.my",
+          "url": "https://www.investjohor.gov.my/"
+        },
+        {
+          "label": "www.mbpg.gov.my",
+          "url": "https://www.mbpg.gov.my/en/rakyat/pelesenan"
+        },
+        {
+          "label": "www.ranhillsaj.com.my",
+          "url": "https://www.ranhillsaj.com.my/services-application"
+        },
+        {
+          "label": "www.tnb.com.my",
+          "url": "https://www.tnb.com.my/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/rent-factory-johor-process-costs/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/rental-sst-malaysia-factory/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/local-buyer-buy-factory-johor/"
+        },
+        {
+          "label": "www.ssm.com.my",
+          "url": "https://www.ssm.com.my/Pages/Services/Registration-of-Company-(ROC)/Table-of-Fees.aspx"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/foreigner-buy-factory-johor/"
+        },
+        {
+          "label": "www.cimb.com.my",
+          "url": "https://www.cimb.com.my/en/business/business-solutions/financing/sme-financing/sme-biz-property-financing.html"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-loan-tenure-malaysia/"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/en/ckht/kadar-cukai-keuntungan-harta-tanah/"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/20260317-garis-panduan-operasi-ckht-bil-2-tahun-2026.pdf"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/sell-factory-johor-process-rpgt/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/light-vs-medium-industry-malaysia/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/warehouse-vs-factory-bonded-lmw-malaysia/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/js-sez-johor-factory-incentives/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/china-380v-machines-malaysia/"
+        },
+        {
+          "label": "www.mbjb.gov.my",
+          "url": "https://www.mbjb.gov.my/sites/default/files/2022-06/senarai_semak.pdf"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/johor-factory-title-ccc-checklist/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/johor-factory-power-tnb-upgrade/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-renovation-extension-approvals-johor/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-loan-rates-documents-rejection/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-operating-licences-malaysia-johor/"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/en/ckht/pegangan-dan-remitan-wang-oleh-pemeroleh/"
+        },
+        {
+          "label": "www.tnb.com.my",
+          "url": "https://www.tnb.com.my/assets/files/2022_ESAH_3.1.pdf"
+        },
+        {
+          "label": "www.tnb.com.my",
+          "url": "https://www.tnb.com.my/assets/files/Required_Documents_by_Applicant.pdf"
+        },
+        {
+          "label": "www.mytnb.com.my",
+          "url": "https://www.mytnb.com.my/business/get-electricity/change-of-tenancy"
+        },
+        {
+          "label": "investmalaysia.mida.gov.my",
+          "url": "https://investmalaysia.mida.gov.my"
+        },
+        {
+          "label": "www.mida.gov.my",
+          "url": "https://www.mida.gov.my/wp-content/uploads/2024/06/GD_ML_06062024.pdf"
+        },
+        {
+          "label": "www.mida.gov.my",
+          "url": "https://www.mida.gov.my/faq/faq-general-accordion/"
+        },
+        {
+          "label": "www.mida.gov.my",
+          "url": "https://www.mida.gov.my/forms-and-guidelines/online-applications/"
+        }
+      ]
+    },
+    {
+      "id": "practical-qa-batch2-20270102",
+      "title": "产业实务问答：看盘查核、租约、出价签约与经纪合规",
+      "titleEn": "Practical property Q&A: checks before viewing, tenancy, offer to SPA and agent compliance",
+      "summary": "付订金前怎样查地契？柔佛 Carian Rasmi 和 Carian Persendirian 有什么分别？；查册看到抵押（charge）、私人禁令（caveat）、留置权禁令或注册官禁令，还能卖吗？；地契上的土地用途类别、明示条件（Syarat Nyata）和权益限制（Sekatan Kepentingan）怎么看？；地契写着土著单位（Bumi lot）或马来保留地（Rizab Melayu），非土著或外国人可以买吗？；怎样查工厂或房子有没有欠地税（cukai tanah）和门牌税（cukai taksiran）？；怎样确认厂房有 CCC、批准图则，有没有违建或私自加建？",
+      "summaryEn": "Practical answers for everyday agent questions, in Chinese and English.",
+      "intro": "先讲结论，再列步骤、要准备的文件和实务提醒。标为「实务经验」的内容不是官方规定。",
+      "sections": [
+        {
+          "heading": "付订金前怎样查地契？柔佛 Carian Rasmi 和 Carian Persendirian 有什么分别？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：付订金前先向柔佛土地局做查册，不要只看卖家给的地契复印件。私人查册（Carian Persendirian）可以在 iTanah Johor 网上买、网上拿文件；正式查册（Carian Rasmi）是注册官签名盖章的查册证书，网上申请后要到土地局领取。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 向业主拿地契复印件，记下地契号码、地段号（Lot）、县和 mukim。"
+            ],
+            [
+              "",
+              "2. 到 iTanah Johor（https://itanah.johor.gov.my/）注册账户并登录（官方手册：查册须先注册账户）。"
+            ],
+            [
+              "",
+              "3. 快速了解情况：选「Carian Persendirian > Carian」，填地契资料或用「Carian Lot」找地段，网上付款（FPX 或信用卡），文件会电邮到注册电邮。"
+            ],
+            [
+              "",
+              "4. 要正式文件（例如交给律师、银行或写进合约）：选「Carian Rasmi > Carian」。官方手册写明，第一次用正式查册前，要先到附近土地局做一次指纹验证；申请时可选在哪个土地局领取，状态显示「Sedia Dipungut」后去领取。"
+            ],
+            [
+              "",
+              "5. 分层单位（分层工厂、分层店面）：PTG Johor 另有 e-Strata 网上查询系统。"
+            ],
+            [
+              "",
+              "6. 把查册结果交给律师，对照业主身份证或公司 SSM 资料。"
+            ],
+            [
+              "",
+              "③ 查册可以看到什么（PTG Johor 官方说明）："
+            ],
+            [
+              "",
+              "- 注册业主姓名"
+            ],
+            [
+              "",
+              "- 土地用途类别、明示条件（Syarat Nyata）、权益限制（Sekatan Kepentingan）"
+            ],
+            [
+              "",
+              "- 租赁期限、土地面积、地税率"
+            ],
+            [
+              "",
+              "- 过户、抵押（gadaian）、禁令（kaveat）等记录"
+            ],
+            [
+              "",
+              "- 正式查册还会显示已收到但未登记的交易或非交易事项"
+            ],
+            [
+              "",
+              "- 另外可以申请认证副本（Salinan Sah），例如 Form 14A、禁令表格、授权书、信托契约、州政府同意书、遗产或法庭命令"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 卖家给的复印件可能是旧的，之后新增的抵押或禁令看不到，以土地局查册为准。"
+            ],
+            [
+              "",
+              "- 查册上的业主姓名要和卖家身份证一致；卖家是公司时，核对谁有权代表公司签字。"
+            ],
+            [
+              "",
+              "- 联名业主的产业，所有联名业主都要同意出售。"
+            ],
+            [
+              "",
+              "- 查册费用和领取时间以 iTanah Johor 当时显示为准，这里不列金额。"
+            ],
+            [
+              "",
+              "⑤ 来源：PTG Johor 正式查册说明（https://ptj.johor.gov.my/pendaftaran/salinan-sah-carian-rasmi/）、iTanah Johor 用户手册 2026（https://itanah.johor.gov.my/resources/01/pdf/public/Manual%20Pengguna%20iTanah%20Johor-%20Public%20v1.pdf）、国家土地法典第 384、385 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、本网站买厂前检查清单（https://ctchong-industrial.com/guides/johor-factory-title-ccc-checklist/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How do I check a land title before paying a deposit? What is the difference between Carian Rasmi and Carian Persendirian in Johor?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Do a land office search before any deposit is paid; do not rely only on the seller's copy of the title. A private search (Carian Persendirian) can be bought and received online on iTanah Johor. An official search (Carian Rasmi) is a search certificate signed and sealed by the Registrar; you apply online and collect it at a land office."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Get a copy of the title from the owner and note the title number, lot number, district and mukim."
+            ],
+            [
+              "",
+              "- Register and log in at iTanah Johor (https://itanah.johor.gov.my/). The official manual says an account is required for searches."
+            ],
+            [
+              "",
+              "- For a quick check: choose \"Carian Persendirian > Carian\", enter the title details or use \"Carian Lot\", pay online (FPX or card). The document is emailed to your registered email."
+            ],
+            [
+              "",
+              "- For a formal document (for the lawyer, bank or contract): choose \"Carian Rasmi > Carian\". The manual says you must verify your fingerprint once at a nearby land office before using official search. Choose the collection office; collect when the status shows \"Sedia Dipungut\"."
+            ],
+            [
+              "",
+              "- Strata units (strata factories, strata shops): PTG Johor has a separate e-Strata online search."
+            ],
+            [
+              "",
+              "- Pass the result to the lawyer and compare it with the seller's IC or the company's SSM records."
+            ],
+            [
+              "",
+              "3. What a search shows (PTG Johor): registered owner's name; land-use category, express conditions (Syarat Nyata), restriction in interest (Sekatan Kepentingan); lease term, land area, quit rent rate; transfers, charges (gadaian), caveats (kaveat). An official search also shows dealings received but not yet registered. Certified copies (Salinan Sah) of Form 14A, caveat forms, powers of attorney, trust deeds, state consents and court or estate orders can also be requested."
+            ],
+            [
+              "",
+              "4. Practical tip: The seller's copy may be old and miss a later charge or caveat. The owner's name on the search must match the seller's IC; for a company, check who may sign for it. All co-owners must agree to sell. Fees and collection time are as shown on iTanah Johor at the time; no amount is stated here."
+            ],
+            [
+              "",
+              "5. Sources: PTG Johor official search page (https://ptj.johor.gov.my/pendaftaran/salinan-sah-carian-rasmi/), iTanah Johor user manual 2026, National Land Code ss.384-385, site checklist https://ctchong-industrial.com/en/guides/johor-factory-title-ccc-checklist/."
+            ]
+          ]
+        },
+        {
+          "heading": "查册看到抵押（charge）、私人禁令（caveat）、留置权禁令或注册官禁令，还能卖吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：有银行抵押很常见，通常可以卖，但要由律师安排在交易中解除抵押（赎回）。看到任何禁令或法庭禁止令，先请律师查清楚是谁登记、为什么登记，再决定是否继续，不要先收订金。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 做正式查册，把所有「仍有效」的记录列出来。"
+            ],
+            [
+              "",
+              "2. 抵押（Charge / Gadaian）：业主把产业抵押给银行。第一抵押权人通常保管发出地契（国家土地法典第 244 条）。卖出时由律师向银行取得赎回数目（redemption statement），用售价还清贷款并解除抵押。"
+            ],
+            [
+              "",
+              "3. 私人禁令（Private caveat）：有人声称对土地有权益而登记，用来阻止业主登记转让等交易（第 322 条）。若没有提早撤回或被移除，最长 6 年后失效（第 328 条）。"
+            ],
+            [
+              "",
+              "4. 留置权禁令（Lien-holder's caveat）：业主把发出地契交给别人作抵押（例如借款），对方登记这个禁令后取得留置权（第 281、330 条）。"
+            ],
+            [
+              "",
+              "5. 注册官禁令（Registrar's caveat）：注册官在法定情况下登记，有效期间一般禁止登记交易（第 319 条）。"
+            ],
+            [
+              "",
+              "6. 禁止令（Prohibitory order）：法庭命令，禁止处理该土地。"
+            ],
+            [
+              "",
+              "7. 请律师确认每项记录怎样解除、由谁负责、在什么时候完成，并写进订购文件或买卖合约。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 查册日期（越新越好）"
+            ],
+            [
+              "",
+              "- 抵押权人名称，原地契在谁手上"
+            ],
+            [
+              "",
+              "- 禁令类型、登记人、登记日期"
+            ],
+            [
+              "",
+              "- 有没有已提交但未登记的交易"
+            ],
+            [
+              "",
+              "- 卖方是否承诺在完成前解除"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 不要只听卖方说「贷款快还完了」，以查册和银行文件为准。"
+            ],
+            [
+              "",
+              "- 禁令不一定代表不能卖，但解除需要时间和配合，时间表要预留。"
+            ],
+            [
+              "",
+              "- 有抵押的产业，律师要核对抵押权人对出售有没有其他要求。"
+            ],
+            [
+              "",
+              "⑤ 来源：国家土地法典第 243、244、281、319、322、328、330 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、PTG Johor 查册说明（https://ptj.johor.gov.my/pendaftaran/salinan-sah-carian-rasmi/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: The land search shows a charge, private caveat, lien-holder's caveat or Registrar's caveat. Can the property still be sold?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: A bank charge is common and the property can usually still be sold, with the lawyer arranging discharge (redemption) during completion. If any caveat or court prohibitory order appears, ask the lawyer who entered it and why before deciding to proceed, and do not collect a deposit first."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Do an official search and list every entry that is still effective."
+            ],
+            [
+              "",
+              "- Charge (gadaian): the owner charged the property to a bank. The first chargee is normally entitled to keep the issue document of title (NLC s.244). On sale, the lawyer gets a redemption statement, pays off the loan from the price and discharges the charge."
+            ],
+            [
+              "",
+              "- Private caveat: entered by someone claiming an interest, to stop registration of dealings by the owner (s.322). If not withdrawn or removed earlier, it lapses after six years (s.328)."
+            ],
+            [
+              "",
+              "- Lien-holder's caveat: the owner deposited the issue document of title as security and the holder entered this caveat to get a lien (ss.281, 330)."
+            ],
+            [
+              "",
+              "- Registrar's caveat: entered by the Registrar in circumstances set by law; while in force it generally prohibits registration of dealings (s.319)."
+            ],
+            [
+              "",
+              "- Prohibitory order: a court order stopping dealings with the land."
+            ],
+            [
+              "",
+              "- Ask the lawyer how each entry will be cleared, by whom and by when, and write it into the booking document or SPA."
+            ],
+            [
+              "",
+              "3. Checklist: search date (the newer the better); chargee name and who holds the original title; caveat type, caveator and date; any dealings presented but not registered; seller's promise to clear before completion."
+            ],
+            [
+              "",
+              "4. Practical tip: Do not rely on \"the loan is almost settled\"; rely on the search and bank documents. A caveat does not always mean the sale cannot happen, but clearing it takes time and cooperation, so allow for it in the timeline. Where there is a charge, the lawyer should also check any other requirements of the chargee."
+            ],
+            [
+              "",
+              "5. Sources: National Land Code ss.243, 244, 281, 319, 322, 328, 330; PTG Johor search page (https://ptj.johor.gov.my/pendaftaran/salinan-sah-carian-rasmi/)."
+            ]
+          ]
+        },
+        {
+          "heading": "地契上的土地用途类别、明示条件（Syarat Nyata）和权益限制（Sekatan Kepentingan）怎么看？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：用途类别告诉你这块地是农业、建筑还是工业；明示条件是州政府写明的具体用法（例如只限轻工业）；权益限制是限制业主怎样处理土地（例如转让前要州政府同意）。三样都跟着土地走，换了业主也一样有效。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 从正式查册或地契找出这三栏，拍照存档。"
+            ],
+            [
+              "",
+              "2. 用途类别：国家土地法典第 52 条把用途分为农业（agriculture）、建筑（building）和工业（industry）三类。工业地契上马来文可能写 Perusahaan 或 Perindustrian。"
+            ],
+            [
+              "",
+              "3. 工业地的隐含条件（第 117 条）：只能作工业用途，例如工厂、工场、铸造厂、仓库等用于制造、装配、加工、储存、运输或分销货物；建筑物不得在没有相关当局事先书面同意下拆除、改建或扩建。"
+            ],
+            [
+              "",
+              "4. 明示条件：看有没有更具体的限制，例如只限某种工业。客户的生产活动要符合。"
+            ],
+            [
+              "",
+              "5. 权益限制：看转让、抵押或出租是否需要州政府同意。需要的话，把取得同意列为交易条件，并预留时间。"
+            ],
+            [
+              "",
+              "6. 把结果告诉客户：用途不符时，业主可以申请更改用途，但不保证获批。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 用途类别"
+            ],
+            [
+              "",
+              "- 明示条件原文"
+            ],
+            [
+              "",
+              "- 权益限制原文"
+            ],
+            [
+              "",
+              "- 永久或租赁地契、租赁剩余年限"
+            ],
+            [
+              "",
+              "- 客户实际要做的业务"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 地契用途和地方政府规划分区不完全是同一件事，两边都要符合（见「地方规划分区」一条）。"
+            ],
+            [
+              "",
+              "- 条件和限制跟着土地走（第 104 条），买家不能说「前任业主怎样做我就怎样做」。"
+            ],
+            [
+              "",
+              "- 农业地改工业要另外申请，见网站改用途排坑问答。"
+            ],
+            [
+              "",
+              "⑤ 来源：国家土地法典第 52、104、117、120 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、本网站买厂前检查清单（https://ctchong-industrial.com/guides/johor-factory-title-ccc-checklist/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How do I read the land-use category, express conditions (Syarat Nyata) and restriction in interest (Sekatan Kepentingan) on a title?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: The category tells you whether the land is agriculture, building or industry. Express conditions are the specific uses written by the State (for example light industry only). A restriction in interest limits how the owner may deal with the land (for example state consent before transfer). All of them run with the land, so they still bind the next owner."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Find these three items on the official search or title and keep a copy."
+            ],
+            [
+              "",
+              "- Category: NLC s.52 sets three categories: agriculture, building and industry. On industrial titles the Malay wording may be Perusahaan or Perindustrian."
+            ],
+            [
+              "",
+              "- Implied conditions for industry (s.117): use only for industrial purposes, such as factories, workshops, foundries and warehouses for manufacture, assembly, processing, storage, transport or distribution of goods; no building may be demolished, altered or extended without the prior written consent of the appropriate authority."
+            ],
+            [
+              "",
+              "- Express conditions: check for more specific limits, and match them to the client's actual activity."
+            ],
+            [
+              "",
+              "- Restriction in interest: check whether transfer, charge or lease needs state consent. If so, make consent a condition of the deal and allow time."
+            ],
+            [
+              "",
+              "- Tell the client: if the use does not fit, the owner may apply to change it, but approval is not guaranteed."
+            ],
+            [
+              "",
+              "3. Checklist: category; exact express condition; exact restriction; freehold or leasehold and remaining term; the client's actual business."
+            ],
+            [
+              "",
+              "4. Practical tip: The title category and the council's planning zone are not exactly the same thing; both must be satisfied (see the zoning item). Conditions and restrictions run with the land (s.104), so a buyer cannot rely on what the previous owner did. Converting agricultural land needs a separate application."
+            ],
+            [
+              "",
+              "5. Sources: National Land Code ss.52, 104, 117, 120; site checklist https://ctchong-industrial.com/en/guides/johor-factory-title-ccc-checklist/."
+            ]
+          ]
+        },
+        {
+          "heading": "地契写着土著单位（Bumi lot）或马来保留地（Rizab Melayu），非土著或外国人可以买吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：两者不是同一件事，都要先查清楚才能接单。马来保留地受柔佛《1936 年马来保留地法令》规管；土著单位是发展项目里分配给土著买家的配额单位。PTG Johor 列明，外国利益不能购买马来保留地上的产业，也不能购买土著配额单位，除非已获柔佛州秘书署房屋组（Pejabat SUK Cawangan Perumahan Johor）释放。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 做正式查册，看地契上有没有「Rizab Melayu」或土著配额相关的注明或权益限制。"
+            ],
+            [
+              "",
+              "2. 分清是哪一种：马来保留地，或发展项目的土著配额单位。"
+            ],
+            [
+              "",
+              "3. 确认买家身份：土著、非土著马来西亚人、外国人或外国公司。"
+            ],
+            [
+              "",
+              "4. 外国买家：对照 PTG Johor「外国利益购买产业」页面的禁止清单。"
+            ],
+            [
+              "",
+              "5. 非土著马来西亚人买土著单位：二手转让时，地契上的限制会跟着土地走，要向州政府或律师确认能否转让、需要什么释放。"
+            ],
+            [
+              "",
+              "6. 拍卖产业：PTG Johor 也把「法庭发出出售令或公开拍卖的土地」列为外国利益不能取得的类别之一，拍卖前要看公告和出售条件。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 查册上的保留地或配额注明"
+            ],
+            [
+              "",
+              "- 买家国籍和身份"
+            ],
+            [
+              "",
+              "- 是否已有州政府释放文件"
+            ],
+            [
+              "",
+              "- 产业是新盘、二手还是拍卖"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 不要凭价格或口头说法判断，以地契注明和州政府书面决定为准。"
+            ],
+            [
+              "",
+              "- 官方页面主要说明外国利益的限制；非土著马来西亚人的情况请交律师或土地局确认，不要自行推断。"
+            ],
+            [
+              "",
+              "- 这类产业在广告和介绍时要写明限制，避免误导买家。"
+            ],
+            [
+              "",
+              "⑤ 来源：PTG Johor 外国利益购买产业（https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/）、国家土地法典（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: The title says Bumiputera lot or Malay Reserve (Rizab Melayu). Can a non-Bumiputera or foreigner buy it?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: They are not the same thing, and both must be checked before taking the job. Malay Reserve land is governed by the Johor Malay Reservations Enactment 1936; a Bumi lot is a quota unit in a development allocated to Bumiputera buyers. PTG Johor lists that foreign interests cannot acquire property on Malay Reserve land, and cannot acquire Bumiputera quota units unless released by the Housing Branch of the Johor State Secretary's Office."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Do an official search and look for any \"Rizab Melayu\" or Bumiputera quota endorsement or restriction."
+            ],
+            [
+              "",
+              "- Identify which one it is: Malay Reserve land, or a quota unit in a development."
+            ],
+            [
+              "",
+              "- Confirm the buyer's status: Bumiputera, non-Bumiputera Malaysian, foreigner or foreign company."
+            ],
+            [
+              "",
+              "- Foreign buyer: check the \"not permitted\" list on the PTG Johor foreign-interest page."
+            ],
+            [
+              "",
+              "- Non-Bumiputera Malaysian buying a Bumi lot: on a subsale, a restriction on the title runs with the land; confirm with the state or a lawyer whether it can be transferred and what release is needed."
+            ],
+            [
+              "",
+              "- Auction: PTG Johor also lists land under a court order for sale or public auction among what foreign interests cannot acquire; read the proclamation and conditions of sale first."
+            ],
+            [
+              "",
+              "3. Checklist: reserve or quota endorsement on the search; buyer's nationality and status; any state release document; new launch, subsale or auction."
+            ],
+            [
+              "",
+              "4. Practical tip: Do not decide based on price or verbal assurances; rely on the title endorsement and the state's written decision. The official page mainly addresses foreign interests; for non-Bumiputera Malaysians, have a lawyer or the land office confirm. State the restriction clearly in marketing so buyers are not misled."
+            ],
+            [
+              "",
+              "5. Sources: PTG Johor acquisition by foreign interests (https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/), National Land Code."
+            ]
+          ]
+        },
+        {
+          "heading": "怎样查工厂或房子有没有欠地税（cukai tanah）和门牌税（cukai taksiran）？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：地税交给州土地局，门牌税交给产业所在的地方政府，两个是不同部门，要分开查。签约前请业主出示最新收据，并由律师在完成交易前再核对一次。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 地税：请业主提供最近的地税收据。PTG Johor 说明，可在 JohorPay（https://johorpay.johor.gov.my/）用身份证号或公司号、地段号或地契号查询。分层单位缴的是 cukai petak。"
+            ],
+            [
+              "",
+              "2. 门牌税：请业主提供最近的门牌税收据，并向产业所在的地方政府（例如 MBJB、MBIP、MPKu、MBPG）核对。MBJB 有网上账单服务可查账单和收据。"
+            ],
+            [
+              "",
+              "3. 顺便问清楚排污费（IWK）、水电费，分层单位还要查管理费有没有欠。"
+            ],
+            [
+              "",
+              "4. 在订购文件或买卖合约写明：完成交易前的欠款由卖方清还。"
+            ],
+            [
+              "",
+              "③ 官方日期和后果："
+            ],
+            [
+              "",
+              "- 地税：PTG Johor 说明，每年 1 月 1 日至 5 月 31 日缴付；5 月 31 日后未缴即成拖欠，迟交罚款为拖欠地税的 20%，最低 RM10。仍不缴会收到追讨通知（Notis 6A），通知费 RM20；通知送达后 3 个月内仍未缴，可采取收回土地行动。"
+            ],
+            [
+              "",
+              "- 门牌税：MBJB 一年发两次账单，上半年 1 月 1 日至 2 月 28 日缴付，下半年 7 月 1 日至 8 月 31 日缴付；逾期会收到提醒信，之后可能被扣押屋内财物或拍卖产业。"
+            ],
+            [
+              "",
+              "- IWK 说明，买卖时未清的排污费，IWK 可向买家追讨。"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 业主说「已经交了」不够，要看收据或官方查询结果。"
+            ],
+            [
+              "",
+              "- 出租时，租约可以约定由房东或租客承担，但没有写明时，对政府负责的一般仍是业主。"
+            ],
+            [
+              "",
+              "- 缴费渠道可能调整，以土地局和地方政府当时公布为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：PTG Johor 地税 JohorPay（https://ptj.johor.gov.my/piagam-pelanggan-hasil/hasil/semak-dan-bayar-cukai-tanah/）、MBJB 门牌税（https://www.mbjb.gov.my/ms/rakyat/perkhidmatan/cukai-harta-0）、《1976 年地方政府法令》（Act 171）、IWK（https://customerportal.iwk.com.my/en/faq/payments_to_iwk）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How do I check whether a factory or house has unpaid quit rent (cukai tanah) or assessment (cukai taksiran)?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Quit rent goes to the state land office and assessment goes to the local council where the property is. They are different offices, so check them separately. Before signing, ask the owner for the latest receipts, and have the lawyer check again before completion."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Quit rent: ask for the latest receipt. PTG Johor says you can check on JohorPay (https://johorpay.johor.gov.my/) by IC or company number, lot number or title number. Strata units pay cukai petak."
+            ],
+            [
+              "",
+              "- Assessment: ask for the latest receipt and check with the local council (for example MBJB, MBIP, MPKu, MBPG). MBJB has an online billing service for bills and receipts."
+            ],
+            [
+              "",
+              "- Also ask about sewerage charges (IWK), utility bills, and maintenance charges for strata units."
+            ],
+            [
+              "",
+              "- Write into the booking document or SPA that arrears up to completion are settled by the seller."
+            ],
+            [
+              "",
+              "3. Official dates and consequences:"
+            ],
+            [
+              "",
+              "- Quit rent: PTG Johor says it is payable from 1 January to 31 May each year. Unpaid after 31 May becomes arrears, with a late penalty of 20% of the arrears, minimum RM10. If still unpaid, a demand notice (Notis 6A) is issued with a RM20 notice fee; if unpaid within 3 months of service, action to forfeit the land may be taken."
+            ],
+            [
+              "",
+              "- Assessment: MBJB issues bills twice a year, payable 1 January to 28 February and 1 July to 31 August. Late payment leads to reminder notices, and later possibly seizure of movable property or sale of the property."
+            ],
+            [
+              "",
+              "- IWK says unpaid sewerage charges at the time of sale may be claimed from the buyer."
+            ],
+            [
+              "",
+              "4. Practical tip: \"Already paid\" is not enough; see the receipt or the official check. In a tenancy, the agreement may say who bears these charges, but if it is silent the owner is generally the one responsible to the authorities. Payment channels may change; follow the current notices."
+            ],
+            [
+              "",
+              "5. Sources: PTG Johor quit rent / JohorPay (https://ptj.johor.gov.my/piagam-pelanggan-hasil/hasil/semak-dan-bayar-cukai-tanah/), MBJB assessment (https://www.mbjb.gov.my/ms/rakyat/perkhidmatan/cukai-harta-0), Local Government Act 1976 (Act 171), IWK."
+            ]
+          ]
+        },
+        {
+          "heading": "怎样确认厂房有 CCC、批准图则，有没有违建或私自加建？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：向业主拿 CCC（或旧式 CF）和批准的建筑图，带图到现场逐项对照；多出来的夹层、雨棚、扩建要查有没有批准。发现问题先写清楚谁负责处理，再付订金。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 向业主索取 CCC 或 CF、原本批准的建筑图，以及之后所有批准的修改图。"
+            ],
+            [
+              "",
+              "2. CCC 是 2007 年 4 月后取代 CF 的完工与合格证书，由主要呈图人（PSP，通常是建筑师或工程师）以 Form F 发出；只完成一部分的可能是部分 CCC（Form F1），要看清楚涵盖范围。"
+            ],
+            [
+              "",
+              "3. 文件不全时，请业主授权建筑师或工程师向当地地方政府查记录。"
+            ],
+            [
+              "",
+              "4. 带图到现场，对照外墙、屋顶、夹层、雨棚、装卸区顶棚和隔间。"
+            ],
+            [
+              "",
+              "5. 查看边界，确认没有建到别人的土地或政府保留地；有疑问请测量师。"
+            ],
+            [
+              "",
+              "6. 问业主有没有收到地方政府的通知或执法信。"
+            ],
+            [
+              "",
+              "7. 拍照记录差异，交给律师写进订购文件或合约。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- CCC / CF 副本"
+            ],
+            [
+              "",
+              "- 批准建筑图和修改图"
+            ],
+            [
+              "",
+              "- 夹层、雨棚、扩建的批准文件"
+            ],
+            [
+              "",
+              "- 现场照片"
+            ],
+            [
+              "",
+              "- 地方政府通知（如有）"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 《1974 年街道、排水及建筑法令》规定，没有事先书面批准不能建造或加建；地方政府可通知业主拆除违建。"
+            ],
+            [
+              "",
+              "- 法律推定土地上的建筑是土地业主建的，除非能证明不是，所以「那是上一个租客加的」不等于与业主无关。"
+            ],
+            [
+              "",
+              "- 违建可能影响营业执照、消防证书更新、保险和银行贷款。"
+            ],
+            [
+              "",
+              "- 没有 CCC 的情况怎样处理，见网站「厂房没有 CCC」排坑问答。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1974 年街道、排水及建筑法令》（Act 133）第 70、72、79 条（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf）、统一建筑附例 1984 第 25 条、MBJB CCC 存档清单、本网站买厂前检查清单（https://ctchong-industrial.com/guides/johor-factory-title-ccc-checklist/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How do I confirm a factory has a CCC and approved plans, and whether there are unauthorised extensions?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Get the CCC (or old CF) and the approved building plans from the owner, and compare them on site item by item. Check whether extra mezzanines, awnings or extensions were approved. If there is a problem, write down who will fix it before any deposit is paid."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Ask the owner for the CCC or CF, the original approved plans, and all later approved amendments."
+            ],
+            [
+              "",
+              "- The CCC replaced the CF after April 2007. It is issued on Form F by the Principal Submitting Person (usually the architect or engineer). A partial CCC (Form F1) covers only part of the building, so check its scope."
+            ],
+            [
+              "",
+              "- If documents are missing, ask the owner to authorise an architect or engineer to check records with the local council."
+            ],
+            [
+              "",
+              "- Walk the site with the plans and compare external walls, roof, mezzanine, awnings, loading-bay covers and partitions."
+            ],
+            [
+              "",
+              "- Check boundaries so nothing is built on a neighbour's land or government reserve; engage a surveyor if unsure."
+            ],
+            [
+              "",
+              "- Ask whether the owner has received any council notice or enforcement letter."
+            ],
+            [
+              "",
+              "- Photograph differences and pass them to the lawyer for the booking document or SPA."
+            ],
+            [
+              "",
+              "3. Checklist: CCC/CF copy; approved plans and amendments; approvals for mezzanine, awning or extension; site photos; council notices if any."
+            ],
+            [
+              "",
+              "4. Practical tip: Under the Street, Drainage and Building Act 1974, building or extending without prior written approval is not allowed, and the council can require the owner to demolish unauthorised works. The law presumes buildings on the land were put up by the land owner unless proven otherwise, so \"the previous tenant built it\" does not clear the owner. Unauthorised works can affect the business licence, fire certificate renewal, insurance and bank loans. For factories without a CCC, see the site's troubleshooting Q&A."
+            ],
+            [
+              "",
+              "5. Sources: Street, Drainage and Building Act 1974 (Act 133) ss.70, 72, 79 (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf), UBBL 1984 by-law 25, MBJB CCC checklist, site checklist https://ctchong-industrial.com/en/guides/johor-factory-title-ccc-checklist/."
+            ]
+          ]
+        },
+        {
+          "heading": "怎样查一块地在地方规划（Rancangan Tempatan / RTD）里是什么分区？和地契用途一样吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：不完全一样。地契用途类别是土地登记上的用途；地方规划是地方政府为该区规划的用途。两边都要符合才能合法使用或发展。查分区可向产业所在的地方政府规划部门或 PLANMalaysia Johor 查询。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 先看地契用途类别、明示条件（见「地契用途」一条）。"
+            ],
+            [
+              "",
+              "2. 确定产业属于哪个地方政府（MBJB、MBIP、MPKu、MBPG 等）。"
+            ],
+            [
+              "",
+              "3. 向该地方政府规划部门查询该地段在地方规划中的分区，或向 PLANMalaysia Johor 查询。PLANMalaysia Johor 说明，地方规划（RT）是把结构规划的一般政策变成较详细的土地使用和分区安排。"
+            ],
+            [
+              "",
+              "4. 如涉及特别地区，问有没有已批准的特别区域规划（RKK）。"
+            ],
+            [
+              "",
+              "5. 客户的行业（例如中工业、重工业、仓库）要同时符合地契条件和规划分区；有疑问请客户把生产流程交给地方政府确认。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 地契用途类别和明示条件"
+            ],
+            [
+              "",
+              "- 所属地方政府"
+            ],
+            [
+              "",
+              "- 地方规划分区"
+            ],
+            [
+              "",
+              "- 客户行业和活动"
+            ],
+            [
+              "",
+              "- 地方政府的书面回复（如有）"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 《1976 年城乡规划法令》第 18 条规定，使用土地或建筑物不得违反地方规划；但地方规划生效前已合法的用途可以继续。"
+            ],
+            [
+              "",
+              "- 国家土地法典第 108 条：地契条件与地方政府或规划当局的规定不一致时，以地契条件为准。所以不能只看其中一边。"
+            ],
+            [
+              "",
+              "- 分区资料会随规划修改而变，以查询当时的官方资料为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1976 年城乡规划法令》（Act 172）第 12、18 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1684325_BI/Act%20172%20Bersih%20As%20at%201st%20June%202021.pdf）、PLANMalaysia Johor 地方规划（https://jpbd.johor.gov.my/?page_id=414）、国家土地法典第 108 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How do I check the zoning of a piece of land in the local plan (Rancangan Tempatan / RTD)? Is it the same as the title land use?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Not exactly. The title category is the use recorded in the land register; the local plan sets the planned use for the area. Both must be satisfied for lawful use or development. Check zoning with the planning department of the local council or PLANMalaysia Johor."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Read the title category and express conditions first (see the land-use item)."
+            ],
+            [
+              "",
+              "- Identify the local council (MBJB, MBIP, MPKu, MBPG, etc.)."
+            ],
+            [
+              "",
+              "- Ask that council's planning department, or PLANMalaysia Johor, for the local plan zoning of the lot. PLANMalaysia Johor explains that the local plan (RT) turns the general policies of the structure plan into more detailed land-use and zoning arrangements."
+            ],
+            [
+              "",
+              "- For special areas, ask whether an approved special area plan (RKK) applies."
+            ],
+            [
+              "",
+              "- The client's industry (for example medium or heavy industry, warehouse) must fit both the title conditions and the planning zone; if unsure, have the client give the process details to the council to confirm."
+            ],
+            [
+              "",
+              "3. Checklist: title category and express conditions; local council; local plan zoning; client's industry and activity; council's written reply if any."
+            ],
+            [
+              "",
+              "4. Practical tip: Section 18 of the Town and Country Planning Act 1976 says land or buildings must not be used otherwise than in conformity with the local plan, but a use that was lawful before the local plan came into effect may continue. Under NLC s.108, if a title condition conflicts with a local authority or planning restriction, the title condition prevails. So do not check only one side. Zoning can change when plans are amended; rely on the official information at the time of checking."
+            ],
+            [
+              "",
+              "5. Sources: Town and Country Planning Act 1976 (Act 172) ss.12, 18 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1684325_BI/Act%20172%20Bersih%20As%20at%201st%20June%202021.pdf), PLANMalaysia Johor local plan (https://jpbd.johor.gov.my/?page_id=414), National Land Code s.108."
+            ]
+          ]
+        },
+        {
+          "heading": "独立地契（individual title）和分层地契（strata title）有什么分别？分层工厂要注意什么？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：独立地契是一块土地（连同上面的建筑）有自己的地契；分层地契是一栋建筑或一个发展里每个单位各自的地契，走廊、车道等共用部分属于共有财产。分层单位还没发出分层地契时，权益通常靠买卖合约，转售可能要用转让契约（Deed of Assignment）。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 问业主是独立地契还是分层地契，并用地契或查册确认，不要只看建筑外形。"
+            ],
+            [
+              "",
+              "2. 分层单位：用 PTG Johor 的 e-Strata 网上查询或请律师查分层地契。"
+            ],
+            [
+              "",
+              "3. 看分层地契是否已经发出。未发出时，请律师确认怎样转移权益、分层地契何时发出。"
+            ],
+            [
+              "",
+              "4. 查管理费、维修基金（sinking fund）有没有欠，以及管理机构对用途、装修、装卸的规定。"
+            ],
+            [
+              "",
+              "5. 分层工厂要确认共用车道、装卸区和货车进出安排。"
+            ],
+            [
+              "",
+              "6. 把地契类型写进 listing 和订购文件，避免买家误会。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 地契类型（独立 / 分层 / 总地契）"
+            ],
+            [
+              "",
+              "- 分层地契是否已发出"
+            ],
+            [
+              "",
+              "- 管理费和维修基金账单"
+            ],
+            [
+              "",
+              "- 管理机构规章"
+            ],
+            [
+              "",
+              "- 共用设施和进出安排"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 实务经验，不是官方规定：看厂时眼睛一看通常能分出独立、半独立、排厂或田字厂，但发展商的命名有时会混淆，真正影响估价、用途和过户的是地契上的记载。"
+            ],
+            [
+              "",
+              "- 分层单位的维修和共用部分由管理机构负责，买家要预算管理费。"
+            ],
+            [
+              "",
+              "- 分层地契法令适用于马来西亚半岛；沙巴和砂拉越另有规定。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1985 年分层地契法令》（Act 318）（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318.pdf）、PTG Johor e-Strata 查询（https://ptj.johor.gov.my/sistem-carian-online-estrata-johor-dan-tatacara-pembayaran-online/）、本网站厂房类型指南（https://ctchong-industrial.com/guides/factory-types-detached-semi-d-terrace-cluster/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What is the difference between an individual title and a strata title? What should I watch for with a strata factory?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: An individual title is one title for a piece of land together with its building. A strata title is a separate title for each unit in a subdivided building or development; shared areas such as corridors and driveways are common property. If the strata title has not been issued yet, the buyer's rights usually come from the sale agreement, and a resale may use a Deed of Assignment."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Ask the owner whether it is an individual or strata title, and confirm with the title or a search; do not judge by appearance only."
+            ],
+            [
+              "",
+              "- Strata unit: use PTG Johor's e-Strata online search or ask the lawyer to search the strata title."
+            ],
+            [
+              "",
+              "- Check whether the strata title has been issued. If not, ask the lawyer how the interest is transferred and when the strata title will be issued."
+            ],
+            [
+              "",
+              "- Check for unpaid maintenance charges and sinking fund, and the management body's rules on use, renovation and loading."
+            ],
+            [
+              "",
+              "- For a strata factory, confirm shared driveways, loading areas and lorry access."
+            ],
+            [
+              "",
+              "- State the title type in the listing and booking document so buyers are not misled."
+            ],
+            [
+              "",
+              "3. Checklist: title type (individual / strata / master title); whether the strata title is issued; maintenance and sinking fund bills; management rules; shared facilities and access."
+            ],
+            [
+              "",
+              "4. Practical tip: Field experience (not an official rule): on site you can usually tell detached, semi-D, terrace or cluster factories by eye, but developers' names can be confusing; what affects valuation, use and transfer is what the title records. For strata units the management body looks after common property, so buyers should budget for maintenance charges. The Strata Titles Act applies in Peninsular Malaysia; Sabah and Sarawak have their own laws."
+            ],
+            [
+              "",
+              "5. Sources: Strata Titles Act 1985 (Act 318) (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318.pdf), PTG Johor e-Strata search, site factory types guide https://ctchong-industrial.com/en/guides/factory-types-detached-semi-d-terrace-cluster/."
+            ]
+          ]
+        },
+        {
+          "heading": "租工厂、店面或住宅，押金一般收几个月？押金交给谁？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：马来西亚没有法令规定租约押金必须是几个月，金额由双方在租约里约定。官方没有公布「标准押金」；市场上常见的组合只能当作常见做法，不能说成规定。押金由谁保管、什么时候退、可以扣什么，都要写进租约。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 谈租金时一起谈清楚：预付租金、保证金（security deposit）、水电押金各多少。"
+            ],
+            [
+              "",
+              "2. 网站租厂指南的示范账单用了「1 个月预付租金 + 2 个月保证金 + 1 个月水电押金」作假设，这是示范数字，不是官方标准，也不是每个业主都这样收。"
+            ],
+            [
+              "",
+              "3. 实务经验，不是官方规定：订金或押金交给律师楼或代理机构的托管账户（stakeholder），不要交给经纪个人。"
+            ],
+            [
+              "",
+              "4. 收款方开收据，写明金额、用途和日期。"
+            ],
+            [
+              "",
+              "5. 在租约写明：押金金额、可扣除的情况、退租后多久退还。"
+            ],
+            [
+              "",
+              "6. 入住和退租时拍照记录状况，保留收据。"
+            ],
+            [
+              "",
+              "③ 租约里要写的押金条款："
+            ],
+            [
+              "",
+              "- 保证金金额"
+            ],
+            [
+              "",
+              "- 水电押金金额"
+            ],
+            [
+              "",
+              "- 预付租金"
+            ],
+            [
+              "",
+              "- 可以扣除的项目（欠租、未付水电、超出正常损耗的损坏）"
+            ],
+            [
+              "",
+              "- 退还时间和方式"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 马来西亚没有专门规定住宅租赁押金怎样处理的一般法令，主要看租约和合约法。"
+            ],
+            [
+              "",
+              "- 正常使用造成的损耗一般不应从押金扣除。"
+            ],
+            [
+              "",
+              "- 工厂退租时，还原工程费用常引起押金争议，要事先写清楚还原要求（见「还原」一条）。"
+            ],
+            [
+              "",
+              "- 双方对扣款有争议时，可能要经法院解决。"
+            ],
+            [
+              "",
+              "⑤ 来源：本网站租厂流程与费用指南（https://ctchong-industrial.com/guides/rent-factory-johor-process-costs/）、《1986 年估价师、鉴定师、产业代理及产业管理经理规则》第 49–52 条客户账户（https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: When renting a factory, shop or house, how many months of deposit is usual? Who holds the deposit?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: No Malaysian law fixes how many months of deposit a tenancy must have; the amount is agreed in the tenancy agreement. There is no official \"standard deposit\". Common market combinations are common practice only, not a rule. Who holds the deposit, when it is refunded and what may be deducted should all be written in the agreement."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- When negotiating rent, also settle the advance rental, security deposit and utility deposit."
+            ],
+            [
+              "",
+              "- The sample bill in the site's factory rental guide assumes \"1 month advance rental + 2 months security deposit + 1 month utility deposit\". These are sample figures, not an official standard, and not every landlord charges this."
+            ],
+            [
+              "",
+              "- Field experience (not an official rule): deposits go to a stakeholder account of a law firm or the agency, never to an agent personally."
+            ],
+            [
+              "",
+              "- The receiver issues a receipt stating the amount, purpose and date."
+            ],
+            [
+              "",
+              "- Write in the agreement: deposit amounts, when deductions are allowed, and when the deposit is refunded after moving out."
+            ],
+            [
+              "",
+              "- Photograph the condition at move-in and move-out, and keep receipts."
+            ],
+            [
+              "",
+              "3. Deposit clauses to include: security deposit amount; utility deposit amount; advance rental; deductible items (rent arrears, unpaid utilities, damage beyond fair wear and tear); refund timing and method."
+            ],
+            [
+              "",
+              "4. Practical tip: There is no general Malaysian law specifically governing residential tenancy deposits; it mainly depends on the agreement and contract law. Fair wear and tear generally should not be deducted. For factories, reinstatement costs often cause deposit disputes, so write the reinstatement requirement in advance (see the reinstatement item). If the parties disagree on deductions, it may have to be resolved in court."
+            ],
+            [
+              "",
+              "5. Sources: site factory rental process and costs guide (https://ctchong-industrial.com/en/guides/rent-factory-johor-process-costs/), Valuers, Appraisers, Estate Agents and Property Managers Rules 1986 rr.49-52 on clients' accounts."
+            ]
+          ]
+        },
+        {
+          "heading": "工厂、店面或住宅租约要写哪些条款？有没有核对清单？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：截至 2026 年 12 月，马来西亚还没有专门的住宅租赁法令，租约主要靠合约本身和一般法律，所以条款要写清楚。工厂和店面另外要写用途、执照、装修和还原。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 确认双方身份：个人身份证或公司 SSM 资料，以及谁有权签字。"
+            ],
+            [
+              "",
+              "2. 确认出租人是注册业主；产业有银行抵押时，请律师核对是否需要银行同意。"
+            ],
+            [
+              "",
+              "3. 按下面清单逐项写入租约。"
+            ],
+            [
+              "",
+              "4. 工厂：写明允许的用途（例如轻/中工业）、租客自行申请执照、电力增容由谁负责。"
+            ],
+            [
+              "",
+              "5. 双方签署后盖印花（见「租约印花税」一条）。"
+            ],
+            [
+              "",
+              "③ 条款核对清单："
+            ],
+            [
+              "",
+              "- 双方资料和产业地址"
+            ],
+            [
+              "",
+              "- 租期、起租日、交钥匙日"
+            ],
+            [
+              "",
+              "- 租金、付款日、逾期处理"
+            ],
+            [
+              "",
+              "- 押金种类、金额、扣除和退还"
+            ],
+            [
+              "",
+              "- 允许用途"
+            ],
+            [
+              "",
+              "- 维修责任：结构、屋顶、水电、冷气分别由谁负责"
+            ],
+            [
+              "",
+              "- 装修、加建和还原责任"
+            ],
+            [
+              "",
+              "- 续约选择权和通知期"
+            ],
+            [
+              "",
+              "- 提前解约条款和通知期"
+            ],
+            [
+              "",
+              "- 水电、管理费、门牌税、地税由谁付"
+            ],
+            [
+              "",
+              "- 业主可否进入检查"
+            ],
+            [
+              "",
+              "- 产业出售时租约怎样处理"
+            ],
+            [
+              "",
+              "- 家具、设备、钥匙清单"
+            ],
+            [
+              "",
+              "- 违约处理"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 口头约定很难证明，重要条件都写进租约。"
+            ],
+            [
+              "",
+              "- 不超过 3 年的租约（tenancy）可免于在土地局注册；超过 3 年的租赁（lease）须注册（国家土地法典第 221、223 条）。"
+            ],
+            [
+              "",
+              "- 住宅租赁法案截至 2026 年仍在制定，未在国会提呈；之后如通过，要按新法令更新。"
+            ],
+            [
+              "",
+              "⑤ 来源：国家土地法典第 221、223 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、本网站租厂流程与费用指南（https://ctchong-industrial.com/guides/rent-factory-johor-process-costs/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What clauses should a factory, shop or residential tenancy agreement include? Is there a checklist?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: As of December 2026 Malaysia has no dedicated residential tenancy act, so a tenancy relies mainly on the agreement itself and general law. Clauses must be clear. Factories and shops also need clauses on use, licences, renovation and reinstatement."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Confirm both parties: IC for individuals or SSM records for companies, and who may sign."
+            ],
+            [
+              "",
+              "- Confirm the landlord is the registered owner; if the property is charged to a bank, ask the lawyer whether the bank's consent is needed."
+            ],
+            [
+              "",
+              "- Go through the checklist below item by item."
+            ],
+            [
+              "",
+              "- Factory: state the permitted use (for example light or medium industry), that the tenant applies for its own licences, and who handles power upgrades."
+            ],
+            [
+              "",
+              "- Stamp the signed agreement (see the tenancy stamp duty item)."
+            ],
+            [
+              "",
+              "3. Clause checklist: parties and property address; term, start date, handover date; rent, payment date, late payment; deposit types, amounts, deductions and refund; permitted use; repairs (structure, roof, electrical, air-conditioning); renovation, extensions and reinstatement; renewal option and notice period; early termination and notice; who pays utilities, maintenance, assessment and quit rent; landlord's right to inspect; what happens to the tenancy if the property is sold; furniture, equipment and keys list; default."
+            ],
+            [
+              "",
+              "4. Practical tip: Verbal promises are hard to prove, so write important terms into the agreement. A tenancy of up to 3 years is exempt from registration at the land office; a lease over 3 years must be registered (NLC ss.221, 223). The Residential Tenancy Bill was still being prepared in 2026 and had not been tabled; update this if it is passed."
+            ],
+            [
+              "",
+              "5. Sources: National Land Code ss.221, 223; site factory rental process and costs guide (https://ctchong-industrial.com/en/guides/rent-factory-johor-process-costs/)."
+            ]
+          ]
+        },
+        {
+          "heading": "租约要盖印花吗？租约印花税怎么算，要在多久内盖？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：要。租约须盖印花。2025 年 1 月 1 日起按全年租金计算，每 RM250 或不足 RM250 算一份；在马来西亚签署的文件，签署后 30 天内盖印花，逾期要付罚款。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 算全年租金：月租 × 12。"
+            ],
+            [
+              "",
+              "2. 份数 = 全年租金 ÷ RM250，向上取整。"
+            ],
+            [
+              "",
+              "3. 每份税率按租期：1 年或以下 RM1；超过 1 年至 3 年 RM3；超过 3 年至 5 年 RM5；超过 5 年或没有固定期限 RM7。"
+            ],
+            [
+              "",
+              "4. 每份文件最低 RM10；副本每份 RM10（原文件印花税超过 RM10 时）。"
+            ],
+            [
+              "",
+              "5. 通过 LHDN 网上印花（e-Duti Setem）办理，保存印花证书。"
+            ],
+            [
+              "",
+              "③ 示范（示范数字）：月租 RM5,000，租 2 年。全年租金 RM60,000 ÷ RM250 = 240 份；租期超过 1 年至 3 年，每份 RM3；240 × RM3 = RM720。"
+            ],
+            [
+              "",
+              "逾期罚款（印花税法第 47A 条）："
+            ],
+            [
+              "",
+              "- 期限后 3 个月内补盖：RM50 或不足印花税的 10%，以较高者为准"
+            ],
+            [
+              "",
+              "- 超过 3 个月：RM100 或不足印花税的 20%，以较高者为准"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 在外国签署的文件，首次收到马来西亚后 30 天内盖印花。"
+            ],
+            [
+              "",
+              "- 没盖印花的租约在法庭上可能不能直接作为证据，争议时会很麻烦，签完就盖。"
+            ],
+            [
+              "",
+              "- LHDN 网上旧版印花税法仍印有旧税率表，以《2024 年财政法令》为准。"
+            ],
+            [
+              "",
+              "- 网站租厂成本计算器可协助估算。"
+            ],
+            [
+              "",
+              "⑤ 来源：《2024 年财政法令》（Act 862）（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2592589_BI/Act%20862%20-FINANCE%20ACT%202024.pdf）、印花税法 1949 第 47、47A 条（https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf）、本网站租厂指南（https://ctchong-industrial.com/guides/rent-factory-johor-process-costs/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Does a tenancy agreement need to be stamped? How is tenancy stamp duty calculated and when must it be stamped?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Yes. A tenancy agreement must be stamped. From 1 January 2025 it is calculated on the annual rent, at one unit for every RM250 or part of RM250. A document signed in Malaysia should be stamped within 30 days of signing; late stamping attracts a penalty."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Annual rent = monthly rent x 12."
+            ],
+            [
+              "",
+              "- Units = annual rent / RM250, rounded up."
+            ],
+            [
+              "",
+              "- Rate per unit by term: 1 year or less RM1; over 1 year up to 3 years RM3; over 3 years up to 5 years RM5; over 5 years or no fixed term RM7."
+            ],
+            [
+              "",
+              "- Minimum RM10 per document; RM10 per duplicate (where the original duty exceeds RM10)."
+            ],
+            [
+              "",
+              "- Stamp online through LHDN e-Duti Setem and keep the stamp certificate."
+            ],
+            [
+              "",
+              "3. Example (sample figures): monthly rent RM5,000 for 2 years. Annual rent RM60,000 / RM250 = 240 units; term over 1 year up to 3 years, RM3 per unit; 240 x RM3 = RM720."
+            ],
+            [
+              "",
+              "Late penalty (Stamp Act s.47A): within 3 months after the deadline, RM50 or 10% of the deficient duty, whichever is higher; after that, RM100 or 20%, whichever is higher."
+            ],
+            [
+              "",
+              "4. Practical tip: A document signed overseas should be stamped within 30 days after it is first received in Malaysia. An unstamped tenancy may not be directly admissible as evidence in court, which causes trouble in a dispute, so stamp it right after signing. The older Stamp Act copy on LHDN's site still shows the old table; follow Finance Act 2024. The site's rental cost calculator can help estimate."
+            ],
+            [
+              "",
+              "5. Sources: Finance Act 2024 (Act 862), Stamp Act 1949 ss.47, 47A (https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf), site rental guide."
+            ]
+          ]
+        },
+        {
+          "heading": "租约到期怎样续约？有 option to renew 要注意什么？租客到期不走怎么办？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：续约看租约条款，尤其是有没有续约选择权（option to renew）、要提前多久通知、新租金怎样定。双方同意续约时，签新租约或书面续约文件，并重新盖印花。租约结束后租客未经同意继续占用，属于逾期占用（holding over）。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 租约到期前，翻出租约看续约条款和通知期。"
+            ],
+            [
+              "",
+              "2. 有续约选择权：租客按租约规定的方式和期限书面通知业主要续约。"
+            ],
+            [
+              "",
+              "3. 没有续约选择权：双方重新谈租金和租期。"
+            ],
+            [
+              "",
+              "4. 谈妥后签新租约或书面续约文件，写明新租期、租金、押金是否延续。"
+            ],
+            [
+              "",
+              "5. 新租约或续约文件盖印花。"
+            ],
+            [
+              "",
+              "6. 工厂续约时，顺便确认执照、消防证书和保险仍然有效。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 原租约续约条款"
+            ],
+            [
+              "",
+              "- 通知期限和方式"
+            ],
+            [
+              "",
+              "- 新租金"
+            ],
+            [
+              "",
+              "- 押金是否沿用或补足"
+            ],
+            [
+              "",
+              "- 新租约印花"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 续约通知最好用书面（信或电邮），保留记录。"
+            ],
+            [
+              "",
+              "- 租约结束后租客未获业主同意继续占用，业主可能依据《1956 年民事法令》第 28(4)(a) 条要求双倍租金；是否适用要看具体情况，请律师确认。"
+            ],
+            [
+              "",
+              "- 即使租客逾期不走，业主也不能自己换锁或赶走租客，要经法院程序（见「租客欠租」一条）。"
+            ],
+            [
+              "",
+              "- 超过 3 年的租赁须在土地局注册。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1956 年民事法令》第 28 条、国家土地法典第 221、223 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、印花税法 1949。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How is a tenancy renewed when it expires? What if there is an option to renew? What if the tenant stays after expiry?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Renewal depends on the tenancy terms, especially whether there is an option to renew, how much notice is needed and how the new rent is set. If both sides agree, sign a new tenancy or a written renewal and stamp it again. A tenant who stays after the tenancy ends without the landlord's consent is holding over."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Before expiry, check the renewal clause and notice period in the agreement."
+            ],
+            [
+              "",
+              "- If there is an option to renew: the tenant gives written notice in the way and within the time stated in the agreement."
+            ],
+            [
+              "",
+              "- If there is no option: renegotiate rent and term."
+            ],
+            [
+              "",
+              "- Once agreed, sign a new tenancy or written renewal stating the new term, rent and whether the deposit carries over."
+            ],
+            [
+              "",
+              "- Stamp the new tenancy or renewal."
+            ],
+            [
+              "",
+              "- For factories, also check that licences, fire certificate and insurance are still valid."
+            ],
+            [
+              "",
+              "3. Checklist: renewal clause; notice period and method; new rent; deposit carried over or topped up; stamp duty on the new document."
+            ],
+            [
+              "",
+              "4. Practical tip: Give renewal notices in writing (letter or email) and keep records. If a tenant holds over without consent, the landlord may claim double rent under s.28(4)(a) of the Civil Law Act 1956; whether it applies depends on the facts, so confirm with a lawyer. Even if the tenant overstays, the landlord cannot change the locks or force the tenant out; it must go through court (see the tenant default item). A lease over 3 years must be registered."
+            ],
+            [
+              "",
+              "5. Sources: Civil Law Act 1956 s.28, National Land Code ss.221, 223, Stamp Act 1949."
+            ]
+          ]
+        },
+        {
+          "heading": "租客想提早退租，或业主想提早收回，怎么办？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：先看租约有没有提前解约条款和通知期。租约没有允许提前解约的，提早退租可能构成违约；双方也可以书面协议提前交还。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 找出租约，看提前解约条款、通知期、押金怎样处理。"
+            ],
+            [
+              "",
+              "2. 有提前解约条款：按条款书面通知，并遵守通知期。"
+            ],
+            [
+              "",
+              "3. 没有条款：和对方商量，争取书面协议退租日期、交钥匙和押金处理。《国家土地法典》允许租约在业主同意下交还（surrender）。"
+            ],
+            [
+              "",
+              "4. 工厂：同时安排还原工程（见「还原」一条）和水电户口处理。"
+            ],
+            [
+              "",
+              "5. 退租当天一起检查，拍照，签交接记录。"
+            ],
+            [
+              "",
+              "6. 业主想提早收回：同样要按租约条款或双方协议，不能自行赶走租客。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 租约提前解约条款"
+            ],
+            [
+              "",
+              "- 书面通知和日期"
+            ],
+            [
+              "",
+              "- 退租日期"
+            ],
+            [
+              "",
+              "- 还原要求"
+            ],
+            [
+              "",
+              "- 押金结算"
+            ],
+            [
+              "",
+              "- 交接记录"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 租客直接搬走、不通知，可能要承担租约下的责任，具体看条款。"
+            ],
+            [
+              "",
+              "- 押金能不能扣、扣多少，看租约；正常损耗一般不应扣。"
+            ],
+            [
+              "",
+              "- 业主不能因为租客违约就自己换锁或断水电。"
+            ],
+            [
+              "",
+              "⑤ 来源：国家土地法典（交还 surrender）（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、本网站租厂指南（https://ctchong-industrial.com/guides/rent-factory-johor-process-costs/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: The tenant wants to move out early, or the landlord wants the property back early. What happens?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Check first whether the tenancy has an early termination clause and a notice period. If the tenancy does not allow early termination, leaving early may be a breach; both sides can also agree in writing to end it early."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Find the tenancy and check the early termination clause, notice period and how the deposit is handled."
+            ],
+            [
+              "",
+              "- If there is a clause: give written notice as required and follow the notice period."
+            ],
+            [
+              "",
+              "- If there is no clause: discuss and try to agree in writing on the move-out date, key handover and deposit. The National Land Code allows a tenancy to be surrendered with the landlord's agreement."
+            ],
+            [
+              "",
+              "- Factory: also arrange reinstatement (see the reinstatement item) and closing or transferring utility accounts."
+            ],
+            [
+              "",
+              "- On the move-out day, inspect together, take photos and sign a handover record."
+            ],
+            [
+              "",
+              "- If the landlord wants the property back early: this also depends on the tenancy terms or mutual agreement; the landlord cannot force the tenant out."
+            ],
+            [
+              "",
+              "3. Checklist: early termination clause; written notice and date; move-out date; reinstatement requirement; deposit settlement; handover record."
+            ],
+            [
+              "",
+              "4. Practical tip: A tenant who simply leaves without notice may remain liable under the tenancy, depending on its terms. Whether and how much deposit can be deducted depends on the tenancy; fair wear and tear generally should not be deducted. A landlord cannot change locks or cut utilities because the tenant breached."
+            ],
+            [
+              "",
+              "5. Sources: National Land Code (surrender); site factory rental guide (https://ctchong-industrial.com/en/guides/rent-factory-johor-process-costs/)."
+            ]
+          ]
+        },
+        {
+          "heading": "工厂退租要还原（reinstatement）吗？租客加的夹层、隔间要拆吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：要不要还原、还原到什么程度，主要看租约怎样写，官方没有统一规定。所以签约时就要写清楚，退租时按租约和交接记录对照。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 签约前：租客说明打算做哪些装修、隔间、夹层或设备安装。"
+            ],
+            [
+              "",
+              "2. 在租约写明：哪些装修要业主书面同意；退租时哪些要拆除、哪些可以留下；还原到什么状况。"
+            ],
+            [
+              "",
+              "3. 入住时拍照和录像，作为原始状况记录，双方签字。"
+            ],
+            [
+              "",
+              "4. 装修前确认是否需要地方政府批准。未经批准的夹层、雨棚或结构改动可能违反建筑法令。"
+            ],
+            [
+              "",
+              "5. 退租前按租约安排还原，预留施工时间。"
+            ],
+            [
+              "",
+              "6. 退租当天一起检查，对照入住记录，拍照，签交接记录，再结算押金。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 租约还原条款"
+            ],
+            [
+              "",
+              "- 入住照片和清单"
+            ],
+            [
+              "",
+              "- 装修批准文件"
+            ],
+            [
+              "",
+              "- 业主对装修的书面同意"
+            ],
+            [
+              "",
+              "- 退租照片"
+            ],
+            [
+              "",
+              "- 押金结算单"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 「还原」没有写清楚，最容易在押金上吵起来。"
+            ],
+            [
+              "",
+              "- 未经批准的加建，地方政府可能要求业主拆除，业主和租客都要留意。"
+            ],
+            [
+              "",
+              "- 实务经验，不是官方规定：没有固定的还原标准，按每个租约和厂房情况而定。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1974 年街道、排水及建筑法令》（Act 133）第 70、79 条（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf）、本网站工厂装修与扩建批准指南（https://ctchong-industrial.com/guides/factory-renovation-extension-approvals-johor/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Does a factory have to be reinstated at the end of the tenancy? Must the tenant remove mezzanines or partitions?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Whether and how far the premises must be reinstated depends mainly on what the tenancy says; there is no official uniform rule. So write it clearly when signing, and compare against the tenancy and handover record when moving out."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Before signing: the tenant explains the planned renovation, partitions, mezzanine or equipment installation."
+            ],
+            [
+              "",
+              "- Write in the tenancy: which works need the landlord's written consent; what must be removed and what may stay at the end; the condition to restore to."
+            ],
+            [
+              "",
+              "- At move-in, take photos and video as the record of original condition, signed by both sides."
+            ],
+            [
+              "",
+              "- Before renovation, check whether council approval is needed. Unapproved mezzanines, awnings or structural changes may breach building law."
+            ],
+            [
+              "",
+              "- Before moving out, arrange reinstatement as agreed and allow time for the works."
+            ],
+            [
+              "",
+              "- On move-out day, inspect together, compare with the move-in record, take photos, sign a handover record, then settle the deposit."
+            ],
+            [
+              "",
+              "3. Checklist: reinstatement clause; move-in photos and list; renovation approvals; landlord's written consent to works; move-out photos; deposit statement."
+            ],
+            [
+              "",
+              "4. Practical tip: If \"reinstatement\" is not clearly written, deposit disputes are common. The council may require the owner to remove unapproved additions, so both landlord and tenant should be careful. Field experience (not an official rule): there is no fixed reinstatement standard; it depends on each tenancy and factory."
+            ],
+            [
+              "",
+              "5. Sources: Street, Drainage and Building Act 1974 (Act 133) ss.70, 79 (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf), site factory renovation and extension approvals guide."
+            ]
+          ]
+        },
+        {
+          "heading": "租客不交租，业主可以换锁、断水电或自己搬东西吗？怎样合法追讨？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：不可以。业主不能自己换锁、搬走租客财物、断水电或强行赶走租客。收回产业要走法院程序；追讨欠租可以请律师向法院申请扣押令（writ of distress）。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 整理记录：租约、欠租月份、付款记录、沟通记录。"
+            ],
+            [
+              "",
+              "2. 先发书面追讨信（letter of demand），给租客期限付款。"
+            ],
+            [
+              "",
+              "3. 仍不付：请律师处理。可起诉追讨欠租，或按《1951 年扣押法令》向法院申请扣押令，由执达员扣押屋内财物抵偿欠租。"
+            ],
+            [
+              "",
+              "4. 扣押范围：法令第 5 条规定，可追讨申请日前不超过 12 个完整月份的欠租；第 4 条规定，扣押只能按该法令进行。"
+            ],
+            [
+              "",
+              "5. 收回产业：租约终止后租客仍占用的，《1950 年特定救济法令》第 7(2) 条规定，只能通过法院程序收回。"
+            ],
+            [
+              "",
+              "6. 租客已搬走、联络不上：不要自行判断已放弃。扣押法令第 23 条有「被弃置产业」程序：欠租至少两个月、租客已放弃管有、屋内没有足够财物可扣押时，业主可向法官申请，由执达员进入并张贴通知；10 天内无人申请其他命令，才交还给业主。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 租约"
+            ],
+            [
+              "",
+              "- 欠租明细"
+            ],
+            [
+              "",
+              "- 追讨信副本"
+            ],
+            [
+              "",
+              "- 沟通记录"
+            ],
+            [
+              "",
+              "- 律师意见"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 自己换锁或断水电，业主可能被起诉索赔。"
+            ],
+            [
+              "",
+              "- 扣押法令第 8 条列出不可扣押的财物，例如租客为业务而持有、正在加工或处理的货物。工厂里属于客户或第三方的货物要特别小心，请律师确认。"
+            ],
+            [
+              "",
+              "- 住宅租赁法案截至 2026 年仍未通过，目前主要依据租约和一般法律。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1951 年扣押法令》（Act 255）第 4、5、8、23 条（https://faolex.fao.org/docs/pdf/mal197816.pdf）、《1950 年特定救济法令》（Act 137）第 7、8 条（https://faolex.fao.org/docs/pdf/mal197811.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: The tenant does not pay rent. Can the landlord change the locks, cut utilities or remove belongings? How can rent be recovered lawfully?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: No. A landlord cannot change the locks, remove the tenant's belongings, cut utilities or force the tenant out. Recovering possession must go through the court; to recover rent arrears, a lawyer can apply to court for a writ of distress."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Gather records: tenancy, months unpaid, payment records, communication records."
+            ],
+            [
+              "",
+              "- Send a written letter of demand giving the tenant a deadline to pay."
+            ],
+            [
+              "",
+              "- If still unpaid: engage a lawyer. The landlord may sue for the arrears or apply to court for a writ of distress under the Distress Act 1951, so the bailiff can seize goods on the premises for the unpaid rent."
+            ],
+            [
+              "",
+              "- Scope: s.5 allows distress for rent due for up to twelve completed months of the tenancy immediately before the application; s.4 says no landlord shall distrain except as the Act provides."
+            ],
+            [
+              "",
+              "- Possession: if the tenant stays after the tenancy ends, s.7(2) of the Specific Relief Act 1950 says possession can only be recovered by court proceedings."
+            ],
+            [
+              "",
+              "- Tenant has left and cannot be contacted: do not assume abandonment. Section 23 of the Distress Act has a deserted premises procedure: where rent is at least two months in arrears, the tenant has abandoned possession and there are not enough goods to cover the arrears, the landlord may apply to a Judge for the bailiff to enter and post a notice; if no one applies for another order within ten days, possession is given to the landlord."
+            ],
+            [
+              "",
+              "3. Checklist: tenancy; arrears breakdown; copy of demand letter; communication records; lawyer's advice."
+            ],
+            [
+              "",
+              "4. Practical tip: A landlord who changes locks or cuts utilities may be sued for damages. Section 8 of the Distress Act lists goods exempt from seizure, including goods held by the tenant to be carried, worked up or dealt with in the ordinary course of business. Goods in a factory belonging to customers or third parties need special care; confirm with a lawyer. The Residential Tenancy Bill had not been passed as of 2026, so tenancies rely mainly on the agreement and general law."
+            ],
+            [
+              "",
+              "5. Sources: Distress Act 1951 (Act 255) ss.4, 5, 8, 23 (https://faolex.fao.org/docs/pdf/mal197816.pdf), Specific Relief Act 1950 (Act 137) ss.7, 8 (https://faolex.fao.org/docs/pdf/mal197811.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "业主收工厂、店面或住宅租金要报税吗？哪些费用可以扣？租金 SST 呢？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：要。在马来西亚收到的租金是应申报收入。按 LHDN 公共裁定，出租时没有全面提供维修、保安、清洁等支援服务的，租金一般按非营业收入申报；有全面且积极提供这类服务的，可能按营业收入申报。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 记录全年收到的租金和其他与出租有关的收入。"
+            ],
+            [
+              "",
+              "2. 判断是否提供支援服务：只提供保安或单项设施，不算全面提供维修或支援服务。"
+            ],
+            [
+              "",
+              "3. 收集可扣除开支的单据。"
+            ],
+            [
+              "",
+              "4. 按 LHDN 当年的报税表格申报；联名业主各自申报自己的份额。"
+            ],
+            [
+              "",
+              "5. 另外检查租金服务税（SST）：见网站租金 SST 指南。"
+            ],
+            [
+              "",
+              "③ 可扣除的直接开支（LHDN 公共裁定 12/2018 举例）："
+            ],
+            [
+              "",
+              "- 门牌税和地税"
+            ],
+            [
+              "",
+              "- 为购买该出租产业而借的贷款利息"
+            ],
+            [
+              "",
+              "- 该产业的火险保费"
+            ],
+            [
+              "",
+              "- 收租费用和追讨租金的法律费用"
+            ],
+            [
+              "",
+              "- 续约或更换租客的费用"
+            ],
+            [
+              "",
+              "- 一般维修费（保持原状的普通维修）"
+            ],
+            [
+              "",
+              "不可扣除：为取得第一个租客而花的初期费用，例如广告费、第一份租约的律师费、印花税和经纪佣金。"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 产业空置期间的开支一般不可扣除；但如果是出租之后出现的空置期，而且产业确实准备好可出租，该期间的开支可以扣除。"
+            ],
+            [
+              "",
+              "- 租金 SST 是另一回事：住宅租金不收服务税；店面、办公室、工厂、仓库出租属于应税租赁，业主 12 个月应税租赁服务超过 RM1,000,000 才须登记并收取，税率以关税局最新规定为准（网站资料：2026 年 1 月 1 日起 6%）。"
+            ],
+            [
+              "",
+              "- 税务细节以 LHDN 和税务顾问为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：LHDN 公共裁定 12/2018《出租产业收入》（https://www.hasil.gov.my/wp-content/uploads/PR_12_2018.pdf）、本网站租金 SST 指南（https://ctchong-industrial.com/guides/rental-sst-malaysia-factory/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Does a landlord pay tax on factory, shop or residential rental income? Which expenses can be deducted? What about SST on rent?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Yes. Rent received in Malaysia is income that must be declared. Under LHDN's Public Ruling, if the letting does not come with comprehensive maintenance, security, cleaning or support services, the rent is generally declared as a non-business source; if such services are comprehensively and actively provided, it may be a business source."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Record all rent and other letting-related income for the year."
+            ],
+            [
+              "",
+              "- Check whether support services are provided: providing only security or a single facility is not comprehensive maintenance or support services."
+            ],
+            [
+              "",
+              "- Keep receipts for deductible expenses."
+            ],
+            [
+              "",
+              "- File using LHDN's form for that year; co-owners each declare their own share."
+            ],
+            [
+              "",
+              "- Separately check service tax (SST) on rent: see the site's rental SST guide."
+            ],
+            [
+              "",
+              "3. Deductible direct expenses (examples in LHDN Public Ruling 12/2018): assessment and quit rent; interest on a loan taken to buy the rented property; fire insurance premium on the property; rent collection fees and legal expenses to enforce rent collection; expenses to renew the tenancy or change tenant; ordinary repairs to keep the property in its existing state."
+            ],
+            [
+              "",
+              "Not deductible: initial expenses to get the first tenant, such as advertising, legal fees for the first tenancy, stamp duty and agent commission."
+            ],
+            [
+              "",
+              "4. Practical tip: Expenses while the property is not rented out are generally not deductible; but if the vacancy happens after it has been let and it is clearly ready to be let, expenses during that period are allowable. SST on rent is separate: residential rent is not subject to service tax; rental of shops, offices, factories and warehouses is taxable rental, and only landlords whose taxable rental services exceed RM1,000,000 in 12 months must register and charge it. Check the Royal Malaysian Customs Department for the current rate (site information: 6% from 1 January 2026). Tax details should be confirmed with LHDN or a tax adviser."
+            ],
+            [
+              "",
+              "5. Sources: LHDN Public Ruling 12/2018 Income from Letting of Real Property (https://www.hasil.gov.my/wp-content/uploads/PR_12_2018.pdf), site rental SST guide (https://ctchong-industrial.com/en/guides/rental-sst-malaysia-factory/)."
+            ]
+          ]
+        },
+        {
+          "heading": "买方出价信（Letter of Offer / Offer to Purchase）或订购表格要写什么？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：官方没有规定二手买卖的出价信必须用哪种格式，但要把交易重点写清楚，避免之后争议。重点是：谁买谁卖、什么产业、多少钱、订金多少和交给谁、多久签买卖合约、哪些条件不成就退订金。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 出价前完成基本查核：地契查册、业主身份、CCC、欠款（见「看盘前查核」各条）。"
+            ],
+            [
+              "",
+              "2. 写清楚双方资料和产业资料（地址、地契号、地段号）。"
+            ],
+            [
+              "",
+              "3. 写清楚价格、订金金额、付款方式和收款方。"
+            ],
+            [
+              "",
+              "4. 写清楚签买卖合约（SPA）的期限，以及贷款不批、查册有问题等情况怎样处理。"
+            ],
+            [
+              "",
+              "5. 工厂特别写明：包含哪些固定装置和设备、是否带租约、交厂时是空置还是带租约、CCC 和批准图由卖方提供。"
+            ],
+            [
+              "",
+              "6. 实务经验，不是官方规定：带租约的工厂通常连租约一起卖，买家接手继续收租；要写明租约和押金怎样移交。"
+            ],
+            [
+              "",
+              "7. 由注册产业代理签署的文件，须有注册产业代理的签名和注册号（1986 年规则第 102 条）。"
+            ],
+            [
+              "",
+              "③ 建议写入的内容："
+            ],
+            [
+              "",
+              "- 买卖双方姓名、身份证或公司号"
+            ],
+            [
+              "",
+              "- 产业地址、地契号、地段号"
+            ],
+            [
+              "",
+              "- 成交价"
+            ],
+            [
+              "",
+              "- 订金金额、支付方式、收款方（托管）"
+            ],
+            [
+              "",
+              "- 签 SPA 期限"
+            ],
+            [
+              "",
+              "- 余款和完成期限（以 SPA 为准）"
+            ],
+            [
+              "",
+              "- 附带条件：贷款批准、查册结果、州政府同意（如需要）"
+            ],
+            [
+              "",
+              "- 包含的装置、设备清单"
+            ],
+            [
+              "",
+              "- 交厂状况：空置或带租约"
+            ],
+            [
+              "",
+              "- 卖方提供的文件：地契副本、CCC/CF、批准图、税单"
+            ],
+            [
+              "",
+              "- 违约或交易不成时订金怎样处理"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 出价信可能有法律效力，签之前请律师看。"
+            ],
+            [
+              "",
+              "- 口头答应的条件要写进去，否则很难证明。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1986 年估价师、鉴定师、产业代理及产业管理经理规则》第 102 条（https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf）、本网站本地买厂指南（https://ctchong-industrial.com/guides/local-buyer-buy-factory-johor/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What should a buyer's Letter of Offer / Offer to Purchase or booking form include?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: There is no official prescribed form for a subsale offer letter, but the key deal terms should be written clearly to avoid disputes: who buys and sells, which property, the price, the deposit amount and who holds it, when the SPA will be signed, and when the deposit is refunded if conditions fail."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Before offering, do basic checks: land search, owner identity, CCC, arrears (see the due diligence items)."
+            ],
+            [
+              "",
+              "- State both parties and the property (address, title number, lot number)."
+            ],
+            [
+              "",
+              "- State the price, deposit amount, payment method and recipient."
+            ],
+            [
+              "",
+              "- State the deadline to sign the SPA, and what happens if the loan is rejected or the search shows a problem."
+            ],
+            [
+              "",
+              "- Factory specifics: which fixtures and equipment are included, whether it is sold with a tenancy, whether it is handed over vacant or tenanted, and that the seller provides CCC and approved plans."
+            ],
+            [
+              "",
+              "- Field experience (not an official rule): a tenanted factory is usually sold with the tenancy passed to the buyer, who keeps collecting rent; state how the tenancy and deposit are handed over."
+            ],
+            [
+              "",
+              "- Documents signed by a registered estate agent must carry the agent's signature and registration number (1986 Rules r.102)."
+            ],
+            [
+              "",
+              "3. Suggested contents: names and IC or company numbers of buyer and seller; property address, title and lot number; price; deposit amount, payment method and stakeholder; SPA signing deadline; balance and completion period (as in the SPA); conditions such as loan approval, search result and state consent if needed; list of fixtures and equipment; vacant or tenanted handover; documents from the seller (title copy, CCC/CF, approved plans, tax bills); how the deposit is handled on default or if the deal falls through."
+            ],
+            [
+              "",
+              "5. Sources: Valuers, Appraisers, Estate Agents and Property Managers Rules 1986 r.102, site local buyer guide (https://ctchong-industrial.com/en/guides/local-buyer-buy-factory-johor/)."
+            ]
+          ]
+        },
+        {
+          "heading": "订金（earnest deposit）收据要写什么？订金交给谁保管？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：订金交给托管方（stakeholder）保管，不要转入经纪个人户口。实务经验，不是官方规定：订金交给律师楼或代理机构的托管账户。注册中介公司代收的订金属于客户款项，须存入公司的客户账户。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 付款前确认收款方：律师楼客户账户，或注册代理机构的客户账户，并核对户口名称。"
+            ],
+            [
+              "",
+              "2. 确认经纪是注册的，所属公司正确。"
+            ],
+            [
+              "",
+              "3. 付款后索取收据，保留转账记录。"
+            ],
+            [
+              "",
+              "4. 收据和出价信一起保存，写明订金对应哪个产业、什么交易。"
+            ],
+            [
+              "",
+              "5. 交易继续：订金按出价信或 SPA 计入付款。"
+            ],
+            [
+              "",
+              "6. 交易不成：按出价信或 SPA 写明的条件处理退还或没收，有争议请律师。"
+            ],
+            [
+              "",
+              "③ 收据建议写明："
+            ],
+            [
+              "",
+              "- 收款日期"
+            ],
+            [
+              "",
+              "- 付款人姓名和身份证或公司号"
+            ],
+            [
+              "",
+              "- 金额和付款方式（转账编号、支票号）"
+            ],
+            [
+              "",
+              "- 产业地址和地契号"
+            ],
+            [
+              "",
+              "- 款项用途（订金 / booking）"
+            ],
+            [
+              "",
+              "- 收款方名称和户口性质（托管 / 客户账户）"
+            ],
+            [
+              "",
+              "- 收款方签名或盖章"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 1986 年规则第 49–52 条：中介公司须设客户账户，客户款项与公司自己的钱分开。"
+            ],
+            [
+              "",
+              "- 对方要求转入个人户口，要停下来核实。"
+            ],
+            [
+              "",
+              "- 二手买卖常见先付价格的 2% 至 3% 作订金，签 SPA 时补足到 10%。这是常见做法，不是法律规定，以双方同意和出价信为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1986 年估价师、鉴定师、产业代理及产业管理经理规则》第 49–52 条（https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf）、马来西亚律师公会《1990 年律师账户规则》第 3 条（https://www.malaysianbar.org.my/solicitors_account_rules_1990/rule_3._duty_to_pay_money_into_client_account.html）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What should the earnest deposit receipt show? Who should hold the deposit?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: The deposit should be held by a stakeholder, not paid into an agent's personal account. Field experience (not an official rule): the deposit goes to a stakeholder account of a law firm or the agency. A deposit collected by a registered agency is client's money and must go into the firm's client's account."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Before paying, confirm the recipient: the law firm's client account or the registered agency's client's account, and check the account name."
+            ],
+            [
+              "",
+              "- Confirm the agent is registered and the firm is correct."
+            ],
+            [
+              "",
+              "- After paying, ask for a receipt and keep the transfer record."
+            ],
+            [
+              "",
+              "- Keep the receipt with the offer letter, showing which property and deal the deposit is for."
+            ],
+            [
+              "",
+              "- If the deal proceeds: the deposit is credited as payment under the offer letter or SPA."
+            ],
+            [
+              "",
+              "- If the deal falls through: refund or forfeiture follows the terms in the offer letter or SPA; ask a lawyer if there is a dispute."
+            ],
+            [
+              "",
+              "3. The receipt should show: date; payer's name and IC or company number; amount and payment method (transfer reference or cheque number); property address and title number; purpose (earnest deposit / booking); recipient name and account type (stakeholder / client's account); recipient's signature or stamp."
+            ],
+            [
+              "",
+              "4. Practical tip: Rules 49-52 of the 1986 Rules require agency firms to keep a client's account and keep clients' money separate from the firm's own money. If asked to pay into a personal account, stop and verify. In subsales it is common to pay 2% to 3% of the price as earnest deposit and top up to 10% on signing the SPA. This is common practice, not a legal requirement; follow what the parties agree and the offer letter."
+            ],
+            [
+              "",
+              "5. Sources: Valuers, Appraisers, Estate Agents and Property Managers Rules 1986 rr.49-52, Malaysian Bar Solicitors' Account Rules 1990 r.3."
+            ]
+          ]
+        },
+        {
+          "heading": "付了订金后，多久要签买卖合约（SPA）？这段时间要做什么？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：二手买卖没有法令规定付订金后必须在几天内签 SPA，期限由双方在出价信里约定。实务经验，不是官方规定：买方通常有 1 至 1.5 个月办理贷款并签署 SPA。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 在出价信写明签 SPA 的期限，以及需要延长时怎样处理。"
+            ],
+            [
+              "",
+              "2. 买方委任律师，卖方也委任律师（可以是不同律师楼）。"
+            ],
+            [
+              "",
+              "3. 买方申请贷款，银行安排估价。"
+            ],
+            [
+              "",
+              "4. 律师做地契查册，核对抵押、禁令、权益限制。"
+            ],
+            [
+              "",
+              "5. 外国买家或有权益限制的产业：准备州政府同意申请。"
+            ],
+            [
+              "",
+              "6. 贷款有结果后，双方签 SPA，买方补足首付部分。"
+            ],
+            [
+              "",
+              "7. 之后按 SPA 完成余款、印花税、过户和交厂。"
+            ],
+            [
+              "",
+              "③ 这段时间要准备："
+            ],
+            [
+              "",
+              "- 出价信和订金收据"
+            ],
+            [
+              "",
+              "- 买方身份证或公司 SSM 文件"
+            ],
+            [
+              "",
+              "- 贷款申请文件"
+            ],
+            [
+              "",
+              "- 地契副本和查册结果"
+            ],
+            [
+              "",
+              "- CCC/CF 和批准图"
+            ],
+            [
+              "",
+              "- 最新地税、门牌税收据"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 贷款审批时间各银行不同，官方没有统一天数。"
+            ],
+            [
+              "",
+              "- 如果可能来不及签 SPA，尽早书面要求延长，并取得对方同意。"
+            ],
+            [
+              "",
+              "- 贷款不批时订金怎样处理，看出价信条款，所以出价时就要写清楚。"
+            ],
+            [
+              "",
+              "⑤ 来源：本网站本地买厂指南（https://ctchong-industrial.com/guides/local-buyer-buy-factory-johor/）、本网站工厂贷款文件指南（https://ctchong-industrial.com/guides/factory-loan-rates-documents-rejection/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: After paying the deposit, how long until the SPA is signed? What needs to be done in between?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: For subsales, no law sets how many days after the deposit the SPA must be signed; the deadline is agreed in the offer letter. Field experience (not an official rule): buyers usually get 1 to 1.5 months to arrange the loan and sign the SPA."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- State the SPA signing deadline in the offer letter, and how an extension is handled."
+            ],
+            [
+              "",
+              "- Buyer appoints a lawyer; seller appoints a lawyer (they may be different firms)."
+            ],
+            [
+              "",
+              "- Buyer applies for the loan; the bank arranges valuation."
+            ],
+            [
+              "",
+              "- Lawyer does the land search and checks charges, caveats and restrictions."
+            ],
+            [
+              "",
+              "- Foreign buyer or property with a restriction in interest: prepare the state consent application."
+            ],
+            [
+              "",
+              "- After the loan outcome, both sides sign the SPA and the buyer pays the balance of the down payment."
+            ],
+            [
+              "",
+              "- Then complete the balance, stamp duty, transfer and handover as the SPA provides."
+            ],
+            [
+              "",
+              "3. Prepare during this period: offer letter and deposit receipt; buyer IC or company SSM documents; loan application documents; title copy and search result; CCC/CF and approved plans; latest quit rent and assessment receipts."
+            ],
+            [
+              "",
+              "4. Practical tip: Loan approval time differs by bank; there is no official uniform number of days. If the SPA may not be signed in time, ask for an extension in writing early and get the other side's agreement. What happens to the deposit if the loan is rejected depends on the offer letter, so write it clearly when offering."
+            ],
+            [
+              "",
+              "5. Sources: site local buyer guide (https://ctchong-industrial.com/en/guides/local-buyer-buy-factory-johor/), site factory loan documents guide."
+            ]
+          ]
+        },
+        {
+          "heading": "交钥匙、交厂时要检查什么？有没有交接清单？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：买卖双方或房东与租客一起到现场交接，逐项检查并书面记录，双方签字，各留一份。重点是钥匙、水电表读数、设备清单、产业状况和费用是否结清。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 约好交接日期，通知双方和律师。"
+            ],
+            [
+              "",
+              "2. 点交钥匙、门卡、遥控器、门锁密码，记录数量。"
+            ],
+            [
+              "",
+              "3. 抄水电表读数，记下日期并拍照。"
+            ],
+            [
+              "",
+              "4. 检查建筑状况：墙、地、屋顶、门窗、水电、消防设备、卷帘门。"
+            ],
+            [
+              "",
+              "5. 对照设备清单：固定装置、吊机、压缩机、冷气等，写明哪些留下。"
+            ],
+            [
+              "",
+              "6. 确认地税、门牌税、排污费、水电费、管理费是否结清；交割前后的分摊按合约。"
+            ],
+            [
+              "",
+              "7. 办理水电户口转名或新开户。"
+            ],
+            [
+              "",
+              "8. 带租约交接：移交租约、租客押金和租客资料，通知租客新业主（实务经验：带租约的工厂通常连租约一起卖，买家接手继续收租）。"
+            ],
+            [
+              "",
+              "9. 双方签交接记录，拍照存档。"
+            ],
+            [
+              "",
+              "③ 交接清单："
+            ],
+            [
+              "",
+              "- 钥匙、门卡、遥控器数量"
+            ],
+            [
+              "",
+              "- 水电表读数和照片"
+            ],
+            [
+              "",
+              "- 建筑和设备状况"
+            ],
+            [
+              "",
+              "- 留下的装置和设备清单"
+            ],
+            [
+              "",
+              "- CCC/CF、批准图、保修文件"
+            ],
+            [
+              "",
+              "- 税单和费用结清证明"
+            ],
+            [
+              "",
+              "- 租约和租客押金（如带租约）"
+            ],
+            [
+              "",
+              "- 双方签名和日期"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 没有交接记录，之后损坏或缺少设备很难说清楚。"
+            ],
+            [
+              "",
+              "- 卖方欠的排污费，IWK 表示可能向买家追讨，交接前要查清。"
+            ],
+            [
+              "",
+              "- 工厂交接时顺便确认电力容量和主要设备能否正常运作。"
+            ],
+            [
+              "",
+              "⑤ 来源：本网站卖厂指南（https://ctchong-industrial.com/guides/sell-factory-johor-process-rpgt/）、IWK 户口变更说明（https://customerportal.iwk.com.my/en/faq/account_changes_or_requests）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What should be checked when handing over keys or a factory? Is there a handover checklist?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Buyer and seller, or landlord and tenant, should inspect together on site, record everything in writing, sign, and each keep a copy. Focus on keys, meter readings, equipment list, condition, and whether bills are settled."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Fix the handover date and inform both sides and the lawyers."
+            ],
+            [
+              "",
+              "- Hand over and count keys, access cards, remote controls and door codes."
+            ],
+            [
+              "",
+              "- Read the water and electricity meters, note the date and photograph them."
+            ],
+            [
+              "",
+              "- Check condition: walls, floor, roof, doors and windows, electrical, fire equipment, roller shutters."
+            ],
+            [
+              "",
+              "- Check against the equipment list: fixtures, cranes, compressors, air-conditioning; note what stays."
+            ],
+            [
+              "",
+              "- Confirm quit rent, assessment, sewerage, utilities and maintenance charges are settled; apportionment before and after completion follows the agreement."
+            ],
+            [
+              "",
+              "- Transfer or open utility accounts."
+            ],
+            [
+              "",
+              "- Tenanted handover: hand over the tenancy, tenant's deposit and tenant details, and inform the tenant of the new owner (field experience: a tenanted factory is usually sold with the tenancy passed to the buyer, who keeps collecting rent)."
+            ],
+            [
+              "",
+              "- Both sides sign the handover record and keep photos."
+            ],
+            [
+              "",
+              "3. Checklist: number of keys, cards and remotes; meter readings and photos; building and equipment condition; list of fixtures and equipment left behind; CCC/CF, approved plans, warranty documents; tax bills and proof bills are settled; tenancy and tenant deposit if tenanted; signatures and date."
+            ],
+            [
+              "",
+              "4. Practical tip: Without a handover record, later damage or missing equipment is hard to sort out. IWK says unpaid sewerage charges of the seller may be claimed from the buyer, so check before handover. At a factory handover, also confirm power capacity and that main equipment works."
+            ],
+            [
+              "",
+              "5. Sources: site sell factory guide (https://ctchong-industrial.com/en/guides/sell-factory-johor-process-rpgt/), IWK account changes FAQ."
+            ]
+          ]
+        },
+        {
+          "heading": "REN 可以自己一个人做中介吗？一定要在注册公司旗下吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：不可以自己单独执业。法律规定，谈判员（negotiator）是受雇于注册产业代理、协助其执业的人；产业代理业务只能由注册产业代理进行，而且要通过在理事会注册的公司、合伙或个人执业形式。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 确认自己的身份：REN（谈判员）或注册产业代理（REA）。"
+            ],
+            [
+              "",
+              "2. REN 必须在注册产业代理旗下工作，由该代理负责。"
+            ],
+            [
+              "",
+              "3. 注册产业代理执业，须以理事会注册的独资、合伙或公司形式，或受雇于这些机构（《1981 年估价师、鉴定师、产业代理及产业管理经理法令》第 23 条）。"
+            ],
+            [
+              "",
+              "4. 对外文件：出价、接受信、专业指示等，须有注册产业代理的签名和注册号（1986 年规则第 102 条）。"
+            ],
+            [
+              "",
+              "5. 客户要核实经纪时，到 LPEPH 官网查询，看是否有效（Active）和所属公司。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- REN 证和二维码"
+            ],
+            [
+              "",
+              "- 所属注册公司名称和注册号"
+            ],
+            [
+              "",
+              "- 公司客户账户"
+            ],
+            [
+              "",
+              "- 文件上的注册产业代理签名和注册号"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 没有注册就以中介身份招揽买卖，属于违法执业；未注册的人不能在法庭追讨中介服务费（第 22C 条）。"
+            ],
+            [
+              "",
+              "- 业主自己卖或租自己的产业不受此限。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1981 年估价师、鉴定师、产业代理及产业管理经理法令》（Act 242）第 22C、23 条（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20242-1%20August%202018%20Online.pdf）、1986 年规则第 102 条（https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf）、LPEPH（https://lpeph.gov.my/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Can a REN practise on their own? Must a REN work under a registered estate agency firm?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: No, a REN cannot practise alone. The law defines a negotiator as a person employed by a registered estate agent to assist in estate agency practice. Estate agency practice may only be carried out by a registered estate agent, through a sole proprietorship, partnership or company registered with the Board."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Confirm your status: REN (negotiator) or registered estate agent (REA)."
+            ],
+            [
+              "",
+              "- A REN must work under a registered estate agent, who is responsible."
+            ],
+            [
+              "",
+              "- A registered estate agent must practise as a sole proprietor, partner, shareholder or director of a firm registered with the Board, or as an employee of such a firm (Act 242 s.23)."
+            ],
+            [
+              "",
+              "- External documents such as offers, letters of acceptance and professional instructions must carry the registered estate agent's signature and registration number (1986 Rules r.102)."
+            ],
+            [
+              "",
+              "- Clients can verify an agent on the LPEPH website: check Active status and the firm."
+            ],
+            [
+              "",
+              "3. Checklist: REN tag and QR code; registered firm name and registration number; firm's client's account; registered estate agent's signature and registration number on documents."
+            ],
+            [
+              "",
+              "5. Sources: Valuers, Appraisers, Estate Agents and Property Managers Act 1981 (Act 242) ss.22C, 23 (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20242-1%20August%202018%20Online.pdf), 1986 Rules r.102, LPEPH (https://lpeph.gov.my/)."
+            ]
+          ]
+        },
+        {
+          "heading": "房产广告、传单、网上 listing 一定要写公司名和 REN 号码吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：要写清楚是哪家注册公司和哪位经纪。1986 年规则第 115A 条规定，注册产业代理的广告须包括注册号、公司名称、地址和电话，以及产业描述和价格；电话只能用公司电话。理事会的产业代理标准（MEAS）进一步要求显示公司注册号，以及 REN 的姓名、手机和 REN 号码。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 准备广告前，确认 listing 资料真实：地址、面积、价格、用途。"
+            ],
+            [
+              "",
+              "2. 写上公司名称、公司注册号、公司电话。"
+            ],
+            [
+              "",
+              "3. 写上 REN 姓名、手机和 REN 号码。"
+            ],
+            [
+              "",
+              "4. 传单：用有公司名称、注册号、地址和电话的格式，并有注册产业代理签名。"
+            ],
+            [
+              "",
+              "5. 检查内容：准确、不夸大、不误导；不说自己比其他经纪好。"
+            ],
+            [
+              "",
+              "6. 产业上已有别家公司的招牌时，没有客户书面授权不能再挂自己的招牌。"
+            ],
+            [
+              "",
+              "③ 广告核对清单："
+            ],
+            [
+              "",
+              "- 公司名称"
+            ],
+            [
+              "",
+              "- 公司注册号"
+            ],
+            [
+              "",
+              "- 公司电话"
+            ],
+            [
+              "",
+              "- REN 姓名、手机、REN 号码"
+            ],
+            [
+              "",
+              "- 产业描述和价格"
+            ],
+            [
+              "",
+              "- 内容真实"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 报纸广告按 MEAS 至少要有公司注册号、公司电话和 REN 号码。"
+            ],
+            [
+              "",
+              "- 未注册的人不能展示招牌或派发广告，暗示自己是注册产业代理（Act 242 第 22C 条）。"
+            ],
+            [
+              "",
+              "- 规则原文写的是注册产业代理的注册号；REN 号码的具体显示要求来自理事会标准，实际以 LPEPH 最新标准和通告为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：1986 年规则第 96、115A 条（https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf）、Act 242 第 22C 条（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20242-1%20August%202018%20Online.pdf）、LPEPH（https://lpeph.gov.my/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Must property ads, flyers and online listings show the firm name and REN number?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Yes, an ad must make clear which registered firm and which agent it comes from. Rule 115A of the 1986 Rules says an advertisement by a registered estate agent must include the registration number, the firm's name, address and telephone number, and a description and price of the property; only the office telephone number may be used. The Board's Malaysian Estate Agency Standards (MEAS) further require the firm's registration number and the REN's name, mobile number and REN number."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Before preparing an ad, confirm the listing facts: address, size, price, use."
+            ],
+            [
+              "",
+              "- Show the firm name, firm registration number and office telephone."
+            ],
+            [
+              "",
+              "- Show the REN's name, mobile number and REN number."
+            ],
+            [
+              "",
+              "- Flyers: use a format with the firm name, registration number, address and telephone, signed by the registered estate agent."
+            ],
+            [
+              "",
+              "- Check content: accurate, not exaggerated, not misleading; do not claim to be better than other agents."
+            ],
+            [
+              "",
+              "- If another firm's signboard is already on the property, do not put up yours without the client's written authorisation."
+            ],
+            [
+              "",
+              "3. Ad checklist: firm name; firm registration number; office telephone; REN name, mobile and REN number; property description and price; truthful content."
+            ],
+            [
+              "",
+              "5. Sources: 1986 Rules rr.96, 115A (https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf), Act 242 s.22C (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20242-1%20August%202018%20Online.pdf), LPEPH (https://lpeph.gov.my/)."
+            ]
+          ]
+        },
+        {
+          "heading": "可以找没有注册的朋友帮忙带客、介绍客户或挂名吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：不可以让没有注册的人以中介身份从事产业代理工作。法律规定，不是注册产业代理并持有执业授权的人，不能经营中介业务、展示中介招牌或派发暗示自己是注册中介的广告，也不能在法庭追讨中介服务费。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 合作前，在 LPEPH 官网查对方是否注册、是否有效。"
+            ],
+            [
+              "",
+              "2. 对方是其他公司的 REN：确认其所属注册公司，通过公司之间正规合作。"
+            ],
+            [
+              "",
+              "3. 对方没有注册：不要让他以经纪身份带客、谈判或收订金。"
+            ],
+            [
+              "",
+              "4. 客户款项只进入注册公司的客户账户或律师托管账户。"
+            ],
+            [
+              "",
+              "5. 发现有人冒用注册经纪资料，保留证据，可向 LPEPH 举报。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 对方姓名和 REN / REA 号码"
+            ],
+            [
+              "",
+              "- LPEPH 查询结果（Active）"
+            ],
+            [
+              "",
+              "- 所属公司"
+            ],
+            [
+              "",
+              "- 收款账户名称"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 业主自己卖或租自己的产业可以；持有授权书、无偿且不收任何报酬的人也可以。除此之外，以中介身份收费执业须注册。"
+            ],
+            [
+              "",
+              "- LPEPH 操守规定，注册产业代理不得直接或间接让非注册人士分享其专业工作的收益。"
+            ],
+            [
+              "",
+              "⑤ 来源：Act 242 第 22C 条（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20242-1%20August%202018%20Online.pdf）、LPEPH 操守准则（https://lpeph.gov.my/code-of-conduct）、1986 年规则第 49–52 条。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Can I ask an unregistered friend to show units, refer clients or lend their name?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: No. An unregistered person must not carry out estate agency work as an agent. The law says a person who is not a registered estate agent with an authority to practise cannot carry on agency business, display agency signboards or circulate ads implying they are a registered agent, and cannot recover agency fees in court."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Before working together, check on the LPEPH website whether the person is registered and active."
+            ],
+            [
+              "",
+              "- If the person is a REN of another firm: confirm the registered firm and cooperate properly between firms."
+            ],
+            [
+              "",
+              "- If the person is not registered: do not let them show units, negotiate or collect deposits as an agent."
+            ],
+            [
+              "",
+              "- Client money goes only into the registered firm's client's account or a lawyer's stakeholder account."
+            ],
+            [
+              "",
+              "- If someone misuses a registered agent's details, keep evidence and report to LPEPH."
+            ],
+            [
+              "",
+              "3. Checklist: the person's name and REN / REA number; LPEPH search result (Active); firm; receiving account name."
+            ],
+            [
+              "",
+              "5. Sources: Act 242 s.22C (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20242-1%20August%202018%20Online.pdf), LPEPH Code of Conduct (https://lpeph.gov.my/code-of-conduct), 1986 Rules rr.49-52."
+            ]
+          ]
+        },
+        {
+          "heading": "经纪执业有哪些基本操守要遵守？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：LPEPH 的操守准则要求注册经纪以绝对忠诚为客户服务，诚实、公正，并保护公众免受欺诈、误导和不道德做法。实务上就是：资料要真、利益要讲明、文件要签好。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 接单时确认客户身份和授权，独家委托要有书面指示。"
+            ],
+            [
+              "",
+              "2. 向客户说明自己在交易中的任何业务关系或利益。"
+            ],
+            [
+              "",
+              "3. 广告和介绍资料必须准确，不能误导。"
+            ],
+            [
+              "",
+              "4. 同一交易中，同一公司的经纪代表另一方，须让双方知道并同意。"
+            ],
+            [
+              "",
+              "5. 出价、接受信等文件由注册产业代理签名并注明注册号。"
+            ],
+            [
+              "",
+              "6. 客户利益需要法律意见时，建议客户找律师；经纪不能做属于未经授权的法律执业的事。"
+            ],
+            [
+              "",
+              "③ 操守要点："
+            ],
+            [
+              "",
+              "- 忠诚服务客户"
+            ],
+            [
+              "",
+              "- 保护公众免受欺诈和误导"
+            ],
+            [
+              "",
+              "- 披露利益关系"
+            ],
+            [
+              "",
+              "- 不准备或证明虚假、误导的陈述（1986 年规则第 101 条）"
+            ],
+            [
+              "",
+              "- 不损害同业声誉"
+            ],
+            [
+              "",
+              "- 产业已有别家招牌时，没有客户书面同意不另挂招牌"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 独家委托的产业，其他经纪不能在未确认原委托已终止前接同一产业的委托（1986 年规则第 97 条）。"
+            ],
+            [
+              "",
+              "⑤ 来源：LPEPH 操守准则（https://lpeph.gov.my/code-of-conduct）、1986 年规则第 95、96、97、101、102 条（https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What basic code of conduct must estate agents and RENs follow?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: The LPEPH Code of Conduct requires registered agents to serve clients with absolute fidelity, practise with integrity and fairness, and protect the public against fraud, misrepresentation and unethical practices. In practice: keep information true, disclose interests, and sign documents properly."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- When taking an instruction, confirm the client's identity and authority; exclusive appointments should be in writing."
+            ],
+            [
+              "",
+              "- Tell the client about any business connection or interest you have in the transaction."
+            ],
+            [
+              "",
+              "- Ads and marketing must be accurate and not misleading."
+            ],
+            [
+              "",
+              "- If agents from the same firm act for the other party in the same transaction, both parties must know and consent."
+            ],
+            [
+              "",
+              "- Offers, acceptances and similar documents are signed by the registered estate agent with the registration number."
+            ],
+            [
+              "",
+              "- When a client's interest needs legal advice, recommend a lawyer; agents must not do work that amounts to unauthorised practice of law."
+            ],
+            [
+              "",
+              "3. Key points: fidelity to the client; protect the public from fraud and misrepresentation; disclose interests; do not prepare or certify false or misleading statements (1986 Rules r.101); do not damage fellow agents' reputation; do not put up a signboard where another firm's signboard is already placed without the client's written consent."
+            ],
+            [
+              "",
+              "5. Sources: LPEPH Code of Conduct (https://lpeph.gov.my/code-of-conduct), 1986 Rules rr.95, 96, 97, 101, 102."
+            ]
+          ]
+        },
+        {
+          "heading": "反洗钱（AMLA）：经纪要做客户身份核查（KYC）吗？要收哪些资料？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：要。国家银行（BNM）是反洗钱法令（AMLA）下的主管机关，注册产业代理属于须遵守反洗钱规定的指定非金融业务和专业（DNFBP）。经纪要认识客户（KYC）、核对制裁名单、评估客户风险，并保存记录。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 收集客户资料。个人：姓名、身份证或护照号码、地址、出生日期、国籍、职业、雇主或业务性质、联络电话、交易目的、实益拥有人（如有）。"
+            ],
+            [
+              "",
+              "2. 公司或企业：公司名称、注册号、注册地址、业务性质、董事、股东和实益拥有人资料。"
+            ],
+            [
+              "",
+              "3. 用可靠、独立的来源文件核实身份，例如身份证、护照、SSM 文件。"
+            ],
+            [
+              "",
+              "4. 筛查客户姓名是否在内政部（MOHA）和联合国安理会（UNSCR）制裁名单上。名字吻合时，冻结资金、拒绝交易并按规定处理。"
+            ],
+            [
+              "",
+              "5. 评估风险：客户、产品或服务、地理位置、交易渠道。"
+            ],
+            [
+              "",
+              "6. 高风险客户：做加强尽职调查，询问资金或财富来源，并在开展业务前取得高级管理层批准。"
+            ],
+            [
+              "",
+              "7. 客户资料有变化时更新。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 身份证明副本"
+            ],
+            [
+              "",
+              "- 公司 SSM 资料（公司客户）"
+            ],
+            [
+              "",
+              "- 实益拥有人资料"
+            ],
+            [
+              "",
+              "- 制裁名单筛查记录"
+            ],
+            [
+              "",
+              "- 风险评级"
+            ],
+            [
+              "",
+              "- 高风险客户的资金来源和批准记录"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 客户拒绝提供资料或无法核实身份：不要开始业务关系。"
+            ],
+            [
+              "",
+              "- 国家银行指南列出不遵守 KYC、记录保存和可疑交易报告等义务的处罚，最高可罚款或监禁，要认真对待。"
+            ],
+            [
+              "",
+              "- 具体执行以国家银行最新政策文件和公司内部合规程序为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：国家银行 AML/CFT/CPF 指南（DNFBP，2026 年 7 月 31 日版）（https://amlcft.bnm.gov.my/media/0gjfhurg/aml-cft-guide-bi.pdf）、国家银行 DNFBP 页面（https://www.bnm.gov.my/dnfbp）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Anti-money laundering (AMLA): must agents do customer due diligence (KYC)? What information is needed?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Yes. Bank Negara Malaysia (BNM) is the competent authority under AMLA, and registered estate agents are designated non-financial businesses and professions (DNFBPs) that must comply. Agents must know their clients (KYC), screen against sanctions lists, assess client risk and keep records."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Collect client information. Individuals: name, IC or passport number, address, date of birth, nationality, occupation, employer or nature of business, contact number, purpose of transaction, beneficial owner if any."
+            ],
+            [
+              "",
+              "- Companies or businesses: name, registration number, registered address, nature of business, directors, shareholders and beneficial owners."
+            ],
+            [
+              "",
+              "- Verify identity using reliable and independent source documents, such as IC, passport or SSM records."
+            ],
+            [
+              "",
+              "- Screen the client's name against the Ministry of Home Affairs (MOHA) and UN Security Council (UNSCR) sanctions lists. If there is a positive match, freeze funds, reject the client and handle as required."
+            ],
+            [
+              "",
+              "- Assess risk: client, product or service, geographical location, delivery channel."
+            ],
+            [
+              "",
+              "- Higher-risk clients: carry out enhanced due diligence, ask for source of funds or wealth, and get senior management approval before doing business."
+            ],
+            [
+              "",
+              "- Update client information when it changes."
+            ],
+            [
+              "",
+              "3. Checklist: copy of ID; SSM records for companies; beneficial owner details; sanctions screening record; risk rating; source of funds and approval records for higher-risk clients."
+            ],
+            [
+              "",
+              "4. Practical tip: If the client refuses to provide information or identity cannot be verified, do not start the business relationship. The BNM guide lists penalties for failing KYC, record keeping and suspicious transaction reporting obligations, which can include fines or imprisonment. Follow BNM's latest policy document and your firm's compliance procedures."
+            ],
+            [
+              "",
+              "5. Sources: BNM AML/CFT/CPF Guide for DNFBPs (as at 31 July 2026) (https://amlcft.bnm.gov.my/media/0gjfhurg/aml-cft-guide-bi.pdf), BNM DNFBP page (https://www.bnm.gov.my/dnfbp)."
+            ]
+          ]
+        },
+        {
+          "heading": "反洗钱记录要保存多久？发现可疑交易要向谁报告？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：客户身份资料、身份证明副本、交易记录和可疑交易分析记录，至少保存 6 年，而且要容易调取。发现可疑交易，要向国家银行金融情报单位报告可疑交易报告（STR），可通过 FINS 系统或电邮 str@bnm.gov.my 提交。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 每宗交易保存 KYC 资料、身份证明副本和交易记录。"
+            ],
+            [
+              "",
+              "2. 业务关系期间留意异常情况，例如客户不愿提供资料、付款来自无关第三方、交易与客户背景不符。"
+            ],
+            [
+              "",
+              "3. 觉得可疑：填写可疑交易报告（STR）。"
+            ],
+            [
+              "",
+              "4. 通过 FINS 网站或电邮 str@bnm.gov.my 提交给国家银行。"
+            ],
+            [
+              "",
+              "5. 对 STR 保密，不要告诉客户已被报告。"
+            ],
+            [
+              "",
+              "6. 记录从业务关系终止之日起至少保存 6 年。"
+            ],
+            [
+              "",
+              "③ 记录清单："
+            ],
+            [
+              "",
+              "- KYC 资料"
+            ],
+            [
+              "",
+              "- 身份证明副本"
+            ],
+            [
+              "",
+              "- 交易详情和付款记录"
+            ],
+            [
+              "",
+              "- 风险评级"
+            ],
+            [
+              "",
+              "- 已提交 STR 的分析记录"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 国家银行指南列出：不遵守记录保存（AMLA 第 13 条）、可疑交易报告（第 14 条）、客户尽职调查（第 16 条）、保存文件至少 6 年（第 17 条）的处罚。"
+            ],
+            [
+              "",
+              "- 不确定是否可疑时，交给公司的合规负责人判断，不要自行忽略。"
+            ],
+            [
+              "",
+              "- 以国家银行最新规定为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：国家银行 AML/CFT/CPF 指南（DNFBP，2026 年 7 月 31 日版）（https://amlcft.bnm.gov.my/media/0gjfhurg/aml-cft-guide-bi.pdf）、国家银行 FINS 常见问题（https://amlcft.bnm.gov.my/fins-faqs）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How long must AML records be kept? Who do I report a suspicious transaction to?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Keep KYC information, copies of ID documents, transaction details and any analysis of STRs for at least 6 years, and make sure they are easily retrievable. A suspicious transaction must be reported to Bank Negara Malaysia's financial intelligence unit as a Suspicious Transaction Report (STR), through the FINS system or by email to str@bnm.gov.my."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Keep KYC information, ID copies and transaction records for every deal."
+            ],
+            [
+              "",
+              "- Watch for unusual signs during the relationship, such as a client unwilling to give information, payment from an unrelated third party, or a deal that does not fit the client's background."
+            ],
+            [
+              "",
+              "- If suspicious: fill in an STR."
+            ],
+            [
+              "",
+              "- Submit it to BNM through the FINS website or email str@bnm.gov.my."
+            ],
+            [
+              "",
+              "- Keep the STR confidential; do not tell the client they were reported."
+            ],
+            [
+              "",
+              "- Keep records for at least 6 years from the end of the business relationship."
+            ],
+            [
+              "",
+              "3. Records checklist: KYC information; ID copies; transaction and payment details; risk rating; analysis records of STRs filed."
+            ],
+            [
+              "",
+              "4. Practical tip: The BNM guide lists penalties for failing record keeping (AMLA s.13), suspicious transaction reporting (s.14), customer due diligence (s.16) and keeping documents for at least 6 years (s.17). If unsure whether something is suspicious, refer it to the firm's compliance officer rather than ignoring it. Follow BNM's latest requirements."
+            ],
+            [
+              "",
+              "5. Sources: BNM AML/CFT/CPF Guide for DNFBPs (as at 31 July 2026) (https://amlcft.bnm.gov.my/media/0gjfhurg/aml-cft-guide-bi.pdf), BNM FINS FAQs (https://amlcft.bnm.gov.my/fins-faqs)."
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "itanah.johor.gov.my",
+          "url": "https://itanah.johor.gov.my/"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/pendaftaran/salinan-sah-carian-rasmi/"
+        },
+        {
+          "label": "itanah.johor.gov.my",
+          "url": "https://itanah.johor.gov.my/resources/01/pdf/public/Manual%20Pengguna%20iTanah%20Johor-%20Public%20v1.pdf"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/johor-factory-title-ccc-checklist/"
+        },
+        {
+          "label": "itanah.johor.gov.my",
+          "url": "https://itanah.johor.gov.my/)"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/pendaftaran/salinan-sah-carian-rasmi/)"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/en/guides/johor-factory-title-ccc-checklist/"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/)"
+        },
+        {
+          "label": "johorpay.johor.gov.my",
+          "url": "https://johorpay.johor.gov.my/"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/piagam-pelanggan-hasil/hasil/semak-dan-bayar-cukai-tanah/"
+        },
+        {
+          "label": "www.mbjb.gov.my",
+          "url": "https://www.mbjb.gov.my/ms/rakyat/perkhidmatan/cukai-harta-0"
+        },
+        {
+          "label": "customerportal.iwk.com.my",
+          "url": "https://customerportal.iwk.com.my/en/faq/payments_to_iwk"
+        },
+        {
+          "label": "johorpay.johor.gov.my",
+          "url": "https://johorpay.johor.gov.my/)"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/piagam-pelanggan-hasil/hasil/semak-dan-bayar-cukai-tanah/)"
+        },
+        {
+          "label": "www.mbjb.gov.my",
+          "url": "https://www.mbjb.gov.my/ms/rakyat/perkhidmatan/cukai-harta-0)"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf)"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1684325_BI/Act%20172%20Bersih%20As%20at%201st%20June%202021.pdf"
+        },
+        {
+          "label": "jpbd.johor.gov.my",
+          "url": "https://jpbd.johor.gov.my/?page_id=414"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1684325_BI/Act%20172%20Bersih%20As%20at%201st%20June%202021.pdf)"
+        },
+        {
+          "label": "jpbd.johor.gov.my",
+          "url": "https://jpbd.johor.gov.my/?page_id=414)"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318.pdf"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/sistem-carian-online-estrata-johor-dan-tatacara-pembayaran-online/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-types-detached-semi-d-terrace-cluster/"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318.pdf)"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/en/guides/factory-types-detached-semi-d-terrace-cluster/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/rent-factory-johor-process-costs/"
+        },
+        {
+          "label": "www.miea.my",
+          "url": "https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/en/guides/rent-factory-johor-process-costs/)"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2592589_BI/Act%20862%20-FINANCE%20ACT%202024.pdf"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf)"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-renovation-extension-approvals-johor/"
+        },
+        {
+          "label": "faolex.fao.org",
+          "url": "https://faolex.fao.org/docs/pdf/mal197816.pdf"
+        },
+        {
+          "label": "faolex.fao.org",
+          "url": "https://faolex.fao.org/docs/pdf/mal197811.pdf"
+        },
+        {
+          "label": "faolex.fao.org",
+          "url": "https://faolex.fao.org/docs/pdf/mal197816.pdf)"
+        },
+        {
+          "label": "faolex.fao.org",
+          "url": "https://faolex.fao.org/docs/pdf/mal197811.pdf)"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/PR_12_2018.pdf"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/rental-sst-malaysia-factory/"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/PR_12_2018.pdf)"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/en/guides/rental-sst-malaysia-factory/)"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/local-buyer-buy-factory-johor/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/en/guides/local-buyer-buy-factory-johor/)"
+        },
+        {
+          "label": "www.malaysianbar.org.my",
+          "url": "https://www.malaysianbar.org.my/solicitors_account_rules_1990/rule_3._duty_to_pay_money_into_client_account.html"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-loan-rates-documents-rejection/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/sell-factory-johor-process-rpgt/"
+        },
+        {
+          "label": "customerportal.iwk.com.my",
+          "url": "https://customerportal.iwk.com.my/en/faq/account_changes_or_requests"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/en/guides/sell-factory-johor-process-rpgt/)"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20242-1%20August%202018%20Online.pdf"
+        },
+        {
+          "label": "lpeph.gov.my",
+          "url": "https://lpeph.gov.my/"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20242-1%20August%202018%20Online.pdf)"
+        },
+        {
+          "label": "lpeph.gov.my",
+          "url": "https://lpeph.gov.my/)"
+        },
+        {
+          "label": "www.miea.my",
+          "url": "https://www.miea.my/assets/landing/uploads/my_valuers_appraisers_and_estate_agents_rules_1986.pdf)"
+        },
+        {
+          "label": "lpeph.gov.my",
+          "url": "https://lpeph.gov.my/code-of-conduct"
+        },
+        {
+          "label": "lpeph.gov.my",
+          "url": "https://lpeph.gov.my/code-of-conduct)"
+        },
+        {
+          "label": "amlcft.bnm.gov.my",
+          "url": "https://amlcft.bnm.gov.my/media/0gjfhurg/aml-cft-guide-bi.pdf"
+        },
+        {
+          "label": "www.bnm.gov.my",
+          "url": "https://www.bnm.gov.my/dnfbp"
+        },
+        {
+          "label": "amlcft.bnm.gov.my",
+          "url": "https://amlcft.bnm.gov.my/media/0gjfhurg/aml-cft-guide-bi.pdf)"
+        },
+        {
+          "label": "www.bnm.gov.my",
+          "url": "https://www.bnm.gov.my/dnfbp)"
+        },
+        {
+          "label": "amlcft.bnm.gov.my",
+          "url": "https://amlcft.bnm.gov.my/fins-faqs"
+        },
+        {
+          "label": "amlcft.bnm.gov.my",
+          "url": "https://amlcft.bnm.gov.my/fins-faqs)"
+        }
+      ]
     }
   ];
   var currentArticle = "";
