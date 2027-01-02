@@ -191,19 +191,20 @@
   }
   function renderAgents() {
     var f = $("a-filter").value.trim().toLowerCase();
-    $("agents").innerHTML = agents.filter(function (a) { return !f || (a.email + " " + (a.full_name || "")).toLowerCase().indexOf(f) >= 0; }).map(function (a) {
+    $("agents").innerHTML = agents.filter(function (a) { return !f || (a.email + " " + (a.full_name || "") + " " + agentRen(a)).toLowerCase().indexOf(f) >= 0; }).map(function (a) {
       var on = a.status === "active";
       var acts = "<button class='btn sm grey' data-edit='" + esc(a.email) + "'>" + esc(t("edit")) + "</button>";
       if (a.role !== "owner" && (myRole === "owner" || a.role === "agent")) {
         acts += "<button class='btn sm " + (on ? "grey" : "") + "' data-toggle='" + esc(a.email) + "' data-to='" + (on ? "inactive" : "active") + "'>" + esc(on ? t("setInactive") : t("restoreActive")) + "</button>";
       }
       return "<div class='item'><div class='t'>" + esc(a.full_name || "-") + " <span class='tag'>" + esc(roleLab(a.role)) + "</span><span class='tag " + (on ? "" : "off") + "'>" + esc(on ? t("statusActive") : t("statusInactive")) + "</span></div>" +
-        "<div class='muted'>" + esc(a.email) + (a.phone ? " · " + esc(a.phone) : "") + "</div>" +
+        "<div class='muted' style='overflow-wrap:anywhere'>" + esc(a.email) + (a.phone ? " · " + esc(a.phone) : "") + "</div>" +
+        agentRegLabel(a) +
         "<div class='acts' style='margin-top:6px'>" + acts + "</div></div>";
     }).join("") || "<p class='muted'>" + esc(t("noAgents")) + "</p>";
   }
   function loadAgents() {
-    sb.from("allowlist").select("email,full_name,phone,note,role,status,created_at").order("created_at").then(function (r) {
+    sb.from("allowlist").select("email,full_name,phone,ren,pea,note,role,status,created_at").order("created_at").then(function (r) {
       if (r.error) return msg("agent-msg", errText(r.error)); agents = r.data; renderAgents();
     });
   }
@@ -219,6 +220,7 @@
       $("a-email").readOnly = !(myRole === "owner" || a.role === "agent");
       $("a-name").value = a.full_name || "";
       $("a-phone").value = a.phone || "";
+      $("a-ren").value = a.ren || a.pea || "";
       $("a-note").value = a.note || "";
       var own = $("a-role").querySelector("option[value='owner']");
       if (a.role === "owner") {
@@ -273,8 +275,19 @@
   $("f-agent").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var name = $("a-name").value.trim() || null, phone = $("a-phone").value.trim() || null, note = $("a-note").value.trim() || null;
+    var renValue = $("a-ren").value.trim();
+    var renOriginal = editingAgent ? (editingAgent.ren || editingAgent.pea || "") : "";
+    var renChanged = editingAgent ? renValue !== renOriginal : true;
+    var ren = null;
+    if (renChanged) {
+      try { ren = parseRen(renValue); } catch (e) { return msg("agent-msg", e.message); }
+    }
     if (editingAgent) {
       var patch = { full_name: name, phone: phone, note: note };
+      if (renChanged) {
+        patch.ren = ren;
+        if (editingAgent.pea) patch.pea = null;
+      }
       if (myRole === "owner" && editingAgent.role !== "owner" && !$("a-role").disabled) patch.role = $("a-role").value;
       var newEmail = $("a-email").value.trim().toLowerCase();
       var key = editingAgent.email;
@@ -291,18 +304,358 @@
       }).then(function (r) {
         if (r.error) return msg("agent-msg", errText(r.error));
         msg("agent-msg", t("updatedKey", { key: key }), true);
+        TPG.checkAccess().catch(function () {});
         resetAgentForm();
         loadAgents();
       }).catch(function (e) { msg("agent-msg", errText(e)); });
       return;
     }
     var row = { email: $("a-email").value.trim().toLowerCase(), full_name: name, phone: phone, note: note, role: myRole === "owner" ? $("a-role").value : "agent" };
+    if (ren) row.ren = ren;
     sb.from("allowlist").insert(row).then(function (r) {
       if (r.error) return msg("agent-msg", /duplicate/i.test(r.error.message) ? t("alreadyOnList") : errText(r.error));
       msg("agent-msg", t("addedOk", { email: row.email }), true); resetAgentForm(); loadAgents();
     });
   });
 
+
+
+  // ---------- Authorised agents: optional REN, bulk upload and export ----------
+  function az() {
+    var l = "";
+    try { l = TPG_I18N.tx("authorisedAgents") === TPG_I18N.STR.zh.authorisedAgents ? "zh" : "en"; } catch (e) {}
+    return l === "zh";
+  }
+  function at(zhText, enText) { return az() ? zhText : enText; }
+  function canManageAgents() { return myRole === "owner" || myRole === "admin"; }
+  function agentRen(a) {
+    var values = [a.ren, a.pea].filter(function (v) { return v != null && String(v).trim() !== ""; });
+    return values.join(" · ");
+  }
+  function parseRen(value) {
+    var v = String(value == null ? "" : value).trim().replace(/\s+/g, " ").toUpperCase();
+    if (!v) return null;
+    v = v.replace(/^(PEA|REN|PE|E) ?([0-9]+)$/, "$1 $2");
+    if (!/^((PEA|REN|PE|E) )?[0-9]{1,20}$/.test(v)) {
+      throw new Error(at("REN 格式不正确，请填写例如 18993、REN 18993、E 1234 或 PEA 1234，或留空。", "Invalid REN. Use, for example, 18993, REN 18993, E 1234 or PEA 1234, or leave it blank."));
+    }
+    return v;
+  }
+  function csvSafeAgent(value) {
+    var s = String(value == null ? "" : value);
+    if (/^[\s]*[=+@-]/.test(s) || /^[\t\r\n]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function downloadAgents(rows, filename) {
+    var csv = "\ufeff" + rows.map(function (r) { return r.map(csvSafeAgent).join(","); }).join("\r\n") + "\r\n";
+    var url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    var a = document.createElement("a"); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function parseAgentCsv(text) {
+    text = text.replace(/^\ufeff/, "");
+    var delimiter = ",", first = "", quoted = false;
+    for (var c = 0; c < text.length; c++) {
+      var ch = text[c];
+      if (ch === '"') quoted = !quoted;
+      if (!quoted && (ch === "\n" || ch === "\r")) break;
+      first += ch;
+    }
+    if (first.indexOf(",") < 0) {
+      if (first.indexOf("\t") >= 0) delimiter = "\t";
+      else if (first.indexOf(";") >= 0) delimiter = ";";
+    }
+    var rows = [], row = [], cell = "", inQuote = false, closed = false, line = 1;
+    function endRow() {
+      row.push(cell);
+      if (row.some(function (v) { return v.trim() !== ""; })) rows.push({ cells: row, line: line });
+      row = []; cell = ""; closed = false; line++;
+    }
+    for (var i = 0; i < text.length; i++) {
+      var x = text[i];
+      if (inQuote) {
+        if (x === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; }
+          else { inQuote = false; closed = true; }
+        } else cell += x;
+      } else if (x === delimiter) { row.push(cell); cell = ""; closed = false; }
+      else if (x === "\n" || x === "\r") {
+        if (x === "\r" && text[i + 1] === "\n") i++;
+        endRow();
+      } else if (x === '"' && !cell && !closed) inQuote = true;
+      else {
+        if (closed || x === '"') throw new Error(at("CSV 引号格式不正确。", "Invalid CSV quoting."));
+        cell += x;
+      }
+    }
+    if (inQuote) throw new Error(at("CSV 引号没有闭合。", "Unclosed quote in CSV."));
+    if (cell || row.length || closed) endRow();
+    return rows;
+  }
+  async function parseAgentXlsx(buffer) {
+    var bad = function () { return new Error(at("无法读取 Excel 文件，请使用 .xlsx 或 CSV 文件。", "Cannot read this Excel file. Please use an .xlsx or CSV file.")); };
+    var u = new Uint8Array(buffer), dv = new DataView(buffer);
+    if (u.length < 22) throw bad();
+    var end = -1;
+    for (var p = u.length - 22; p >= Math.max(0, u.length - 65557); p--) {
+      if (dv.getUint32(p, true) === 0x06054b50) { end = p; break; }
+    }
+    if (end < 0) throw bad();
+    var count = dv.getUint16(end + 10, true), pos = dv.getUint32(end + 16, true), entries = Object.create(null);
+    for (var n = 0; n < count; n++) {
+      if (pos + 46 > u.length || dv.getUint32(pos, true) !== 0x02014b50) throw bad();
+      var nl = dv.getUint16(pos + 28, true), el = dv.getUint16(pos + 30, true), cl = dv.getUint16(pos + 32, true);
+      var name = new TextDecoder().decode(u.subarray(pos + 46, pos + 46 + nl));
+      entries[name] = { flags: dv.getUint16(pos + 8, true), method: dv.getUint16(pos + 10, true), size: dv.getUint32(pos + 20, true), unpacked: dv.getUint32(pos + 24, true), local: dv.getUint32(pos + 42, true) };
+      pos += 46 + nl + el + cl;
+    }
+    var total = 0;
+    async function readXml(name, optional) {
+      var e = entries[name];
+      if (!e) { if (optional) return null; throw bad(); }
+      if (e.flags & 1 || e.local + 30 > u.length || dv.getUint32(e.local, true) !== 0x04034b50 || e.unpacked > 10 * 1024 * 1024) throw bad();
+      var start = e.local + 30 + dv.getUint16(e.local + 26, true) + dv.getUint16(e.local + 28, true);
+      if (start + e.size > u.length) throw bad();
+      var bytes = u.subarray(start, start + e.size), data;
+      if (e.method === 0) data = bytes;
+      else if (e.method === 8 && window.DecompressionStream) {
+        var reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+        var chunks = [], length = 0;
+        while (true) {
+          var part = await reader.read();
+          if (part.done) break;
+          length += part.value.length;
+          if (length + total > 20 * 1024 * 1024) { await reader.cancel(); throw bad(); }
+          chunks.push(part.value);
+        }
+        data = new Uint8Array(length); var off = 0;
+        chunks.forEach(function (chunk) { data.set(chunk, off); off += chunk.length; });
+      } else throw bad();
+      total += data.length;
+      if (total > 20 * 1024 * 1024) throw bad();
+      var xmlText = new TextDecoder().decode(data);
+      if (/<!DOCTYPE/i.test(xmlText)) throw bad();
+      var doc = new DOMParser().parseFromString(xmlText, "application/xml");
+      if (doc.getElementsByTagName("parsererror").length) throw bad();
+      return doc;
+    }
+    function tags(node, tag) { return node ? Array.prototype.slice.call(node.getElementsByTagNameNS("*", tag)) : []; }
+    function resolvePath(target) {
+      var parts = (target.charAt(0) === "/" ? target.slice(1) : "xl/" + target).split("/"), out = [];
+      parts.forEach(function (s) { if (s === "..") out.pop(); else if (s && s !== ".") out.push(s); });
+      return out.join("/");
+    }
+    var workbook = await readXml("xl/workbook.xml"), rels = await readXml("xl/_rels/workbook.xml.rels");
+    var sheet = tags(workbook, "sheet")[0];
+    if (!sheet) throw bad();
+    var rid = sheet.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+    var rel = tags(rels, "Relationship").filter(function (r) { return r.getAttribute("Id") === rid; })[0];
+    if (!rel) throw bad();
+    var ws = await readXml(resolvePath(rel.getAttribute("Target") || ""));
+    var ss = await readXml("xl/sharedStrings.xml", true);
+    function rich(node) {
+      return tags(node, "t").filter(function (x) { return x.parentNode.localName !== "rPh"; }).map(function (x) { return x.textContent; }).join("");
+    }
+    var shared = tags(ss, "si").map(rich), result = [];
+    tags(ws, "row").forEach(function (r, ri) {
+      var cells = [], next = 0;
+      tags(r, "c").forEach(function (c) {
+        var ref = c.getAttribute("r") || "", letters = (ref.match(/^[A-Z]+/i) || [""])[0].toUpperCase(), col = 0;
+        if (letters) {
+          for (var k = 0; k < letters.length; k++) col = col * 26 + letters.charCodeAt(k) - 64;
+          col--;
+        } else col = next;
+        if (col > 100) throw new Error(at("文件栏位太多。", "Too many columns."));
+        next = col + 1;
+        var type = c.getAttribute("t"), v = tags(c, "v")[0], value = v ? v.textContent : "";
+        if (tags(c, "f").length || type === "e") throw new Error(at("请把 Excel 公式或错误单元格改为纯文字后再上传。", "Please replace Excel formulas or error cells with plain values before uploading."));
+        if (type === "s") value = shared[Number(value)] || "";
+        else if (type === "inlineStr") value = rich(c);
+        while (cells.length <= col) cells.push("");
+        cells[col] = value;
+      });
+      if (cells.some(function (v) { return String(v).trim() !== ""; })) result.push({ cells: cells, line: Number(r.getAttribute("r")) || ri + 1 });
+    });
+    return result;
+  }
+  function agentImportRows(table) {
+    if (!table.length) throw new Error(at("文件是空的。", "The file is empty."));
+    var aliases = {
+      email: ["email", "e-mail", "电邮", "电子邮箱", "邮箱", "登录电邮"],
+      full_name: ["fullname", "full_name", "name", "姓名", "全名", "名字"],
+      phone: ["phone", "电话", "手机", "电话号码"],
+      ren: ["ren", "rennumber", "renno", "ren/pea", "ren/pea/e", "ren号码", "ren编号", "注册号码", "注册编号"],
+      note: ["note", "notes", "备注"],
+      ignored: ["role", "status", "角色", "状态"]
+    };
+    var map = {}, seen = {};
+    table[0].cells.forEach(function (h, i) {
+      var raw = String(h).replace(/^\ufeff/, "").trim();
+      var key = raw.replace(/[（(](?:optional|选填|可选)[）)]/ig, "").toLowerCase().replace(/[\s.]/g, "");
+      if (!key) return;
+      var found = Object.keys(aliases).filter(function (k) { return aliases[k].indexOf(key) >= 0; })[0];
+      if (!found) throw new Error(at("无法识别栏位：", "Unknown column: ") + raw);
+      if (found !== "ignored") {
+        if (seen[found]) throw new Error(at("重复栏位：", "Duplicate column: ") + raw);
+        seen[found] = true; map[found] = i;
+      }
+    });
+    if (map.email == null) throw new Error(at("第一行必须包含 email（电邮）栏位，请参照模板。", "The first row must contain an email column. Please see the template."));
+    var data = table.slice(1), emails = Object.create(null);
+    if (!data.length) throw new Error(at("文件里没有成员资料。", "The file contains no agents."));
+    if (data.length > 1000) throw new Error(at("每次最多上传 1000 位成员。", "Upload up to 1000 agents at a time."));
+    return data.map(function (r) {
+      try {
+        if (r.cells.slice(table[0].cells.length).some(function (v) { return String(v).trim(); })) throw new Error(at("这一行的栏位比标题多。", "This row has more columns than the header."));
+        var get = function (k) {
+          var v = map[k] == null ? "" : String(r.cells[map[k]] == null ? "" : r.cells[map[k]]).trim();
+          if (/^'[=+@-]/.test(v)) v = v.slice(1);
+          return v;
+        };
+        var emailValue = get("email").toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) throw new Error(at("电邮格式不正确。", "Invalid email."));
+        if (emails[emailValue]) throw new Error(at("文件内电邮重复：", "Duplicate email in file: ") + emailValue);
+        emails[emailValue] = true;
+        var item = { email: emailValue, full_name: get("full_name") || null, phone: get("phone") || null, note: get("note") || null };
+        if (map.ren != null) item.ren = parseRen(get("ren"));
+        return item;
+      } catch (e) {
+        throw new Error(at("第 " + r.line + " 行：", "Row " + r.line + ": ") + e.message);
+      }
+    });
+  }
+
+  var importPreview = null, importBusy = false, importVersion = 0, importMessage = null;
+  function setImportMessage(zhText, enText) { importMessage = zhText == null ? null : [zhText, enText]; renderAgentImport(); }
+  function renderAgentImport() {
+    var root = $("agent-bulk"); if (!root) return;
+    root.querySelectorAll("[data-az]").forEach(function (el) { el.textContent = az() ? el.dataset.az : el.dataset.ae; });
+    var fp = $("a-ren-label");
+    if (fp) fp.textContent = at("REN 注册号码", "REN registration number");
+    $("a-filter").placeholder = at("搜索电邮 / 姓名 / REN", "Search email / name / REN");
+    $("a-import-msg").textContent = importMessage ? at(importMessage[0], importMessage[1]) : "";
+    $("a-import-preview").hidden = !importPreview;
+    if (importPreview) {
+      var existing = Object.create(null), add = 0, upd = 0, skip = 0;
+      agents.forEach(function (a) { existing[a.email] = a; });
+      importPreview.forEach(function (r) {
+        var old = existing[r.email];
+        if (!old) add++;
+        else if (r.ren && r.ren !== (old.ren || old.pea)) upd++;
+        else skip++;
+      });
+      $("a-import-summary").textContent = at(
+        "新增 " + add + " 位，更新 REN " + upd + " 位，不变 " + skip + " 位。",
+        add + " new, " + upd + " REN updates, " + skip + " unchanged.");
+      $("a-import-rows").innerHTML = importPreview.slice(0, 20).map(function (r) {
+        return '<div class="item" style="padding:8px 0;overflow-wrap:anywhere">' + esc(r.full_name || "-") + ' · ' + esc(r.email) +
+          (r.ren ? '<div class="muted">REN / PEA / E: ' + esc(r.ren) + "</div>" : "") + "</div>";
+      }).join("") + (importPreview.length > 20 ? '<p class="hint">' + esc(at("仅预览前 20 行，确认后会上传全部。", "Showing the first 20 rows. Confirming uploads all rows.")) + "</p>" : "");
+    }
+    ["a-import-file", "a-import-confirm", "a-import-cancel", "a-import-template", "a-export"].forEach(function (id) { $(id).disabled = importBusy; });
+  }
+  function agentRegLabel(a) {
+    var v = agentRen(a);
+    if (!v) return '<div class="muted">' + esc(at("REN：未填写", "REN: Not provided")) + "</div>";
+    return '<div class="muted">' + esc((/^[0-9]/.test(v) ? "REN " : "") + v) + "</div>";
+  }
+  (function () {
+    var root = document.createElement("div");
+    root.id = "agent-bulk";
+    function label(tag, zhText, enText, attrs) {
+      var e1 = document.createElement("div");
+      e1.textContent = zhText; var zh = e1.innerHTML; e1.textContent = enText;
+      return "<" + tag + " " + (attrs || "") + ' data-az="' + esc(zhText) + '" data-ae="' + esc(enText) + '">' + (az() ? zh : esc(enText)) + "</" + tag + ">";
+    }
+    root.innerHTML = '<details class="card" id="a-bulk-details">' +
+      label("summary", "批量上传成员", "Bulk upload agents", 'style="cursor:pointer;font-weight:650"') +
+      '<div style="margin-top:12px">' +
+      label("p", "支持 CSV 和 Excel（.xlsx，读取第一个工作表）。电邮必填，REN 可以不填，也可以没有这一栏。", "Supports CSV and Excel (.xlsx, first worksheet). Email is required; REN is optional and its column can be omitted.", 'class="hint"') +
+      label("p", "新电邮会新增为普通成员。已有成员只会更新所填写的 REN；留空会保留原来的 REN。角色和状态不会通过上传改变。", "New emails are added as agents. Existing members only receive the REN provided; a blank REN keeps the current value. Uploads do not change roles or status.", 'class="hint"') +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">' +
+      label("button", "下载 CSV 模板", "Download CSV template", 'type="button" class="btn sm grey" id="a-import-template"') + "</div>" +
+      label("label", "选择 CSV 或 Excel 文件", "Choose a CSV or Excel file", 'for="a-import-file"') +
+      '<input type="file" id="a-import-file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="box-sizing:border-box;max-width:100%;margin-bottom:12px">' +
+      '<div id="a-import-preview" hidden><p id="a-import-summary" aria-live="polite"></p><div id="a-import-rows"></div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' +
+      label("button", "确认上传", "Confirm upload", 'type="button" class="btn" id="a-import-confirm"') +
+      label("button", "取消", "Cancel", 'type="button" class="btn grey" id="a-import-cancel"') + "</div></div>" +
+      '<p id="a-import-msg" class="msg" role="status" style="overflow-wrap:anywhere"></p></div></details>' +
+      '<div style="margin:12px 0">' + label("button", "导出授权成员 CSV", "Export authorised agents CSV", 'type="button" class="btn sm grey" id="a-export"') + "</div>";
+    $("f-agent").insertAdjacentElement("afterend", root);
+    renderAgentImport();
+
+    $("a-import-template").addEventListener("click", function () {
+      if (!canManageAgents()) return;
+      downloadAgents([["email", "full_name", "phone", "ren", "note"]], "TPG-authorised-agents-template.csv");
+    });
+    $("a-export").addEventListener("click", async function () {
+      if (!canManageAgents() || importBusy) return;
+      var r;
+      try { r = await sb.from("allowlist").select("email,full_name,phone,ren,pea,note,role,status").order("created_at"); }
+      catch (e) { return msg("agent-msg", errText(e)); }
+      if (r.error) return msg("agent-msg", errText(r.error));
+      var rows = [["email", "full_name", "phone", "ren", "note", "role", "status"]];
+      (r.data || []).forEach(function (a) { rows.push([a.email, a.full_name, a.phone, agentRen(a), a.note, a.role, a.status]); });
+      downloadAgents(rows, "TPG-authorised-agents.csv");
+    });
+    $("a-import-file").addEventListener("change", async function () {
+      var version = ++importVersion, file = this.files && this.files[0];
+      importPreview = null; setImportMessage(null);
+      if (!file || !canManageAgents() || importBusy) return;
+      try {
+        if (file.size > 5 * 1024 * 1024) throw new Error(at("文件不能超过 5 MB。", "The file must not exceed 5 MB."));
+        var buffer = await file.arrayBuffer(), table;
+        if (/\.xlsx$/i.test(file.name)) {
+          try { table = await parseAgentXlsx(buffer); }
+          catch (e) {
+            if (e instanceof RangeError || e instanceof TypeError) throw new Error(at("无法读取 Excel 文件，请使用 .xlsx 或 CSV 文件。", "Cannot read this Excel file. Please use an .xlsx or CSV file."));
+            throw e;
+          }
+        } else if (/\.csv$/i.test(file.name)) {
+          var bytes = new Uint8Array(buffer), text;
+          try {
+            if (bytes[0] === 0xff && bytes[1] === 0xfe) text = new TextDecoder("utf-16le").decode(bytes);
+            else if (bytes[0] === 0xfe && bytes[1] === 0xff) text = new TextDecoder("utf-16be").decode(bytes);
+            else text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+          } catch (e) { throw new Error(at("请将 CSV 另存为 UTF-8 编码后再上传。", "Please save the CSV as UTF-8 and upload it again.")); }
+          table = parseAgentCsv(text);
+        } else throw new Error(at("请选择 .csv 或 .xlsx 文件。", "Please choose a .csv or .xlsx file."));
+        var parsed = agentImportRows(table);
+        var latest = await sb.from("allowlist").select("email,full_name,phone,ren,pea,note,role,status,created_at").order("created_at");
+        if (latest.error) throw latest.error;
+        if (version !== importVersion) return;
+        agents = latest.data || []; renderAgents();
+        importPreview = parsed; renderAgentImport();
+      } catch (e) {
+        if (version === importVersion) { importPreview = null; var error = errText(e); setImportMessage(error, error); }
+      }
+    });
+    $("a-import-cancel").addEventListener("click", function () {
+      if (importBusy) return;
+      importVersion++; importPreview = null; $("a-import-file").value = ""; setImportMessage(null);
+    });
+    $("a-import-confirm").addEventListener("click", async function () {
+      if (!canManageAgents() || !importPreview || importBusy) return;
+      importBusy = true; setImportMessage("正在上传…", "Uploading…");
+      try {
+        var r = await sb.rpc("admin_import_agents", { p_rows: importPreview });
+        if (r.error) throw r.error;
+        var d = r.data;
+        importPreview = null; $("a-import-file").value = "";
+        setImportMessage(
+          "上传完成：新增 " + d.added + " 位，更新 REN " + d.updated + " 位，不变 " + d.skipped + " 位。",
+          "Upload complete: " + d.added + " added, " + d.updated + " REN updates, " + d.skipped + " unchanged.");
+        loadAgents();
+        TPG.checkAccess().catch(function () {});
+      } catch (e) {
+        var error = errText(e);
+        setImportMessage("上传失败：" + error, "Upload failed: " + error);
+      } finally { importBusy = false; renderAgentImport(); }
+    });
+    document.addEventListener("tpg-langchange", renderAgentImport);
+  })();
 
   // ---------- header inbox (match alerts + company announcements) ----------
   var inboxOpen = false, inboxTimer = null, inboxItems = [];

@@ -243,7 +243,7 @@
     try { var shell = window.parent === window ? window : window.parent; access = shell.TPG && shell.TPG.access; } catch(e) {}
     if (!access) return String(s || "").trim();
     // Preserve custom signature text, but only use the administrator-verified REN.
-    var parts = String(s || "").split("\n").map(function (line) { return line.replace(/\b(?:REN|PEA|PE)\s*[:#.-]?\s*\d{3,}\b/gi, "").trim(); }).filter(Boolean);
+    var parts = String(s || "").split("\n").map(function (line) { return line.replace(/\b(?:REN|PEA|PE|E)\s*[:#.-]?\s*\d{3,}\b/gi, "").trim(); }).filter(Boolean);
     if (access.ren) { if (!parts.length && access.full_name) parts.push(access.full_name); parts.splice(Math.min(1, parts.length), 0, access.ren); }
     return parts.join("\n");
   }
