@@ -12930,10 +12930,6 @@
             ],
             [
               "",
-              "- 独立地契和分层地契的基本分别，也可对照本批之前的实务问答第 28 条。"
-            ],
-            [
-              "",
               "⑤ 来源：《1985 年分层地契法令》（Act 318）第 6 条及 land parcel 定义（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318%20-%20Online%20Version%202020.pdf）、《2013 年分层管理法令》（Act 757）第 97 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf）、本网站厂房类型指南（https://ctchong-industrial.com/guides/factory-types-detached-semi-d-terrace-cluster/）。"
             ]
           ]
@@ -13052,7 +13048,7 @@
             ],
             [
               "",
-              "6. 批准后按土地局要求测量、缴费，再领取新地契。费用和所需时间以土地局当时通知为准，这里不列金额。"
+              "6. 批准后按土地局要求测量、缴费，再领取新地契。费用和所需时间以土地局当时通知为准。"
             ],
             [
               "",
@@ -13194,7 +13190,7 @@
           "items": [
             [
               "",
-              "① 一句话结论：业主按《国家土地法典》第 124 条向州政府申请改变土地用途类别或修改地契条件。申请交到土地局。批准后，州政府可以要求缴付附加地价（premium）。柔佛的 premium 按《柔佛土地规则》第六附表（Jadual 6）及 PTG Johor 通告执行，金额由土地局在批准后的通知里列出。这里不提供自拟的每平方尺价格或统一百分比。"
+              "① 一句话结论：业主按《国家土地法典》第 124 条向州政府申请改变土地用途类别或修改地契条件。申请交到土地局。批准后，州政府可以要求缴付附加地价（premium）。柔佛的 premium 按《柔佛土地规则》第六附表（Jadual 6）及 PTG Johor 通告执行，金额由土地局在批准后的通知里列出。"
             ],
             [
               "",
@@ -13412,7 +13408,7 @@
             ],
             [
               "",
-              "6. 费用、premium 和处理时间以土地局通知为准。PTG Johor 通告目录有关于交回再重新分配的旧通告，但这里不引用其中未核对的费率。"
+              "6. 费用、premium 和处理时间以土地局通知为准。"
             ],
             [
               "",
@@ -13562,7 +13558,7 @@
             ],
             [
               "",
-              "1. 查地契用途类别、明示条件，以及地方规划分区。农业地要先处理转换用途，见第 49 条。"
+              "1. 查地契用途类别、明示条件，以及地方规划分区。农业地要先处理转换用途，要先取得州政府批准。"
             ],
             [
               "",
@@ -13634,11 +13630,11 @@
             ],
             [
               "",
-              "- 审批要多久、费用多少，以 OSC 当时通知为准，这里不列时间和金额。"
+              "- 审批要多久、费用多少，以 OSC 当时通知为准。"
             ],
             [
               "",
-              "- 实务经验，不是官方规定：企业家自己建厂时，最常见的延误是地契用途还没改、或规划准证未批就先找承包商开工。"
+              "- 为避免延误，先确认地契用途，并取得规划准证和建筑图批准，再让承包商开工。"
             ],
             [
               "",
@@ -13659,7 +13655,7 @@
             ],
             [
               "",
-              "- Check the land-use category, express conditions and local plan zoning. If the land is agricultural, deal with conversion first. See item 49."
+              "- Check the land-use category, express conditions and local plan zoning. If the land is agricultural, deal with conversion first."
             ],
             [
               "",
@@ -13731,11 +13727,11 @@
             ],
             [
               "",
-              "- Processing time and fees follow the OSC notice. No figure is stated here."
+              "- Processing time and fees follow the OSC notice."
             ],
             [
               "",
-              "- Practical experience / Field practice（实务经验，不是官方规定）: a common delay when an entrepreneur builds a factory is starting the contractor before the land use is converted or before planning permission is approved."
+              "- To avoid delays, confirm the land use and obtain planning permission and building plan approval before the contractor starts work."
             ],
             [
               "",
@@ -13824,7 +13820,7 @@
             ],
             [
               "",
-              "- 专业人士费用和承包商报价因项目而异，没有统一官方收费，这里不列。"
+              "- 专业人士费用和承包商报价因项目而异，施工前先向专业人士和承包商索取书面报价。"
             ],
             [
               "",
@@ -14014,7 +14010,7 @@
             ],
             [
               "",
-              "- 各单位的申请费、押金和接通时间没有在这次核对的官方清单里给出统一数字，所以不列。"
+              "- 各单位的申请费、押金和接通时间，以相关单位的通知为准。"
             ],
             [
               "",
@@ -14107,7 +14103,7 @@
             ],
             [
               "",
-              "- Application fees, deposits and connection times were not given as one official figure in the checklist checked here, so none is stated."
+              "- Application fees, deposits and connection times follow the notice from each utility or department."
             ],
             [
               "",
@@ -14144,7 +14140,7 @@
             ],
             [
               "",
-              "5. 如果以后可能不卖厂房、而是卖公司股份，先了解产业公司（RPC）的规则，见第 55 条。"
+              "5. 如果以后可能不卖厂房、而是卖公司股份，先向税务顾问了解产业公司（RPC）的规则。"
             ],
             [
               "",
@@ -14180,7 +14176,7 @@
             ],
             [
               "",
-              "- 已有资料指出：持有第 6 年起，马来西亚公民或永久居民个人出售的 RPGT 为 0%，马来西亚公司仍为 10%。这是出售产业本身的规则，卖股份另见第 55 条。"
+              "- 已有资料指出：持有第 6 年起，马来西亚公民或永久居民个人出售的 RPGT 为 0%，马来西亚公司仍为 10%。这是出售产业本身的规则，卖股份要按产业公司股份的税务规则另行处理。"
             ],
             [
               "",
@@ -14225,7 +14221,7 @@
             ],
             [
               "",
-              "- If the later exit may be a sale of company shares rather than a sale of the factory, read the real property company rules in item 55."
+              "- If the later exit may be a sale of company shares rather than a sale of the factory, ask a tax adviser about the real property company (RPC) rules."
             ],
             [
               "",
@@ -14261,7 +14257,7 @@
             ],
             [
               "",
-              "- Existing guidance says that from the 6th year, RPGT is 0% for a Malaysian citizen or permanent resident individual, and 10% for a Malaysian company. That is for a sale of the property itself. A sale of shares is covered in item 55."
+              "- Existing guidance says that from the 6th year, RPGT is 0% for a Malaysian citizen or permanent resident individual, and 10% for a Malaysian company. That is for a sale of the property itself. A sale of shares is taxed under the rules for share disposals."
             ],
             [
               "",
@@ -14310,7 +14306,7 @@
             ],
             [
               "",
-              "6. 股份转让文件还要盖印花，见第 56 条。"
+              "6. 股份转让文件还要通过 LHDN 盖印花税。"
             ],
             [
               "",
@@ -14395,7 +14391,7 @@
             ],
             [
               "",
-              "- The share transfer instrument is also subject to stamp duty. See item 56."
+              "- The share transfer instrument is also subject to stamp duty."
             ],
             [
               "",
@@ -14472,7 +14468,7 @@
             ],
             [
               "",
-              "4. 如果卖方是个人，并涉及产业公司股份，另外评估 RPGT，见第 55 条。印花税和 RPGT 是两件事。"
+              "4. 如果卖方是个人，并涉及产业公司股份，另外评估 RPGT。印花税和 RPGT 是两件事。"
             ],
             [
               "",
@@ -14549,7 +14545,7 @@
             ],
             [
               "",
-              "- If the seller is an individual and the shares are RPC shares, also consider RPGT. See item 55. Stamp duty and RPGT are separate."
+              "- If the seller is an individual and the shares are RPC shares, also consider RPGT. Stamp duty and RPGT are separate."
             ],
             [
               "",
@@ -14670,7 +14666,7 @@
             ],
             [
               "",
-              "- 不要引用没有官方出处的「LACA 常见订金 5% 或 90 天」。这次没有找到银行 LACA 的统一官方期限。"
+              "- LACA 的订金和余款期限，只按该场拍卖的公告和条件向客户说明。"
             ],
             [
               "",
@@ -14751,7 +14747,7 @@
             ],
             [
               "",
-              "- Do not quote an unsourced \"common LACA deposit of 5% or 90 days\". No single official LACA period was found."
+              "- For a LACA auction, tell the client only the deposit and balance period stated in that auction's proclamation and conditions."
             ],
             [
               "",
@@ -15132,7 +15128,7 @@
             ],
             [
               "",
-              "5. 对发展商所定金额不满意，可以向建筑物专员（Commissioner）申请复核。"
+              "5. 对发展商所定金额不满意，可以向建筑物专员（Pesuruhjaya Bangunan）申请复核。"
             ],
             [
               "",
@@ -15168,6 +15164,10 @@
             ],
             [
               "",
+              "- 管理费不交：除了逾期利息，管理机构（MC）可发出书面催款通知，给予自送达之日起至少两周的付款时间。期限过后仍未付，管理机构可向法院或分层管理审裁处追讨，或申请扣押动产。业主无合理理由而不遵守催款通知，一经定罪，可被罚款最高 RM5,000 或监禁最高 3 年，或两者兼施；持续犯罪每天或不足一天可另罚最高 RM50（第 78 条）。"
+            ],
+            [
+              "",
               "- 维修基金不是可以随便不交的存款，它是法定供款。"
             ],
             [
@@ -15180,7 +15180,7 @@
             ],
             [
               "",
-              "⑤ 来源：《2013 年分层管理法令》（Act 757）第 52、61 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf）。"
+              "⑤ 来源：《2013 年分层管理法令》（Act 757）第 52、61、78 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf）。"
             ]
           ]
         },
@@ -15213,7 +15213,7 @@
             ],
             [
               "",
-              "- A proprietor who is not satisfied with the sums determined by the developer may apply to the Commissioner for a review."
+              "- A proprietor who is not satisfied with the sums determined by the developer may apply to the building authority known as Pesuruhjaya Bangunan for a review."
             ],
             [
               "",
@@ -15249,6 +15249,10 @@
             ],
             [
               "",
+              "- If maintenance charges are unpaid: besides late interest, the management corporation (MC) may serve a written demand giving at least two weeks from service to pay. If the sum is still unpaid, it may claim in court or at the Strata Management Tribunal, or seek attachment of movable property. An owner who fails without reasonable excuse to comply with the demand commits an offence and, on conviction, may be fined up to RM5,000 or imprisoned for up to 3 years, or both;  a continuing offence carries a further fine of up to RM50 for every day or part of a day (section 78)."
+            ],
+            [
+              "",
               "- The sinking fund is a statutory contribution, not an optional deposit."
             ],
             [
@@ -15261,7 +15265,7 @@
             ],
             [
               "",
-              "5. Sources: Strata Management Act 2013 (Act 757), sections 52 and 61 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf)."
+              "5. Sources: Strata Management Act 2013 (Act 757), sections 52, 61 and 78 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf)."
             ]
           ]
         },
@@ -15298,7 +15302,7 @@
             ],
             [
               "",
-              "6. 如果管理机构不提供文件、不召开大会，或对管理费有争议，可以考虑分层管理审裁处，见第 62 条。"
+              "6. 如果管理机构不提供文件、不召开大会，或对管理费有争议，可以考虑分层管理审裁处。"
             ],
             [
               "",
@@ -15379,7 +15383,7 @@
             ],
             [
               "",
-              "- If the body does not supply documents, does not convene a meeting, or there is a charges dispute, the Strata Management Tribunal may be relevant. See item 62."
+              "- If the body does not supply documents, does not convene a meeting, or there is a charges dispute, the Strata Management Tribunal may be relevant."
             ],
             [
               "",
@@ -15460,7 +15464,7 @@
             ],
             [
               "",
-              "6. 按系统指示付款。手册显示通过 FPX 付款。这次没有从官方手册核对到固定的立案费金额，所以不列。"
+              "6. 按系统指示付款。手册显示通过 FPX 付款，立案费以系统显示为准。"
             ],
             [
               "",
@@ -15500,7 +15504,7 @@
             ],
             [
               "",
-              "- 住宅买家与发展商之间、基于买卖合约的索赔，可能属于购房者索赔审裁处，见第 63 条。两者不要混用。"
+              "- 住宅买家与发展商之间、基于买卖合约的索赔，可能属于购房者索赔审裁处。两者不要混用。"
             ],
             [
               "",
@@ -15585,7 +15589,7 @@
             ],
             [
               "",
-              "- A homebuyer's claim against a licensed housing developer under the sale and purchase agreement may belong to the Tribunal for Homebuyer Claims. See item 63. Do not mix the two."
+              "- A homebuyer's claim against a licensed housing developer under the sale and purchase agreement may belong to the Tribunal for Homebuyer Claims. Do not mix the two."
             ],
             [
               "",
@@ -15670,7 +15674,7 @@
             ],
             [
               "",
-              "- 我核对的 Act 118 网上文本第 16M 条写的是不超过 RM25,000。两者不一致。提交前以 KPKT 当时的清单和现行条文为准，并请律师确认。"
+              "- Act 118 网上文本第 16M 条写的是不超过 RM25,000。两者不一致。提交前以 KPKT 当时的清单和现行条文为准，并请律师确认。"
             ],
             [
               "",
@@ -15759,7 +15763,7 @@
             ],
             [
               "",
-              "- The online text of Act 118 checked for this pack states in section 16M that the amount does not exceed RM25,000. The two do not match. Before filing, follow KPKT's current checklist and the current provision, and ask a lawyer to confirm."
+              "- One online text of Act 118 states in section 16M that the amount does not exceed RM25,000. The two do not match. Before filing, follow KPKT's current checklist and the current provision, and ask a lawyer to confirm."
             ],
             [
               "",
@@ -15780,7 +15784,7 @@
           "items": [
             [
               "",
-              "① 一句话结论：查册、缴费和公司资料要用官方网站，不要用不明链接。下面列出本次核对时可以打开的官方网址，以及经纪通常用它做什么。网站会改版，使用前再打开确认。"
+              "① 一句话结论：查册、缴费和公司资料要用官方网站，不要用不明链接。下面列出常用的官方网站，以及经纪通常用它做什么。网站会改版，使用前再打开确认。"
             ],
             [
               "",
@@ -15888,11 +15892,11 @@
             ],
             [
               "",
-              "- 全国 OSC 3.0 Plus 网址 https://osc3plus.kpkt.gov.my/ 由多个市议会链接，但本次检查返回 403，所以不把它列为已确认可打开的入口。请从所属市议会的 OSC 页面进入。"
+              "- 全国 OSC 3.0 Plus 请从所属市议会的 OSC 页面进入。"
             ],
             [
               "",
-              "- MBJB 的 MyBill 链接 https://apl.mbjb.gov.my/mybill 本次返回 403，缴费前改从 MBJB 门牌税页面看当时可用的付款方式。"
+              "- 缴付 MBJB 门牌税前，先从 MBJB 门牌税页面看当时可用的付款方式。"
             ],
             [
               "",
@@ -15900,7 +15904,7 @@
             ],
             [
               "",
-              "⑤ 来源：以上各官方网站，于 2027 年 1 月 2 日核对可打开；JohorPay 说明页 https://johorpay.johor.gov.my/about ；PBTPay https://pbtpay.kpkt.gov.my/ 。"
+              "⑤ 来源：以上各官方网站；JohorPay 说明页 https://johorpay.johor.gov.my/about ；PBTPay https://pbtpay.kpkt.gov.my/ 。"
             ]
           ]
         },
@@ -15909,7 +15913,7 @@
           "items": [
             [
               "",
-              "1. Direct answer: Use official websites for searches, payments and company records. Do not use unknown links. The list below gives official addresses that opened during this check, and what agents usually use them for. Websites change, so open the link again before relying on it."
+              "1. Direct answer: Use official websites for searches, payments and company records. Do not use unknown links. The list below gives commonly used official websites and what agents usually use them for. Websites change, so open the link again before relying on it."
             ],
             [
               "",
@@ -16017,11 +16021,11 @@
             ],
             [
               "",
-              "- The national OSC 3.0 Plus address https://osc3plus.kpkt.gov.my/ is linked by several councils, but this check returned 403, so it is not listed as a confirmed open entry. Start from the relevant council OSC page."
+              "- To use the national OSC 3.0 Plus system, start from the relevant council OSC page."
             ],
             [
               "",
-              "- The MBJB MyBill link https://apl.mbjb.gov.my/mybill returned 403 in this check. Use the MBJB assessment page for the payment methods currently available."
+              "- Before paying MBJB assessment, check the MBJB assessment page for the payment methods currently available."
             ],
             [
               "",
@@ -16238,14 +16242,6 @@
         {
           "label": "www.mppn.gov.my",
           "url": "https://www.mppn.gov.my/ms/unit-pusat-setempatosc-0"
-        },
-        {
-          "label": "osc3plus.kpkt.gov.my",
-          "url": "https://osc3plus.kpkt.gov.my/"
-        },
-        {
-          "label": "apl.mbjb.gov.my",
-          "url": "https://apl.mbjb.gov.my/mybill"
         },
         {
           "label": "johorpay.johor.gov.my",
