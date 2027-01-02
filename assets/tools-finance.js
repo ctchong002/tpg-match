@@ -202,9 +202,14 @@
     return en?"Automatic DSR: "+dsrTier(net)+"%":"自动 DSR："+dsrTier(net)+"%";
   }
   function report(st,en){
-    var o=activeValues(st), info=[], rows=[], notes=[], pdfNotes=[];
+    var o=activeValues(st), info=[], rows=[], notes=[], pdfNotes=[], waInfo=[];
     function L(z,e){return en?e:z;}
-    function I(z,e,val){info.push(L(z,e)+L("：",": ")+val);}
+    function I(z,e,val,parts){
+      var line=L(z,e)+L("：",": ")+val;
+      info.push(line);
+      if(parts)parts.forEach(function(x){waInfo.push(L(x[0],x[1])+L("：",": ")+x[2]);});
+      else waInfo.push(line);
+    }
     function R(z,e,val,strong,main){rows.push({z:z,e:e,val:val,strong:!!strong,main:main!==false});}
     function note(z,e,inPdf){notes.push(L(z,e));if(inPdf)pdfNotes.push(L(z,e));}
     var title=L(TOOLS[st.mode].z,TOOLS[st.mode].e);
@@ -214,13 +219,17 @@
       I("月租","Monthly rent",money(v(o,"rent")));
       R("全年租金","Annual gross rent",money(y.annual));
       R("每年净租金收入","Annual net rental income",money(y.annual));
+      rows[rows.length-1].duplicateNet=true;
       R("毛回酬率","Gross yield",pct(y.gross),true);
     } else if(st.mode==="dsr"){
       var d=dsrCalc(o);
       I("每月净收入","Net monthly income",money(d.income));
-      I("目标 DSR","Target DSR",num(v(o,"target"))+"% "+(st.dsrManual?L("（手动）","(manual)"):L("（按净收入自动）","(automatic, based on net income)")));
+      I("目标 DSR","Target DSR",num(v(o,"target"))+"% "+(st.dsrManual?L("（手动）","(manual)"):L("（按净收入自动）","(automatic, based on net income)")),
+        [["目标 DSR","Target DSR",num(v(o,"target"))+"%"+L("", " ")+(st.dsrManual?L("（手动）","(manual)"):L("（按净收入自动）","(automatic, based on net income)"))]]);
       I("现有每月供款及债务","Existing monthly commitments",money(v(o,"commit")));
-      I("利率及年限","Interest rate and term",num(v(o,"rate"))+"%"+" · "+num(v(o,"tenure"))+L(" 年"," years"));
+      I("利率及年限","Interest rate and term",num(v(o,"rate"))+"%"+" · "+num(v(o,"tenure"))+L(" 年"," years"),
+        [["贷款年利率","Annual interest rate",num(v(o,"rate"))+"%"],
+         ["贷款年限","Loan term",num(v(o,"tenure"))+L(" 年"," years")]]);
       R("估算最高每月供款","Estimated maximum monthly instalment",money(d.max),true);
       R("估算最高贷款额","Estimated maximum loan",money(d.loan),true);
       R("现有债务 DSR（净收入）","Current DSR (net income)",pct(v(o,"commit")/d.income*100));
@@ -239,8 +248,10 @@
     } else {
       var r=rpgtCalc(o), cat=CATS.filter(function(x){return x[0]===o.category;})[0];
       I("卖方身份","Seller",L(cat[1],cat[2]));
-      I("买入","Acquisition",o.buyDate+" · "+money(v(o,"buyPrice")));
-      I("出售","Disposal",o.sellDate+" · "+money(v(o,"sellPrice")));
+      I("买入","Acquisition",o.buyDate+" · "+money(v(o,"buyPrice")),
+        [["买入日期","Acquisition date",o.buyDate],["买入价","Purchase price",money(v(o,"buyPrice"))]]);
+      I("出售","Disposal",o.sellDate+" · "+money(v(o,"sellPrice")),
+        [["出售日期","Disposal date",o.sellDate],["出售价","Disposal price",money(v(o,"sellPrice"))]]);
       R("持有期间","Holding period",r.completed>=5?L("第 6 年或之后","6th year onwards"):L("第 "+r.year+" 年","Year "+r.year));
       R("买入费用","Acquisition costs",money(r.buyCosts));
       R("装修增值费用","Renovation / enhancement",money(v(o,"renovation")),false,v(o,"renovation")>0);
@@ -263,7 +274,7 @@
         "A citizen's or PR's property acquired before 1 January 2013 may be based on its market value on 1 January 2013. This uses the amounts entered: confirm with a lawyer or tax adviser.",true);
       if(o.buyDate<"1970-01-01")note("1970 年前买入的产业：需律师/税务确认。","Property acquired before 1970: confirm with a lawyer or tax adviser.",false);
     }
-    return {title:title,info:info,rows:rows,notes:notes,pdfNotes:pdfNotes};
+    return {title:title,info:info,waInfo:waInfo,rows:rows,notes:notes,pdfNotes:pdfNotes};
   }
 
   var dialog=document.createElement("dialog"), st=null, previous=null, pdfLoading=null;
@@ -343,8 +354,8 @@
       notes.innerHTML="";
     }else{
       var r=report(st,!zh());
-      box.innerHTML='<h3 class="tpg-section-title">'+esc(T("计算结果（估算）","Results (estimate)"))+'</h3><table><tbody>'
-        +r.rows.filter(function(x){return x.main;}).map(function(x){
+      box.innerHTML='<h3 class="tpg-section-title">'+esc(st.mode==="yield"?T("计算结果","Results"):T("计算结果（估算）","Results (estimate)"))+'</h3><table><tbody>'
+        +r.rows.filter(function(x){return x.main&&!x.duplicateNet;}).map(function(x){
           return '<tr'+(x.strong?' class="tpg-total"':'')+'><th scope="row">'+esc(T(x.z,x.e))+(zh()?'<small class="tpg-fin-en">'+esc(x.e)+'</small>':'')+'</th><td>'+esc(x.val)+'</td></tr>';
         }).join("")+'</tbody></table>';
       notes.innerHTML=r.notes.map(function(n){return '<p class="tpg-tool-note">'+esc(n)+'</p>';}).join("");
@@ -360,14 +371,21 @@
   function share(){
     if(!st||!st.valid)return "";
     var en=st.lang==="en",r=report(st,en),a=agent();
-    var out=["*"+r.title+(en?" (Estimate)":"（估算）")+"*"].concat(r.info,[""]);
-    r.rows.filter(function(x){return x.main;}).forEach(function(x){
-      var line=(en?x.e:x.z)+(en?": ":"：")+x.val;
-      out.push(x.strong?"*"+line+"*":"• "+line);
+    var key=st.mode==="yield"?"Gross yield":st.mode==="dsr"?"Estimated maximum loan":"RPGT payable";
+    var out=["*"+r.title+(st.mode==="yield"?"":en?" (Estimate)":"（估算）")+"*"].concat(r.waInfo,[""]);
+    var rows=r.rows.filter(function(x){return x.main&&!x.duplicateNet;});
+    rows.filter(function(x){return x.e!==key;}).forEach(function(x){
+      out.push((en?x.e:x.z)+(en?": ":"：")+x.val);
     });
-    out.push("");
-    out=out.concat(r.pdfNotes);
-    out.push(disclaimer(en));
+    rows.filter(function(x){return x.e===key;}).forEach(function(x){
+      out.push("","*"+(en?x.e:x.z)+(en?": ":"：")+x.val+"*");
+    });
+    if(st.mode!=="yield"){
+      out.push("");
+      out=out.concat(r.pdfNotes);
+      out.push(disclaimer(en));
+    }
+    out=out.map(function(t){return t.replace(/\bRM[ \t]*(-?\d)/g,"RM $1");});
     var contact=[a.name,a.phone,a.ren].filter(Boolean).join(" · ");
     if(contact)out.push("",contact);
     return out.join("\n");
@@ -469,11 +487,31 @@
       var limit=1360;
       function ensure(h){if(y+h>limit)newPage();}
       newPage();
-      r.info.forEach(function(t){text(t,23,"#444",false);});
-      y+=16;
+      var details=r.waInfo.map(function(t){return t.replace(/\bRM[ \t]*(-?\d)/g,"RM $1");});
+      for(var di=0;di<details.length;){
+        var pair=details.slice(di,di+2),colWidth=(width-36-32)/2;
+        ctx.font="400 23px "+font;
+        var two=pair.length===2&&pair.every(function(t){return ctx.measureText(t).width<=colWidth;});
+        if(two){
+          ensure(64);
+          pair.forEach(function(t,j){
+            ctx.font="400 23px "+font;ctx.fillStyle="#444";ctx.textAlign="left";
+            ctx.fillText(window.TPGPdfWatermark.text(t),left+18+j*(colWidth+32),y+23);
+          });
+          y+=36;di+=2;
+        }else{
+          wrap(details[di],width-36,23,false).forEach(function(t){
+            ensure(36);
+            ctx.font="400 23px "+font;ctx.fillStyle="#444";ctx.textAlign="left";
+            ctx.fillText(t,left+18,y+23);y+=36;
+          });
+          di++;
+        }
+      }
+      y+=14;
       r.rows.filter(function(x){return x.main;}).forEach(function(row,i){
-        var size=24,l=wrap(P(row.z,row.e),650,size,row.strong),rr=wrap(row.val,370,size,row.strong);
-        var count=Math.max(l.length,rr.length),h=Math.max(54,count*30+18);
+        var size=24,l=wrap(P(row.z,row.e),650,size,row.strong),rr=wrap(row.val.replace(/\bRM[ \t]*(-?\d)/g,"RM $1"),370,size,row.strong);
+        var count=Math.max(l.length,rr.length),h=Math.max(56,count*30+18);
         ensure(h);
         window.TPGPdfWatermark.row(ctx,row.strong?"#eee2ce":i%2===0?"#faf7f1":"#fff",left,y,width,h);
         ctx.font=(row.strong?"700 ":"400 ")+size+"px "+font;ctx.fillStyle=row.strong?"#5e4320":"#222";
@@ -481,9 +519,16 @@
         ctx.textAlign="right";rr.forEach(function(t,j){ctx.fillText(t,left+width-18,y+(h-rr.length*30)/2+size+j*30);});
         ctx.textAlign="left";ctx.fillStyle="#ddd2c1";ctx.fillRect(left,y+h-1,width,1);y+=h;
       });
-      y+=18;
+      y+=22;
       ensure(60);
-      r.pdfNotes.forEach(function(t){text(t,20,"#555",false);y+=3;});
+      r.pdfNotes.forEach(function(t){
+        wrap(t,width-18,20,false).forEach(function(line){
+          ensure(32);
+          ctx.font="400 20px "+font;ctx.fillStyle="#555";ctx.textAlign="left";
+          ctx.fillText(line,left+18,y+20);y+=29;
+        });
+        y+=3;
+      });
       pages.forEach(function(p,i){
         canvas=p;ctx=p.getContext("2d");
         ctx.fillStyle="#a57d43";ctx.fillRect(left,1390,width,3);
@@ -496,16 +541,19 @@
         }
         // Fit the contact card without discarding long names.
         var nameLines=a.name?wrap(a.name,width,26,true).slice(0,2):[];
-        var ay=1404;
-        nameLines.forEach(function(t){fixed(t,ay,26,"#222",true);ay+=32;});
+        var ay=1408;
+        nameLines.forEach(function(t){fixed(t,ay,26,"#222",true);ay+=34;});
         var contact=[a.phone,a.ren].filter(Boolean).join("    ");
-        fixed((contact?contact+"    ·    ":"")+"The Pillars Group · The Roof Realty",Math.max(ay,1470),20,"#444",false);
-        ctx.fillStyle="#f5efe5";ctx.fillRect(left,1540,width,165);
-        var dy=1554;
-        var disclaimerSize=27;
-        ctx.font="700 "+disclaimerSize+"px "+font;
+        if(contact){fixed(contact,ay,22,"#444",false);ay+=31;}
+        fixed("The Pillars Group · The Roof Realty",ay,22,"#444",false);ay+=31;
+        var dy=Math.max(1540,ay+12);
+        ctx.font="700 23px "+font;
+        var disclaimerSize=23;
         while(disclaimerSize>18&&ctx.measureText(dis).width>width-36){disclaimerSize--;ctx.font="700 "+disclaimerSize+"px "+font;}
-        wrap(dis,width-36,disclaimerSize,true).forEach(function(t){fixed(t,dy,disclaimerSize,"#30251a",true,left+18);dy+=disclaimerSize+18;});
+        var disclaimerLines=wrap(dis,width-36,disclaimerSize,true);
+        ctx.fillStyle="#f5efe5";ctx.fillRect(left,dy,width,disclaimerLines.length*(disclaimerSize+8)+48);
+        dy+=16;
+        disclaimerLines.forEach(function(t){fixed(t,dy,disclaimerSize,"#30251a",true,left+18);dy+=disclaimerSize+8;});
 
         if(pages.length>1){ctx.textAlign="right";ctx.font="18px "+font;ctx.fillStyle="#777";ctx.fillText((i+1)+" / "+pages.length,left+width,1736);ctx.textAlign="left";}
         if(i)doc.addPage("a4","p");

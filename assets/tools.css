@@ -86,10 +86,10 @@ html.theme-light .tpg-reset-disb{color:#755018}
 .tpg-tenancy-row output{text-align:right;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .tpg-tenancy-total>span,.tpg-tenancy-total output{color:var(--g-champagne,#E2B57E);font-weight:700;font-size:18px}
 @media(max-width:480px){.tpg-tenancy-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:14px}.tpg-tenancy-total>span,.tpg-tenancy-total output{font-size:16px}}
-#tpg-cost-dialog:has(.tpg-tenancy) .tpg-share-actions button{white-space:nowrap;padding-left:8px;padding-right:8px}
+#tpg-cost-dialog .tpg-share-actions button{white-space:nowrap;padding-left:8px;padding-right:8px}
 #tpg-cost-dialog:has(.tpg-tenancy) h2{text-transform:none;letter-spacing:normal}
 @media(max-width:480px){
- #tpg-cost-dialog:has(.tpg-tenancy) .tpg-share-actions button[data-whatsapp]{flex:1.6}
+ #tpg-cost-dialog .tpg-share-actions button[data-whatsapp]{flex:1.6}
  #tpg-cost-dialog .tpg-tenancy-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 }
 
