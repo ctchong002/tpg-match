@@ -13,6 +13,10 @@
     if (m) return t(Number(m[1]) === 1 ? "notifTitleMatch" : "notifTitleMatchPl", { n: m[1] });
     return title;
   }
+  function noticeTitle(n) {
+    var title = displayTitle(n.title || "");
+    return TPG.annFormat && TPG.annFormat.isAnnouncement(n) && title ? TPG.annFormat.inline(title) : esc(title);
+  }
   function msg(id, text, ok) { var e = $(id); e.textContent = text || ""; e.className = "msg" + (ok ? " ok" : ""); }
   function errText(e) {
     var m = (e && (e.message || e.msg)) || String(e);
@@ -740,7 +744,8 @@
   function noticeBody(n, btnHtml) {
     var isN = n.kind === "match_digest" && /^n:\d+$/.test(n.id || ""), g = isN ? groupsByNotif[n.id.slice(2)] : null;
     if (g && g.length) return groupsHtml(n.id.slice(2), g);
-    return (n.body ? "<div class='ann-body'>" + esc(n.body) + "</div>" : "") +
+    var formatted = TPG.annFormat && TPG.annFormat.isAnnouncement(n);
+    return (n.body ? "<div class='ann-body'>" + (formatted ? TPG.annFormat.html(n.body) : esc(n.body)) + "</div>" : "") +
       (isN ? "<button type='button' class='btn inbox-open' data-notif='" + n.id.slice(2) + "'>" + btnHtml + "</button>" : "");
   }
 
@@ -751,7 +756,7 @@
       var kind = kindLab(n.kind);
       return "<div class='item" + (n.read_at ? "" : " unread") + "'><div class='t'>" +
         (kind ? "<span class='tag kind'>" + esc(kind) + "</span>" : "") +
-        esc(displayTitle(n.title || "")) + "</div>" +
+        noticeTitle(n) + "</div>" +
         noticeBody(n, esc(t("viewListingsAgents"))) +
         "<small class='muted'>" + esc(whenTxt(n.created_at)) + "</small></div>";
     }).join("");
@@ -883,7 +888,7 @@
       var kind = kindLab(item.kind);
       return "<div class='item unread' data-inbox-id='" + esc(item.id || "") + "'><div class='t'>" +
         (kind ? "<span class='tag kind'>" + esc(kind) + "</span>" : "") +
-        esc(displayTitle(item.title || "")) + "</div>" +
+        noticeTitle(item) + "</div>" +
         noticeBody(item, esc(t("viewListingsAgents"))) +
         "<small class='muted'>" + esc(whenTxt(item.created_at)) + "</small></div>";
     }).join("");
