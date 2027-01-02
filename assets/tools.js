@@ -193,7 +193,7 @@
     function L(z, e) { return english ? e : z; }
     out.push(L("本计算仅供参考，准确金额须由律师准备。", "This calculation is for reference only. The accurate figures must be prepared by a lawyer."));
     out = out.map(normalizeMoney);
-    var a = costAgent(), contact = [a.name, a.phone, a.ren].filter(Boolean).join(" · ");
+    var a = costAgent(), contact = [a.name, [a.phone, a.ren].filter(Boolean).join(" · ")].filter(Boolean).join("\n");
     if (contact) out.push("", contact);
     return out.join("\n");
   }
