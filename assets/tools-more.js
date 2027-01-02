@@ -12844,6 +12844,3414 @@
           "url": "https://amlcft.bnm.gov.my/fins-faqs)"
         }
       ]
+    },
+    {
+      "id": "practical-qa-batch3-20270102",
+      "title": "产业实务问答：地契、自建工厂、个人或公司购买、拍卖与分层管理",
+      "titleEn": "Practical property Q&A: land titles, building a factory, individual or company purchases, auctions and strata management",
+      "summary": "工厂的独立地契、分层地契和总地契（master title）有什么分别？排厂、田字厂会不会是分层？；一块工厂地可以分成几张地契吗？两块相邻的地可以合并成一张吗？；农业地要改成工业地（Tukar Syarat）怎么申请？柔佛的附加地价（premium）在哪里定？；什么是交回土地再重新分配（serah balik dan kurnia semula）？和分割有什么不同？；在自己的地上建工厂，顺序是什么？规划准证、建筑图、施工和 CCC 怎样排？；自己建厂要请哪些专业人士？承包商一定要有 CIDB 注册吗？等级怎么看？",
+      "summaryEn": "Practical answers for everyday agent questions, in Chinese and English.",
+      "intro": "先讲结论，再列步骤、要准备的文件和实务提醒。标为「实务经验」的内容不是官方规定。",
+      "sections": [
+        {
+          "heading": "工厂的独立地契、分层地契和总地契（master title）有什么分别？排厂、田字厂会不会是分层？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：独立地契是一块土地连同上面的厂房，只有一张自己的地契。分层地契是同一块土地或同一栋建筑里，每个单位各自一张地契，车道、走廊等共用部分属于共有财产。总地契是发展还没分出个别地契或分层地契之前，整块地仍由发展商或原业主持有的那张地契。排厂、田字厂不一定是独立地契，要看地契本身。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 向业主拿地契或分层地契复印件，记下地契号码，再做土地局查册，不要只看外形或广告名称。"
+            ],
+            [
+              "",
+              "2. 看地契是整块土地的独立地契，还是分层地契（strata title）。分层地契会写明单位、份额单位（share units）和共有财产。"
+            ],
+            [
+              "",
+              "3. 如果卖家说「还在总地契」，问清楚个别地契或分层地契有没有申请、预计何时发出。未发出时，转让方式可能不是普通过户，要请律师确认。"
+            ],
+            [
+              "",
+              "4. 排厂、田字厂、cluster 厂：如果同一地段上有两栋或以上建筑，并按《1985 年分层地契法令》（Act 318）分成土地单位（land parcel），每个土地单位可以各自持有分层地契。如果每一间厂本身就是一个独立地段，则是独立地契。"
+            ],
+            [
+              "",
+              "5. 分层单位要查管理费、维修基金有没有欠，以及管理机构对用途、装修和货车进出的规定。"
+            ],
+            [
+              "",
+              "6. 把地契类型写进 listing 和订购文件。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 地契类型：独立 / 分层 / 仍在总地契"
+            ],
+            [
+              "",
+              "- 分层地契或个别地契是否已发出"
+            ],
+            [
+              "",
+              "- 共有财产、共用车道和装卸安排"
+            ],
+            [
+              "",
+              "- 管理费和维修基金账单"
+            ],
+            [
+              "",
+              "- 查册结果"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 发展商叫「独立厂」「cluster」不等于地契就是独立地契。"
+            ],
+            [
+              "",
+              "- 总地契下的单位，买家拿到的可能还不是自己名下的地契，贷款、转售和拍卖方式都可能不同。"
+            ],
+            [
+              "",
+              "- 分层土地单位（land parcel）的业主，要自己为该土地单位上的建筑投保；这和多层建筑由管理机构投保的安排不同（《2013 年分层管理法令》第 97 条）。"
+            ],
+            [
+              "",
+              "- 独立地契和分层地契的基本分别，也可对照本批之前的实务问答第 28 条。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1985 年分层地契法令》（Act 318）第 6 条及 land parcel 定义（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318%20-%20Online%20Version%202020.pdf）、《2013 年分层管理法令》（Act 757）第 97 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf）、本网站厂房类型指南（https://ctchong-industrial.com/guides/factory-types-detached-semi-d-terrace-cluster/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What is the difference between an individual title, a strata title and a master title for a factory? Can terrace or cluster factories be strata?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: An individual title is one title for one piece of land together with the factory on it. A strata title is a separate title for each unit within the same land or building, while driveways and corridors are common property. A master title is the title still held by the developer or original owner for the whole development before individual or strata titles are issued. Terrace and cluster factories are not always individual titles. Check the title itself."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Get a copy of the title or strata title and do a land office search. Do not rely on the building shape or the marketing name."
+            ],
+            [
+              "",
+              "- See whether it is an individual title for the whole lot, or a strata title showing the parcel, share units and common property."
+            ],
+            [
+              "",
+              "- If the seller says the unit is still under a master title, ask whether individual or strata titles have been applied for. Before they are issued, the transfer may not be an ordinary transfer of title. Ask the lawyer to confirm."
+            ],
+            [
+              "",
+              "- For terrace, cluster or similar factories: if one lot has two or more buildings and is subdivided into land parcels under the Strata Titles Act 1985 (Act 318), each land parcel may be held under a strata title. If each factory is its own lot, it is an individual title."
+            ],
+            [
+              "",
+              "- For a strata unit, check unpaid maintenance charges and sinking fund, and the management rules on use, renovation and lorry access."
+            ],
+            [
+              "",
+              "- State the title type in the listing and the booking documents."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Title type: individual / strata / still under master title"
+            ],
+            [
+              "",
+              "- Whether the strata or individual title has been issued"
+            ],
+            [
+              "",
+              "- Common property, shared driveway and loading arrangement"
+            ],
+            [
+              "",
+              "- Maintenance and sinking fund bills"
+            ],
+            [
+              "",
+              "- Search result"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- A developer's label such as \"detached\" or \"cluster\" does not decide the title type."
+            ],
+            [
+              "",
+              "- A unit still under a master title may not yet be registered in the buyer's own name. Financing, resale and auction method can differ."
+            ],
+            [
+              "",
+              "- The owner of a land parcel insures the building on that land parcel. This differs from a multi-storey building insured by the management body (Strata Management Act 2013, section 97)."
+            ],
+            [
+              "",
+              "5. Sources: Strata Titles Act 1985 (Act 318), section 6 and the definition of land parcel (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318%20-%20Online%20Version%202020.pdf);  Strata Management Act 2013 (Act 757), section 97 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf);  factory types guide (https://ctchong-industrial.com/en/guides/factory-types-detached-semi-d-terrace-cluster/)."
+            ]
+          ]
+        },
+        {
+          "heading": "一块工厂地可以分成几张地契吗？两块相邻的地可以合并成一张吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：可以申请，但要土地局批准，不是业主自己画线就算。分割是把一块地分成两个或以上部分，各自有地契（《国家土地法典》第 135 条）。合并是把同一 mukim、镇或村里相邻的几块地合成一张地契（第 146 条）。分割、合并和转换土地用途是不同程序。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 先查册，看用途类别、权益限制、抵押和禁令。有权益限制或规划不允许，可能不能分割或合并。"
+            ],
+            [
+              "",
+              "2. 向土地所在的县土地局问清楚：这块地适合分割、合并，还是要用交回再重新分配（serah balik dan kurnia semula）。"
+            ],
+            [
+              "",
+              "3. 分割通常要有测量和规划方面的批准。第 136 条规定，分割不能违反权益限制，也不能违反现行法律，并须取得规划当局必要的批准。"
+            ],
+            [
+              "",
+              "4. 合并只适用于相邻地段，而且必须在同一个 mukim、镇或村。不相邻、或跨 mukim 的地，不能按这个程序合并。"
+            ],
+            [
+              "",
+              "5. 如果分割的同时要改变用途类别，第 124A 条允许业主同时提出分割和改变用途的申请。"
+            ],
+            [
+              "",
+              "6. 批准后按土地局要求测量、缴费，再领取新地契。费用和所需时间以土地局当时通知为准，这里不列金额。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 最新查册"
+            ],
+            [
+              "",
+              "- 地契正本或土地局要求的地契文件"
+            ],
+            [
+              "",
+              "- 位置图、测量图"
+            ],
+            [
+              "",
+              "- 规划批准（如需要）"
+            ],
+            [
+              "",
+              "- 抵押权人、留置权人或禁令方的同意（如有）"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 买家以为「买了以后再切」很简单，但分割要批准，也可能要先符合规划和通路要求。"
+            ],
+            [
+              "",
+              "- 合并后只有一张地契，以后再分开又要重新申请。"
+            ],
+            [
+              "",
+              "- 土地上有抵押时，先问银行和律师能不能申请。"
+            ],
+            [
+              "",
+              "- 不要把分层地契和土地分割混为一谈：分层是在同一地段内分出单位，土地分割是分出新的地段地契。"
+            ],
+            [
+              "",
+              "⑤ 来源：《国家土地法典》（Act 828）第 124A、135、136、146、147 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Can one factory lot be split into several titles? Can two adjoining lots be amalgamated into one title?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: It can be applied for, but the land office must approve it. The owner cannot simply draw a line. Subdivision divides one lot into two or more portions, each under its own title (National Land Code, section 135). Amalgamation combines two or more contiguous lots in the same mukim, town or village into one title (section 146). Subdivision, amalgamation and change of land use are different procedures."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Search the title first for land-use category, restriction in interest, charge and caveat. A restriction or a planning objection may block subdivision or amalgamation."
+            ],
+            [
+              "",
+              "- Ask the district land office whether subdivision, amalgamation, or surrender and re-alienation is the suitable route."
+            ],
+            [
+              "",
+              "- Subdivision normally needs survey and planning approval. Section 136 says a subdivision must not contravene a restriction in interest or any written law, and any necessary planning approval must be obtained."
+            ],
+            [
+              "",
+              "- Amalgamation is only for contiguous lots in the same mukim, town or village."
+            ],
+            [
+              "",
+              "- If the owner also wants to change the land-use category of the new portions, section 124A allows a subdivision application together with an application under section 124."
+            ],
+            [
+              "",
+              "- After approval, follow the land office requirements on survey, payment and issue of the new title. Fees and timing follow the land office notice. No amount is stated here."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Latest title search"
+            ],
+            [
+              "",
+              "- Title document required by the land office"
+            ],
+            [
+              "",
+              "- Location plan and survey plan"
+            ],
+            [
+              "",
+              "- Planning approval, if required"
+            ],
+            [
+              "",
+              "- Consent of chargee, lien-holder or caveator, if any"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- A buyer who plans to split the land later should not assume it is simple. Approval and access or planning requirements may apply."
+            ],
+            [
+              "",
+              "- After amalgamation there is one title. Splitting it again needs a fresh application."
+            ],
+            [
+              "",
+              "- If the land is charged, ask the bank and the lawyer before applying."
+            ],
+            [
+              "",
+              "- Do not confuse strata subdivision with land subdivision. Strata creates units within one lot. Land subdivision creates new lot titles."
+            ],
+            [
+              "",
+              "5. Sources: National Land Code (Act 828), sections 124A, 135, 136, 146 and 147 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "农业地要改成工业地（Tukar Syarat）怎么申请？柔佛的附加地价（premium）在哪里定？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：业主按《国家土地法典》第 124 条向州政府申请改变土地用途类别或修改地契条件。申请交到土地局。批准后，州政府可以要求缴付附加地价（premium）。柔佛的 premium 按《柔佛土地规则》第六附表（Jadual 6）及 PTG Johor 通告执行，金额由土地局在批准后的通知里列出。这里不提供自拟的每平方尺价格或统一百分比。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 查册，确认现在的用途类别是农业、建筑还是工业，以及明示条件和权益限制。JPPH 说明，已出让土地分为农业、建筑、工业三类。"
+            ],
+            [
+              "",
+              "2. 对照地方规划，看这块地是否允许工业用途。规划不允许，转换也可能批不下来。"
+            ],
+            [
+              "",
+              "3. 业主向土地局提交申请。JPPH 列出的资料包括：地契副本、产业地址（如有）、地盘图、位置图、发展建议，以及可行性研究或估价报告（如有）。"
+            ],
+            [
+              "",
+              "4. 土地上如有注册权益人，或有豁免登记的租客，须取得他们同意，或由州政府认为可以免除同意。欠地税的，申请不会被受理（第 124 条）。"
+            ],
+            [
+              "",
+              "5. 估价及产业服务局（JPPH）应土地局要求估价，并向土地行政官提供意见。JPPH 说明，资料齐全时，会在收到申请后 10 个工作日内把估价报告交给土地局。这是 JPPH 的客户宪章，不是整宗转换申请的完成时间。"
+            ],
+            [
+              "",
+              "6. 州政府批准后，会指示在地契上注明新的用途类别。批准可以附带条件，包括缴付附加地价、其他规定费用、新的地税，以及州政府认为需要的其他要求（第 124(5) 条）。"
+            ],
+            [
+              "",
+              "7. 按土地局发出的通知缴付后，再确认地契已更新。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 地契副本和最新查册"
+            ],
+            [
+              "",
+              "- 地盘图、位置图"
+            ],
+            [
+              "",
+              "- 发展建议"
+            ],
+            [
+              "",
+              "- 注册权益人和相关租客的同意"
+            ],
+            [
+              "",
+              "- 地税已缴清的证明"
+            ],
+            [
+              "",
+              "- 土地局的批准信和缴费通知"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 不要用地契还是农业的土地，直接当工业地卖或开工建厂。用途不符可能构成违反条件，州政府可以收回土地（JPPH 说明）。"
+            ],
+            [
+              "",
+              "- 柔佛 PTG 通告 Bil. 2/2005 说明，第六附表包括 premium 和附加 premium，并提到批准改变条件后发出的是 Notis 7G。通告本身没有列出农业转工业的完整费率表。"
+            ],
+            [
+              "",
+              "- PTG 通告 Bil. 4/2006 只针对「不在 JPU 94 第六附表内的类别」，其中商业性质的重新分配写的是改变条件前后估价差额的 10%。这不是农业转工业的通用费率，不能拿来报价。"
+            ],
+            [
+              "",
+              "- 各州的 premium 计算基础和比率不同（JPPH）。实际应付多少，以柔佛土地局对该宗申请的通知为准。"
+            ],
+            [
+              "",
+              "- 转换用途和分割可以同时申请，但仍是两项批准。"
+            ],
+            [
+              "",
+              "⑤ 来源：《国家土地法典》第 124、124A 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、JPPH 改变土地用途类别说明（https://www.jpph.gov.my/v3/?page_id=10625&lang=en）、PTG Johor 通告 Bil. 2/2005（https://ptj.johor.gov.my/wp-content/uploads/2020/10/ptg2005-bil2.pdf）、PTG Johor 通告 Bil. 4/2006（https://ptj.johor.gov.my/wp-content/uploads/2020/10/ptg2006-bil4.pdf）、PTG Johor 通告目录（https://ptj.johor.gov.my/galeri/pekeliling/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How do I apply to change agricultural land to industrial use (Tukar Syarat)? Where is the Johor premium set?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: The owner applies to the State Authority under section 124 of the National Land Code to change the land-use category or amend title conditions. The application goes to the land office. If it is approved, the State Authority may require an additional premium. In Johor, premium is set under the Sixth Schedule (Jadual 6) of the Johor Land Rules and PTG Johor circulars. The amount is stated in the land office notice after approval. This answer does not give a made-up rate per square foot or a single percentage."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Search the title and confirm whether the category is agriculture, building or industry, plus the express conditions and restriction in interest. JPPH states that alienated land is divided into agriculture, building and industry."
+            ],
+            [
+              "",
+              "- Check the local plan to see whether industrial use is allowed."
+            ],
+            [
+              "",
+              "- The owner submits the application to the land office. JPPH lists: copy of title, property address if any, site plan, location plan, development proposal, and feasibility study or valuation report if any."
+            ],
+            [
+              "",
+              "- If there is a registered interest, or a tenant under a tenancy exempt from registration, consent is required unless the State Authority dispenses with it. An application is not entertained if rent due has not been paid (section 124)."
+            ],
+            [
+              "",
+              "- JPPH values the land when asked and advises the Land Administrator. JPPH's client charter says that, if the information and plans are complete, it reports the valuation to the land office within 10 working days of receiving the application. That is JPPH's reporting time, not the time to finish the whole conversion."
+            ],
+            [
+              "",
+              "- If approved, the State Authority directs the new category to be endorsed on the title. Approval may be conditional on a further premium, other prescribed charges, a new rent, and other requirements (section 124(5))."
+            ],
+            [
+              "",
+              "- Pay as stated in the land office notice, then confirm the title has been updated."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Copy of title and latest search"
+            ],
+            [
+              "",
+              "- Site plan and location plan"
+            ],
+            [
+              "",
+              "- Development proposal"
+            ],
+            [
+              "",
+              "- Consent of registered interest holders and relevant tenants"
+            ],
+            [
+              "",
+              "- Proof that quit rent is paid"
+            ],
+            [
+              "",
+              "- Approval letter and payment notice"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- Do not sell or start a factory on land that is still agricultural as if it were industrial. Use contrary to the category can be a breach of condition, and the State Authority can forfeit the land (JPPH)."
+            ],
+            [
+              "",
+              "- PTG Johor circular Bil. 2/2005 says the Sixth Schedule covers premium and additional premium, and refers to Notis 7G issued after approval of a change of condition. The circular itself does not set out a full agriculture-to-industry rate table."
+            ],
+            [
+              "",
+              "- PTG circular Bil. 4/2006 deals only with categories not listed in JPU 94. For commercial re-alienation it refers to 10% of the difference between valuation before and after the change of condition. That is not a general agriculture-to-industry rate and must not be quoted as one."
+            ],
+            [
+              "",
+              "- Premium basis and rates differ by state (JPPH). The amount payable is the amount in the Johor land office notice for that application."
+            ],
+            [
+              "",
+              "5. Sources: National Land Code, sections 124 and 124A (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf);  JPPH change in category of land use (https://www.jpph.gov.my/v3/?page_id=10625&lang=en);  PTG Johor circular Bil. 2/2005 (https://ptj.johor.gov.my/wp-content/uploads/2020/10/ptg2005-bil2.pdf);  PTG Johor circular Bil. 4/2006 (https://ptj.johor.gov.my/wp-content/uploads/2020/10/ptg2006-bil4.pdf);  PTG Johor circular list (https://ptj.johor.gov.my/galeri/pekeliling/)."
+            ]
+          ]
+        },
+        {
+          "heading": "什么是交回土地再重新分配（serah balik dan kurnia semula）？和分割有什么不同？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：交回再重新分配，是业主把一块或几块相邻、属于同一业主的土地交回州政府，州政府再按新的划分，把部分土地马上重新分配给同一业主，形成不同的部分或单位（《国家土地法典》第 204B 条）。分割则是在原有土地上分成几部分，各自发出地契，不是先交回再重新授予。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 先问县土地局：这个发展适合分割，还是交回再重新分配。发展布局、道路和公共用途地，常常会影响用哪一种。"
+            ],
+            [
+              "",
+              "2. 确认土地是最终地契还是临时地契（qualified title）。临时地契一般须已测量，并有测量及测绘局总监批准的认证图，除非州政府另有指示（第 204B(2) 条）。"
+            ],
+            [
+              "",
+              "3. 核对批准条件（第 204C 条）：重新分配的部分和单位，形状、面积、尺寸、位置和拟定用途，须符合有关当局批准的布局图；没有欠地税；没有被法庭扣押；土地上没有注册权益；留置权人和禁令方书面同意。"
+            ],
+            [
+              "",
+              "4. 业主用 Form 12D 向土地行政官书面申请，并附上规定费用、所需同意书、交回部分的图、重新分配部分的预计算图、批准的布局图，以及地契正本（第 204D 条）。"
+            ],
+            [
+              "",
+              "5. 等州政府批准或拒绝。批准后按重新分配发出新地契。"
+            ],
+            [
+              "",
+              "6. 费用、premium 和处理时间以土地局通知为准。PTG Johor 通告目录有关于交回再重新分配的旧通告，但这里不引用其中未核对的费率。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 地契和查册"
+            ],
+            [
+              "",
+              "- 批准的布局图"
+            ],
+            [
+              "",
+              "- Form 12D"
+            ],
+            [
+              "",
+              "- 留置权人和禁令方的书面同意"
+            ],
+            [
+              "",
+              "- 地税已缴清"
+            ],
+            [
+              "",
+              "- 测量图或认证图（临时地契时尤其重要）"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 土地上还有抵押（注册权益）时，第 204C 条的条件可能不满足，要先处理抵押。"
+            ],
+            [
+              "",
+              "- 不要把「交回土地」理解成业主白白放弃土地。这里说的是附带重新分配条件的交回。"
+            ],
+            [
+              "",
+              "- 买家若买的是尚未完成交回再重新分配的发展地，要请律师确认将来拿到的是哪一张地契。"
+            ],
+            [
+              "",
+              "⑤ 来源：《国家土地法典》第 204B、204C、204D 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、PTG Johor 通告目录（https://ptj.johor.gov.my/galeri/pekeliling/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What is surrender and re-alienation (serah balik dan kurnia semula)? How is it different from subdivision?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Surrender and re-alienation means the proprietor surrenders one or more contiguous alienated lands held by the same proprietor, and the State Authority immediately re-alienates portions back to that proprietor in different portions or units (National Land Code, section 204B). Subdivision instead divides the existing land into portions under separate titles, without first surrendering and receiving a fresh alienation."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Ask the district land office whether the development should use subdivision or surrender and re-alienation. Layout, roads and land for public use often affect the choice."
+            ],
+            [
+              "",
+              "- Check whether the land is held under final title or qualified title. For qualified title, the land generally must have been surveyed and have a certified plan approved by the Director of Survey and Mapping, unless the State Authority directs otherwise (section 204B(2))."
+            ],
+            [
+              "",
+              "- Check the approval conditions (section 204C): the portions and units to be re-alienated must match the approved layout plan in shape, area, measurements, location and intended use;  no land revenue is outstanding;  the land is not under court attachment;  there are no registered interests;  and lien-holders and caveators consent in writing."
+            ],
+            [
+              "",
+              "- Apply in writing to the Land Administrator in Form 12D, with the prescribed fees, required consents, a plan of the portion surrendered, a pre-computation plan of the portions to be re-alienated, the approved layout plan, and the issue document of title (section 204D)."
+            ],
+            [
+              "",
+              "- Wait for the State Authority to approve or reject. New titles are issued after re-alienation."
+            ],
+            [
+              "",
+              "- Fees, premium and timing follow the land office notice. The PTG Johor circular list includes older circulars on surrender and re-alienation, but no rate from those circulars is quoted here because the rate tables were not verified."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Title and search"
+            ],
+            [
+              "",
+              "- Approved layout plan"
+            ],
+            [
+              "",
+              "- Form 12D"
+            ],
+            [
+              "",
+              "- Written consent of lien-holders and caveators"
+            ],
+            [
+              "",
+              "- Proof that quit rent is paid"
+            ],
+            [
+              "",
+              "- Survey or certified plan, especially for qualified title"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- If the land is still charged, a registered interest may prevent approval under section 204C. Deal with the charge first."
+            ],
+            [
+              "",
+              "- This surrender is on terms that portions are re-alienated. It is not the owner simply giving the land away."
+            ],
+            [
+              "",
+              "- If a buyer is buying development land where surrender and re-alienation is not finished, ask the lawyer which title the buyer will eventually receive."
+            ],
+            [
+              "",
+              "5. Sources: National Land Code, sections 204B, 204C and 204D (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf);  PTG Johor circular list (https://ptj.johor.gov.my/galeri/pekeliling/)."
+            ]
+          ]
+        },
+        {
+          "heading": "在自己的地上建工厂，顺序是什么？规划准证、建筑图、施工和 CCC 怎样排？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：先确认地契用途和地方规划允许建厂，再由合格专业人士通过地方政府的一站式中心（OSC）申请规划准证（Kebenaran Merancang）。规划准证之后才提交建筑图则，批准后才能施工。完工后由主要呈图人（PSP）发出完工与合格证书（CCC）。不要先动工再补申请。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 查地契用途类别、明示条件，以及地方规划分区。农业地要先处理转换用途，见第 49 条。"
+            ],
+            [
+              "",
+              "2. 委托合格专业人士，通常包括建筑师或工程师，以及注册城市规划师。MBJB 的规划准证清单要求图则由注册土地业主或授权人，以及合格顾问和注册城市规划师签署。"
+            ],
+            [
+              "",
+              "3. 通过 OSC 提交规划准证申请。MBJB 说明，OSC 负责接收和审核发展图则申请、分发给技术单位、跟进状态、协调 OSC 委员会，并把决定发给申请人。申请通过 OSC 3.0 Plus Online 提交。"
+            ],
+            [
+              "",
+              "4. 按清单准备文件。MBJB 2025 年清单包括：规划准证表格、位置图和规划图、费用收据、地契或银行同意书、测量图、发展建议报告、门牌税收据、地税收据，以及公司文件（如适用）。工业发展还可能要环境局、TNB、IWK、水务单位、水利灌溉局等的文件。"
+            ],
+            [
+              "",
+              "5. 规划准证批准后，再提交建筑图则给地方政府批准。没有事先书面批准，不能建造（《1974 年街道、排水及建筑法令》）。"
+            ],
+            [
+              "",
+              "6. 建筑图则批准后，由在 CIDB 注册的承包商施工。施工期间，OSC 会接收开工、中期和最终通知，并协调工地检查。"
+            ],
+            [
+              "",
+              "7. 完工并符合条件后，由 PSP 发出 CCC。之后才安排入伙、申请水电户口和营业执照。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 地契和查册"
+            ],
+            [
+              "",
+              "- 地方规划分区"
+            ],
+            [
+              "",
+              "- 规划准证批准信和批准图"
+            ],
+            [
+              "",
+              "- 建筑图则批准"
+            ],
+            [
+              "",
+              "- 承包商 CIDB 注册"
+            ],
+            [
+              "",
+              "- 开工、中期和最终通知"
+            ],
+            [
+              "",
+              "- CCC"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 《1976 年城乡规划法令》第 19 条规定，没有规划准证不得开始、进行或实施发展。"
+            ],
+            [
+              "",
+              "- 各地方政府清单不完全一样。以上文件以 MBJB 2025 年规划准证清单为例，其他市议会以该议会 OSC 清单为准。"
+            ],
+            [
+              "",
+              "- 审批要多久、费用多少，以 OSC 当时通知为准，这里不列时间和金额。"
+            ],
+            [
+              "",
+              "- 实务经验，不是官方规定：企业家自己建厂时，最常见的延误是地契用途还没改、或规划准证未批就先找承包商开工。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1976 年城乡规划法令》（Act 172）第 19 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1684325_BI/Act%20172%20Bersih%20As%20at%201st%20June%202021.pdf）、MBJB OSC 单位说明（https://www.mbjb.gov.my/ms/info-unit-pusat-setempat）、MBJB 规划准证清单 2025（https://www.mbjb.gov.my/sites/default/files/2025-01/Borang%20Senarai%20Semak%20Permohonan%20Kebenaran%20Merancang%202025.pdf）、《1974 年街道、排水及建筑法令》（Act 133）（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: If I build a factory on my own land, what is the sequence? How do planning permission, building plans, construction and CCC fit together?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: First confirm that the title category and the local plan allow a factory. A qualified professional then applies for planning permission (Kebenaran Merancang) through the local council's One Stop Centre (OSC). Building plans come after planning permission, and construction starts only after the building plans are approved. When the works are complete, the principal submitting person (PSP) issues the Certificate of Completion and Compliance (CCC). Do not start work and apply afterwards."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Check the land-use category, express conditions and local plan zoning. If the land is agricultural, deal with conversion first. See item 49."
+            ],
+            [
+              "",
+              "- Appoint qualified professionals, usually an architect or engineer, and a registered town planner. The MBJB planning-permission checklist requires the plans to be signed by the registered owner or attorney, a qualified consultant, and a registered town planner."
+            ],
+            [
+              "",
+              "- Submit the planning permission application through the OSC. MBJB says the OSC receives and checks development plan applications, sends them to technical agencies, monitors status, coordinates the OSC committee, and issues the decision. Applications are submitted through OSC 3.0 Plus Online."
+            ],
+            [
+              "",
+              "- Prepare the checklist. The MBJB 2025 checklist includes the planning permission form, location and layout plans, fee receipt, title or bank consent, survey plan, development proposal report, assessment receipt, quit rent receipt, and company documents if applicable. An industrial development may also need documents for the Department of Environment, TNB, IWK, the water authority and the drainage and irrigation department."
+            ],
+            [
+              "",
+              "- After planning permission, submit building plans to the local authority. Building or extension without prior written approval is not allowed under the Street, Drainage and Building Act 1974."
+            ],
+            [
+              "",
+              "- After building plan approval, construction is carried out by a contractor registered with CIDB. During construction, the OSC receives the start-work, interim and final notifications and coordinates site inspection."
+            ],
+            [
+              "",
+              "- When the works are complete and compliant, the PSP issues the CCC. Occupation, utility accounts and business licences come after that."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Title and search"
+            ],
+            [
+              "",
+              "- Local plan zoning"
+            ],
+            [
+              "",
+              "- Planning permission approval and approved plan"
+            ],
+            [
+              "",
+              "- Building plan approval"
+            ],
+            [
+              "",
+              "- Contractor's CIDB registration"
+            ],
+            [
+              "",
+              "- Start, interim and final notifications"
+            ],
+            [
+              "",
+              "- CCC"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- Section 19 of the Town and Country Planning Act 1976 says no person shall commence, undertake or carry out development unless planning permission has been granted."
+            ],
+            [
+              "",
+              "- Checklists differ between councils. The documents above are from the MBJB 2025 planning permission checklist. Other councils follow their own OSC checklist."
+            ],
+            [
+              "",
+              "- Processing time and fees follow the OSC notice. No figure is stated here."
+            ],
+            [
+              "",
+              "- Practical experience / Field practice（实务经验，不是官方规定）: a common delay when an entrepreneur builds a factory is starting the contractor before the land use is converted or before planning permission is approved."
+            ],
+            [
+              "",
+              "5. Sources: Town and Country Planning Act 1976 (Act 172), section 19 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1684325_BI/Act%20172%20Bersih%20As%20at%201st%20June%202021.pdf);  MBJB OSC unit (https://www.mbjb.gov.my/ms/info-unit-pusat-setempat);  MBJB planning permission checklist 2025 (https://www.mbjb.gov.my/sites/default/files/2025-01/Borang%20Senarai%20Semak%20Permohonan%20Kebenaran%20Merancang%202025.pdf);  Street, Drainage and Building Act 1974 (Act 133) (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "自己建厂要请哪些专业人士？承包商一定要有 CIDB 注册吗？等级怎么看？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：建厂要由合格专业人士呈图。规划图须由注册城市规划师签署；完工后的 CCC 由主要呈图人（PSP）发出，通常是建筑师或工程师。承包商在承接或进行建筑工作前，须按《1994 年马来西亚建筑工业发展局法令》（Act 520）第 25 条向 CIDB 注册，除非属于第 40(1) 条的豁免。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 先确定谁是呈图和统筹的专业人士，并书面确认服务范围：规划准证、建筑图则、施工监督和 CCC。"
+            ],
+            [
+              "",
+              "2. 规划准证阶段，MBJB 清单要求图则由合格顾问和注册城市规划师签署。"
+            ],
+            [
+              "",
+              "3. 请承包商出示 CIDB 注册证明（Perakuan Pendaftaran Kontraktor），并核对公司名称。"
+            ],
+            [
+              "",
+              "4. 看注册的等级、类别和专业范围。CIDB 说明，等级用来确定承包商可以投标或施工的工程限额。"
+            ],
+            [
+              "",
+              "5. 工厂建筑一般看建筑类别（B）。机电工程另有机械及电子类别（ME）。"
+            ],
+            [
+              "",
+              "6. 可以在 CIDB 的承包商查询系统核对注册状态。"
+            ],
+            [
+              "",
+              "③ CIDB 公布的等级与工程限额（以 CIDB 文件为准）："
+            ],
+            [
+              "",
+              "- G1：不超过 RM200,000"
+            ],
+            [
+              "",
+              "- G2：不超过 RM500,000"
+            ],
+            [
+              "",
+              "- G3：不超过 RM1,000,000"
+            ],
+            [
+              "",
+              "- G4：不超过 RM3,000,000"
+            ],
+            [
+              "",
+              "- G5：不超过 RM5,000,000"
+            ],
+            [
+              "",
+              "- G6：不超过 RM10,000,000"
+            ],
+            [
+              "",
+              "- G7：没有限额"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 等级是承包商可承接工程的限额，不是工厂造价的官方估价。"
+            ],
+            [
+              "",
+              "- 只看名片上写「承包商」不够，要核对 CIDB 注册是否有效、类别是否包括建筑。"
+            ],
+            [
+              "",
+              "- 专业人士费用和承包商报价因项目而异，没有统一官方收费，这里不列。"
+            ],
+            [
+              "",
+              "- 违规承接工程可能被罚款，CIDB 也可发出停止施工的通知。"
+            ],
+            [
+              "",
+              "⑤ 来源：CIDB 承包商注册说明（https://www.cidb.gov.my/pendaftaran-kontraktor/）、CIDB 注册定义与范围（https://www.cidb.gov.my/wp-content/uploads/2022/10/1.-Definisi-_-Skop-Pendaftaran.pdf）、MBJB 规划准证清单 2025（https://www.mbjb.gov.my/sites/default/files/2025-01/Borang%20Senarai%20Semak%20Permohonan%20Kebenaran%20Merancang%202025.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Which professionals are needed to build a factory? Must the contractor be registered with CIDB, and how do grades work?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: A factory is submitted by qualified professionals. The planning plans must be signed by a registered town planner. The CCC is issued by the principal submitting person (PSP), usually an architect or engineer. A contractor must be registered with CIDB under section 25 of the Lembaga Pembangunan Industri Pembinaan Malaysia Act 1994 (Act 520) before undertaking construction work, unless exempted under section 40(1)."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Decide who will submit and coordinate, and confirm in writing the scope: planning permission, building plans, supervision and CCC."
+            ],
+            [
+              "",
+              "- At planning permission stage, the MBJB checklist requires the plans to be signed by a qualified consultant and a registered town planner."
+            ],
+            [
+              "",
+              "- Ask the contractor for the CIDB registration certificate and check the company name."
+            ],
+            [
+              "",
+              "- Check the grade, category and specialisation. CIDB says the grade determines the limit of work the contractor may tender for or carry out."
+            ],
+            [
+              "",
+              "- Factory building works generally fall under the building category (B). Mechanical and electrical works are a separate category (ME)."
+            ],
+            [
+              "",
+              "- Registration status can be checked on CIDB's contractor search system."
+            ],
+            [
+              "",
+              "3. Grades and work limits published by CIDB:"
+            ],
+            [
+              "",
+              "- G1: not exceeding RM200,000"
+            ],
+            [
+              "",
+              "- G2: not exceeding RM500,000"
+            ],
+            [
+              "",
+              "- G3: not exceeding RM1,000,000"
+            ],
+            [
+              "",
+              "- G4: not exceeding RM3,000,000"
+            ],
+            [
+              "",
+              "- G5: not exceeding RM5,000,000"
+            ],
+            [
+              "",
+              "- G6: not exceeding RM10,000,000"
+            ],
+            [
+              "",
+              "- G7: no limit"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- The grade is a limit on the contractor's work, not an official valuation of the factory."
+            ],
+            [
+              "",
+              "- A business card saying \"contractor\" is not enough. Check that CIDB registration is valid and includes building works."
+            ],
+            [
+              "",
+              "- Professional fees and contractor prices vary by project. There is no single official fee, so none is stated here."
+            ],
+            [
+              "",
+              "- A contractor who undertakes work without registration may be fined, and CIDB may issue a notice to stop the works."
+            ],
+            [
+              "",
+              "5. Sources: CIDB contractor registration (https://www.cidb.gov.my/pendaftaran-kontraktor/);  CIDB registration definition and scope (https://www.cidb.gov.my/wp-content/uploads/2022/10/1.-Definisi-_-Skop-Pendaftaran.pdf);  MBJB planning permission checklist 2025 (https://www.mbjb.gov.my/sites/default/files/2025-01/Borang%20Senarai%20Semak%20Permohonan%20Kebenaran%20Merancang%202025.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "自己建厂时，TNB、水务、IWK 和消防局在哪个阶段会出现？常见问题有哪些？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：电力、供水和污水不是完工后才第一次出现。MBJB 的规划准证清单已经把 TNB、IWK 和州水务机构列为要提交文件的单位。消防要求则和建筑图则、完工检查有关。具体要交什么，以该地方政府 OSC 清单为准。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 规划准证阶段，按 OSC 清单准备技术单位文件。MBJB 清单列出：TNB 的最高电力负荷估算、现有电费单；IWK 的污水工程报告；州水务机构的供水技术表格，以及 Ranhill SAJ 的初步数据。"
+            ],
+            [
+              "",
+              "2. 同时留意清单上的其他单位，例如环境局、水利灌溉局、地质单位和道路单位。不是每一宗都要全部文件，清单写「如适用」的，先问 OSC。"
+            ],
+            [
+              "",
+              "3. 建筑图则阶段，把消防、水电和污水的设计交给专业人士，按地方政府和相关单位的意见修改。"
+            ],
+            [
+              "",
+              "4. 施工期间，按批准图施工，并配合开工、中期和最终检查。"
+            ],
+            [
+              "",
+              "5. 完工后由 PSP 发出 CCC。之后再申请正式的水电户口。实务上，有企业家会请经纪协助准备公司和申请人文件，但这不是法定必经步骤。"
+            ],
+            [
+              "",
+              "6. 投产前再确认营业执照需要的批准是否齐全。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- TNB 负荷估算和电费单（如清单要求）"
+            ],
+            [
+              "",
+              "- Ranhill SAJ 供水资料"
+            ],
+            [
+              "",
+              "- IWK 污水报告"
+            ],
+            [
+              "",
+              "- 消防相关图则和意见"
+            ],
+            [
+              "",
+              "- 批准的规划图和建筑图"
+            ],
+            [
+              "",
+              "- CCC"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 地契用途还是农业，或规划分区不允许工业，后面的水电申请也会卡住。"
+            ],
+            [
+              "",
+              "- 电力负荷估得太低，后期可能要升级供电，时间和费用以 TNB 为准。"
+            ],
+            [
+              "",
+              "- 没有合法通路或排水安排，规划和施工都会受影响。"
+            ],
+            [
+              "",
+              "- 不要把「已经有电线或水管经过」当成已经批准接通。"
+            ],
+            [
+              "",
+              "- 各单位的申请费、押金和接通时间没有在这次核对的官方清单里给出统一数字，所以不列。"
+            ],
+            [
+              "",
+              "⑤ 来源：MBJB 规划准证清单 2025（https://www.mbjb.gov.my/sites/default/files/2025-01/Borang%20Senarai%20Semak%20Permohonan%20Kebenaran%20Merancang%202025.pdf）、MBJB OSC 单位说明（https://www.mbjb.gov.my/ms/info-unit-pusat-setempat）、《1974 年街道、排水及建筑法令》（Act 133）（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: When do TNB, the water authority, IWK and the fire department come in when building a factory? What commonly goes wrong?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Electricity, water and sewerage do not appear for the first time only after completion. The MBJB planning permission checklist already lists TNB, IWK and the state water authority as agencies whose documents may be submitted. Fire requirements relate to building plans and completion checks. What must be submitted follows that council's OSC checklist."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- At planning permission stage, prepare technical agency documents required by the OSC checklist. The MBJB checklist lists TNB's estimated maximum demand and current electricity bill, IWK's sewerage engineering report, and the state water authority's technical water supply form plus preliminary data from Ranhill SAJ."
+            ],
+            [
+              "",
+              "- Also check other agencies on the checklist, such as the Department of Environment, drainage and irrigation, geology and roads. Not every case needs every document. If the checklist says \"if applicable\", ask the OSC."
+            ],
+            [
+              "",
+              "- At building plan stage, have the professionals design fire safety, electricity, water and sewerage, and revise them according to comments from the council and agencies."
+            ],
+            [
+              "",
+              "- During construction, build according to the approved plans and cooperate with start, interim and final inspections."
+            ],
+            [
+              "",
+              "- After completion, the PSP issues the CCC. Formal electricity and water accounts are applied for after that. In practice, some entrepreneurs ask an agent to help collect company and applicant documents, but that is not a legal requirement."
+            ],
+            [
+              "",
+              "- Before operations, confirm that approvals needed for the business licence are in place."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- TNB load estimate and electricity bill, if required"
+            ],
+            [
+              "",
+              "- Ranhill SAJ water supply information"
+            ],
+            [
+              "",
+              "- IWK sewerage report"
+            ],
+            [
+              "",
+              "- Fire-related plans and comments"
+            ],
+            [
+              "",
+              "- Approved planning and building plans"
+            ],
+            [
+              "",
+              "- CCC"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- If the title is still agricultural, or the zoning does not allow industry, later utility applications can also stall."
+            ],
+            [
+              "",
+              "- If the electricity demand is underestimated, a later upgrade may be needed. Timing and cost follow TNB."
+            ],
+            [
+              "",
+              "- No legal access or drainage arrangement can affect planning and construction."
+            ],
+            [
+              "",
+              "- A power line or water pipe passing nearby does not mean connection is approved."
+            ],
+            [
+              "",
+              "- Application fees, deposits and connection times were not given as one official figure in the checklist checked here, so none is stated."
+            ],
+            [
+              "",
+              "5. Sources: MBJB planning permission checklist 2025 (https://www.mbjb.gov.my/sites/default/files/2025-01/Borang%20Senarai%20Semak%20Permohonan%20Kebenaran%20Merancang%202025.pdf);  MBJB OSC unit (https://www.mbjb.gov.my/ms/info-unit-pusat-setempat);  Street, Drainage and Building Act 1974 (Act 133) (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "工厂用个人名义买，还是用公司名义买？实务上要先看什么？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：两种都可以，分别主要在签约主体、贷款、税务和以后出售的方式。个人买，地契登记在个人名下；公司买，地契登记在公司名下。适合哪一种，要看用途、持有计划和税务安排，建议由律师或税务顾问确认，经纪不要替客户下结论。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 先问买家打算自己用、出租，还是以后出售或引入股东。"
+            ],
+            [
+              "",
+              "2. 确认签约人。个人买，核对身份证和查册上的买方资料。公司买，核对 SSM 公司资料、谁有权代表公司签字，以及董事决议。"
+            ],
+            [
+              "",
+              "3. 问银行贷款主体是个人还是公司，贷款条件以银行审批为准。"
+            ],
+            [
+              "",
+              "4. 问律师：过户印花税、以后出售时的产业盈利税，以及公司维持成本。"
+            ],
+            [
+              "",
+              "5. 如果以后可能不卖厂房、而是卖公司股份，先了解产业公司（RPC）的规则，见第 55 条。"
+            ],
+            [
+              "",
+              "6. 把买方是个人还是公司写进订购文件，避免签约时才更换主体。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 买方身份证或公司 SSM 资料"
+            ],
+            [
+              "",
+              "- 公司董事决议和授权签字人"
+            ],
+            [
+              "",
+              "- 贷款意向和银行要求的文件"
+            ],
+            [
+              "",
+              "- 律师对印花税和 RPGT 的说明"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 已有资料指出：公司购买住宅的贷款最高为 60%，这是国家银行对住宅的规定，不能直接套用到工厂贷款。工厂贷款成数以银行审批为准。"
+            ],
+            [
+              "",
+              "- 已有资料指出：持有第 6 年起，马来西亚公民或永久居民个人出售的 RPGT 为 0%，马来西亚公司仍为 10%。这是出售产业本身的规则，卖股份另见第 55 条。"
+            ],
+            [
+              "",
+              "- 公司要维持秘书和账目，会有额外成本。"
+            ],
+            [
+              "",
+              "- 订金仍应交给律师或中介公司作为保管方的账户，不要交给经纪个人。这是实务经验，不是官方规定。"
+            ],
+            [
+              "",
+              "⑤ 来源：LHDN 产业公司股份说明（https://www.hasil.gov.my/en/ckht/saham-dalam-syarikat-harta-tanah-sht/）、LHDN RPGT 税率页（https://www.hasil.gov.my/en/ckht/kadar-cukai-keuntungan-harta-tanah/）、本网站本地买家买厂指南（https://ctchong-industrial.com/guides/local-buyer-buy-factory-johor/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Should a factory be bought in a personal name or a company name? What should be checked first?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Both are possible. The difference is mainly who signs, financing, tax, and how the property is sold later. If an individual buys, the title is registered in that person's name. If a company buys, the title is registered in the company's name. Which is suitable depends on use, holding plan and tax. A lawyer or tax adviser should confirm it. An agent should not decide for the client."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Ask whether the buyer will use the factory, rent it out, sell later, or bring in shareholders."
+            ],
+            [
+              "",
+              "- Confirm the contracting party. For an individual, check the identity card. For a company, check SSM records, who may sign, and the directors' resolution."
+            ],
+            [
+              "",
+              "- Ask whether the loan applicant is the individual or the company. Loan terms follow the bank's approval."
+            ],
+            [
+              "",
+              "- Ask the lawyer about stamp duty on transfer, RPGT on a later sale, and company maintenance costs."
+            ],
+            [
+              "",
+              "- If the later exit may be a sale of company shares rather than a sale of the factory, read the real property company rules in item 55."
+            ],
+            [
+              "",
+              "- State in the booking documents whether the buyer is an individual or a company, so the party is not changed only at signing."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Identity card, or company SSM records"
+            ],
+            [
+              "",
+              "- Directors' resolution and authorised signatory"
+            ],
+            [
+              "",
+              "- Loan indication and documents required by the bank"
+            ],
+            [
+              "",
+              "- Lawyer's note on stamp duty and RPGT"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- Existing guidance says a company's housing loan is capped at 60% under Bank Negara Malaysia rules for residential property. Do not apply that cap automatically to a factory loan. Factory margin follows the bank."
+            ],
+            [
+              "",
+              "- Existing guidance says that from the 6th year, RPGT is 0% for a Malaysian citizen or permanent resident individual, and 10% for a Malaysian company. That is for a sale of the property itself. A sale of shares is covered in item 55."
+            ],
+            [
+              "",
+              "- A company has extra costs such as company secretary and accounts."
+            ],
+            [
+              "",
+              "- Practical experience / Field practice（实务经验，不是官方规定）: the deposit should be held by a stakeholder law firm or the agency account, not by an agent personally."
+            ],
+            [
+              "",
+              "5. Sources: LHDN shares in a real property company (https://www.hasil.gov.my/en/ckht/saham-dalam-syarikat-harta-tanah-sht/);  LHDN RPGT rates (https://www.hasil.gov.my/en/ckht/kadar-cukai-keuntungan-harta-tanah/);  local buyer guide (https://ctchong-industrial.com/en/guides/local-buyer-buy-factory-johor/)."
+            ]
+          ]
+        },
+        {
+          "heading": "不卖工厂、改卖持有工厂的公司股份，要注意什么？什么是产业公司（RPC）？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：卖股份不等于把地契过户给买家。工厂仍然登记在公司名下，买家买的是公司的股份，也会承接公司的债务和责任。如果这家公司是产业公司，个人出售股份可能要按产业盈利税处理。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 先分清交易是卖产业，还是卖持有产业的公司股份。两者的文件、印花税和税务不同。"
+            ],
+            [
+              "",
+              "2. 请律师和税务顾问判断公司是否属于产业公司。LHDN 的定义是：受控制公司，拥有不动产或其他产业公司股份，而这些资产的界定价值不少于公司有形资产总值的 75%。受控制公司指成员不超过 50 人，并由不超过 5 人控制。"
+            ],
+            [
+              "",
+              "3. 做公司查册和地契查册，看股东、抵押、诉讼和欠款。"
+            ],
+            [
+              "",
+              "4. 个人出售产业公司股份：LHDN 说明，个人可获豁免 RM10,000 或应课税盈利的 10%，以较高者为准。"
+            ],
+            [
+              "",
+              "5. 公司、有限责任合伙、信托机构或合作社：从 2024 年 1 月 1 日起，买卖产业公司股份不再适用这项 RPGT 规定，改按资本利得税处理。按《1990 年纳闽商业活动税法》第 2B 条经营的纳闽实体除外，仍适用 RPGT。"
+            ],
+            [
+              "",
+              "6. 股份转让文件还要盖印花，见第 56 条。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- SSM 公司资料和股东名册"
+            ],
+            [
+              "",
+              "- 公司持有的地契和查册"
+            ],
+            [
+              "",
+              "- 公司账目，用来判断是否属于产业公司"
+            ],
+            [
+              "",
+              "- 股份转让文件"
+            ],
+            [
+              "",
+              "- 税务顾问对 RPGT 或资本利得税的意见"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 即使公司后来不再是产业公司，股东手上原有的产业公司股份仍属于应课税资产（LHDN）。"
+            ],
+            [
+              "",
+              "- 买股份的人要查公司有没有欠税、贷款、诉讼或担保，因为这些留在公司里。"
+            ],
+            [
+              "",
+              "- 不要把卖股份说成「不用缴税」。是否课税取决于卖方身份和公司是否属于产业公司。"
+            ],
+            [
+              "",
+              "- 产业公司股份的亏损，不能用来扣除其他资产或其他产业公司股份的应课税盈利（LHDN）。"
+            ],
+            [
+              "",
+              "⑤ 来源：LHDN 产业公司股份说明，更新于 2026 年 6 月 22 日（https://www.hasil.gov.my/en/ckht/saham-dalam-syarikat-harta-tanah-sht/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What should I know if the factory is not sold, but the shares of the company that owns it are sold? What is a real property company (RPC)?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Selling shares does not transfer the land title to the buyer. The factory stays registered in the company's name. The buyer buys shares and also takes on the company's debts and liabilities. If the company is a real property company, an individual who sells the shares may be subject to real property gains tax."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- First separate a sale of the property from a sale of shares in the company that owns it. Documents, stamp duty and tax differ."
+            ],
+            [
+              "",
+              "- Ask the lawyer and tax adviser whether the company is an RPC. LHDN defines an RPC as a controlled company that owns real property or shares in another RPC, where the defined value is not less than 75% of its total tangible assets. A controlled company has not more than 50 members and is controlled by not more than 5 persons."
+            ],
+            [
+              "",
+              "- Search the company and the title for shareholders, charges, litigation and debts."
+            ],
+            [
+              "",
+              "- Individual disposing of RPC shares: LHDN says the individual is eligible for an exemption of RM10,000 or 10% of the chargeable gain, whichever is greater."
+            ],
+            [
+              "",
+              "- Company, limited liability partnership, trust body or cooperative: from 1 January 2024, acquisition and disposal of RPC shares by these persons cease to be under that RPGT rule and are dealt with under capital gains tax. Labuan entities carrying on business under section 2B of the Labuan Business Activity Tax Act 1990 remain under RPGT."
+            ],
+            [
+              "",
+              "- The share transfer instrument is also subject to stamp duty. See item 56."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- SSM company records and register of members"
+            ],
+            [
+              "",
+              "- Title and search of the property owned by the company"
+            ],
+            [
+              "",
+              "- Accounts used to decide RPC status"
+            ],
+            [
+              "",
+              "- Share transfer documents"
+            ],
+            [
+              "",
+              "- Tax adviser's view on RPGT or capital gains tax"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- Even if the company later stops being an RPC, shares that were RPC shares remain chargeable assets in the shareholder's hands (LHDN)."
+            ],
+            [
+              "",
+              "- A share buyer should check unpaid tax, loans, litigation and guarantees, because these stay with the company."
+            ],
+            [
+              "",
+              "- Do not describe a share sale as tax-free. Tax depends on who the seller is and whether the company is an RPC."
+            ],
+            [
+              "",
+              "- A loss on disposal of RPC shares is not allowed as a deduction against chargeable gains on other assets or other RPC shares (LHDN)."
+            ],
+            [
+              "",
+              "5. Sources: LHDN, Shares in Real Property Company (RPC), updated 22 June 2026 (https://www.hasil.gov.my/en/ckht/saham-dalam-syarikat-harta-tanah-sht/)."
+            ]
+          ]
+        },
+        {
+          "heading": "转让公司股份要缴多少印花税？和买卖工厂的过户印花税一样吗？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：不一样。出售股份、股票或有价证券的转让，印花税是每 RM1,000 或不足 RM1,000 缴 RM3，按转让当日的价格或价值，以较高者为准（《印花税法令》第一附表第 32(b) 项）。这相当于 0.3%。买卖工厂本身的过户，用的是第 32(a) 项的产业转让税率，不是这个股份税率。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 确认文件是股份转让，还是产业过户（例如 Form 14A）。"
+            ],
+            [
+              "",
+              "2. 股份转让：以转让当日的价格或价值，以较高者为准，按每 RM1,000 或不足 RM1,000 计 RM3。"
+            ],
+            [
+              "",
+              "3. 交给律师或税务代理通过 LHDN 印花系统盖印。"
+            ],
+            [
+              "",
+              "4. 如果卖方是个人，并涉及产业公司股份，另外评估 RPGT，见第 55 条。印花税和 RPGT 是两件事。"
+            ],
+            [
+              "",
+              "5. 保存已盖印的转让文件和缴税记录。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 股份转让表格"
+            ],
+            [
+              "",
+              "- 转让价格和估值资料"
+            ],
+            [
+              "",
+              "- 公司股东名册"
+            ],
+            [
+              "",
+              "- 已盖印文件"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 不要用工厂过户的分层税率去算股份转让。"
+            ],
+            [
+              "",
+              "- 价格低于价值时，印花税按较高的价值计算。"
+            ],
+            [
+              "",
+              "- 合约单据（contract note）另有税率，不要和转让文件的第 32(b) 项混用。"
+            ],
+            [
+              "",
+              "- 实际应缴金额以 LHDN 评估为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：《印花税法令》（Act 378）第一附表第 32(a) 及 32(b) 项，LHDN 网上版本截至 2026 年 1 月 1 日（https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How much stamp duty is payable on a transfer of company shares? Is it the same as stamp duty on a factory transfer?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: No. On a sale of stock, shares or marketable securities, stamp duty is RM3 for every RM1,000 or fractional part of RM1,000, computed on the price or value on the date of transfer, whichever is greater (Stamp Act, First Schedule, item 32(b)). That is 0.3%. A transfer of the factory itself uses the property conveyance rates in item 32(a), not the share rate."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Confirm whether the document is a share transfer or a property transfer such as Form 14A."
+            ],
+            [
+              "",
+              "- For a share transfer, use the price or value on the date of transfer, whichever is greater, at RM3 for every RM1,000 or part of RM1,000."
+            ],
+            [
+              "",
+              "- Have the lawyer or tax agent stamp it through LHDN."
+            ],
+            [
+              "",
+              "- If the seller is an individual and the shares are RPC shares, also consider RPGT. See item 55. Stamp duty and RPGT are separate."
+            ],
+            [
+              "",
+              "- Keep the stamped transfer and payment record."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Share transfer form"
+            ],
+            [
+              "",
+              "- Price and valuation information"
+            ],
+            [
+              "",
+              "- Register of members"
+            ],
+            [
+              "",
+              "- Stamped document"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- Do not use the tiered property transfer rates to calculate duty on shares."
+            ],
+            [
+              "",
+              "- If the price is lower than the value, duty is computed on the higher value."
+            ],
+            [
+              "",
+              "- A contract note has its own rate. Do not mix it with item 32(b) for the transfer instrument."
+            ],
+            [
+              "",
+              "- The amount payable follows LHDN's assessment."
+            ],
+            [
+              "",
+              "5. Sources: Stamp Act 1949 (Act 378), First Schedule, items 32(a) and 32(b), LHDN online version as at 1 January 2026 (https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "法院拍卖和银行 LACA 拍卖有什么分别？经纪应该怎样向客户解释？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：法院或土地局拍卖，是按《国家土地法典》出售已抵押、而且通常已有地契的产业。LACA 拍卖是银行依据贷款协议兼转让（Loan Agreement cum Assignment）进行的拍卖，常见于地契还没发出、仍在总地契下的产业。两者的订金、余款期限和交屋安排，都以该单位的拍卖公告（Proclamation of Sale）和拍卖条件为准。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 先看拍卖公告，确认是高等法院、土地局，还是银行 LACA。"
+            ],
+            [
+              "",
+              "2. 法院网上拍卖看 e-Lelong。高等法院 e-Lelong 条款写明，这是马来亚高等法院不动产的电子公开拍卖。"
+            ],
+            [
+              "",
+              "3. 查地契或总地契资料，看有没有地契、有没有限制。"
+            ],
+            [
+              "",
+              "4. 看公告上的底价、订金、余款期限、欠费由谁承担，以及是否按现状出售。"
+            ],
+            [
+              "",
+              "5. 请律师审阅拍卖公告和拍卖条件，再决定是否登记竞买。"
+            ],
+            [
+              "",
+              "6. 外国公民或外国公司，要先看州法律限制。柔佛土地及矿物局列明，外国利益一般不能取得法院出售令或公开拍卖的土地。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 拍卖公告和拍卖条件"
+            ],
+            [
+              "",
+              "- 拍卖类型：法院 / 土地局 / LACA"
+            ],
+            [
+              "",
+              "- 地契或总地契资料"
+            ],
+            [
+              "",
+              "- 底价、订金和余款期限"
+            ],
+            [
+              "",
+              "- 律师意见"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 不要把法院拍卖的 120 天余款期，直接套到 LACA 拍卖。LACA 的期限写在该场拍卖的公告和条件里。"
+            ],
+            [
+              "",
+              "- 不要引用没有官方出处的「LACA 常见订金 5% 或 90 天」。这次没有找到银行 LACA 的统一官方期限。"
+            ],
+            [
+              "",
+              "- 拍卖公告上的产业资料，竞买人要自己核对是否正确。e-Lelong 条款也这样要求。"
+            ],
+            [
+              "",
+              "⑤ 来源：《国家土地法典》第 257、263 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、马来亚高等法院 e-Lelong 条款（https://elelong.kehakiman.gov.my/BidderWeb/Home/Terms）、PTG Johor 外国利益取得产业说明（https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What is the difference between a court auction and a bank LACA auction? How should an agent explain it?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: A court or land office auction is a sale under the National Land Code of charged property that usually already has a title. A LACA auction is a bank auction under a loan agreement cum assignment, commonly used where the title has not been issued and the unit is still under a master title. Deposit, balance period and possession follow the proclamation of sale and conditions of sale for that unit."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Read the proclamation of sale and identify whether it is a High Court, land office, or bank LACA auction."
+            ],
+            [
+              "",
+              "- For a High Court online auction, use e-Lelong. The e-Lelong terms say they apply to electronic public auctions of immovable property in the High Court of Malaya."
+            ],
+            [
+              "",
+              "- Check the title or master title, and whether there is a restriction."
+            ],
+            [
+              "",
+              "- Check the reserve price, deposit, balance period, who bears arrears, and whether the sale is on an as-is basis."
+            ],
+            [
+              "",
+              "- Ask a lawyer to review the proclamation and conditions before registering to bid."
+            ],
+            [
+              "",
+              "- Foreign citizens or foreign companies must check state restrictions. PTG Johor states that foreign interests generally cannot acquire land sold under a court order for sale or by public auction."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Proclamation of sale and conditions of sale"
+            ],
+            [
+              "",
+              "- Auction type: court / land office / LACA"
+            ],
+            [
+              "",
+              "- Title or master title details"
+            ],
+            [
+              "",
+              "- Reserve price, deposit and balance period"
+            ],
+            [
+              "",
+              "- Lawyer's advice"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- Do not apply the 120-day balance period of a court auction to a LACA auction. The LACA period is whatever that auction's proclamation and conditions say."
+            ],
+            [
+              "",
+              "- Do not quote an unsourced \"common LACA deposit of 5% or 90 days\". No single official LACA period was found."
+            ],
+            [
+              "",
+              "- The bidder is responsible for checking that the property details are correct. The e-Lelong terms say this."
+            ],
+            [
+              "",
+              "5. Sources: National Land Code, sections 257 and 263 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf);  High Court of Malaya e-Lelong terms (https://elelong.kehakiman.gov.my/BidderWeb/Home/Terms);  PTG Johor acquisition by foreign interests (https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/)."
+            ]
+          ]
+        },
+        {
+          "heading": "拍卖产业要付多少订金？余款要在多久内付清？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：高等法院网上拍卖（e-Lelong）规定，竞买人须以银行本票缴付底价的 10% 作为订金，而且要在拍卖前至少一个工作日送达。得标后，余款须在成功拍卖日起 120 天内付清。逾期的，买卖无效，这笔 10% 订金会被没收。土地局拍卖同样按《国家土地法典》处理，余款最迟为拍卖日起 120 天，不能延长。LACA 拍卖的订金和余款期限，以该场拍卖公告为准。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 读该单位的拍卖公告，记下底价、订金形式和截止日期。"
+            ],
+            [
+              "",
+              "2. 法院 e-Lelong：先注册成为竞买人。个人要上载身份证明；公司要上载公司文件和董事决议。"
+            ],
+            [
+              "",
+              "3. 准备底价 10% 的银行本票。e-Lelong 条款写明，本票可邮寄或亲手交到指定法院，最迟在拍卖前一个工作日。"
+            ],
+            [
+              "",
+              "4. 没得标的，订金按条款退回。"
+            ],
+            [
+              "",
+              "5. 得标后，法院会发出出售备忘录（Memorandum of Sale）。余款在 120 天内付清。"
+            ],
+            [
+              "",
+              "6. 如果是 LACA，不要假设也是 10% 或 120 天，逐项对照该公告。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 拍卖公告"
+            ],
+            [
+              "",
+              "- 竞买人注册"
+            ],
+            [
+              "",
+              "- 银行本票"
+            ],
+            [
+              "",
+              "- 出售备忘录"
+            ],
+            [
+              "",
+              "- 余款截止日期"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 法院和土地局拍卖的 120 天不能延长。贷款批不下来，也不能因此延期。"
+            ],
+            [
+              "",
+              "- 订金是底价的 10%，不是成交价的 10%。"
+            ],
+            [
+              "",
+              "- 贷款安排要在拍卖前先问银行，不要得标后才开始。"
+            ],
+            [
+              "",
+              "⑤ 来源：马来亚高等法院 e-Lelong 条款（https://elelong.kehakiman.gov.my/BidderWeb/Home/Terms）、《国家土地法典》第 257、263 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: How much deposit is needed for an auction property, and how long is given to pay the balance?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: For a High Court online auction (e-Lelong), the bidder must deposit 10% of the reserve price by bank draft, delivered no later than one working day before the auction. After a successful bid, the balance must be paid within 120 days from the date of the successful auction. If it is not paid, the sale is void and the 10% deposit is forfeited. A land office auction is also under the National Land Code: the balance is due no later than 120 days from the sale, and that period cannot be extended. For a LACA auction, the deposit and balance period follow that auction's proclamation of sale."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Read the proclamation and note the reserve price, form of deposit and deadline."
+            ],
+            [
+              "",
+              "- For e-Lelong, register as a bidder. An individual uploads identity documents. A company uploads company documents and a directors' resolution."
+            ],
+            [
+              "",
+              "- Prepare a bank draft for 10% of the reserve price. The e-Lelong terms say it may be sent by post or delivered by hand to the stated court, no later than one working day before the auction."
+            ],
+            [
+              "",
+              "- If the bid is unsuccessful, the deposit is returned under the terms."
+            ],
+            [
+              "",
+              "- If successful, the court issues a memorandum of sale. Pay the balance within 120 days."
+            ],
+            [
+              "",
+              "- If it is a LACA auction, do not assume 10% or 120 days. Follow that proclamation."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Proclamation of sale"
+            ],
+            [
+              "",
+              "- Bidder registration"
+            ],
+            [
+              "",
+              "- Bank draft"
+            ],
+            [
+              "",
+              "- Memorandum of sale"
+            ],
+            [
+              "",
+              "- Balance payment deadline"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- The 120 days for court and land office auctions cannot be extended. A loan delay does not extend it."
+            ],
+            [
+              "",
+              "- The deposit is 10% of the reserve price, not 10% of the winning bid."
+            ],
+            [
+              "",
+              "- Ask the bank about financing before the auction, not after winning."
+            ],
+            [
+              "",
+              "5. Sources: High Court of Malaya e-Lelong terms (https://elelong.kehakiman.gov.my/BidderWeb/Home/Terms);  National Land Code, sections 257 and 263 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "买拍卖厂或拍卖屋有什么风险？应该问谁？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：拍卖产业通常按现状（as is where is）出售。法院 e-Lelong 条款写明，产业按现状出售，取得空置管有权是成功竞买人的责任。可能有欠费、有人占用、看产业的机会有限。拍卖前应请律师审阅公告，并向土地局查册。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 向拍卖公告上列明的律师或拍卖负责人索取公告和拍卖条件。"
+            ],
+            [
+              "",
+              "2. 做地契查册，看业主、抵押、禁令和限制。"
+            ],
+            [
+              "",
+              "3. 尽量了解现场：是否有人住或有租客，外观状况如何。不能入内时，不要假设里面完好。"
+            ],
+            [
+              "",
+              "4. 问清楚拖欠的地税、门牌税、管理费和水电费由谁承担。公告没写清楚的，请律师确认。"
+            ],
+            [
+              "",
+              "5. 评估取得空置管有权可能需要的时间和程序。"
+            ],
+            [
+              "",
+              "6. 确认自己是否有资格竞买，尤其是外国利益。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 拍卖公告和拍卖条件"
+            ],
+            [
+              "",
+              "- 查册结果"
+            ],
+            [
+              "",
+              "- 欠费说明"
+            ],
+            [
+              "",
+              "- 占用情况"
+            ],
+            [
+              "",
+              "- 律师意见"
+            ],
+            [
+              "",
+              "- 银行对贷款时间的意见"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 得标不等于马上拿到钥匙。空置管有权可能要另外处理。"
+            ],
+            [
+              "",
+              "- 贷款不一定能在余款期限内批出，但法院拍卖的期限不能延长。"
+            ],
+            [
+              "",
+              "- 实务经验，不是官方规定：有租约的工厂在普通买卖中，通常连同租约一起交给买家；拍卖是否同样处理，要看公告和现场占用情况，不能直接套用。"
+            ],
+            [
+              "",
+              "- 可以问的对象：公告上的律师、土地局、相关银行，以及自己委托的律师。"
+            ],
+            [
+              "",
+              "⑤ 来源：马来亚高等法院 e-Lelong 条款（https://elelong.kehakiman.gov.my/BidderWeb/Home/Terms）、《国家土地法典》第 257 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf）、PTG Johor 外国利益取得产业说明（https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What are the risks of buying a factory or house at auction, and who should be asked?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Auction property is usually sold as is where is. The e-Lelong terms say the property is sold on an as-is-where-is basis, and vacant possession is the obligation of the successful bidder. There may be arrears, an occupant, and limited opportunity to inspect. Before bidding, ask a lawyer to review the proclamation and do a land office search."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Get the proclamation and conditions of sale from the lawyer or person named in the proclamation."
+            ],
+            [
+              "",
+              "- Search the title for owner, charge, caveat and restrictions."
+            ],
+            [
+              "",
+              "- Find out as much as possible about the site: whether someone is living there or a tenant is in occupation, and the visible condition. If entry is not possible, do not assume the inside is sound."
+            ],
+            [
+              "",
+              "- Ask who bears unpaid quit rent, assessment, maintenance charges and utility bills. If the proclamation is unclear, ask the lawyer."
+            ],
+            [
+              "",
+              "- Consider the time and process that may be needed to obtain vacant possession."
+            ],
+            [
+              "",
+              "- Check eligibility to bid, especially for foreign interests."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Proclamation and conditions of sale"
+            ],
+            [
+              "",
+              "- Search result"
+            ],
+            [
+              "",
+              "- Statement on arrears"
+            ],
+            [
+              "",
+              "- Occupation status"
+            ],
+            [
+              "",
+              "- Lawyer's advice"
+            ],
+            [
+              "",
+              "- Bank's view on loan timing"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- Winning the bid does not mean getting the keys immediately. Vacant possession may need a separate step."
+            ],
+            [
+              "",
+              "- A loan may not be approved within the balance period, and the court auction period cannot be extended."
+            ],
+            [
+              "",
+              "- Practical experience / Field practice（实务经验，不是官方规定）: in an ordinary sale, a tenanted factory is usually sold with the tenancy passed to the buyer. Whether an auction is handled the same way depends on the proclamation and who is in occupation."
+            ],
+            [
+              "",
+              "- Who to ask: the lawyer named in the proclamation, the land office, the relevant bank, and the buyer's own lawyer."
+            ],
+            [
+              "",
+              "5. Sources: High Court of Malaya e-Lelong terms (https://elelong.kehakiman.gov.my/BidderWeb/Home/Terms);  National Land Code, section 257 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf);  PTG Johor acquisition by foreign interests (https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/)."
+            ]
+          ]
+        },
+        {
+          "heading": "分层住宅的管理费和维修基金（sinking fund）是什么？维修基金是管理费的多少？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：管理费（Charges）用于分层建筑或土地及共有财产的日常管理和维修。维修基金是另外一笔，用于较长期的维修和更换。按《2013 年分层管理法令》第 52 条，维修基金相等于管理费的 10%。第 61 条允许管理机构在大会上另定，但不能低于管理费的 10%。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 向管理机构（JMB 或 MC）索取管理费和维修基金的账单或结单。"
+            ],
+            [
+              "",
+              "2. 看金额是否按份额单位（share units）计算。"
+            ],
+            [
+              "",
+              "3. 初期管理期间，管理费由发展商按每个单位的份额单位决定（第 52(2) 条）。"
+            ],
+            [
+              "",
+              "4. 业主收到通知后，须在 14 天内缴付管理费和维修基金。逾期未付，可按每年 10% 按日计算利息（第 52(4)、(5) 条）。"
+            ],
+            [
+              "",
+              "5. 对发展商所定金额不满意，可以向建筑物专员（Commissioner）申请复核。"
+            ],
+            [
+              "",
+              "6. 买卖分层单位前，查有没有欠管理费和维修基金，并请管理机构出具结清说明。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 管理费账单"
+            ],
+            [
+              "",
+              "- 维修基金账单"
+            ],
+            [
+              "",
+              "- 欠款记录"
+            ],
+            [
+              "",
+              "- 份额单位"
+            ],
+            [
+              "",
+              "- 管理机构名称"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 维修基金不是可以随便不交的存款，它是法定供款。"
+            ],
+            [
+              "",
+              "- 14 天和每年 10% 利息，是法令对收到通知后付款的规定，不是租约里的约定。"
+            ],
+            [
+              "",
+              "- 分层工厂如果有管理机构，也要同样查管理费，但本条主要给住宅分层使用。"
+            ],
+            [
+              "",
+              "⑤ 来源：《2013 年分层管理法令》（Act 757）第 52、61 条（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What are maintenance charges and the sinking fund in a residential strata scheme, and how much is the sinking fund?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Maintenance charges are for the day-to-day management and maintenance of the subdivided building or land and the common property. The sinking fund is a separate contribution for longer-term repair and replacement. Under section 52 of the Strata Management Act 2013, the sinking fund contribution is 10% of the charges. Section 61 allows the management corporation to set a different amount at a general meeting, but not less than 10% of the charges."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Ask the management body (JMB or MC) for the charges and sinking fund bill or statement."
+            ],
+            [
+              "",
+              "- Check whether the amount is based on share units."
+            ],
+            [
+              "",
+              "- During the preliminary management period, the developer determines the charges in proportion to the share units of each parcel (section 52(2))."
+            ],
+            [
+              "",
+              "- After receiving a notice, the proprietor must pay the charges and sinking fund within 14 days. If unpaid, interest at 10% per annum may be charged on a daily basis (section 52(4) and (5))."
+            ],
+            [
+              "",
+              "- A proprietor who is not satisfied with the sums determined by the developer may apply to the Commissioner for a review."
+            ],
+            [
+              "",
+              "- Before buying a strata unit, check unpaid charges and sinking fund, and ask the management body for a statement."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Maintenance bill"
+            ],
+            [
+              "",
+              "- Sinking fund bill"
+            ],
+            [
+              "",
+              "- Arrears record"
+            ],
+            [
+              "",
+              "- Share units"
+            ],
+            [
+              "",
+              "- Name of the management body"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- The sinking fund is a statutory contribution, not an optional deposit."
+            ],
+            [
+              "",
+              "- The 14 days and 10% yearly interest are the Act's payment rules after notice, not a tenancy term."
+            ],
+            [
+              "",
+              "- A strata factory with a management body should also be checked for charges, but this item is mainly for residential strata."
+            ],
+            [
+              "",
+              "5. Sources: Strata Management Act 2013 (Act 757), sections 52 and 61 (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "住宅分层的 JMB 和 MC 有什么分别？业主应该找谁处理管理问题？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：JMB（联合管理机构）是分层地契发出前的过渡管理机构，由发展商和买家组成。MC（管理机构）在分层登记册开册时成立，由全体分层业主组成。分层地契发出、MC 成立并召开第一次年度大会后，JMB 会解散。管理费、维修基金、共用设施和规章，先找当时的管理机构。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 问管理处现在是 JMB 还是 MC，并索取名称和联系方式。"
+            ],
+            [
+              "",
+              "2. 分层地契还没发出时，通常由发展商或 JMB 管理。按《2013 年分层管理法令》，发展商须在交屋后 12 个月内召开 JMB 第一次年度大会。"
+            ],
+            [
+              "",
+              "3. 分层登记册开册时，MC 依法成立（《1985 年分层地契法令》第 17 条）。"
+            ],
+            [
+              "",
+              "4.JMB 在 MC 第一次年度大会之日起 3 个月后解散。如果 MC 在 JMB 第一次年度大会之前已经成立，该项目不会成立 JMB。"
+            ],
+            [
+              "",
+              "5. 要账单、规章、会议记录或维修安排，向当时的管理机构或管理代理索取。"
+            ],
+            [
+              "",
+              "6. 如果管理机构不提供文件、不召开大会，或对管理费有争议，可以考虑分层管理审裁处，见第 62 条。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 现在的管理机构是 JMB 还是 MC"
+            ],
+            [
+              "",
+              "- 分层地契是否已发出"
+            ],
+            [
+              "",
+              "- 管理费和维修基金结单"
+            ],
+            [
+              "",
+              "- 规章（by-laws）"
+            ],
+            [
+              "",
+              "- 最近一次大会记录"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 不要把发展商、JMB 和 MC 当成同一个单位。投诉对象要找对。"
+            ],
+            [
+              "",
+              "- 买二手分层单位时，向管理机构确认欠费，不要只问卖家。"
+            ],
+            [
+              "",
+              "- 管理代理是受委托管理的一方，不一定是管理机构本身。"
+            ],
+            [
+              "",
+              "⑤ 来源：《2013 年分层管理法令》（Act 757）（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf）、《1985 年分层地契法令》（Act 318）第 17 条（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318%20-%20Online%20Version%202020.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What is the difference between a JMB and an MC in residential strata, and who should an owner approach?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: A joint management body (JMB) is the transitional body before strata titles are issued, made up of the developer and the purchasers. A management corporation (MC) comes into existence when the strata register is opened, and consists of all parcel proprietors. After strata titles are issued and the MC holds its first annual general meeting, the JMB is dissolved. For charges, sinking fund, common facilities and by-laws, approach the body that is managing at that time."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Ask the management office whether the body is a JMB or an MC, and get its name and contact."
+            ],
+            [
+              "",
+              "- Before strata titles are issued, management is usually by the developer or the JMB. Under the Strata Management Act 2013, the developer must convene the first annual general meeting of the JMB within 12 months of delivery of vacant possession."
+            ],
+            [
+              "",
+              "- The MC is established by law when the strata register is opened (Strata Titles Act 1985, section 17)."
+            ],
+            [
+              "",
+              "- The JMB dissolves 3 months after the date of the MC's first annual general meeting. If the MC is established before the JMB's first annual general meeting, a JMB is not formed for that development."
+            ],
+            [
+              "",
+              "- Ask the current management body or managing agent for bills, by-laws, minutes and repair arrangements."
+            ],
+            [
+              "",
+              "- If the body does not supply documents, does not convene a meeting, or there is a charges dispute, the Strata Management Tribunal may be relevant. See item 62."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Whether the body is a JMB or an MC"
+            ],
+            [
+              "",
+              "- Whether strata titles have been issued"
+            ],
+            [
+              "",
+              "- Charges and sinking fund statement"
+            ],
+            [
+              "",
+              "- By-laws"
+            ],
+            [
+              "",
+              "- Minutes of the latest general meeting"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- Do not treat the developer, the JMB and the MC as the same party. Address the complaint to the right body."
+            ],
+            [
+              "",
+              "- When buying a subsale strata unit, confirm arrears with the management body, not only with the seller."
+            ],
+            [
+              "",
+              "- A managing agent is appointed to manage. It is not necessarily the management body itself."
+            ],
+            [
+              "",
+              "5. Sources: Strata Management Act 2013 (Act 757) (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf);  Strata Titles Act 1985 (Act 318), section 17 (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318%20-%20Online%20Version%202020.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "分层管理纠纷可以去分层管理审裁处吗？哪些事可以告，怎样提交？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：可以。分层管理审裁处处理《2013 年分层管理法令》第四附表第 1 部所列的纠纷，而且索偿总额不超过 RM250,000。涉及土地所有权或土地权益的争议，审裁处没有管辖权。提交可以用网上系统 e-TPS，表格是 Borang 1。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 先确认争议属于第四附表第 1 部，例如：管理机构没有履行职责、追讨管理费或维修基金、要求召开大会、要求提供文件、单位或共有财产的缺陷维修费用争议。"
+            ],
+            [
+              "",
+              "2. 确认索偿总额不超过 RM250,000。"
+            ],
+            [
+              "",
+              "3. 确认自己有资格提交。第 107 条列出：发展商、买家、业主（包括原业主）、JMB、MC、附属 MC、管理代理，以及其他经审裁处允许的利害关系人。"
+            ],
+            [
+              "",
+              "4. 到 e-TPS（https://etps.kpkt.gov.my/）注册账户，登录后选择新的 Borang 1 索赔。"
+            ],
+            [
+              "",
+              "5. 不同单位的索赔要分开填 Borang 1。文件须为 PDF。"
+            ],
+            [
+              "",
+              "6. 按系统指示付款。手册显示通过 FPX 付款。这次没有从官方手册核对到固定的立案费金额，所以不列。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- 争议是否属于第四附表"
+            ],
+            [
+              "",
+              "- 索偿金额"
+            ],
+            [
+              "",
+              "- 申请人身份"
+            ],
+            [
+              "",
+              "- 管理费账单、通知、照片和往来信件"
+            ],
+            [
+              "",
+              "- e-TPS 账户"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 审裁处不是用来决定谁拥有土地。产权争议要走其他途径。"
+            ],
+            [
+              "",
+              "- 《1953 年时效法令》不适用于审裁处程序（第 105(2) 条）。"
+            ],
+            [
+              "",
+              "- 住宅买家与发展商之间、基于买卖合约的索赔，可能属于购房者索赔审裁处，见第 63 条。两者不要混用。"
+            ],
+            [
+              "",
+              "- 柔佛相关的南方区域联系方式，手册列为 07-222 8069/8079，电邮 tribunal@kpkt.gov.my。"
+            ],
+            [
+              "",
+              "⑤ 来源：《2013 年分层管理法令》第 105、107、108 条及第四附表（https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf）、e-TPS（https://etps.kpkt.gov.my/）、e-TPS 用户手册 2025（https://www.kpkt.gov.my/kpkt/resources/user_1/Soalan_Lazim/TPS/Manual_Pengguna_e-TPS_08072025.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Can a strata management dispute go to the Strata Management Tribunal? What can be claimed, and how is a claim filed?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Yes. The Strata Management Tribunal hears claims listed in Part 1 of the Fourth Schedule to the Strata Management Act 2013, where the total award sought does not exceed RM250,000. It has no jurisdiction where title to land, or any estate or interest in land, is in question. A claim can be filed online through e-TPS, using Borang 1."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Check that the dispute is in Part 1 of the Fourth Schedule, for example failure to perform a duty, recovery of charges or sinking fund, an order to convene a general meeting, an order to supply documents, or a dispute on the cost of repairing a defect."
+            ],
+            [
+              "",
+              "- Check that the total amount sought does not exceed RM250,000."
+            ],
+            [
+              "",
+              "- Check standing. Section 107 lists a developer, purchaser, proprietor including an original proprietor, JMB, MC, subsidiary MC, managing agent, and any other interested person with the leave of the Tribunal."
+            ],
+            [
+              "",
+              "- Register at e-TPS (https://etps.kpkt.gov.my/), log in, and start a new Borang 1 claim."
+            ],
+            [
+              "",
+              "- File a separate Borang 1 for a different unit. Documents must be in PDF."
+            ],
+            [
+              "",
+              "- Pay as instructed by the system. The manual shows payment by FPX. A fixed filing fee was not verified from the official manual, so no fee is stated."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Whether the dispute is within the Fourth Schedule"
+            ],
+            [
+              "",
+              "- Amount claimed"
+            ],
+            [
+              "",
+              "- Who is filing"
+            ],
+            [
+              "",
+              "- Bills, notices, photos and correspondence"
+            ],
+            [
+              "",
+              "- e-TPS account"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- The Tribunal is not the place to decide who owns the land."
+            ],
+            [
+              "",
+              "- The Limitation Act 1953 does not apply to Tribunal proceedings (section 105(2))."
+            ],
+            [
+              "",
+              "- A homebuyer's claim against a licensed housing developer under the sale and purchase agreement may belong to the Tribunal for Homebuyer Claims. See item 63. Do not mix the two."
+            ],
+            [
+              "",
+              "- The e-TPS manual lists the southern zone contact as 07-222 8069/8079, email tribunal@kpkt.gov.my."
+            ],
+            [
+              "",
+              "5. Sources: Strata Management Act 2013, sections 105, 107 and 108 and the Fourth Schedule (https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf);  e-TPS (https://etps.kpkt.gov.my/);  e-TPS user manual 2025 (https://www.kpkt.gov.my/kpkt/resources/user_1/Soalan_Lazim/TPS/Manual_Pengguna_e-TPS_08072025.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "购房者索赔审裁处（TTPR）处理什么事？谁可以申请，怎样提交？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：TTPR 处理购房者因与持牌房屋发展商之间的买卖合约而引起的索赔，例如迟交屋赔偿或缺陷。这里的购房者包括第一手买家，也包括向第一手买家再买下该住宅的人。它不是普通二手买卖纠纷的审裁处，也不处理工厂买卖。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 确认对方是持牌房屋发展商，而且争议来自住宅买卖合约。"
+            ],
+            [
+              "",
+              "2. 确认产业属于住宅。「housing accommodation」指全部或主要作居住用途的建筑，或一部分居住、一部分营业的建筑，但不包括位于指定或批准作商业发展的土地上的建筑。"
+            ],
+            [
+              "",
+              "3. 看索赔期限。第 16N(2) 条规定，索赔须在发出入伙准证或合格证书之日起 12 个月内，或在买卖合约所定的缺陷责任期届满前提出。"
+            ],
+            [
+              "",
+              "4. 按 KPKT 的 TTPR 清单准备文件：一份 TTPR 资料表格；四份已签署的 Borang 1 正本；姓名和身份证；索赔详情和计算；通讯地址、电话和电邮；一份完整买卖合约；一份交屋通知；一份 CCC；其他相关文件。"
+            ],
+            [
+              "",
+              "5. 技术性索赔还要准备报价、彩色照片、给发展商的第一次和第二次通知，以及技术索赔清单，清单要求各三份。"
+            ],
+            [
+              "",
+              "6. 立案费按清单为 RM10，可用现金（只限柜台）、银行本票或汇票，抬头 Akauntan Negara Malaysia-KPKT-T。不收支票。"
+            ],
+            [
+              "",
+              "③ 核对清单："
+            ],
+            [
+              "",
+              "- Borang 1"
+            ],
+            [
+              "",
+              "- 买卖合约"
+            ],
+            [
+              "",
+              "- 交屋通知"
+            ],
+            [
+              "",
+              "- CCC"
+            ],
+            [
+              "",
+              "- 索赔计算"
+            ],
+            [
+              "",
+              "- 缺陷照片和通知（如适用）"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- KPKT 清单写明，索赔总额不得超过 RM50,000。如果计算出的赔偿更高，申请人须填写放弃余额的表格。"
+            ],
+            [
+              "",
+              "- 我核对的 Act 118 网上文本第 16M 条写的是不超过 RM25,000。两者不一致。提交前以 KPKT 当时的清单和现行条文为准，并请律师确认。"
+            ],
+            [
+              "",
+              "- 不能为了符合金额上限而把同一件事拆成几个索赔（第 16Q 条）。"
+            ],
+            [
+              "",
+              "- 双方书面同意时，审裁处可以审理超过法定金额的索赔（第 16O 条）。"
+            ],
+            [
+              "",
+              "⑤ 来源：《1966 年房屋发展（管制与执照）法令》（Act 118）第 16A、16L、16M、16N、16O、16Q 条及 housing accommodation 定义（https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20118.pdf）、KPKT TTPR Borang 1 呈交清单（https://www.kpkt.gov.my/kpkt/resources/user_1/TPPS/file/TTPR/1._Senarai_Semak_Pemfailan_Borang_1_TTPR.pdf）。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: What does the Tribunal for Homebuyer Claims (TTPR) deal with? Who can file, and how?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: TTPR deals with a homebuyer's claim arising from a sale and purchase agreement with a licensed housing developer, such as compensation for late delivery or defects. A homebuyer includes the first purchaser and a person who later bought the housing accommodation from the first purchaser. It is not a tribunal for ordinary subsale disputes, and it does not deal with factory sales."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Confirm that the other party is a licensed housing developer and that the dispute arises from a housing sale and purchase agreement."
+            ],
+            [
+              "",
+              "- Confirm that the property is housing accommodation. The definition covers a building wholly or principally for human habitation, or partly for habitation and partly for business, but excludes accommodation on land designated or approved for commercial development."
+            ],
+            [
+              "",
+              "- Check time. Section 16N(2) requires the claim to be brought not later than 12 months from the certificate of fitness for occupation, or the expiry of the defects liability period in the sale and purchase agreement."
+            ],
+            [
+              "",
+              "- Prepare the KPKT TTPR checklist: one TTPR particulars form;  four original signed copies of Borang 1;  names and identity card;  claim details and calculation;  correspondence address, phone and email;  one full copy of the SPA;  one copy of the notice of delivery of vacant possession;  one copy of the CCC;  and other relevant documents."
+            ],
+            [
+              "",
+              "- A technical claim also needs quotations, colour photos, the first and second notices to the developer, and the technical claim list, three copies each."
+            ],
+            [
+              "",
+              "- The checklist states a registration fee of RM10, by cash (counter only), bank draft or money order, payable to Akauntan Negara Malaysia-KPKT-T. Cheques are not accepted."
+            ],
+            [
+              "",
+              "3. Checklist:"
+            ],
+            [
+              "",
+              "- Borang 1"
+            ],
+            [
+              "",
+              "- Sale and purchase agreement"
+            ],
+            [
+              "",
+              "- Notice of delivery of vacant possession"
+            ],
+            [
+              "",
+              "- CCC"
+            ],
+            [
+              "",
+              "- Claim calculation"
+            ],
+            [
+              "",
+              "- Defect photos and notices, if applicable"
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- The KPKT checklist says the claim cannot exceed RM50,000. If the calculated compensation is higher, the claimant fills in a form releasing the balance."
+            ],
+            [
+              "",
+              "- The online text of Act 118 checked for this pack states in section 16M that the amount does not exceed RM25,000. The two do not match. Before filing, follow KPKT's current checklist and the current provision, and ask a lawyer to confirm."
+            ],
+            [
+              "",
+              "- Claims cannot be split to bring them within the limit (section 16Q)."
+            ],
+            [
+              "",
+              "- If both parties agree in writing, the Tribunal may hear a claim above the statutory amount (section 16O)."
+            ],
+            [
+              "",
+              "5. Sources: Housing Development (Control and Licensing) Act 1966 (Act 118), sections 16A, 16L, 16M, 16N, 16O and 16Q, and the definition of housing accommodation (https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20118.pdf);  KPKT TTPR Borang 1 filing checklist (https://www.kpkt.gov.my/kpkt/resources/user_1/TPPS/file/TTPR/1._Senarai_Semak_Pemfailan_Borang_1_TTPR.pdf)."
+            ]
+          ]
+        },
+        {
+          "heading": "经纪常用的官方网站有哪些？查地契、缴地税、门牌税、水电、公司和税务分别去哪里？",
+          "items": [
+            [
+              "",
+              "① 一句话结论：查册、缴费和公司资料要用官方网站，不要用不明链接。下面列出本次核对时可以打开的官方网址，以及经纪通常用它做什么。网站会改版，使用前再打开确认。"
+            ],
+            [
+              "",
+              "② 实务步骤（按顺序）："
+            ],
+            [
+              "",
+              "1. 先确定要办的事：查地契、缴地税、缴门牌税、查水电、查公司、报税或查市场资料。"
+            ],
+            [
+              "",
+              "2. 从下面的官方网址进入，不要从短信或陌生链接进入。"
+            ],
+            [
+              "",
+              "3. 缴费前核对产业或账户号码。"
+            ],
+            [
+              "",
+              "4. 下载或截图收据，交给律师或客户存档。"
+            ],
+            [
+              "",
+              "③ 官方网站目录："
+            ],
+            [
+              "",
+              "- 柔佛地契查册 iTanah Johor：https://itanah.johor.gov.my/ 。用来做私人查册或申请正式查册，核对业主、用途、抵押和禁令。"
+            ],
+            [
+              "",
+              "- PTG Johor：https://ptj.johor.gov.my/ 。土地局说明、通告和各县土地局资料。"
+            ],
+            [
+              "",
+              "- 地税 JohorPay：https://johorpay.johor.gov.my/ 。柔佛州政府网上付款平台，官方说明包括缴付地税（cukai tanah）。"
+            ],
+            [
+              "",
+              "- MBJB 门牌税：https://www.mbjb.gov.my/ms/rakyat/perkhidmatan/cukai-harta-0 。新山市政局门牌税说明和付款方式。"
+            ],
+            [
+              "",
+              "- MBIP 门牌税：https://www.mbip.gov.my/perkhidmatan/cukai-taksiran 。依斯干达公主城门牌税说明。网上查询和付款可用 https://mycukai.mbip.gov.my/ 。"
+            ],
+            [
+              "",
+              "- MPKu 门牌税：https://www.mpku.gov.my/rakyat 。古来市议会的门牌税说明。议会网站也连到 https://payment.mypatil.my/auth 。"
+            ],
+            [
+              "",
+              "- MBPG 门牌税：https://www.mbpg.gov.my/ms/rakyat/cukai-taksiran 。巴西古当门牌税说明。网上服务 https://ecukai.mbpg.gov.my/ 。"
+            ],
+            [
+              "",
+              "- MPPn 门牌税：https://www.mppn.gov.my/ms/rakyat/perkhidmatan/cukai-taksiran 。笨珍门牌税说明。柜台资料见 https://www.mppn.gov.my/ms/rakyat/perkhidmatan/kaunter-kaunter-bayaran-mppn 。"
+            ],
+            [
+              "",
+              "- 地方政府统一付款 PBTPay：https://pbtpay.kpkt.gov.my/ 。房屋及地方政府部属下的地方政府网上付款，可缴门牌税等。"
+            ],
+            [
+              "",
+              "- myTNB：https://www.mytnb.com.my/ 。查电费、缴电费和电力账户相关服务。"
+            ],
+            [
+              "",
+              "- Ranhill SAJ：https://www.ranhillsaj.com.my/ 。柔佛水费查询和缴付。快速缴费用水务账户号码。"
+            ],
+            [
+              "",
+              "- SSM：https://www.ssm.com.my/ 。查公司和商业登记。公司资料购买可从 https://www.ssm.com.my/Pages/Buy_Corporate_Information/e-Info.aspx 进入。"
+            ],
+            [
+              "",
+              "- LHDN MyTax：https://mytax.hasil.gov.my/ 。报税、查看税务事项。RPGT 和印花税说明在 https://www.hasil.gov.my/ 。"
+            ],
+            [
+              "",
+              "- JPPH：https://www.jpph.gov.my/ 。估价及产业服务局，包括土地用途转换的估价说明。"
+            ],
+            [
+              "",
+              "- NAPIC：https://napic.jpph.gov.my/ 。国家产业资讯中心，查产业市场资料和交易统计。"
+            ],
+            [
+              "",
+              "- MIDA：https://www.mida.gov.my/ 。投资和制造业相关资料。"
+            ],
+            [
+              "",
+              "- MIDA InvestMalaysia：https://investmalaysia.mida.gov.my/ 。MIDA 的网上投资服务入口。"
+            ],
+            [
+              "",
+              "- OSC：MBJB 一站式中心说明 https://www.mbjb.gov.my/ms/info-unit-pusat-setempat 。巴西古当 https://www.mbpg.gov.my/ms/rakyat/pusat-setempat-osc 。笨珍 https://www.mppn.gov.my/ms/unit-pusat-setempatosc-0 。用来了解规划准证、建筑图则和 CCC 文件的提交窗口。"
+            ],
+            [
+              "",
+              "④ 排坑/实务提醒："
+            ],
+            [
+              "",
+              "- 门牌税按地方政府分开，不要拿错市议会的网站。"
+            ],
+            [
+              "",
+              "- 全国 OSC 3.0 Plus 网址 https://osc3plus.kpkt.gov.my/ 由多个市议会链接，但本次检查返回 403，所以不把它列为已确认可打开的入口。请从所属市议会的 OSC 页面进入。"
+            ],
+            [
+              "",
+              "- MBJB 的 MyBill 链接 https://apl.mbjb.gov.my/mybill 本次返回 403，缴费前改从 MBJB 门牌税页面看当时可用的付款方式。"
+            ],
+            [
+              "",
+              "- 费用、欠款和账户状态以各官方系统当时显示为准。"
+            ],
+            [
+              "",
+              "⑤ 来源：以上各官方网站，于 2027 年 1 月 2 日核对可打开；JohorPay 说明页 https://johorpay.johor.gov.my/about ；PBTPay https://pbtpay.kpkt.gov.my/ 。"
+            ]
+          ]
+        },
+        {
+          "heading": "English: Which official portals do agents commonly use for title search, quit rent, assessment, utilities, company and tax checks?",
+          "items": [
+            [
+              "",
+              "1. Direct answer: Use official websites for searches, payments and company records. Do not use unknown links. The list below gives official addresses that opened during this check, and what agents usually use them for. Websites change, so open the link again before relying on it."
+            ],
+            [
+              "",
+              "2. Practical steps:"
+            ],
+            [
+              "",
+              "- Identify the task: title search, quit rent, assessment, utilities, company search, tax, or market data."
+            ],
+            [
+              "",
+              "- Enter through the official address below, not through an SMS or unfamiliar link."
+            ],
+            [
+              "",
+              "- Check the property or account number before paying."
+            ],
+            [
+              "",
+              "- Keep the receipt for the lawyer or client."
+            ],
+            [
+              "",
+              "3. Official directory:"
+            ],
+            [
+              "",
+              "- Johor title search, iTanah Johor: https://itanah.johor.gov.my/ . Private or official search, to check owner, land use, charge and caveat."
+            ],
+            [
+              "",
+              "- PTG Johor: https://ptj.johor.gov.my/ . Land office guidance, circulars and district land office information."
+            ],
+            [
+              "",
+              "- Quit rent, JohorPay: https://johorpay.johor.gov.my/ . Johor state online payment platform. Its official description includes payment of quit rent (cukai tanah)."
+            ],
+            [
+              "",
+              "- MBJB assessment: https://www.mbjb.gov.my/ms/rakyat/perkhidmatan/cukai-harta-0 . Johor Bahru assessment information and payment methods."
+            ],
+            [
+              "",
+              "- MBIP assessment: https://www.mbip.gov.my/perkhidmatan/cukai-taksiran . Iskandar Puteri assessment information. Online check and payment: https://mycukai.mbip.gov.my/ ."
+            ],
+            [
+              "",
+              "- MPKu assessment: https://www.mpku.gov.my/rakyat . Kulai assessment information. The council site also links to https://payment.mypatil.my/auth ."
+            ],
+            [
+              "",
+              "- MBPG assessment: https://www.mbpg.gov.my/ms/rakyat/cukai-taksiran . Pasir Gudang assessment information. Online service: https://ecukai.mbpg.gov.my/ ."
+            ],
+            [
+              "",
+              "- MPPn assessment: https://www.mppn.gov.my/ms/rakyat/perkhidmatan/cukai-taksiran . Pontian assessment information. Counter information: https://www.mppn.gov.my/ms/rakyat/perkhidmatan/kaunter-kaunter-bayaran-mppn ."
+            ],
+            [
+              "",
+              "- PBTPay: https://pbtpay.kpkt.gov.my/ . Central online payment for local authorities, including assessment."
+            ],
+            [
+              "",
+              "- myTNB: https://www.mytnb.com.my/ . Electricity bills, payment and account services."
+            ],
+            [
+              "",
+              "- Ranhill SAJ: https://www.ranhillsaj.com.my/ . Johor water bill check and payment, using the water account number."
+            ],
+            [
+              "",
+              "- SSM: https://www.ssm.com.my/ . Company and business registration. Company information purchase: https://www.ssm.com.my/Pages/Buy_Corporate_Information/e-Info.aspx ."
+            ],
+            [
+              "",
+              "- LHDN MyTax: https://mytax.hasil.gov.my/ . Tax filing and tax matters. RPGT and stamp duty guidance is on https://www.hasil.gov.my/ ."
+            ],
+            [
+              "",
+              "- JPPH: https://www.jpph.gov.my/ . Valuation and Property Services Department, including valuation for change of land use."
+            ],
+            [
+              "",
+              "- NAPIC: https://napic.jpph.gov.my/ . National Property Information Centre, for property market data and transaction statistics."
+            ],
+            [
+              "",
+              "- MIDA: https://www.mida.gov.my/ . Investment and manufacturing information."
+            ],
+            [
+              "",
+              "- MIDA InvestMalaysia: https://investmalaysia.mida.gov.my/ . MIDA online investment services."
+            ],
+            [
+              "",
+              "- OSC: MBJB one stop centre https://www.mbjb.gov.my/ms/info-unit-pusat-setempat ;  Pasir Gudang https://www.mbpg.gov.my/ms/rakyat/pusat-setempat-osc ;  Pontian https://www.mppn.gov.my/ms/unit-pusat-setempatosc-0 . These explain where planning permission, building plans and CCC documents are handled."
+            ],
+            [
+              "",
+              "4. Practical tip:"
+            ],
+            [
+              "",
+              "- Assessment is paid to the local council for that area. Do not use the wrong council's site."
+            ],
+            [
+              "",
+              "- The national OSC 3.0 Plus address https://osc3plus.kpkt.gov.my/ is linked by several councils, but this check returned 403, so it is not listed as a confirmed open entry. Start from the relevant council OSC page."
+            ],
+            [
+              "",
+              "- The MBJB MyBill link https://apl.mbjb.gov.my/mybill returned 403 in this check. Use the MBJB assessment page for the payment methods currently available."
+            ],
+            [
+              "",
+              "- Fees, arrears and account status follow what the official system shows at the time."
+            ],
+            [
+              "",
+              "5. Sources: the official sites above, checked on 2 January 2027;  JohorPay about page https://johorpay.johor.gov.my/about ;  PBTPay https://pbtpay.kpkt.gov.my/ ."
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20318%20-%20Online%20Version%202020.pdf"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20130208_757_BI_AKTA%20757-BI.pdf"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/factory-types-detached-semi-d-terrace-cluster/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/en/guides/factory-types-detached-semi-d-terrace-cluster/"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20201015_828_BI_WJW015175%20National%20Land%20Code%20Act%20828%20%28Pewartaan%29.pdf"
+        },
+        {
+          "label": "www.jpph.gov.my",
+          "url": "https://www.jpph.gov.my/v3/?page_id=10625&lang=en"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/wp-content/uploads/2020/10/ptg2005-bil2.pdf"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/wp-content/uploads/2020/10/ptg2006-bil4.pdf"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/galeri/pekeliling/"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1684325_BI/Act%20172%20Bersih%20As%20at%201st%20June%202021.pdf"
+        },
+        {
+          "label": "www.mbjb.gov.my",
+          "url": "https://www.mbjb.gov.my/ms/info-unit-pusat-setempat"
+        },
+        {
+          "label": "www.mbjb.gov.my",
+          "url": "https://www.mbjb.gov.my/sites/default/files/2025-01/Borang%20Senarai%20Semak%20Permohonan%20Kebenaran%20Merancang%202025.pdf"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20133.pdf"
+        },
+        {
+          "label": "www.cidb.gov.my",
+          "url": "https://www.cidb.gov.my/pendaftaran-kontraktor/"
+        },
+        {
+          "label": "www.cidb.gov.my",
+          "url": "https://www.cidb.gov.my/wp-content/uploads/2022/10/1.-Definisi-_-Skop-Pendaftaran.pdf"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/en/ckht/saham-dalam-syarikat-harta-tanah-sht/"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/en/ckht/kadar-cukai-keuntungan-harta-tanah/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/guides/local-buyer-buy-factory-johor/"
+        },
+        {
+          "label": "工厂网站指南（实务经验来源）",
+          "url": "https://ctchong-industrial.com/en/guides/local-buyer-buy-factory-johor/"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf"
+        },
+        {
+          "label": "elelong.kehakiman.gov.my",
+          "url": "https://elelong.kehakiman.gov.my/BidderWeb/Home/Terms"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/pendaftaran/perolehan-hartanah-oleh-kepentingan-asing/"
+        },
+        {
+          "label": "etps.kpkt.gov.my",
+          "url": "https://etps.kpkt.gov.my/"
+        },
+        {
+          "label": "www.kpkt.gov.my",
+          "url": "https://www.kpkt.gov.my/kpkt/resources/user_1/Soalan_Lazim/TPS/Manual_Pengguna_e-TPS_08072025.pdf"
+        },
+        {
+          "label": "lom.agc.gov.my",
+          "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20118.pdf"
+        },
+        {
+          "label": "www.kpkt.gov.my",
+          "url": "https://www.kpkt.gov.my/kpkt/resources/user_1/TPPS/file/TTPR/1._Senarai_Semak_Pemfailan_Borang_1_TTPR.pdf"
+        },
+        {
+          "label": "itanah.johor.gov.my",
+          "url": "https://itanah.johor.gov.my/"
+        },
+        {
+          "label": "ptj.johor.gov.my",
+          "url": "https://ptj.johor.gov.my/"
+        },
+        {
+          "label": "johorpay.johor.gov.my",
+          "url": "https://johorpay.johor.gov.my/"
+        },
+        {
+          "label": "www.mbjb.gov.my",
+          "url": "https://www.mbjb.gov.my/ms/rakyat/perkhidmatan/cukai-harta-0"
+        },
+        {
+          "label": "www.mbip.gov.my",
+          "url": "https://www.mbip.gov.my/perkhidmatan/cukai-taksiran"
+        },
+        {
+          "label": "mycukai.mbip.gov.my",
+          "url": "https://mycukai.mbip.gov.my/"
+        },
+        {
+          "label": "www.mpku.gov.my",
+          "url": "https://www.mpku.gov.my/rakyat"
+        },
+        {
+          "label": "payment.mypatil.my",
+          "url": "https://payment.mypatil.my/auth"
+        },
+        {
+          "label": "www.mbpg.gov.my",
+          "url": "https://www.mbpg.gov.my/ms/rakyat/cukai-taksiran"
+        },
+        {
+          "label": "ecukai.mbpg.gov.my",
+          "url": "https://ecukai.mbpg.gov.my/"
+        },
+        {
+          "label": "www.mppn.gov.my",
+          "url": "https://www.mppn.gov.my/ms/rakyat/perkhidmatan/cukai-taksiran"
+        },
+        {
+          "label": "www.mppn.gov.my",
+          "url": "https://www.mppn.gov.my/ms/rakyat/perkhidmatan/kaunter-kaunter-bayaran-mppn"
+        },
+        {
+          "label": "pbtpay.kpkt.gov.my",
+          "url": "https://pbtpay.kpkt.gov.my/"
+        },
+        {
+          "label": "www.mytnb.com.my",
+          "url": "https://www.mytnb.com.my/"
+        },
+        {
+          "label": "www.ranhillsaj.com.my",
+          "url": "https://www.ranhillsaj.com.my/"
+        },
+        {
+          "label": "www.ssm.com.my",
+          "url": "https://www.ssm.com.my/"
+        },
+        {
+          "label": "www.ssm.com.my",
+          "url": "https://www.ssm.com.my/Pages/Buy_Corporate_Information/e-Info.aspx"
+        },
+        {
+          "label": "mytax.hasil.gov.my",
+          "url": "https://mytax.hasil.gov.my/"
+        },
+        {
+          "label": "www.hasil.gov.my",
+          "url": "https://www.hasil.gov.my/"
+        },
+        {
+          "label": "www.jpph.gov.my",
+          "url": "https://www.jpph.gov.my/"
+        },
+        {
+          "label": "napic.jpph.gov.my",
+          "url": "https://napic.jpph.gov.my/"
+        },
+        {
+          "label": "www.mida.gov.my",
+          "url": "https://www.mida.gov.my/"
+        },
+        {
+          "label": "investmalaysia.mida.gov.my",
+          "url": "https://investmalaysia.mida.gov.my/"
+        },
+        {
+          "label": "www.mbpg.gov.my",
+          "url": "https://www.mbpg.gov.my/ms/rakyat/pusat-setempat-osc"
+        },
+        {
+          "label": "www.mppn.gov.my",
+          "url": "https://www.mppn.gov.my/ms/unit-pusat-setempatosc-0"
+        },
+        {
+          "label": "osc3plus.kpkt.gov.my",
+          "url": "https://osc3plus.kpkt.gov.my/"
+        },
+        {
+          "label": "apl.mbjb.gov.my",
+          "url": "https://apl.mbjb.gov.my/mybill"
+        },
+        {
+          "label": "johorpay.johor.gov.my",
+          "url": "https://johorpay.johor.gov.my/about"
+        }
+      ]
     }
   ];
   var currentArticle = "";
