@@ -386,7 +386,7 @@
       out.push(disclaimer(en));
     }
     out=out.map(function(t){return t.replace(/\bRM[ \t]*(-?\d)/g,"RM $1");});
-    var contact=[a.name,[a.phone,a.ren].filter(Boolean).join(" · ")].filter(Boolean).join("\n");
+    var contact=[a.name,a.phone,a.ren].filter(Boolean).join("\n");
     if(contact)out.push("",contact);
     return out.join("\n");
   }
