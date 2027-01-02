@@ -171,6 +171,7 @@
     var pre = $("set-preview-body"); if (!pre) return;
     var me = String(window.TPG && TPG.access && TPG.access.full_name || "").trim();
     var sig = $("set-sign-name") ? signFromInputs() : P.wa_signature;
+    if (window.TPGWa && TPGWa.formatSignature) sig = TPGWa.formatSignature(sig);
     pre.textContent = "Hi William Tay, is this listing still available?\nEco Business Park 1 (Kempas) Cluster factory BU 7,200sf Sale RM2,700,000\n\n" +
       (me ? "I'm " + me + " from The Pillars Group – The Roof Realty." : "I'm with The Pillars Group – The Roof Realty.") +
       " Nice to meet you! I'd love to co-broke with you on this listing." + (sig ? "\n\n" + sig : "");

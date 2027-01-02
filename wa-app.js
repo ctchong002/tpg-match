@@ -236,16 +236,32 @@
   }
 
   // Settings > WhatsApp signature (settings.js sets TPGWa.signature in the shell; iframes read the parent's).
-  function signature() {
+  function signature(draft) {
     var s = "";
     try { s = (window.TPGWa && TPGWa.signature) || (window.parent !== window && window.parent.TPGWa && window.parent.TPGWa.signature) || ""; } catch (e) {}
-    var access;
-    try { var shell = window.parent === window ? window : window.parent; access = shell.TPG && shell.TPG.access; } catch(e) {}
+    if (typeof draft === "string") s = draft;
+    var access, shell;
+    try { shell = window.parent === window ? window : window.parent; access = shell.TPG && shell.TPG.access; } catch(e) {}
     if (!access) return String(s || "").trim();
     // Preserve custom signature text, but only use the administrator-verified REN.
     var parts = String(s || "").split("\n").map(function (line) { return line.replace(/\b(?:REN|PEA|PE|E)\s*[:#.-]?\s*\d{3,}\b/gi, "").trim(); }).filter(Boolean);
-    if (access.ren) { if (!parts.length && access.full_name) parts.push(access.full_name); parts.splice(Math.min(1, parts.length), 0, access.ren); }
-    return parts.join("\n");
+    if (!parts.length && !access.ren) return "";
+    var phone = String(access.phone || "").trim();
+    if (!phone) {
+      try {
+        var tools = shell.TPGMoreTools;
+        if (tools && tools.agent) phone = String(tools.agent().phone || "").trim();
+      } catch(e) {}
+    }
+    function samePhone(line) {
+      return !!phone && /^\+?[\d ()-]+$/.test(line) && phoneKey(line) === phoneKey(phone);
+    }
+    var name = parts.length ? parts.shift() : "";
+    if (samePhone(name)) name = String(access.full_name || "").trim();
+    if (!name && access.full_name) name = String(access.full_name).trim();
+    var extra = parts.filter(function (line) { return !samePhone(line); });
+    var ren = String(access.ren || "").trim();
+    return [name, phone, ren].concat(extra).filter(Boolean).join("\n");
   }
   function withSignature(text) {
     var sig = signature();
@@ -475,6 +491,7 @@
     decorate: decorate,
     showChooser: showChooser,
     copyNumber: copyNumber,
+    formatSignature: signature,
     lastLaunch: "",
     launchFn: null,
     KEY_PREFIX: KEY_PREFIX
